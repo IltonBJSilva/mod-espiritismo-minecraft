@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,sobre_mesa=false": {
       "model": "mod_espiritismo_minecraft:block/itens_livro_1857"
     },
-    "facing=east": {
+    "facing=east,sobre_mesa=false": {
       "model": "mod_espiritismo_minecraft:block/itens_livro_1857",
       "y": 90
     },
-    "facing=south": {
+    "facing=south,sobre_mesa=false": {
       "model": "mod_espiritismo_minecraft:block/itens_livro_1857",
       "y": 180
     },
-    "facing=west": {
+    "facing=west,sobre_mesa=false": {
       "model": "mod_espiritismo_minecraft:block/itens_livro_1857",
+      "y": 270
+    },
+    "facing=north,sobre_mesa=true": {
+      "model": "mod_espiritismo_minecraft:block/itens_livro_1857_mesa"
+    },
+    "facing=east,sobre_mesa=true": {
+      "model": "mod_espiritismo_minecraft:block/itens_livro_1857_mesa",
+      "y": 90
+    },
+    "facing=south,sobre_mesa=true": {
+      "model": "mod_espiritismo_minecraft:block/itens_livro_1857_mesa",
+      "y": 180
+    },
+    "facing=west,sobre_mesa=true": {
+      "model": "mod_espiritismo_minecraft:block/itens_livro_1857_mesa",
       "y": 270
     }
   }

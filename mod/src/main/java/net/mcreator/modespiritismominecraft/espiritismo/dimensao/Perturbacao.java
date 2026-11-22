@@ -122,7 +122,7 @@ public final class Perturbacao {
 		double dPosto = ConstrucoesUmbral.distanciaPosto(level, p.blockPosition());
 		int v = get(p);
 		long t = level.getGameTime() / 20;
-		if (dPosto <= 20) {
+		if (dPosto <= 20 || net.mcreator.modespiritismominecraft.espiritismo.umbral2.Umbral2Api.emAmparo(level, p.blockPosition())) {
 			// Orientação/acolhimento perto do posto
 			if (v > 0)
 				set(p, v - 2);

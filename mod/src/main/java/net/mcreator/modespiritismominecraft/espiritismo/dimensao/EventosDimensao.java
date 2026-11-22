@@ -108,7 +108,16 @@ public final class EventosDimensao {
 			if (porta != null)
 				chegada = porta;
 		}
-		event.setTeleportTransition(new TeleportTransition(nivel, Vec3.atBottomCenterOf(chegada), Vec3.ZERO, 180F, 0F, TeleportTransition.DO_NOTHING));
+		// Valida a chegada (chunk carregado, chão firme, sem void); sem local seguro no plano, renasce como no vanilla.
+		var plano = net.mcreator.modespiritismominecraft.espiritismo.seguranca.TeleporteSeguro.planejar(velho, nivel, chegada,
+				net.mcreator.modespiritismominecraft.espiritismo.seguranca.ConfigEspiritismo.raioBuscaTeleporte());
+		if (plano == null || plano.level() != nivel) {
+			ModEspiritismoMinecraftMod.LOGGER.warn("Renascimento em {}: nenhum local seguro ({}); renascimento padrão.", nivel.dimension().identifier(),
+					net.mcreator.modespiritismominecraft.espiritismo.seguranca.TeleporteSeguro.ultimaFalha());
+			RENASCENDO.remove(velho.getUUID());
+			return;
+		}
+		event.setTeleportTransition(new TeleportTransition(nivel, Vec3.atBottomCenterOf(plano.pos()), Vec3.ZERO, 180F, 0F, TeleportTransition.DO_NOTHING));
 	}
 
 	/** Leva o estado até RECEM_DESENCARNADO, passando por DESENCARNANDO quando vinha da Terra. */
@@ -283,7 +292,8 @@ public final class EventosDimensao {
 		if (volta == null || volta.dimension() == Planos.NOSSO_LAR)
 			volta = server.overworld();
 		BlockPos pos = volta.dimension() == Level.OVERWORLD ? Planos.pontoNaTerra(p) : Planos.garantir(volta);
-		Planos.teleportar(p, volta, pos);
+		if (!Planos.teleportar(p, volta, pos, "entrada recusada em Nosso Lar"))
+			return;
 		Estados.forcar(p, Estados.deduzir(volta.dimension(), Moralidade.get(p)), "entrada recusada em Nosso Lar");
 	}
 
@@ -506,8 +516,13 @@ public final class EventosDimensao {
 								case "terra" -> Level.OVERWORLD;
 								default -> null;
 							};
-							if (chave == null || !Planos.ir(p, chave)) {
-								ctx.getSource().sendFailure(Component.literal("Plano desconhecido ou não carregado: " + nome));
+							if (chave == null) {
+								ctx.getSource().sendFailure(Component.literal("Plano desconhecido: " + nome + " (use nosso_lar, umbral ou terra)."));
+								return 0;
+							}
+							if (!Planos.ir(p, chave)) {
+								String motivo = net.mcreator.modespiritismominecraft.espiritismo.seguranca.TeleporteSeguro.ultimaFalha();
+								ctx.getSource().sendFailure(Component.literal("Teleporte não realizado para " + nome + ": " + (motivo.isEmpty() ? "dimensão não carregada" : motivo) + "."));
 								return 0;
 							}
 							ctx.getSource().sendSuccess(() -> Component.literal("Levado a " + nome + "."), true);
@@ -587,6 +602,7 @@ public final class EventosDimensao {
 				return 1;
 			}
 			Planos.aoOrar(p);
+			net.mcreator.modespiritismominecraft.espiritismo.umbral2.Necessidades.aoOrar(p);
 			return 1;
 		}));
 

@@ -275,8 +275,9 @@ public final class Resgates {
 	public static void avaliar(ServerPlayer p) {
 		if (fase(p) != NENHUM || Estados.get(p) != EstadoEspiritual.NO_UMBRAL_PERTURBADO)
 			return;
-		if (p.level() instanceof ServerLevel level && ConstrucoesUmbral.distanciaPosto(level, p.blockPosition()) < 24)
-			return; // já está no posto
+		if (p.level() instanceof ServerLevel level && (ConstrucoesUmbral.distanciaPosto(level, p.blockPosition()) < 24
+				|| net.mcreator.modespiritismominecraft.espiritismo.umbral2.Umbral2Api.emAmparo(level, p.blockPosition())))
+			return; // já está no posto / zona de amparo
 		if (Moralidade.restante(p, CHAVE_VOLTA) > 0)
 			return;
 		boolean liberado = Planos.resgateLiberado(Moralidade.get(p), p.getData(RegistroDimensao.ARREPENDIMENTO)) || Estados.tempoNoEstado(p) >= 60 * 20;
@@ -320,10 +321,10 @@ public final class Resgates {
 			Entity e = level.getEntity(ids.get(k));
 			if (e == null || e.isRemoved())
 				continue;
-			Vec3 alvo = p.position().add(k == 0 ? 0 : 1.5, 0.3, 0);
+			Vec3 alvo = p.position().add(k == 0 ? 0 : 1.5, 0, 0);
 			Vec3 dif = alvo.subtract(e.position());
 			double d = dif.length();
-			if (d > 2.5 + k) {
+			if (d > net.mcreator.modespiritismominecraft.espiritismo.npc.EspiritoEntity.DISTANCIA_RESPEITOSA + k) {
 				Vec3 passo = dif.normalize().scale(Math.min(0.25, d - 2.5));
 				e.setPos(e.getX() + passo.x, e.getY() + passo.y, e.getZ() + passo.z);
 			}

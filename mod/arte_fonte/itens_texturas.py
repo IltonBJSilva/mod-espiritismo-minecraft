@@ -471,7 +471,8 @@ def main():
     salvar(icone_agasalho(), ITEM, "agasalho.png")
     salvar(icone_cesta(), ITEM, "cesta_basica.png")
     # Blocos
-    salvar(bloco_livro_1857(), BLOCO, "livro_1857.png")
+    # Desde a Fase 1 do V3 a textura 128x128 do livro_1857 vem de arte_fonte/estabilidade_livro.py (não sobrescrever).
+    # salvar(bloco_livro_1857(), BLOCO, "livro_1857.png")
     salvar(bloco_livro_aberto(), BLOCO, "livro_aberto.png")
     salvar(madeira(hexc("8a5a32"), ""), BLOCO, "madeira_mesa.png")
     salvar(madeira(hexc("5e3a20"), ""), BLOCO, "madeira_tribuna.png")

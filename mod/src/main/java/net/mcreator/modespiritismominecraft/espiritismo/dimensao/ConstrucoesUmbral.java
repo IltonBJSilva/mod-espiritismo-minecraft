@@ -240,8 +240,14 @@ public final class ConstrucoesUmbral {
 		level.setBlock(pos, state, FLAGS);
 	}
 
+	/** Altura do heightmap com o chunk CARREGADO (num chunk descarregado o jogo devolve o fundo do mundo — bug do void). */
+	static int altura(ServerLevel level, Heightmap.Types tipo, int x, int z) {
+		level.getChunk(x >> 4, z >> 4);
+		return level.getHeight(tipo, x, z);
+	}
+
 	static int chao(ServerLevel level, int x, int z) {
-		return level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+		return altura(level, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
 	}
 
 	private static void executar(ServerLevel level, Op op) {
@@ -249,7 +255,7 @@ public final class ConstrucoesUmbral {
 			case SET -> set(level, op.pos(), op.estado());
 			case COLUNA -> {
 				BlockPos c = op.pos();
-				int alto = Math.min(level.getHeight(Heightmap.Types.WORLD_SURFACE, c.getX(), c.getZ()), c.getY() + 16);
+				int alto = Math.min(altura(level, Heightmap.Types.WORLD_SURFACE, c.getX(), c.getZ()), c.getY() + 16);
 				for (int yy = c.getY() + 1; yy <= alto; yy++)
 					set(level, new BlockPos(c.getX(), yy, c.getZ()), Blocks.AIR.defaultBlockState());
 				set(level, c, op.estado());

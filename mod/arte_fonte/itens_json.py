@@ -66,7 +66,8 @@ def modelos():
                                                       "down": {"uv": [7, 0, 14, 9], "texture": "#l"},
                                                       **faces("#l", borda, ("north", "south", "east", "west"))}),
              ]}
-    w(f"{A}/models/block/itens_livro_1857.json", livro)
+    # Desde a Fase 1 do V3 o modelo do livro_1857 é gerado por arte_fonte/estabilidade_livro.py (não sobrescrever).
+    # w(f"{A}/models/block/itens_livro_1857.json", livro)
 
     # ---------------- mesa_mediunica: pernas, toalha branca com barrado, papel, lápis e jarra
     m = []
@@ -149,10 +150,13 @@ ITENS = OBRAS + ["caderno_psicografia", "sopa_fraterna", "agasalho", "cesta_basi
 def registros():
     for b in BLOCOS:
         mod = f"{NS}:block/itens_{b}"
-        w(f"{A}/blockstates/{b}.json", {"variants": {
+        if b == "livro_1857":  # blockstate (com sobre_mesa) e item: arte_fonte/estabilidade_livro.py
+            pass
+        else:
+          w(f"{A}/blockstates/{b}.json", {"variants": {
             "facing=north": {"model": mod}, "facing=east": {"model": mod, "y": 90},
             "facing=south": {"model": mod, "y": 180}, "facing=west": {"model": mod, "y": 270}}})
-        w(f"{A}/items/{b}.json", {"model": {"type": "minecraft:model", "model": mod}})
+          w(f"{A}/items/{b}.json", {"model": {"type": "minecraft:model", "model": mod}})
         w(f"{D}/loot_table/blocks/{b}.json", {"type": "minecraft:block", "random_sequence": f"{NS}:blocks/{b}",
                                               "pools": [{"rolls": 1.0, "conditions": [{"condition": "minecraft:survives_explosion"}],
                                                          "entries": [{"type": "minecraft:item", "name": f"{NS}:{b}"}]}]})

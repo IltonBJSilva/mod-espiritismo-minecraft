@@ -62,14 +62,20 @@ public final class ConstrucoesPlanos {
 		level.setBlock(pos, state, FLAGS);
 	}
 
+	/** Altura do heightmap com o chunk CARREGADO (num chunk descarregado o jogo devolve o fundo do mundo — bug do void). */
+	static int altura(ServerLevel level, Heightmap.Types tipo, int x, int z) {
+		level.getChunk(x >> 4, z >> 4);
+		return level.getHeight(tipo, x, z);
+	}
+
 	/** Altura do chão (último bloco sólido) na coluna, ignorando folhas. */
 	static int chao(ServerLevel level, int x, int z) {
-		return level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+		return altura(level, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
 	}
 
 	/** Acerta uma coluna: chão em y com {@code topo}, terra embaixo onde houver vazio/água, ar acima. */
 	private static void acertarColuna(ServerLevel level, int x, int z, int y, BlockState topo, BlockState sub) {
-		int alto = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
+		int alto = altura(level, Heightmap.Types.WORLD_SURFACE, x, z);
 		// De cima para baixo: a planta sai antes do bloco que a sustenta (nunca "cai" como item).
 		for (int yy = Math.max(alto, y + 1); yy >= y + 1; yy--)
 			set(level, new BlockPos(x, yy, z), Blocks.AIR.defaultBlockState());

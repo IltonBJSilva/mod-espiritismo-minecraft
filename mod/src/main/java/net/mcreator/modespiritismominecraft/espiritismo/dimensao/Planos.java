@@ -19,6 +19,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.ChatFormatting;
 
+import net.mcreator.modespiritismominecraft.espiritismo.seguranca.TeleporteSeguro;
+import net.mcreator.modespiritismominecraft.espiritismo.seguranca.ConfigEspiritismo;
 import net.mcreator.modespiritismominecraft.espiritismo.estado.Estados;
 import net.mcreator.modespiritismominecraft.espiritismo.estado.EstadoEspiritual;
 import net.mcreator.modespiritismominecraft.espiritismo.colonia.LayoutColonia;
@@ -121,15 +123,37 @@ public final class Planos {
 
 	// ================================================================ Viagens
 
+	/**
+	 * Teleporte dos planos. Desde a Fase 1 do V3 passa SEMPRE pelo {@link TeleporteSeguro} (valida destino, chunk,
+	 * chão e fallbacks). Mantido sem retorno por compatibilidade; prefira {@link #teleportar(ServerPlayer, ServerLevel, BlockPos, String)}.
+	 */
 	public static void teleportar(ServerPlayer p, ServerLevel destino, BlockPos pos) {
-		if (p.isPassenger())
-			p.stopRiding();
-		if (p.isSleeping())
-			p.stopSleeping();
-		if (p.level().dimension() == Level.OVERWORLD)
-			p.setData(RegistroDimensao.ULTIMA_TERRA, p.blockPosition().asLong());
-		p.teleportTo(destino, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, Set.of(), p.getYRot(), 0F, true);
-		p.fallDistance = 0;
+		teleportar(p, destino, pos, "planos");
+	}
+
+	/** Teleporte seguro; devolve false (e avisa o jogador) se não houver local seguro — então ninguém é movido. */
+	public static boolean teleportar(ServerPlayer p, ServerLevel destino, BlockPos pos, String motivo) {
+		TeleporteSeguro.Plano pl = planejar(p, destino, pos);
+		if (pl == null) {
+			TeleporteSeguro.avisarFalha(p, destino);
+			return false;
+		}
+		return executar(p, pl, motivo);
+	}
+
+	/** Resolve o destino seguro ANTES de mudar estados (assim uma falha não deixa estado incoerente). */
+	static TeleporteSeguro.Plano planejar(ServerPlayer p, ServerLevel destino, BlockPos pos) {
+		return TeleporteSeguro.planejar(p, destino, pos, ConfigEspiritismo.raioBuscaTeleporte());
+	}
+
+	/** Executa um plano já validado e lembra a última posição na Terra ao sair dela. */
+	static boolean executar(ServerPlayer p, TeleporteSeguro.Plano pl, String motivo) {
+		boolean daTerra = p.level().dimension() == Level.OVERWORLD;
+		BlockPos origem = p.blockPosition();
+		boolean ok = TeleporteSeguro.executar(p, pl, motivo);
+		if (ok && daTerra && pl.level().dimension() != Level.OVERWORLD)
+			p.setData(RegistroDimensao.ULTIMA_TERRA, origem.asLong());
+		return ok;
 	}
 
 	/** Vai a um plano (comando de teste). {@code Level.OVERWORLD} = volta à Terra no ponto de renascimento. */
@@ -138,27 +162,45 @@ public final class Planos {
 		ServerLevel destino = server.getLevel(plano);
 		if (destino == null)
 			return false;
-		BlockPos pos = plano == Level.OVERWORLD ? pontoNaTerra(p) : garantir(destino);
-		// Comando de administrador: o estado acompanha o destino (inclusive a entrada em Nosso Lar).
+		BlockPos pos = plano == Level.OVERWORLD ? baseNaTerra(p) : garantir(destino);
+		TeleporteSeguro.Plano pl = planejar(p, destino, pos);
+		if (pl == null) {
+			TeleporteSeguro.avisarFalha(p, destino);
+			return false;
+		}
+		// Comando de administrador: o estado acompanha o destino REAL (inclusive a entrada em Nosso Lar).
+		ResourceKey<Level> real = pl.level().dimension();
 		Resgates.cancelar(p, 0);
-		Estados.forcar(p, Estados.deduzir(plano, Moralidade.get(p)), "comando ir " + plano.identifier());
-		if (plano == UMBRAL)
+		Estados.forcar(p, Estados.deduzir(real, Moralidade.get(p)), "comando ir " + plano.identifier());
+		if (real == UMBRAL)
 			Perturbacao.set(p, Perturbacao.inicialNoUmbral(Moralidade.get(p)));
 		else
 			Perturbacao.set(p, 0);
-		teleportar(p, destino, pos);
-		return true;
+		return executar(p, pl, "comando ir " + plano.identifier());
 	}
 
-	/** Ponto de renascimento do jogador na Terra (cama, se for no Overworld) ou o spawn do mundo. */
+	/**
+	 * Ponto SEGURO de renascimento do jogador na Terra (perto da cama, se for no Overworld, ou do spawn do mundo),
+	 * já validado pelo {@link TeleporteSeguro}. Antes lia o heightmap de um chunk descarregado, que devolve o fundo
+	 * do mundo — a causa do "teleporte para o void".
+	 */
 	public static BlockPos pontoNaTerra(ServerPlayer p) {
 		ServerLevel ow = p.level().getServer().overworld();
-		ServerPlayer.RespawnConfig cfg = p.getRespawnConfig();
-		BlockPos base = cfg != null && cfg.respawnData().dimension() == Level.OVERWORLD ? cfg.respawnData().pos() : ow.getRespawnData().pos();
-		return superficie(ow, base.getX(), base.getZ());
+		BlockPos base = baseNaTerra(p);
+		TeleporteSeguro.Plano pl = TeleporteSeguro.planejar(p, ow, base, ConfigEspiritismo.raioBuscaTeleporte());
+		return pl != null && pl.level() == ow ? pl.pos() : base;
 	}
 
+	/** Cama do jogador (se no Overworld) ou spawn do mundo — sem validação (o TeleporteSeguro valida). */
+	static BlockPos baseNaTerra(ServerPlayer p) {
+		ServerLevel ow = p.level().getServer().overworld();
+		ServerPlayer.RespawnConfig cfg = p.getRespawnConfig();
+		return cfg != null && cfg.respawnData().dimension() == Level.OVERWORLD ? cfg.respawnData().pos() : ow.getRespawnData().pos();
+	}
+
+	/** Topo do terreno na coluna. Carrega o chunk antes (sem isso o heightmap de chunk descarregado devolve o fundo do mundo). */
 	static BlockPos superficie(ServerLevel level, int x, int z) {
+		level.getChunk(x >> 4, z >> 4);
 		return new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
 	}
 
@@ -174,13 +216,18 @@ public final class Planos {
 		if (nl == null)
 			return;
 		boolean doUmbral = p.level().dimension() == UMBRAL;
+		TeleporteSeguro.Plano pl = planejar(p, nl, garantir(nl));
+		if (pl == null) {
+			TeleporteSeguro.avisarFalha(p, nl);
+			return;
+		}
 		Resgates.cancelar(p, 0);
 		if (!Estados.transicionar(p, EstadoEspiritual.EM_ACOLHIMENTO, "saída assistida a Nosso Lar"))
 			Estados.forcar(p, EstadoEspiritual.EM_ACOLHIMENTO, "saída assistida a Nosso Lar");
 		p.setData(RegistroDimensao.ARREPENDIMENTO, 0);
 		p.setData(RegistroDimensao.TEMPO_UMBRAL, 0);
 		Perturbacao.set(p, Math.min(Perturbacao.get(p), 10));
-		teleportar(p, nl, garantir(nl));
+		executar(p, pl, "resgate: saída assistida a Nosso Lar");
 		p.removeEffect(MobEffects.DARKNESS);
 		p.removeEffect(MobEffects.SLOWNESS);
 		p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
@@ -369,7 +416,8 @@ public final class Planos {
 		BlockPos c = centroColonia(level);
 		if (c == null)
 			return;
-		teleportar(p, level, level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c.south(3)));
+		if (!teleportar(p, level, c.south(3), "mensageiro de volta à praça"))
+			return;
 		Perturbacao.aliviar(p, 30);
 		msg(p, ChatFormatting.AQUA, "Um mensageiro de Nosso Lar o encontra e o reconduz, com paciência, à praça da colônia.");
 		msg(p, ChatFormatting.GRAY, "Sair sem preparo não é proibido, mas é imprudente. Para servir fora da colônia, peça acompanhamento.");
@@ -418,13 +466,18 @@ public final class Planos {
 		ServerLevel umbral = p.level().getServer().getLevel(UMBRAL);
 		if (umbral == null)
 			return;
+		BlockPos chegada = garantir(umbral);
+		BlockPos porta = ponto(umbral, "posto_porta");
+		TeleporteSeguro.Plano pl = planejar(p, umbral, porta != null ? porta : chegada);
+		if (pl == null) {
+			TeleporteSeguro.avisarFalha(p, umbral);
+			return;
+		}
 		p.setData(RegistroDimensao.SAIDA_ATE, 0L);
 		if (!Estados.transicionar(p, EstadoEspiritual.NO_UMBRAL_ORIENTADO, "saída acompanhada"))
 			Estados.forcar(p, EstadoEspiritual.NO_UMBRAL_ORIENTADO, "saída acompanhada");
 		Perturbacao.set(p, 0);
-		BlockPos chegada = garantir(umbral);
-		BlockPos porta = ponto(umbral, "posto_porta");
-		teleportar(p, umbral, porta != null ? porta : chegada);
+		executar(p, pl, "saída acompanhada de Nosso Lar");
 		msg(p, ChatFormatting.AQUA, "Acompanhado, você atravessa a região de transição até o Posto de Socorro central do Umbral.");
 	}
 
@@ -438,14 +491,15 @@ public final class Planos {
 		double ang = r.nextDouble() * Math.PI * 2;
 		int dist = 90 + r.nextInt(60);
 		int x = (int) (Math.cos(ang) * dist), z = (int) (Math.sin(ang) * dist);
-		BlockPos topo = superficie(umbral, x, z);
-		if (!umbral.getFluidState(topo.below()).isEmpty() || !umbral.getFluidState(topo).isEmpty()) {
-			umbral.setBlock(topo, net.minecraft.world.level.block.Blocks.PACKED_MUD.defaultBlockState(), 2);
-			topo = topo.above();
+		// Altura desconhecida (fundo do mundo): o TeleporteSeguro carrega o chunk e procura o chão firme.
+		TeleporteSeguro.Plano pl = planejar(p, umbral, new BlockPos(x, umbral.getMinY(), z));
+		if (pl == null) {
+			TeleporteSeguro.avisarFalha(p, umbral);
+			return;
 		}
 		if (!Estados.transicionar(p, EstadoEspiritual.NO_UMBRAL_PERTURBADO, "perdeu-se ao sair da colônia"))
 			Estados.forcar(p, EstadoEspiritual.NO_UMBRAL_PERTURBADO, "perdeu-se ao sair da colônia");
-		teleportar(p, umbral, topo);
+		executar(p, pl, "perdeu-se na região de transição");
 		BlockPos porta = ponto(umbral, "posto_porta");
 		if (porta != null)
 			net.mcreator.modespiritismominecraft.espiritismo.Objetivo.definir(p, porta);
@@ -482,20 +536,26 @@ public final class Planos {
 			Estados.forcar(p, EstadoEspiritual.REENCARNANDO, "reencarnação imediata");
 		BlockPos destino = BuscaLocalSeguro.imediato(p, ow, baseReencarnacao(p));
 		concluirReencarnacao(p, destino);
-		return destino;
+		return p.level() == ow ? p.blockPosition() : destino;
 	}
 
 	/** Termina a reencarnação: idempotente (só age em REENCARNANDO), sem tocar no inventário. */
 	static void concluirReencarnacao(ServerPlayer p, BlockPos destino) {
 		if (Estados.get(p) != EstadoEspiritual.REENCARNANDO)
 			return;
-		Jornada.conquista(p, "reencarnacao");
 		ServerLevel ow = p.level().getServer().overworld();
+		TeleporteSeguro.Plano pl = planejar(p, ow, destino);
+		if (pl == null || !executar(p, pl, "reencarnação")) {
+			// Continua REENCARNANDO: o atril do Ministério do Auxílio (ou o comando) pode tentar de novo.
+			if (pl == null)
+				TeleporteSeguro.avisarFalha(p, ow);
+			return;
+		}
+		Jornada.conquista(p, "reencarnacao");
 		p.setData(RegistroDimensao.ARREPENDIMENTO, 0);
 		Resgates.cancelar(p, 0);
 		Perturbacao.set(p, 0);
-		teleportar(p, ow, destino);
-		p.setData(RegistroDimensao.ULTIMA_TERRA, destino.asLong());
+		p.setData(RegistroDimensao.ULTIMA_TERRA, pl.pos().asLong());
 		Estados.transicionar(p, EstadoEspiritual.ENCARNADO_ESTAVEL, "renasceu");
 		p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0, false, false));
 		msg(p, ChatFormatting.LIGHT_PURPLE, "Você renasce na Terra para uma nova existência.");
@@ -538,7 +598,8 @@ public final class Planos {
 				return topo;
 		}
 		BlockPos s = ow.getRespawnData().pos();
-		return superficie(ow, s.getX(), s.getZ());
+		TeleporteSeguro.Plano pl = TeleporteSeguro.planejar(null, ow, s, ConfigEspiritismo.raioBuscaTeleporte());
+		return pl != null && pl.level() == ow ? pl.pos() : s;
 	}
 
 	// ================================================================ Emancipação da alma no sono
@@ -556,9 +617,15 @@ public final class Planos {
 			if (praca != null)
 				chegada = praca.south(5);
 		}
+		TeleporteSeguro.Plano pl = planejar(p, destino, chegada);
+		if (pl == null || pl.level() != destino)
+			return; // sem local seguro no plano: o sonho simplesmente não acontece (o jogador continua na cama)
 		if (!Estados.transicionar(p, EstadoEspiritual.EM_VISITA_ASSISTIDA, tipo == 2 ? "pesadelo" : "desdobramento no sono"))
 			Estados.forcar(p, EstadoEspiritual.EM_VISITA_ASSISTIDA, "sonho");
-		teleportar(p, destino, chegada);
+		if (!executar(p, pl, tipo == 2 ? "pesadelo" : "desdobramento no sono")) {
+			Estados.forcar(p, Moralidade.get(p) <= Moralidade.BAIXA ? EstadoEspiritual.ENCARNADO_PERTURBADO : EstadoEspiritual.ENCARNADO_ESTAVEL, "sonho não iniciado");
+			return;
+		}
 		p.setData(RegistroDimensao.SONHO_RETORNO, retorno.asLong());
 		p.setData(RegistroDimensao.SONHO_DIM, dim);
 		p.setData(RegistroDimensao.SONHO_FIM, p.level().getGameTime() + (tipo == 2 ? DURACAO_PESADELO : DURACAO_SONHO));
@@ -584,12 +651,18 @@ public final class Planos {
 		if (volta == null)
 			volta = server.overworld();
 		long ret = p.getData(RegistroDimensao.SONHO_RETORNO);
-		BlockPos pos = ret == Long.MIN_VALUE ? pontoNaTerra(p) : BlockPos.of(ret);
+		BlockPos pos = ret == Long.MIN_VALUE ? baseNaTerra(p) : BlockPos.of(ret);
+		TeleporteSeguro.Plano pl = planejar(p, volta, pos);
+		if (pl == null || !executar(p, pl, "despertar do sonho")) {
+			// Mantém os dados do sonho: tenta de novo no próximo segundo (o jogador continua num lugar seguro do plano).
+			if (pl == null && Moralidade.pronto(p, "seg_sonho_falha", 20 * 15))
+				TeleporteSeguro.avisarFalha(p, volta);
+			return;
+		}
 		p.setData(RegistroDimensao.SONHO_FIM, 0L);
 		p.setData(RegistroDimensao.SONHO_RETORNO, Long.MIN_VALUE);
 		p.setData(RegistroDimensao.SONHO_DIM, "");
 		p.setData(RegistroDimensao.RESGATE_EM, 0L);
-		teleportar(p, volta, pos);
 		EstadoEspiritual acordado = Moralidade.get(p) <= Moralidade.BAIXA ? EstadoEspiritual.ENCARNADO_PERTURBADO : EstadoEspiritual.ENCARNADO_ESTAVEL;
 		if (!Estados.transicionar(p, acordado, "despertou"))
 			Estados.forcar(p, acordado, "despertou");

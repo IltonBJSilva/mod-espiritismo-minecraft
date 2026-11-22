@@ -48,7 +48,9 @@ public final class RegistroItens {
 		return Block.box(x0, y0, z0, x1, y1, z1);
 	}
 
-	static final VoxelShape FORMA_LIVRO = b(4.5, 0, 3.5, 11.5, 2, 12.5);
+	static final VoxelShape FORMA_LIVRO = b(4, 0, 2.5, 12, 2, 13.5);
+	/** Atril pequeno (base, coluna e tampo inclinado com o livro aberto). */
+	static final VoxelShape FORMA_ATRIL = Shapes.or(b(3, 0, 4, 13, 1, 12), b(7, 1, 7, 9, 10, 9), b(2.5, 9, 2.5, 13.5, 14, 13.5));
 	static final VoxelShape FORMA_MESA = Shapes.or(b(0, 10, 0, 16, 14, 16), b(1, 0, 1, 3, 10, 3), b(13, 0, 1, 15, 10, 3), b(1, 0, 13, 3, 10, 15),
 			b(13, 0, 13, 15, 10, 15), b(11, 14, 10, 14, 18.5, 13));
 	static final VoxelShape FORMA_TRIBUNA = Shapes.or(b(2, 0, 3, 14, 1, 14), b(3, 1, 5, 13, 12, 13), b(1, 12, 3, 15, 16, 16));
@@ -57,8 +59,12 @@ public final class RegistroItens {
 	// ---------------------------------------------------------------- Blocos
 
 	public static final DeferredBlock<Block> LIVRO_1857 = BLOCOS.registerBlock("livro_1857",
-			p -> new BlocoOrientado(p.mapColor(MapColor.SAND).strength(0.5F).sound(SoundType.WOOL).noOcclusion(), FORMA_LIVRO,
+			p -> new LivroDecorativoBlock(p.mapColor(MapColor.SAND).strength(0.5F).sound(SoundType.WOOL).noOcclusion(), FORMA_LIVRO,
 					"O Livro dos Espíritos, 1ª edição: Paris, 18 de abril de 1857, 501 questões. A 2ª edição (1860) chegou a 1.019 questões."));
+	/** O mesmo livro de 1857, aberto num atril de madeira (modelo próprio). */
+	public static final DeferredBlock<Block> LIVRO_1857_ATRIL = BLOCOS.registerBlock("livro_1857_atril",
+			p -> new BlocoOrientado(p.mapColor(MapColor.WOOD).strength(1.5F).sound(SoundType.WOOD).noOcclusion(), FORMA_ATRIL,
+					"O Livro dos Espíritos aberto para estudo. Kardec recomenda estudar com seriedade e método antes de qualquer prática (O Livro dos Médiuns, 1ª parte, cap. III, \"Do método\")."));
 	public static final DeferredBlock<Block> MESA_MEDIUNICA = BLOCOS.registerBlock("mesa_mediunica",
 			p -> new BlocoOrientado(p.mapColor(MapColor.WOOD).strength(2.0F).sound(SoundType.WOOD).noOcclusion(), FORMA_MESA,
 					"Mesa da reunião mediúnica: reunião séria, gratuita, com estudo, prece e um dirigente experiente (O Livro dos Médiuns, cap. XXIX). "
@@ -70,6 +76,7 @@ public final class RegistroItens {
 			p -> new JarraAguaBlock(p.mapColor(MapColor.WATER).strength(0.3F).sound(SoundType.GLASS).noOcclusion(), FORMA_JARRA));
 
 	public static final DeferredItem<?> LIVRO_1857_ITEM = ITENS.registerSimpleBlockItem(LIVRO_1857);
+	public static final DeferredItem<?> LIVRO_1857_ATRIL_ITEM = ITENS.registerSimpleBlockItem(LIVRO_1857_ATRIL);
 	public static final DeferredItem<?> MESA_MEDIUNICA_ITEM = ITENS.registerSimpleBlockItem(MESA_MEDIUNICA);
 	public static final DeferredItem<?> TRIBUNA_ITEM = ITENS.registerSimpleBlockItem(TRIBUNA);
 	public static final DeferredItem<?> JARRA_AGUA_ITEM = ITENS.registerSimpleBlockItem(JARRA_AGUA);
@@ -111,6 +118,7 @@ public final class RegistroItens {
 		if (event.getTabKey() != ModEspiritismoMinecraftModTabs.MOD_ESPIRITISMO.getKey())
 			return;
 		event.accept(LIVRO_1857_ITEM.get());
+		event.accept(LIVRO_1857_ATRIL_ITEM.get());
 		event.accept(MESA_MEDIUNICA_ITEM.get());
 		event.accept(TRIBUNA_ITEM.get());
 		event.accept(JARRA_AGUA_ITEM.get());

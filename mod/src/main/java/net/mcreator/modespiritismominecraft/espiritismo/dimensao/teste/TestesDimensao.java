@@ -136,7 +136,8 @@ public final class TestesDimensao {
 		BlockPos base = helper.absolutePos(BlockPos.ZERO);
 		Map<String, Long> nl = Planos.construir(level, base.getX() + 700, base.getZ() + 700, true);
 		BlockPos chegada = BlockPos.of(nl.get("chegada"));
-		helper.assertTrue(level.getBlockState(chegada.below()).is(Blocks.SMOOTH_QUARTZ), "piso do hospital ausente: " + level.getBlockState(chegada.below()));
+		// Piso em xadrez de quartzo liso e calcita (Nosso Lar monumental, colonia.PecasServicos).
+		helper.assertTrue(level.getBlockState(chegada.below()).is(Blocks.SMOOTH_QUARTZ) || level.getBlockState(chegada.below()).is(Blocks.CALCITE), "piso do hospital ausente: " + level.getBlockState(chegada.below()));
 		helper.assertTrue(level.getBlockState(chegada).isAir() && level.getBlockState(chegada.above()).isAir(), "chegada obstruída");
 		BlockPos aux = BlockPos.of(nl.get("auxilio"));
 		helper.assertTrue(level.getBlockState(aux).is(Blocks.LECTERN), "atril do Ministério do Auxílio ausente");
