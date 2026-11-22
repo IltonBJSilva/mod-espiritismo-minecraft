@@ -50,7 +50,13 @@ public final class ColoniaApi {
 	 * "portao_norte", "portao_sul", "portao_leste", "portao_oeste", "chegada".
 	 * <p>
 	 * Extras: "centro" (chão no centro da praça), "mirante", "mirante_npc", "mirante_entrada", "auxilio_entrada",
-	 * "reservatorio", "estacao_&lt;setor&gt;" e "estacao_bosque". Atenção: "auxilio" e "mirante" são a posição dos
+	 * "reservatorio", "estacao_&lt;setor&gt;" e "estacao_bosque".
+	 * <p>
+	 * Traçado v3 (cidade monumental): "governadoria_salao" (dentro do salão), "hospital_alas" (corredor das alas),
+	 * "biblioteca_atrio", "jardins_de_cura", "auditorio", "campo_da_musica", "campo_da_musica_palco",
+	 * "torre_comunicacao", "oficinas", "lago", "ponte_rio_azul", "posto_norte|sul|leste|oeste" (Postos de Orientação
+	 * junto aos portões — bom lugar para mensageiros) e as novas estações "estacao_biblioteca", "estacao_musica",
+	 * "estacao_hospital", "estacao_residencias", "estacao_torre", "estacao_portao_norte|sul|leste|oeste". Atenção: "auxilio" e "mirante" são a posição dos
 	 * ATRIS (blocos), não de chão livre — para pôr NPCs use "auxilio_entrada"/"mirante_npc". Os demais pontos são
 	 * posições de pé (bloco de ar sobre o chão). A cidade é construída aos poucos: o ponto existe antes de o prédio
 	 * ficar pronto (use {@link #pronta(ServerLevel)} se precisar).
@@ -59,6 +65,13 @@ public final class ColoniaApi {
 		if (level.dimension() != Planos.NOSSO_LAR)
 			return null;
 		return Planos.ponto(level, nome);
+	}
+
+	/** Versão do traçado da colônia construída neste mundo (0 = ainda não construída). */
+	public static int versaoDoTracado(ServerLevel level) {
+		if (level.dimension() != Planos.NOSSO_LAR)
+			return 0;
+		return level.getData(RegistroColonia.OBRA).versao();
 	}
 
 	/** A construção incremental da cidade já terminou? */

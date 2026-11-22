@@ -65,8 +65,46 @@ public final class EventosColonia {
 			return;
 		for (ServerPlayer p : nl.players()) {
 			p.fallDistance = 0; // o chão ao redor ainda está sendo nivelado
+			desencalhar(p);
 			if (server.getTickCount() % 600 == 0)
 				p.sendOverlayMessage(Component.literal("Nosso Lar se revela aos poucos ao seu redor... (" + obra.porcentagem() + "%)").withStyle(ChatFormatting.GRAY));
+		}
+	}
+
+	/**
+	 * Enquanto a cidade é (re)construída, uma parede pode nascer onde alguém estava: se o jogador ficou preso dentro de
+	 * blocos, sobe para o primeiro espaço livre na mesma coluna (ou vai para a chegada).
+	 */
+	public static boolean desencalhar(ServerPlayer p) {
+		if (!(p.level() instanceof ServerLevel level) || level.dimension() != Planos.NOSSO_LAR || p.isSpectator() || !p.isInWall())
+			return false;
+		BlockPos b = p.blockPosition();
+		for (int dy = 1; dy <= 70; dy++) {
+			BlockPos t = b.above(dy);
+			if (level.isOutsideBuildHeight(t))
+				break;
+			if (level.getBlockState(t).getCollisionShape(level, t).isEmpty() && level.getBlockState(t.above()).getCollisionShape(level, t.above()).isEmpty()
+					&& !level.getBlockState(t.below()).getCollisionShape(level, t.below()).isEmpty()) {
+				p.teleportTo(t.getX() + 0.5, t.getY(), t.getZ() + 0.5);
+				p.fallDistance = 0;
+				return true;
+			}
+		}
+		BlockPos chegada = ColoniaApi.local(level, "chegada");
+		if (chegada != null && net.mcreator.modespiritismominecraft.espiritismo.seguranca.TeleporteSeguro.teleportar(p, level, chegada, "colonia_desencalhar")) {
+			p.fallDistance = 0;
+			return true;
+		}
+		return false;
+	}
+
+	@SubscribeEvent
+	public static void entrou(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent event) {
+		if (event.getEntity() instanceof ServerPlayer p && p.level().dimension() == Planos.NOSSO_LAR) {
+			desencalhar(p);
+			ServerLevel nl = (ServerLevel) p.level();
+			if (ConstrucaoColonia.obra(nl) != null)
+				p.sendSystemMessage(Component.literal("Nosso Lar está sendo ampliada: a cidade se revela aos poucos ao seu redor.").withStyle(ChatFormatting.GRAY));
 		}
 	}
 
@@ -159,7 +197,16 @@ public final class EventosColonia {
 					: e.existe() ? (e.concluida() ? "Nosso Lar concluída (traçado v" + e.versao() + ")." : "Obra parada na peça " + e.indice()) : "Nosso Lar ainda não foi construída.";
 			ctx.getSource().sendSuccess(() -> Component.literal(txt), false);
 			return 1;
-		})).then(Commands.literal("local").then(Commands.argument("nome", StringArgumentType.word())
+		})).then(Commands.literal("orcamento").then(Commands.argument("ms", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 40)).executes(ctx -> {
+			int ms = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "ms");
+			Obra.orcamentoPadraoMs = ms;
+			ServerLevel nl = ctx.getSource().getServer().getLevel(Planos.NOSSO_LAR);
+			Obra o = nl == null ? null : ConstrucaoColonia.obra(nl);
+			if (o != null)
+				o.orcamentoNanos = ms * 1_000_000L;
+			ctx.getSource().sendSuccess(() -> Component.literal("Orçamento da obra de Nosso Lar: " + ms + " ms por tick."), true);
+			return 1;
+		}))).then(Commands.literal("local").then(Commands.argument("nome", StringArgumentType.word())
 				.suggests((ctx, b) -> SharedSuggestionProvider.suggest(LayoutColonia.pontosRelativos().keySet(), b)).executes(ctx -> {
 					ServerPlayer p = ctx.getSource().getPlayerOrException();
 					ServerLevel nl = ctx.getSource().getServer().getLevel(Planos.NOSSO_LAR);

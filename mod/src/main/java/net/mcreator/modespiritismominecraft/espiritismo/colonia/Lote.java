@@ -71,6 +71,11 @@ public final class Lote {
 		this.excluir = excluir;
 	}
 
+	/** Passa a anotar em {@code destino} a posição de cada planta efetivamente colocada (testes). */
+	public void registrarPlantas(Set<Long> destino) {
+		this.plantasColocadas = destino;
+	}
+
 	public BlockPos origem() {
 		return origem;
 	}

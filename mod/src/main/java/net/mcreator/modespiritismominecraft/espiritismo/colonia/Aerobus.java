@@ -79,22 +79,25 @@ public final class Aerobus {
 		p.sendSystemMessage(Component.literal("— Estação do Aeróbus: " + LayoutColonia.destinosAerobus().get(origem) + " —").withStyle(ChatFormatting.DARK_AQUA));
 		p.sendSystemMessage(Component.literal("O aeróbus é um carro aéreo que corre suspenso a uns cinco metros do solo, com paradas pelo caminho (Nosso Lar, cap. 10).")
 				.withStyle(ChatFormatting.GRAY));
-		MutableComponent linha = Component.literal("Destinos: ").withStyle(ChatFormatting.WHITE);
 		boolean algum = false;
-		for (var e : LayoutColonia.destinosAerobus().entrySet()) {
-			if (e.getKey().equals(origem))
-				continue;
-			boolean ok = pronta(level, pontos, e.getKey());
-			MutableComponent d = Component.literal("[" + e.getValue() + "]");
-			if (ok)
-				d = d.withStyle(s -> s.withColor(ChatFormatting.AQUA).withClickEvent(new ClickEvent.RunCommand("/aerobus " + e.getKey()))
-						.withHoverEvent(new HoverEvent.ShowText(Component.literal("Embarcar para " + e.getValue()))));
-			else
-				d = d.withStyle(s -> s.withColor(ChatFormatting.DARK_GRAY).withHoverEvent(new HoverEvent.ShowText(Component.literal("Estação ainda em construção"))));
-			linha.append(d).append(" ");
-			algum |= ok;
+		String minha = LayoutColonia.linhaDe(origem);
+		for (var grupo : LayoutColonia.linhasAerobus().entrySet()) {
+			MutableComponent linha = Component.literal(grupo.getKey() + (grupo.getKey().equals(minha) ? " (esta): " : ": ")).withStyle(ChatFormatting.WHITE);
+			for (String id : grupo.getValue()) {
+				if (id.equals(origem))
+					continue;
+				String nome = LayoutColonia.destinosAerobus().get(id);
+				boolean ok = pronta(level, pontos, id);
+				MutableComponent d = Component.literal("[" + LayoutColonia.nomeCurto(id) + "]");
+				if (ok)
+					d = d.withStyle(s -> s.withColor(ChatFormatting.AQUA).withClickEvent(new ClickEvent.RunCommand("/aerobus " + id)).withHoverEvent(new HoverEvent.ShowText(Component.literal("Embarcar para " + nome))));
+				else
+					d = d.withStyle(s -> s.withColor(ChatFormatting.DARK_GRAY).withHoverEvent(new HoverEvent.ShowText(Component.literal(nome + ": estação ainda em construção"))));
+				linha.append(d).append(" ");
+				algum |= ok;
+			}
+			p.sendSystemMessage(linha);
 		}
-		p.sendSystemMessage(linha);
 		if (!algum)
 			p.sendSystemMessage(Component.literal("As outras estações ainda estão sendo preparadas. Volte daqui a pouco.").withStyle(ChatFormatting.GRAY));
 	}
@@ -142,7 +145,9 @@ public final class Aerobus {
 	static void chegar(ServerPlayer p, ServerLevel level, BlockPos destino, String nome) {
 		if (p.isPassenger())
 			p.stopRiding();
-		p.teleportTo(level, destino.getX() + 0.5, destino.getY(), destino.getZ() + 0.5, Set.of(), 180F, 0F, true);
+		if (!net.mcreator.modespiritismominecraft.espiritismo.seguranca.TeleporteSeguro.teleportar(p, level, destino, "aeróbus: " + nome))
+			return;
+		p.setYRot(180F);
 		p.fallDistance = 0;
 		p.removeEffect(MobEffects.BLINDNESS);
 		p.sendOverlayMessage(Component.literal("Chegada: " + nome).withStyle(ChatFormatting.AQUA));

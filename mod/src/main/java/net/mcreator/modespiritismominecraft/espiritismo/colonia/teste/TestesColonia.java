@@ -71,11 +71,14 @@ public final class TestesColonia {
 
 	static {
 		TESTES.put("col_layout_pontos", new Teste(20, TestesColonia::layout));
+		TESTES.put("col_plano_ordem_e_linhas", new Teste(20, TestesColonia::planoOrdem));
 		TESTES.put("col_essenciais_rapidas_sem_itens", new Teste(200, TestesColonia::essenciais));
-		// Teste pesado (constrói a cidade inteira, ~300 mil ticks): só roda com -Despiritismo.testesPesados=true.
-		// A verificação leve do mesmo bug (chegada sem itens soltos) fica em col_essenciais_rapidas_sem_itens.
+		TESTES.put("col_pecas_flores_validas", new Teste(200, TestesColonia::pecasSoltas));
+		// Teste pesado (constrói a cidade inteira, raio 298, com carga síncrona de chunks — alguns milhares de ticks):
+		// só roda com -Despiritismo.testesPesados=true. As verificações leves do mesmo bug (chegada sem itens soltos,
+		// flores com suporte válido) ficam em col_essenciais_rapidas_sem_itens e col_pecas_flores_validas.
 		if (Boolean.getBoolean("espiritismo.testesPesados"))
-			TESTES.put("col_cidade_flores_sobrevivem", new Teste(600_000, TestesColonia::cidadeCompleta));
+			TESTES.put("col_cidade_flores_sobrevivem", new Teste(60_000, TestesColonia::cidadeCompleta));
 		TESTES.put("col_protecao_quebra", new Teste(40, TestesColonia::protecaoQuebra));
 		TESTES.put("col_protecao_colocacao", new Teste(40, TestesColonia::protecaoColocacao));
 		TESTES.put("col_protecao_explosao", new Teste(40, TestesColonia::protecaoExplosao));
@@ -133,7 +136,10 @@ public final class TestesColonia {
 		Map<String, BlockPos> p = LayoutColonia.pontosRelativos();
 		for (String n : new String[]{"governadoria", "regeneracao", "auxilio", "comunicacao", "esclarecimento", "elevacao", "uniao_divina", "camaras_retificacao", "hospital",
 				"biblioteca", "escola", "praca", "bosque", "residencias", "estacao_aerobus", "portao_norte", "portao_sul", "portao_leste", "portao_oeste", "chegada", "mirante",
-				"mirante_npc", "centro"})
+				"mirante_npc", "centro", "mirante_entrada", "auxilio_entrada", "reservatorio", "estacao_bosque", "estacao_auxilio",
+				// traçado v3
+				"governadoria_salao", "hospital_alas", "biblioteca_atrio", "jardins_de_cura", "auditorio", "campo_da_musica", "campo_da_musica_palco", "torre_comunicacao", "oficinas",
+				"lago", "ponte_rio_azul", "posto_norte", "posto_sul", "posto_leste", "posto_oeste", "estacao_hospital", "estacao_biblioteca", "estacao_portao_norte"})
 			helper.assertTrue(p.containsKey(n), "ponto ausente: " + n);
 		// Todos dentro da muralha
 		for (var e : p.entrySet())
@@ -157,14 +163,38 @@ public final class TestesColonia {
 				boolean sobrepoe = a.x0() <= b.x1() + 1 && b.x0() <= a.x1() + 1 && a.z0() <= b.z1() + 1 && b.z0() <= a.z1() + 1;
 				helper.assertFalse(sobrepoe, "edifícios sobrepostos: " + a.id() + " e " + b.id());
 			}
+			// Nenhum edifício em cima de via, água ou muralha (a Governadoria fica na praça).
+			if (a.tipo() != LayoutColonia.Tipo.GOVERNADORIA)
+				for (int x = a.x0(); x <= a.x1(); x++)
+					for (int z = a.z0(); z <= a.z1(); z++)
+						helper.assertTrue(LayoutColonia.chao(x, z) == LayoutColonia.Chao.GRAMA, "edifício sobre " + LayoutColonia.chao(x, z) + ": " + a.id());
 		}
 		helper.assertValueEqual(setores.size(), 6, "seis Ministérios");
 		helper.assertTrue(casas >= 40, "poucas casas nos bairros: " + casas);
-		helper.assertValueEqual(estacoes, 8, "estações do aeróbus");
+		helper.assertValueEqual(estacoes, 17, "estações do aeróbus");
+		helper.assertValueEqual(LayoutColonia.destinosAerobus().size(), 17, "destinos do aeróbus");
+		// Todo setor tem estação do aeróbus junto ao Ministério e outra nos bairros.
+		for (LayoutColonia.Setor s : LayoutColonia.Setor.values()) {
+			int doSetor = 0;
+			for (LayoutColonia.Edificio e : ed)
+				if (e.tipo() == LayoutColonia.Tipo.ESTACAO && e.setor() == s)
+					doSetor++;
+			helper.assertTrue(doSetor >= 2, "setor com poucas estações: " + s);
+		}
+		// A cidade v3 é maior que a v2 (muralha em 156) e a semântica de R_MURO não mudou (eixo da muralha).
+		helper.assertTrue(LayoutColonia.R_MURO >= 220 && LayoutColonia.chao(LayoutColonia.R_MURO, 0) == LayoutColonia.Chao.MURO && LayoutColonia.chao(LayoutColonia.R_MURO - 3, 0) != LayoutColonia.Chao.MURO, "eixo da muralha");
+		helper.assertTrue(LayoutColonia.chao(0, LayoutColonia.R_MURO - 30) == LayoutColonia.Chao.AVENIDA && LayoutColonia.chao(LayoutColonia.polar(45, LayoutColonia.R_MURO)[0],
+				LayoutColonia.polar(45, LayoutColonia.R_MURO)[1]) == LayoutColonia.Chao.MURO, "avenida sul e muralha");
+		// As seis avenidas cruzam o canal por pontes.
+		for (int a : LayoutColonia.AVENIDAS) {
+			int[] c = LayoutColonia.polar(a, LayoutColonia.R_CANAL);
+			helper.assertTrue(LayoutColonia.chao(c[0], c[1]) == LayoutColonia.Chao.PONTE, "ponte da avenida " + a);
+		}
 		// Pontos de chão não caem dentro de paredes nem na água
-		for (String n : new String[]{"praca", "governadoria", "chegada", "portao_norte", "portao_sul", "portao_leste", "portao_oeste", "bosque"}) {
-			BlockPos b = p.get(n);
-			helper.assertTrue(LayoutColonia.chao(b.getX(), b.getZ()) != LayoutColonia.Chao.MURO && LayoutColonia.chao(b.getX(), b.getZ()) != LayoutColonia.Chao.AGUA, "ponto mal posto: " + n);
+		for (var e : p.entrySet()) {
+			BlockPos b = e.getValue();
+			LayoutColonia.Chao c = LayoutColonia.chao(b.getX(), b.getZ());
+			helper.assertTrue(c != LayoutColonia.Chao.MURO && c != LayoutColonia.Chao.AGUA && c != LayoutColonia.Chao.MARGEM, "ponto mal posto: " + e.getKey() + " (" + c + ")");
 		}
 		helper.assertTrue(LayoutColonia.Setor.de(181) == LayoutColonia.Setor.AUXILIO && LayoutColonia.Setor.de(359) == LayoutColonia.Setor.ESCLARECIMENTO, "setores por ângulo");
 		helper.succeed();
@@ -231,7 +261,7 @@ public final class TestesColonia {
 		ModEspiritismoMinecraftMod.LOGGER.info("[Colonia][teste] zonas essenciais: {} ms", ms);
 		helper.assertTrue(ms < 5000, "zonas essenciais lentas demais: " + ms + " ms");
 		BlockPos chegada = BlockPos.of(pontos.get("chegada"));
-		helper.assertTrue(level.getBlockState(chegada.below()).is(Blocks.SMOOTH_QUARTZ), "piso das Câmaras");
+		helper.assertTrue(pisoCamaras(level.getBlockState(chegada.below())), "piso das Câmaras");
 		helper.assertTrue(level.getBlockState(chegada).isAir() && level.getBlockState(chegada.above()).isAir(), "chegada obstruída");
 		helper.assertTrue(level.getBlockState(BlockPos.of(pontos.get("auxilio"))).is(Blocks.LECTERN), "atril do Auxílio");
 		helper.assertTrue(level.getBlockState(BlockPos.of(pontos.get("mirante"))).is(Blocks.LECTERN), "atril do Mirante");
@@ -239,6 +269,123 @@ public final class TestesColonia {
 		helper.runAfterDelay(20, () -> {
 			VIGIAS.remove(vigia);
 			helper.assertValueEqual(vigia.contagem()[0] + itensNaArea(level, chegada, 60), 0, "itens soltos perto da chegada (flores quebradas?)");
+			helper.succeed();
+		});
+	}
+
+	private static boolean pisoCamaras(BlockState s) {
+		return s.is(Blocks.SMOOTH_QUARTZ) || s.is(Blocks.CALCITE);
+	}
+
+	// ================================================================ Plano da obra (puro) e linhas do aeróbus
+
+	private static void planoOrdem(GameTestHelper helper) {
+		PlanoColonia plano = new PlanoColonia(new BlockPos(1000, 70, -2000));
+		List<PlanoColonia.Peca> pecas = plano.incrementais();
+		helper.assertTrue(pecas.get(0).essencial() && pecas.get(1).essencial(), "Auxílio e Mirante abrem a fila");
+		Map<String, Integer> indice = new LinkedHashMap<>();
+		for (int i = 0; i < pecas.size(); i++)
+			helper.assertTrue(indice.put(pecas.get(i).nome(), i) == null, "peça repetida: " + pecas.get(i).nome());
+		// Toda estrutura/paisagismo vem depois do terreno de todos os chunks que toca.
+		List<PlanoColonia.Peca> terreno = new ArrayList<>();
+		for (PlanoColonia.Peca t : pecas)
+			if (t.fase() == 1)
+				terreno.add(t);
+		helper.assertTrue(terreno.size() > 1000, "chunks de terreno: " + terreno.size());
+		for (int i = 0; i < pecas.size(); i++) {
+			PlanoColonia.Peca q = pecas.get(i);
+			if (q.fase() < 2)
+				continue;
+			for (PlanoColonia.Peca t : terreno) {
+				double dx = Math.max(Math.abs(t.refX() - q.refX()) - 8, 0), dz = Math.max(Math.abs(t.refZ() - q.refZ()) - 8, 0);
+				if (dx * dx + dz * dz <= (double) q.alcance() * q.alcance())
+					helper.assertTrue(indice.get(t.nome()) < i, q.nome() + " antes do terreno " + t.nome());
+			}
+		}
+		// A cidade cresce a partir da chegada: os prédios vizinhos das Câmaras ficam prontos bem antes da muralha.
+		helper.assertTrue(indice.get("edificio_estacao_regeneracao") < indice.get("edificio_governadoria"), "estação da chegada antes da Governadoria");
+		helper.assertTrue(indice.get("edificio_governadoria") < indice.get("portao_sul"), "Governadoria antes do portão mais distante");
+		helper.assertTrue(indice.get("edificio_estacao_regeneracao") < pecas.size() / 6, "a vizinhança da chegada fica pronta cedo: " + indice.get("edificio_estacao_regeneracao"));
+		for (String n : new String[]{"praca", "edificio_hospital", "edificio_biblioteca", "edificio_jardins_de_cura", "edificio_auditorio", "canal_0", "rio_e_lago", "muralha_330", "portao_norte",
+				"acesso_regeneracao", "jardins_0_44"})
+			helper.assertTrue(indice.containsKey(n), "peça ausente: " + n);
+		// Linhas do aeróbus: toda estação pertence a uma linha e tem nome curto que cabe na placa.
+		int paradas = 0;
+		for (var linha : LayoutColonia.linhasAerobus().entrySet())
+			for (String id : linha.getValue()) {
+				paradas++;
+				helper.assertTrue(LayoutColonia.linhaDe(id).equals(linha.getKey()), "linha de " + id);
+				String curto = LayoutColonia.nomeCurto(id);
+				helper.assertTrue(!curto.isEmpty() && curto.length() <= 15, "nome curto ruim: '" + curto + "' (" + id + ")");
+				helper.assertTrue(plano.pontos().containsKey(id), "estação sem ponto: " + id);
+			}
+		helper.assertValueEqual(paradas, 17, "paradas nas linhas");
+		helper.assertValueEqual(LayoutColonia.linhasAerobus().size(), 3, "linhas do aeróbus");
+		helper.succeed();
+	}
+
+	// ================================================================ Peças soltas: flores com suporte válido, sem itens, idempotência
+
+	/**
+	 * Regressão do bug das flores (PROMPT V3 §16), versão leve: constrói, logo acima do próprio teste, os Jardins de
+	 * Cura, uma casa de cada tipo, uma estação e um Posto; registra todas as plantas; reconstrói tudo (como numa
+	 * reentrada) e confere que nenhuma planta sumiu, que todas têm suporte válido e que nenhum item caiu.
+	 */
+	private static void pecasSoltas(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		BlockPos base = helper.absolutePos(BlockPos.ZERO);
+		BlockPos alto = new BlockPos((base.getX() >> 4) << 4, base.getY() + 170, (base.getZ() >> 4) << 4);
+		List<LayoutColonia.Edificio> alvos = new ArrayList<>();
+		alvos.add(LayoutColonia.edificio("jardins_de_cura"));
+		alvos.add(LayoutColonia.edificio("estacao_hospital"));
+		alvos.add(LayoutColonia.edificio("posto_norte"));
+		for (int v = 0; v < 5; v++)
+			for (LayoutColonia.Edificio e : LayoutColonia.edificios())
+				if (e.tipo() == LayoutColonia.Tipo.CASA && e.variante() == v) {
+					alvos.add(e);
+					break;
+				}
+		helper.assertValueEqual(alvos.size(), 8, "peças do teste");
+		Vigia vigia = vigiar(level, alto.offset(100, 0, 0), 220);
+		Set<Long> plantas = new HashSet<>();
+		List<BlockPos> lugares = new ArrayList<>();
+		int x = 40;
+		for (LayoutColonia.Edificio e : alvos) {
+			BlockPos onde = alto.offset(x, 0, 40);
+			lugares.add(onde);
+			PlanoColonia.construirSolto(onde, e, plantas).executarTudo(level);
+			x += Math.max(e.largX(), e.profZ()) / 2 + 24;
+		}
+		int total = plantas.size();
+		helper.assertTrue(total > 600, "poucas plantas nos jardins/casas: " + total);
+		// Atril da estação e do posto no lugar; aeróbus pairando sobre a estação.
+		helper.assertTrue(level.getBlockState(lugares.get(1).above()).is(Blocks.LECTERN), "atril da estação");
+		helper.assertTrue(!level.getBlockState(lugares.get(1).above(6)).isAir(), "aeróbus sobre a estação");
+		// "Reentrada": reconstruir tudo não remove nem duplica plantas.
+		Set<Long> segunda = new HashSet<>();
+		for (int i = 0; i < alvos.size(); i++)
+			PlanoColonia.construirSolto(lugares.get(i), alvos.get(i), segunda).executarTudo(level);
+		helper.runAfterDelay(30, () -> {
+			VIGIAS.remove(vigia);
+			int perdidas = 0, invalidas = 0;
+			StringBuilder relatorio = new StringBuilder();
+			for (long l : plantas) {
+				BlockPos p = BlockPos.of(l);
+				BlockState s = level.getBlockState(p);
+				if (s.isAir()) {
+					perdidas++;
+					if (relatorio.length() < 300)
+						relatorio.append(" sumiu:").append(p.toShortString());
+				} else if (!s.canSurvive(level, p)) {
+					invalidas++;
+					if (relatorio.length() < 300)
+						relatorio.append(" sem suporte:").append(s.getBlock().getName().getString()).append('@').append(p.toShortString());
+				}
+			}
+			helper.assertValueEqual(perdidas, 0, "plantas que sumiram após a reconstrução:" + relatorio);
+			helper.assertValueEqual(invalidas, 0, "plantas sem suporte válido:" + relatorio);
+			helper.assertTrue(plantas.containsAll(segunda), "a reconstrução plantou em lugares novos: " + (segunda.size() - total));
+			helper.assertValueEqual(vigia.contagem()[0], 0, "itens soltos (plantas quebradas)");
 			helper.succeed();
 		});
 	}
@@ -263,7 +410,7 @@ public final class TestesColonia {
 		passo[0] = () -> {
 			Obra o = obra[0];
 			o.tick();
-			if (o.ticks % 50000 == 0)
+			if (o.ticks % 500 == 0)
 				ModEspiritismoMinecraftMod.LOGGER.info("[Colonia][teste] obra: {}", o.estado());
 			if (!reiniciou[0] && o.indice() >= o.total() / 2) {
 				// Simula fechar e abrir o mundo: plano recriado do zero, retoma no índice salvo (refaz a peça em curso).
@@ -285,6 +432,7 @@ public final class TestesColonia {
 		Obra o = new Obra(level, plano, indice, false);
 		o.orcamentoNanos = 45_000_000L;
 		o.chunksPorTick = 6;
+		o.sincrona = true; // mundo de teste: carrega os chunks na hora, sem esperar o gerador em segundo plano
 		o.plantas = plantas;
 		return o;
 	}
@@ -300,12 +448,28 @@ public final class TestesColonia {
 
 	private static void verificarCidade0(GameTestHelper helper, ServerLevel level, BlockPos origem, PlanoColonia plano, Set<Long> plantas, List<BlockPos> naturais, Vigia vigia) {
 		helper.assertValueEqual(vigia.contagem()[0], 0, "itens soltos na área da colônia durante a construção (plantas quebradas)");
-		helper.assertTrue(plantas.size() > 3000, "poucas plantas colocadas: " + plantas.size());
-		int perdidas = 0;
-		for (long l : plantas)
-			if (level.getBlockState(BlockPos.of(l)).isAir())
+		String pasta = System.getProperty("espiritismo.colonia.previa");
+		if (pasta != null && !pasta.isEmpty())
+			previas(level, origem, new java.io.File(pasta));
+		helper.assertTrue(plantas.size() > 12000, "poucas plantas colocadas: " + plantas.size());
+		int perdidas = 0, invalidas = 0;
+		StringBuilder relatorio = new StringBuilder();
+		for (long l : plantas) {
+			BlockPos pp = BlockPos.of(l);
+			level.getChunk(pp.getX() >> 4, pp.getZ() >> 4);
+			BlockState s = level.getBlockState(pp);
+			if (s.isAir()) {
 				perdidas++;
-		helper.assertValueEqual(perdidas, 0, "plantas que sumiram depois de colocadas");
+				if (relatorio.length() < 400)
+					relatorio.append(" sumiu:").append(pp.offset(-origem.getX(), -origem.getY(), -origem.getZ()).toShortString());
+			} else if (!s.canSurvive(level, pp)) {
+				invalidas++;
+				if (relatorio.length() < 400)
+					relatorio.append(" sem suporte:").append(s.getBlock().getName().getString()).append('@').append(pp.offset(-origem.getX(), -origem.getY(), -origem.getZ()).toShortString());
+			}
+		}
+		helper.assertValueEqual(perdidas, 0, "plantas que sumiram depois de colocadas:" + relatorio);
+		helper.assertValueEqual(invalidas, 0, "plantas sem suporte válido:" + relatorio);
 		// Flores e plantas do terreno natural antigo saíram sem virar item (o morro foi aplainado)
 		for (BlockPos n : naturais)
 			helper.assertTrue(!level.getBlockState(n).is(Blocks.SUNFLOWER) || LayoutColonia.raio(n.getX() - origem.getX(), n.getZ() - origem.getZ()) > LayoutColonia.R_TALUDE,
@@ -315,14 +479,37 @@ public final class TestesColonia {
 		BlockState fs = level.getBlockState(folha);
 		helper.assertTrue(!fs.is(BlockTags.LEAVES) || fs.getValue(LeavesBlock.PERSISTENT), "folha na margem deveria ser persistente: " + fs);
 		// Estruturas-chave
-		helper.assertTrue(level.getBlockState(origem.offset(0, 41, 0)).is(Blocks.BEACON), "torre de luz (farol) da Governadoria");
-		int[] muro = LayoutColonia.polar(20, LayoutColonia.R_MURO);
-		helper.assertTrue(level.getBlockState(origem.offset(muro[0], 3, muro[1])).is(Blocks.QUARTZ_BRICKS), "muralha");
+		helper.assertTrue(level.getBlockState(origem.offset(0, net.mcreator.modespiritismominecraft.espiritismo.colonia.Pecas.Y_FAROL, 0)).is(Blocks.BEACON), "torre de luz (farol) da Governadoria");
+		// Muralha sem buracos: em toda a volta (fora dos portões), o adarve existe e as duas faces estão fechadas até ele.
+		int RM = LayoutColonia.R_MURO;
+		for (int mx = -RM - 3; mx <= RM + 3; mx++)
+			for (int mz = -RM - 3; mz <= RM + 3; mz++) {
+				double rr = LayoutColonia.raio(mx, mz);
+				if (Math.abs(rr - RM) > LayoutColonia.MEIA_MURALHA)
+					continue;
+				double a = LayoutColonia.angulo(mx, mz);
+				boolean portao = false;
+				for (int pa : LayoutColonia.PORTOES)
+					portao |= Math.abs(((a - pa) % 360 + 540) % 360 - 180) * Math.PI / 180 * RM <= 22;
+				if (portao)
+					continue;
+				level.getChunk((origem.getX() + mx) >> 4, (origem.getZ() + mz) >> 4);
+				helper.assertTrue(!level.getBlockState(origem.offset(mx, 11, mz)).isAir(), "buraco no adarve da muralha em " + mx + "," + mz);
+				if (Math.abs(rr - RM) > 1.5)
+					for (int y = 1; y <= 10; y++)
+						helper.assertTrue(!level.getBlockState(origem.offset(mx, y, mz)).isAir(), "buraco na muralha em " + mx + "," + y + "," + mz);
+			}
+		// Água do canal no lugar e parada (sem correnteza escorrendo para o gramado).
+		int[] canal = LayoutColonia.polar(77, LayoutColonia.R_CANAL);
+		helper.assertTrue(level.getFluidState(origem.offset(canal[0], -1, canal[1])).isSource(), "água do canal");
+		helper.assertTrue(level.getFluidState(origem.offset(canal[0], 0, canal[1])).isEmpty(), "canal transbordou");
 		int[] portao = LayoutColonia.polar(0, LayoutColonia.R_MURO);
 		helper.assertTrue(level.getBlockState(origem.offset(portao[0], 3, portao[1])).isAir(), "portão leste aberto");
 		Map<String, Long> pontos = plano.pontos();
-		for (String n : new String[]{"praca", "governadoria", "regeneracao", "comunicacao", "esclarecimento", "elevacao", "uniao_divina", "hospital", "biblioteca", "escola",
-				"residencias", "bosque", "portao_norte", "portao_sul", "portao_leste", "portao_oeste", "estacao_aerobus"}) {
+		for (String n : pontos.keySet()) {
+			if (n.equals("centro") || n.equals("colonia_versao") || n.equals("auxilio") || n.equals("mirante"))
+				continue;
+			level.getChunk(BlockPos.getX(pontos.get(n)) >> 4, BlockPos.getZ(pontos.get(n)) >> 4);
 			BlockPos p = BlockPos.of(pontos.get(n));
 			helper.assertTrue(level.getBlockState(p).isAir() && level.getBlockState(p.above()).isAir(), "ponto obstruído: " + n + " " + level.getBlockState(p));
 			helper.assertTrue(!level.getBlockState(p.below()).isAir(), "ponto sem chão: " + n);
@@ -340,7 +527,7 @@ public final class TestesColonia {
 		// Reconstruir as zonas essenciais de novo não duplica nem solta itens (idempotente)
 		ConstrucaoColonia.construirEssenciais(level, plano);
 		BlockPos chegada = BlockPos.of(pontos.get("chegada"));
-		helper.assertTrue(level.getBlockState(chegada.below()).is(Blocks.SMOOTH_QUARTZ) && level.getBlockState(chegada).isAir(), "chegada após reconstruir");
+		helper.assertTrue(pisoCamaras(level.getBlockState(chegada.below())) && level.getBlockState(chegada).isAir(), "chegada após reconstruir");
 		// Aeróbus: do Auxílio ao Bosque das Águas
 		ServerPlayer p = helper.makeMockServerPlayerInLevel();
 		try {
@@ -361,6 +548,23 @@ public final class TestesColonia {
 			helper.assertValueEqual(vigia.contagem()[0], 0, "itens soltos após reconstrução");
 			helper.succeed();
 		});
+	}
+
+	private static void previas(ServerLevel level, BlockPos origem, java.io.File pasta) {
+		Previa.mapa(level, origem, LayoutColonia.R_MARGEM, 2, new java.io.File(pasta, "mapa.png"));
+		Previa.mapa(level, origem, 70, 8, new java.io.File(pasta, "mapa_centro.png"));
+		Previa.isometrica(level, origem, 48, 0, 56, new java.io.File(pasta, "iso_governadoria.png"));
+		for (String id : new String[]{"regeneracao", "auxilio", "comunicacao", "esclarecimento", "elevacao", "uniao_divina", "hospital", "biblioteca", "escola", "auditorio", "jardins_de_cura",
+				"campo_da_musica", "torre_comunicacao", "oficinas", "reservatorio", "estacao_aerobus", "posto_norte"}) {
+			LayoutColonia.Edificio e = LayoutColonia.edificio(id);
+			Previa.isometrica(level, origem.offset(e.cx(), 0, e.cz()), Math.max(e.largX(), e.profZ()) / 2 + 6, 0, id.startsWith("torre") ? 54 : 34, new java.io.File(pasta, "iso_" + id + ".png"));
+		}
+		int[] g = LayoutColonia.polar(90, LayoutColonia.R_MURO);
+		Previa.isometrica(level, origem.offset(g[0], 0, g[1]), 34, 0, 40, new java.io.File(pasta, "iso_portao_sul.png"));
+		int[] b = LayoutColonia.polar(250, 185);
+		Previa.isometrica(level, origem.offset(b[0], 0, b[1]), 44, 0, 16, new java.io.File(pasta, "iso_bairro.png"));
+		int[] c = LayoutColonia.polar(90, LayoutColonia.R_CANAL);
+		Previa.isometrica(level, origem.offset(c[0], 0, c[1]), 22, -3, 12, new java.io.File(pasta, "iso_ponte.png"));
 	}
 
 	// ================================================================ Proteção
@@ -393,10 +597,17 @@ public final class TestesColonia {
 		}
 	}
 
+	/** Ver {@link net.mcreator.modespiritismominecraft.espiritismo.teste.AreaTeste}: nunca setChunkForced nos testes. */
+	private static final java.util.Map<BoundingBox, java.util.List<net.minecraft.world.level.ChunkPos>> AREAS = new java.util.HashMap<>();
+
 	private static void forcar(GameTestHelper helper, BoundingBox z, boolean sim) {
-		for (int cx = z.minX() >> 4; cx <= z.maxX() >> 4; cx++)
-			for (int cz = z.minZ() >> 4; cz <= z.maxZ() >> 4; cz++)
-				helper.getLevel().setChunkForced(cx, cz, sim);
+		if (sim)
+			AREAS.put(z, net.mcreator.modespiritismominecraft.espiritismo.teste.AreaTeste.carregar(helper.getLevel(), z.minX(), z.minZ(), z.maxX(), z.maxZ()));
+		else {
+			var chunks = AREAS.remove(z);
+			if (chunks != null)
+				net.mcreator.modespiritismominecraft.espiritismo.teste.AreaTeste.soltar(helper.getLevel(), chunks);
+		}
 	}
 
 	/** Registra a zona protegida, força o chunk (para pistões/fogo funcionarem de verdade) e roda o corpo 5 ticks depois. */

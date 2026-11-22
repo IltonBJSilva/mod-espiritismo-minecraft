@@ -29,7 +29,11 @@ public final class ConstrucaoColonia {
 	/** Constrói o essencial agora e agenda o resto (só em Nosso Lar). {@code sugestao}: centro (x, z); y é recalculado. */
 	public static Map<String, Long> construir(ServerLevel level, BlockPos sugestao) {
 		int g = PlanoColonia.alturaDaCidade(level, sugestao.getX(), sugestao.getZ());
-		BlockPos origem = new BlockPos(sugestao.getX(), g, sugestao.getZ());
+		return construirEm(level, new BlockPos(sugestao.getX(), g, sugestao.getZ()));
+	}
+
+	/** Igual a {@link #construir}, com a origem (centro e altura do chão) já decidida — usada na atualização de mundos existentes. */
+	public static Map<String, Long> construirEm(ServerLevel level, BlockPos origem) {
 		PlanoColonia plano = new PlanoColonia(origem);
 		long t0 = System.nanoTime();
 		boolean nossoLar = level.dimension() == Planos.NOSSO_LAR;
@@ -104,6 +108,18 @@ public final class ConstrucaoColonia {
 		if (estado.existe() && estado.versao() == LayoutColonia.VERSAO) {
 			if (!estado.concluida())
 				iniciarObra(nl, new PlanoColonia(BlockPos.of(estado.origem())), estado.indice());
+			return;
+		}
+		if (estado.existe() && estado.versao() < LayoutColonia.VERSAO) {
+			// Mundo com a cidade de um traçado anterior (v2, raio 156): a colônia é ampliada NO MESMO centro e na mesma
+			// altura de chão. A área de chegada é refeita já; o resto é renovado aos poucos, em ondas a partir dela
+			// (terreno → prédios → jardins de cada região), sem tocar em nada fora de Nosso Lar nem nos dados dos
+			// jogadores. Os nomes de pontos continuam os mesmos (com as novas posições).
+			BlockPos origem = BlockPos.of(estado.origem());
+			ModEspiritismoMinecraftMod.LOGGER.info("[Colonia] Nosso Lar do traçado v{} detectada: ampliando para o traçado v{} no mesmo centro {}", estado.versao(), LayoutColonia.VERSAO, origem);
+			Map<String, Long> m = new HashMap<>(pontos);
+			m.putAll(construirEm(nl, origem));
+			nl.setData(RegistroDimensao.PONTOS, m);
 			return;
 		}
 		if (pontos.containsKey("chegada") && !pontos.containsKey("colonia_versao")) {

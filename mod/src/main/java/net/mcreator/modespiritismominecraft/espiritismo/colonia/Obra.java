@@ -23,8 +23,15 @@ public final class Obra {
 	private int indice;
 	private Lote atual;
 	private boolean concluida;
-	/** Orçamento por tick (padrão 6 ms: cabe folgado nos 50 ms de um tick). */
-	public long orcamentoNanos = 6_000_000L;
+	/**
+	 * Orçamento padrão por tick, em ms (6: cabe folgado nos 50 ms de um tick). Ajustável pelo servidor com
+	 * {@code -Despiritismo.colonia.orcamentoMs=N} (1 a 40) ou, em jogo, com {@code /colonia orcamento N}.
+	 */
+	public static volatile int orcamentoPadraoMs = Math.clamp(Integer.getInteger("espiritismo.colonia.orcamentoMs", 6), 1, 40);
+	/** Orçamento desta obra por tick. */
+	public long orcamentoNanos = orcamentoPadraoMs * 1_000_000L;
+	/** Testes: carrega na hora (na thread do servidor) o chunk que faltar, em vez de pedir e esperar. */
+	public boolean sincrona;
 	/** Chunks ainda não carregados que podem ser gerados por tick (cada um pode custar alguns ms). */
 	public int chunksPorTick = 1;
 	/** Se não nulo, guarda as posições de plantas colocadas (testes). */
@@ -153,6 +160,8 @@ public final class Obra {
 				// Pede de uma vez todos os chunks que esta peça vai tocar (carregam em paralelo, em segundo plano)
 				// e já adianta os das próximas peças.
 				proximos.clear();
+				if (sincrona)
+					continue;
 				for (long c : atual.chunks())
 					pedir(ChunkPos.getX(c), ChunkPos.getZ(c));
 				for (int k = 1; k <= ADIANTAR && indice + k < total(); k++) {
@@ -167,7 +176,9 @@ public final class Obra {
 			long ref = op.pos();
 			if (ref != Long.MIN_VALUE) {
 				int cx = SectionPos.blockToSectionCoord(BlockPos.getX(ref)), cz = SectionPos.blockToSectionCoord(BlockPos.getZ(ref));
-				if (level.getChunkSource().getChunkNow(cx, cz) == null) {
+				if (sincrona)
+					level.getChunk(cx, cz);
+				else if (level.getChunkSource().getChunkNow(cx, cz) == null) {
 					// Pede o chunk de forma assíncrona (o gerador trabalha fora da thread principal) e espera.
 					long chave = ChunkPos.pack(cx, cz);
 					Long pedido = pedidos.get(chave);

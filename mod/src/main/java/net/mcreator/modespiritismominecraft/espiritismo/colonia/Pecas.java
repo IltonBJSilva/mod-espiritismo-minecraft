@@ -1,14 +1,13 @@
 package net.mcreator.modespiritismominecraft.espiritismo.colonia;
 
 import net.minecraft.world.level.block.state.properties.SlabType;
-import net.minecraft.world.level.block.state.properties.BellAttachType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.LanternBlock;
-import net.minecraft.world.level.block.BellBlock;
+import net.minecraft.world.level.block.FlowerBedBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.util.RandomSource;
@@ -17,11 +16,19 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.ChatFormatting;
 
 import net.mcreator.modespiritismominecraft.espiritismo.colonia.LayoutColonia.Edificio;
-import net.mcreator.modespiritismominecraft.espiritismo.colonia.LayoutColonia.Setor;
+import net.mcreator.modespiritismominecraft.espiritismo.colonia.LayoutColonia.Chao;
+
+import java.util.Map;
+import java.util.List;
+import java.util.ArrayList;
 
 /**
- * Construtores das peças de Nosso Lar. Escrevem num {@link Lote} (nada toca o mundo aqui). Ordem dentro de cada
- * peça: estrutura → interior → placas (depois do bloco que as sustenta) → plantas (depois do chão final).
+ * Paleta, formas e mobiliário comuns das peças de Nosso Lar. Tudo escreve num {@link Lote} (nada toca o mundo aqui).
+ * Ordem dentro de cada peça: estrutura → interior → placas (depois do bloco que as sustenta) → plantas (depois do
+ * chão final).
+ * <p>
+ * Paleta (PROMPT V3 §15.2): quartzo, calcita e diorito polido nas paredes e pisos; vidro azul-claro; prismarine
+ * (verde-água) nas faixas e margens; cobre oxidado nas cúpulas e agulhas; ouro e luz morna (froglight) nos remates.
  */
 public final class Pecas {
 	private Pecas() {
@@ -34,24 +41,99 @@ public final class Pecas {
 	static final BlockState QUARTZO_LISO = Blocks.SMOOTH_QUARTZ.defaultBlockState();
 	static final BlockState TIJOLO_QUARTZO = Blocks.QUARTZ_BRICKS.defaultBlockState();
 	static final BlockState PILAR = Blocks.QUARTZ_PILLAR.defaultBlockState();
+	static final BlockState CINZELADO = Blocks.CHISELED_QUARTZ_BLOCK.defaultBlockState();
 	static final BlockState LANTERNA_MAR = Blocks.SEA_LANTERN.defaultBlockState();
 	static final BlockState AGUA = Blocks.WATER.defaultBlockState();
+	static final BlockState PRISMARINE = Blocks.PRISMARINE_BRICKS.defaultBlockState();
+	static final BlockState PRISMARINE_ESCURO = Blocks.DARK_PRISMARINE.defaultBlockState();
+	static final BlockState COBRE = Blocks.WAXED_OXIDIZED_COPPER.defaultBlockState();
+	static final BlockState COBRE_CORTADO = Blocks.WAXED_OXIDIZED_CUT_COPPER.defaultBlockState();
+	static final BlockState OURO = Blocks.GOLD_BLOCK.defaultBlockState();
+	static final BlockState LUZ = Blocks.OCHRE_FROGLIGHT.defaultBlockState();
+	static final BlockState VIDRO = Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState();
+	static final BlockState VIDRO_BRANCO = Blocks.WHITE_STAINED_GLASS.defaultBlockState();
+	static final BlockState CONCRETO = Blocks.WHITE_CONCRETE.defaultBlockState();
+	static final BlockState ESTANTE = Blocks.BOOKSHELF.defaultBlockState();
+	static final BlockState FOLHAS = Blocks.AZALEA_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
+	static final BlockState FOLHAS_FLOR = Blocks.FLOWERING_AZALEA_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
+	static final BlockState TABUA = Blocks.BIRCH_PLANKS.defaultBlockState();
 
-	static BlockState chaoBloco(LayoutColonia.Chao c, int dx, int dz) {
+	/** Altura (relativa ao chão) do farol no alto da Governadoria. */
+	public static final int Y_FAROL = 48;
+
+	/**
+	 * Identidade visual de um prédio: parede, rodapé, faixa de remate, vidro, forro e cor do texto das placas.
+	 */
+	record Estilo(BlockState parede, BlockState base, BlockState faixa, BlockState vidro, BlockState teto, ChatFormatting cor) {
+	}
+
+	static final Estilo CLASSICO = new Estilo(TIJOLO_QUARTZO, DIORITO, PRISMARINE, VIDRO, QUARTZO_LISO, ChatFormatting.DARK_BLUE);
+
+	// ================================================================ Chão
+
+	static BlockState chaoBloco(Chao c, int dx, int dz) {
 		return switch (c) {
-			case PRACA -> ((dx + dz) & 1) == 0 ? QUARTZO_LISO : CALCITA;
-			case AVENIDA -> CALCITA;
+			case PRACA -> pisoPraca(dx, dz);
+			case AVENIDA -> {
+				double d = LayoutColonia.eixoAvenida(dx, dz);
+				if (d < 0.6) {
+					int r = (int) Math.round(LayoutColonia.raio(dx, dz));
+					yield r % 8 == 0 ? LANTERNA_MAR : DIORITO;
+				}
+				yield CALCITA;
+			}
 			case BORDA -> DIORITO;
+			case ALAMEDA -> ((dx * 7 + dz * 13) & 3) == 0 ? DIORITO : CALCITA;
 			case MURO -> QUARTZO_LISO;
-			case AGUA -> Blocks.SAND.defaultBlockState();
+			case MARGEM -> PRISMARINE;
+			case PONTE -> TIJOLO_QUARTZO;
+			case AGUA -> LayoutColonia.lagoBosque(dx, dz) <= 1.0 ? Blocks.SAND.defaultBlockState() : PRISMARINE_ESCURO;
 			default -> GRAMA;
 		};
 	}
 
+	/** Piso da praça: anéis de diorito, doze raios de prismarine e miolo xadrez de quartzo e calcita. */
+	static BlockState pisoPraca(int dx, int dz) {
+		double r = LayoutColonia.raio(dx, dz);
+		if (r > LayoutColonia.R_PRACA - 1.2)
+			return CINZELADO;
+		int ri = (int) Math.round(r);
+		if (ri % 8 == 0 && ri > 0)
+			return DIORITO;
+		for (int a = 0; a < 360; a += 30)
+			if (LayoutColonia.distRaio(dx, dz, a) < 0.6 && r > 24)
+				return PRISMARINE;
+		return ((dx + dz) & 1) == 0 ? QUARTZO_LISO : CALCITA;
+	}
+
+	// ================================================================ Flores e árvores
+
+	private static final Block[] FLORES = {Blocks.POPPY, Blocks.DANDELION, Blocks.AZURE_BLUET, Blocks.OXEYE_DAISY, Blocks.CORNFLOWER, Blocks.LILY_OF_THE_VALLEY, Blocks.ALLIUM,
+			Blocks.WHITE_TULIP, Blocks.PINK_TULIP, Blocks.ORANGE_TULIP, Blocks.RED_TULIP, Blocks.BLUE_ORCHID};
+	/** Flores por cor, para canteiros desenhados: 0 branco, 1 azul, 2 rosa, 3 amarelo, 4 vermelho, 5 laranja, 6 lilás. */
+	private static final Block[][] POR_COR = {{Blocks.WHITE_TULIP, Blocks.OXEYE_DAISY, Blocks.LILY_OF_THE_VALLEY, Blocks.AZURE_BLUET}, {Blocks.CORNFLOWER, Blocks.BLUE_ORCHID},
+			{Blocks.PINK_TULIP}, {Blocks.DANDELION}, {Blocks.POPPY, Blocks.RED_TULIP}, {Blocks.ORANGE_TULIP}, {Blocks.ALLIUM}};
+	private static final Block[] ALTAS = {Blocks.LILAC, Blocks.PEONY, Blocks.ROSE_BUSH};
+	static final int BRANCO = 0, AZUL = 1, ROSA = 2, AMARELO = 3, VERMELHO = 4, LARANJA = 5, LILAS = 6;
+
 	static BlockState flor(RandomSource r) {
-		Block[] flores = {Blocks.POPPY, Blocks.DANDELION, Blocks.AZURE_BLUET, Blocks.OXEYE_DAISY, Blocks.CORNFLOWER, Blocks.LILY_OF_THE_VALLEY, Blocks.ALLIUM, Blocks.WHITE_TULIP,
-				Blocks.PINK_TULIP, Blocks.BLUE_ORCHID};
-		return flores[r.nextInt(flores.length)].defaultBlockState();
+		return FLORES[r.nextInt(FLORES.length)].defaultBlockState();
+	}
+
+	/** Flor de uma cor (a variedade dentro da cor é escolhida por {@code variacao}). */
+	static BlockState florDeCor(int cor, int variacao) {
+		Block[] f = POR_COR[Math.floorMod(cor, POR_COR.length)];
+		return f[Math.floorMod(variacao, f.length)].defaultBlockState();
+	}
+
+	static BlockState florAlta(RandomSource r) {
+		return ALTAS[r.nextInt(ALTAS.length)].defaultBlockState();
+	}
+
+	/** Tapete de pétalas ou flores silvestres (1 a 4 por bloco). */
+	static BlockState petalas(RandomSource r) {
+		Block b = r.nextBoolean() ? Blocks.PINK_PETALS : Blocks.WILDFLOWERS;
+		return b.defaultBlockState().setValue(FlowerBedBlock.AMOUNT, 1 + r.nextInt(4)).setValue(FlowerBedBlock.FACING, Direction.from2DDataValue(r.nextInt(4)));
 	}
 
 	static BlockState escada(Block b, Direction f) {
@@ -62,15 +144,7 @@ public final class Pecas {
 		return b.defaultBlockState().setValue(SlabBlock.TYPE, t);
 	}
 
-	// ================================================================ Utilidades
-
-	/** Poste de luz: coluna de pilar e lanterna em cima (a lanterna entra como planta: só com o suporte pronto). */
-	static void poste(Lote l, BlockPos base, int altura) {
-		for (int i = 0; i < altura; i++)
-			l.bloco(base.above(i), PILAR);
-		l.planta(base.above(altura), Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, false));
-	}
-
+	/** Árvore: 0 carvalho, 1 bétula, 2 cerejeira, 3 azaleia florida (tronco de carvalho). */
 	static void arvore(Lote l, BlockPos base, RandomSource r, int tipo) {
 		BlockState tronco, folha;
 		switch (tipo) {
@@ -82,12 +156,17 @@ public final class Pecas {
 				tronco = Blocks.CHERRY_LOG.defaultBlockState();
 				folha = Blocks.CHERRY_LEAVES.defaultBlockState();
 			}
+			case 3 -> {
+				tronco = Blocks.OAK_LOG.defaultBlockState();
+				folha = Blocks.FLOWERING_AZALEA_LEAVES.defaultBlockState();
+			}
 			default -> {
 				tronco = Blocks.OAK_LOG.defaultBlockState();
 				folha = Blocks.OAK_LEAVES.defaultBlockState();
 			}
 		}
 		folha = folha.setValue(LeavesBlock.PERSISTENT, true);
+		BlockState folha2 = tipo == 3 ? FOLHAS : folha;
 		int h = 4 + r.nextInt(3);
 		for (int y = 0; y < h; y++)
 			l.bloco(base.above(y), tronco);
@@ -100,60 +179,224 @@ public final class Pecas {
 						continue;
 					if (dx == 0 && dz == 0 && dy < h)
 						continue;
-					l.seLivre(base.offset(dx, dy, dz), folha);
+					l.seLivre(base.offset(dx, dy, dz), r.nextInt(3) == 0 ? folha2 : folha);
 				}
 		}
 	}
 
+	/** Árvore de alameda: copa arredondada e regular, tronco de 5. */
+	static void arvoreAlameda(Lote l, BlockPos base, int tipo) {
+		BlockState tronco = (tipo == 2 ? Blocks.CHERRY_LOG : tipo == 1 ? Blocks.BIRCH_LOG : Blocks.OAK_LOG).defaultBlockState();
+		BlockState folha = (tipo == 2 ? Blocks.CHERRY_LEAVES : tipo == 1 ? Blocks.BIRCH_LEAVES : tipo == 3 ? Blocks.FLOWERING_AZALEA_LEAVES : Blocks.OAK_LEAVES).defaultBlockState()
+				.setValue(LeavesBlock.PERSISTENT, true);
+		for (int y = 0; y < 5; y++)
+			l.bloco(base.above(y), tronco);
+		for (int dy = -2; dy <= 2; dy++)
+			for (int dx = -2; dx <= 2; dx++)
+				for (int dz = -2; dz <= 2; dz++) {
+					if (dx * dx + dy * dy + dz * dz > 6 || (dx == 0 && dz == 0 && dy < 0))
+						continue;
+					l.seLivre(base.offset(dx, 5 + dy, dz), folha);
+				}
+	}
+
+	// ================================================================ Mobiliário urbano
+
+	/** Poste de luz: base cinzelada, fuste fino (muro de diorito) e luminária morna com tampa. */
+	static void poste(Lote l, BlockPos base, int altura) {
+		l.bloco(base, CINZELADO);
+		for (int i = 1; i < altura; i++)
+			l.bloco(base.above(i), Blocks.DIORITE_WALL.defaultBlockState());
+		l.bloco(base.above(altura), LUZ);
+		l.bloco(base.above(altura + 1), laje(Blocks.SMOOTH_QUARTZ_SLAB, SlabType.BOTTOM));
+	}
+
 	/**
-	 * Prédio retangular (piso em y = 0 da cidade) com pilares, faixas de vidro, telhado plano com claraboias e
-	 * entrada em arco de 3 blocos no lado da porta, com placa do nome acima. Limpa o interior.
+	 * Fonte redonda: bacia de raio {@code raio} (borda de quartzo, fundo de prismarine), água na altura da borda e uma
+	 * coluna central de onde a água cai. {@code c} = centro, no nível do chão.
 	 */
-	static void predio(Lote l, Edificio e, int altura, BlockState parede, BlockState vidro, BlockState teto, ChatFormatting cor, String... nome) {
-		BlockPos o = l.origem();
-		int x0 = e.x0(), z0 = e.z0(), x1 = e.x1(), z1 = e.z1();
+	static void fonte(Lote l, BlockPos c, int raio, int alturaColuna) {
+		for (int x = -raio - 1; x <= raio + 1; x++)
+			for (int z = -raio - 1; z <= raio + 1; z++) {
+				if (!Quadro.dentro(x, z, raio + 1))
+					continue;
+				boolean borda = !Quadro.dentro(x, z, raio);
+				l.bloco(c.offset(x, 0, z), borda ? CINZELADO : PRISMARINE);
+				l.bloco(c.offset(x, 1, z), borda ? laje(Blocks.SMOOTH_QUARTZ_SLAB, SlabType.BOTTOM) : AR);
+			}
+		// A borda de laje não segura água: a água fica no nível do chão, numa bacia rebaixada.
+		for (int x = -raio; x <= raio; x++)
+			for (int z = -raio; z <= raio; z++)
+				if (Quadro.dentro(x, z, raio)) {
+					l.bloco(c.offset(x, -1, z), PRISMARINE);
+					l.bloco(c.offset(x, 0, z), x == 0 && z == 0 ? CINZELADO : AGUA);
+				}
+		for (int y = 1; y <= alturaColuna; y++)
+			l.bloco(c.above(y), y == alturaColuna ? LANTERNA_MAR : PILAR);
+		if (alturaColuna >= 2 && raio >= 2)
+			l.bloco(c.above(alturaColuna + 1), AGUA);
+	}
+
+	/** Espelho d'água retangular rebaixado (borda cinzelada no nível do chão). Coordenadas absolutas. */
+	static void espelho(Quadro q, int x0, int z0, int x1, int z1, int y) {
 		for (int x = x0; x <= x1; x++)
 			for (int z = z0; z <= z1; z++) {
 				boolean borda = x == x0 || x == x1 || z == z0 || z == z1;
-				boolean canto = (x == x0 || x == x1) && (z == z0 || z == z1);
-				boolean pilar = borda && (canto || ((x - x0) % 4 == 0 && (z == z0 || z == z1)) || ((z - z0) % 4 == 0 && (x == x0 || x == x1)));
-				l.r(x, 0, z, borda ? TIJOLO_QUARTZO : QUARTZO_LISO);
-				for (int h = 1; h <= altura; h++) {
-					BlockState s;
-					if (!borda)
-						s = AR;
-					else if (pilar)
-						s = PILAR;
-					else if (h >= 2 && h <= altura - 1)
-						s = vidro;
-					else
-						s = parede;
-					l.r(x, h, z, s);
-				}
-				l.r(x, altura + 1, z, borda ? TIJOLO_QUARTZO : ((x - x0) % 4 == 2 && (z - z0) % 4 == 2 ? LANTERNA_MAR : teto));
-				if (borda)
-					l.r(x, altura + 2, z, (x + z) % 2 == 0 ? laje(Blocks.QUARTZ_SLAB, SlabType.BOTTOM) : AR);
+				q.s(x, y - 1, z, PRISMARINE);
+				q.s(x, y, z, borda ? CINZELADO : AGUA);
 			}
-		// Entrada (3 de largura, 3 de altura) e placa acima, presa à parede.
-		int[] f = e.frente(0);
-		Direction lado = e.porta().getClockWise();
-		for (int d = -1; d <= 1; d++)
-			for (int h = 1; h <= 3; h++)
-				l.r(f[0] + lado.getStepX() * d, h, f[1] + lado.getStepZ() * d, AR);
-		for (int d = -1; d <= 1; d++)
-			l.r(f[0] + lado.getStepX() * d, 4, f[1] + lado.getStepZ() * d, parede);
-		BlockPos placa = o.offset(f[0], 4, f[1]).relative(e.porta());
-		l.placa(placa, e.porta(), cor, nome);
-		// Degrau de calçada diante da porta
-		for (int d = -2; d <= 2; d++)
-			for (int k = 1; k <= 2; k++)
-				l.r(f[0] + lado.getStepX() * d + e.porta().getStepX() * k, 0, f[1] + lado.getStepZ() * d + e.porta().getStepZ() * k, CALCITA);
 	}
 
-	/** Banco (escadas de bétula viradas para {@code olhando}) ao longo de {@code ao longo}. */
-	static void banco(Lote l, BlockPos inicio, Direction aoLongo, int n, Direction olhando) {
-		for (int i = 0; i < n; i++)
-			l.bloco(inicio.relative(aoLongo, i), escada(Blocks.BIRCH_STAIRS, olhando.getOpposite()));
+	/**
+	 * Totem de sinalização pública: coluna com luminária e até quatro placas, uma por face. A placa da face F é lida
+	 * por quem vem do lado F; por isso mostra o que fica adiante (na direção oposta a F).
+	 */
+	static void totem(Lote l, int dx, int dz) {
+		BlockPos base = l.origem().offset(dx, 1, dz);
+		l.bloco(base, CINZELADO);
+		l.bloco(base.above(), PILAR);
+		l.bloco(base.above(2), PILAR);
+		l.bloco(base.above(3), LUZ);
+		l.bloco(base.above(4), laje(Blocks.SMOOTH_QUARTZ_SLAB, SlabType.BOTTOM));
+		Map<String, BlockPos> pontos = LayoutColonia.pontosRelativos();
+		for (Direction face : Direction.Plane.HORIZONTAL) {
+			Direction rumo = face.getOpposite();
+			List<String> nomes = new ArrayList<>();
+			List<Double> dist = new ArrayList<>();
+			for (var e : LayoutColonia.locaisSinalizados().entrySet()) {
+				BlockPos p = pontos.get(e.getValue());
+				if (p == null)
+					continue;
+				double vx = p.getX() - dx, vz = p.getZ() - dz;
+				double d = Math.sqrt(vx * vx + vz * vz);
+				if (d < 12)
+					continue;
+				double adiante = (vx * rumo.getStepX() + vz * rumo.getStepZ()) / d;
+				if (adiante < 0.82)
+					continue; // fora de um cone de ~35° para cada lado
+				int i = 0;
+				while (i < dist.size() && dist.get(i) < d)
+					i++;
+				nomes.add(i, e.getKey());
+				dist.add(i, d);
+			}
+			if (nomes.isEmpty())
+				continue;
+			String[] linhas = new String[4];
+			linhas[0] = "↑ em frente";
+			for (int i = 1; i < 4; i++)
+				linhas[i] = i - 1 < nomes.size() ? nomes.get(i - 1) : "";
+			l.placa(base.above(1).relative(face), face, ChatFormatting.DARK_BLUE, linhas);
+		}
+	}
+
+	// ================================================================ Corpo de prédio
+
+	/**
+	 * Casca retangular: rodapé, paredes com pilastras a cada 4 blocos (simétricas em relação ao centro) e janelas
+	 * verticais entre elas, faixa de remate, cornija e parapeito com luminárias nos cantos; forro com claraboias e
+	 * lanternas. O piso fica por conta de quem chama. {@code y0} = primeira fiada da parede; {@code altura} = fiadas
+	 * até a faixa (inclusive).
+	 */
+	static void corpo(Quadro q, int x0, int z0, int x1, int z1, int y0, int altura, Estilo e, boolean forro) {
+		int topo = y0 + altura; // cornija
+		for (int x = x0; x <= x1; x++)
+			for (int z = z0; z <= z1; z++) {
+				boolean bx = x == x0 || x == x1, bz = z == z0 || z == z1;
+				if (!bx && !bz) {
+					if (forro) {
+						boolean luz = Math.floorMod(x, 4) == 2 && Math.floorMod(z, 4) == 2;
+						boolean claraboia = Math.floorMod(x, 8) < 2 && Math.floorMod(z, 8) < 2;
+						q.s(x, topo, z, luz ? LANTERNA_MAR : claraboia ? e.vidro() : e.teto());
+					}
+					continue;
+				}
+				boolean canto = bx && bz;
+				int i = bx ? z : x; // posição ao longo da parede (simétrica em torno de 0)
+				int m = Math.floorMod(Math.abs(i), 4);
+				boolean pilastra = canto || m == 0;
+				boolean janela = !pilastra && m == 2;
+				for (int y = y0; y < topo; y++) {
+					BlockState s;
+					if (pilastra)
+						s = y == topo - 1 ? CINZELADO : PILAR;
+					else if (y == y0)
+						s = e.base();
+					else if (y == topo - 1)
+						s = e.faixa();
+					else if (janela && y >= y0 + 1 && y <= topo - 3)
+						s = e.vidro();
+					else
+						s = e.parede();
+					q.s(x, y, z, s);
+				}
+				q.s(x, topo, z, QUARTZO_LISO);
+				q.s(x, topo + 1, z, canto ? LUZ : laje(Blocks.SMOOTH_QUARTZ_SLAB, SlabType.BOTTOM));
+			}
+	}
+
+	/** Piso xadrez discreto com moldura. */
+	static void piso(Quadro q, int x0, int z0, int x1, int z1, int y, BlockState a, BlockState b) {
+		for (int x = x0; x <= x1; x++)
+			for (int z = z0; z <= z1; z++) {
+				boolean borda = x == x0 || x == x1 || z == z0 || z == z1;
+				q.s(x, y, z, borda ? TIJOLO_QUARTZO : ((x + z) & 1) == 0 ? a : b);
+			}
+	}
+
+	/**
+	 * Entrada monumental na fachada sul local (z = {@code zf}): vão de (2·meio+1) × {@code altura}, ombreiras de pilar,
+	 * marquise apoiada em duas colunas dois blocos à frente e a placa do nome na testeira.
+	 */
+	static void portico(Quadro q, int zf, int y0, int meio, int altura, Estilo e, String... nome) {
+		for (int x = -meio; x <= meio; x++)
+			for (int y = y0; y < y0 + altura; y++)
+				q.s(x, y, zf, AR);
+		for (int y = y0; y < y0 + altura; y++)
+			for (int s : new int[]{-1, 1}) {
+				q.s(s * (meio + 1), y, zf, PILAR);
+				q.s(s * (meio + 1), y, zf + 2, PILAR);
+			}
+		for (int x = -meio - 1; x <= meio + 1; x++) {
+			q.s(x, y0 + altura, zf, CINZELADO);
+			q.s(x, y0 + altura, zf + 1, QUARTZO_LISO);
+			q.s(x, y0 + altura, zf + 2, Math.abs(x) == meio + 1 ? LUZ : e.faixa());
+			q.s(x, y0 + altura + 1, zf + 2, laje(Blocks.SMOOTH_QUARTZ_SLAB, SlabType.BOTTOM));
+			q.s(x, y0 + altura + 1, zf + 1, laje(Blocks.SMOOTH_QUARTZ_SLAB, SlabType.BOTTOM));
+		}
+		q.placa(0, y0 + altura, zf + 3, Direction.SOUTH, e.cor(), nome);
+		// Soleira
+		for (int x = -meio - 1; x <= meio + 1; x++)
+			for (int z = zf + 1; z <= zf + 2; z++)
+				q.s(x, y0 - 1, z, Math.abs(x) == meio + 1 ? CINZELADO : CALCITA);
+	}
+
+	/** Lance reto de escada (largura {@code larg}, perpendicular ao sentido) subindo no sentido {@code dir}, de y0 até y0+altura. */
+	static void escadaReta(Quadro q, int x, int y0, int z, Direction dir, int altura, int larg) {
+		for (int i = 0; i < altura; i++)
+			for (int w = 0; w < larg; w++) {
+				boolean eixoX = dir.getAxis() == Direction.Axis.X;
+				int px = x + (eixoX ? 0 : w) + dir.getStepX() * i, pz = z + (eixoX ? w : 0) + dir.getStepZ() * i;
+				q.s(px, y0 + i, pz, escada(Blocks.QUARTZ_STAIRS, dir));
+				for (int y = y0; y < y0 + i; y++)
+					q.s(px, y, pz, TIJOLO_QUARTZO);
+				for (int y = y0 + i + 1; y <= y0 + i + 3; y++)
+					q.s(px, y, pz, AR);
+			}
+	}
+
+	/** Vaso de flor (entra como planta: só com o apoio pronto). */
+	static void vaso(Quadro q, int x, int y, int z, int qual) {
+		Block[] vasos = {Blocks.POTTED_WHITE_TULIP, Blocks.POTTED_LILY_OF_THE_VALLEY, Blocks.POTTED_AZURE_BLUET, Blocks.POTTED_BLUE_ORCHID, Blocks.POTTED_ALLIUM, Blocks.POTTED_CORNFLOWER,
+				Blocks.POTTED_OXEYE_DAISY, Blocks.POTTED_PINK_TULIP, Blocks.POTTED_FERN};
+		q.planta(x, y, z, vasos[Math.floorMod(qual, vasos.length)].defaultBlockState());
+	}
+
+	/** Lustre: corrente e lanterna pendurada no forro (y = bloco logo abaixo do forro). */
+	static void lustre(Quadro q, int x, int y, int z, int corrente) {
+		for (int i = 0; i < corrente; i++)
+			q.s(x, y - i, z, Blocks.IRON_CHAIN.defaultBlockState());
+		q.planta(x, y - corrente, z, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
 	}
 
 	// ================================================================ Terreno de uma zona essencial
@@ -162,346 +405,76 @@ public final class Pecas {
 		BlockPos o = l.origem();
 		for (int x = r.x0(); x <= r.x1(); x++)
 			for (int z = r.z0(); z <= r.z1(); z++) {
-				LayoutColonia.Chao c = LayoutColonia.chao(x, z);
-				l.coluna(o.getX() + x, o.getZ() + z, o.getY(), chaoBloco(c == LayoutColonia.Chao.AGUA ? LayoutColonia.Chao.GRAMA : c, x, z), false);
+				Chao c = LayoutColonia.chao(x, z);
+				// (as zonas essenciais ficam longe da água; por garantia, água vira gramado)
+				l.coluna(o.getX() + x, o.getZ() + z, o.getY(), chaoBloco(c == Chao.AGUA || c == Chao.PONTE || c == Chao.MARGEM ? Chao.GRAMA : c, x, z), false);
 			}
 	}
 
-	// ================================================================ Governadoria e praça
-
-	static void governadoria(Lote l, Edificio e) {
-		BlockPos o = l.origem();
-		predio(l, e, 8, Blocks.WHITE_CONCRETE.defaultBlockState(), Blocks.WHITE_STAINED_GLASS.defaultBlockState(), QUARTZO_LISO, ChatFormatting.DARK_GREEN, "Governadoria", "de", "Nosso Lar", "");
-		// Segundo corpo
-		for (int x = -7; x <= 7; x++)
-			for (int z = -7; z <= 7; z++) {
-				boolean borda = Math.abs(x) == 7 || Math.abs(z) == 7;
-				for (int h = 10; h <= 15; h++)
-					l.r(x, h, z, !borda ? AR : (Math.abs(x) == 7 && Math.abs(z) == 7) ? PILAR : (h >= 11 && h <= 14 ? Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState() : TIJOLO_QUARTZO));
-				l.r(x, 16, z, borda ? TIJOLO_QUARTZO : QUARTZO_LISO);
-			}
-		// Torre de luz: fuste 5x5 até y=40, com farol (beacon) no topo — o feixe azul-claro é visto de longe.
-		for (int h = 17; h <= 40; h++)
-			for (int x = -2; x <= 2; x++)
-				for (int z = -2; z <= 2; z++) {
-					boolean borda = Math.abs(x) == 2 || Math.abs(z) == 2;
-					boolean canto = Math.abs(x) == 2 && Math.abs(z) == 2;
-					l.r(x, h, z, !borda ? (h == 40 ? Blocks.IRON_BLOCK.defaultBlockState() : AR)
-							: canto ? PILAR : (h % 6 == 0 ? LANTERNA_MAR : Blocks.WHITE_STAINED_GLASS.defaultBlockState()));
-				}
-		for (int x = -1; x <= 1; x++)
-			for (int z = -1; z <= 1; z++)
-				l.r(x, 40, z, Blocks.IRON_BLOCK.defaultBlockState());
-		l.r(0, 41, 0, Blocks.BEACON.defaultBlockState());
-		l.r(0, 42, 0, Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState());
-		for (int[] c : new int[][]{{-2, -2}, {2, -2}, {-2, 2}, {2, 2}})
-			l.r(c[0], 41, c[1], Blocks.END_ROD.defaultBlockState());
-		// Salão: balcão de recepção, atris de consulta, bancos e vasos.
-		for (int x = -4; x <= 4; x++)
-			l.r(x, 1, -3, x == 0 ? AR : laje(Blocks.SMOOTH_QUARTZ_SLAB, SlabType.TOP));
-		l.r(-6, 1, -6, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, Direction.SOUTH));
-		l.r(6, 1, -6, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, Direction.SOUTH));
-		banco(l, o.offset(-8, 1, 3), Direction.SOUTH, 5, Direction.EAST);
-		banco(l, o.offset(8, 1, 3), Direction.SOUTH, 5, Direction.WEST);
-		l.placa(o.offset(0, 3, -10).relative(Direction.SOUTH), Direction.SOUTH, ChatFormatting.DARK_BLUE, "Governadoria", "ponto de", "convergência dos", "seis Ministérios");
-		l.r(0, 3, -10, TIJOLO_QUARTZO);
-		for (int[] c : new int[][]{{-10, -10}, {10, -10}, {-10, 10}, {10, 10}})
-			l.planta(o.offset(c[0], 1, c[1]), Blocks.POTTED_WHITE_TULIP.defaultBlockState());
-		l.finalizar();
-	}
-
-	/** Chão decorado da praça já vem do terreno; aqui: canteiros, fonte, bancos e postes. */
-	static void praca(Lote l, RandomSource r) {
-		BlockPos o = l.origem();
-		// Oito canteiros em volta do palácio
-		for (int i = 0; i < 8; i++) {
-			int[] c = LayoutColonia.polar(22.5 + 45 * i, 20);
-			for (int dx = -2; dx <= 2; dx++)
-				for (int dz = -2; dz <= 2; dz++)
-					if (dx * dx + dz * dz <= 5) {
-						boolean borda = dx * dx + dz * dz >= 4;
-						l.r(c[0] + dx, 0, c[1] + dz, borda ? Blocks.CHISELED_QUARTZ_BLOCK.defaultBlockState() : GRAMA);
-					}
-			for (int dx = -1; dx <= 1; dx++)
-				for (int dz = -1; dz <= 1; dz++)
-					l.planta(o.offset(c[0] + dx, 1, c[1] + dz), flor(r));
-		}
-		// Espelhos d'água a leste e a oeste da Governadoria
-		for (int lado : new int[]{-1, 1})
-			for (int dx = -2; dx <= 2; dx++)
-				for (int dz = -5; dz <= 5; dz++) {
-					int x = lado * 18 + dx;
-					boolean borda = Math.abs(dx) == 2 || Math.abs(dz) == 5;
-					l.r(x, 0, dz, borda ? Blocks.CHISELED_QUARTZ_BLOCK.defaultBlockState() : AGUA);
-					if (!borda)
-						l.r(x, -1, dz, TIJOLO_QUARTZO);
-				}
-		for (int i = 0; i < 8; i++) {
-			int[] c = LayoutColonia.polar(45 * i, 25);
-			poste(l, o.offset(c[0], 1, c[1]), 3);
-		}
-		banco(l, o.offset(-3, 1, 23), Direction.EAST, 2, Direction.NORTH);
-		banco(l, o.offset(2, 1, 23), Direction.EAST, 2, Direction.NORTH);
-		// (praca.south(5) = (0, 1, 23) é onde o sonho de desdobramento chega: deixar livre)
-		l.r(0, 1, 26, TIJOLO_QUARTZO);
-		l.r(0, 2, 26, TIJOLO_QUARTZO);
-		l.placa(o.offset(0, 2, 27), Direction.SOUTH, ChatFormatting.DARK_GREEN, "Nosso Lar", "colônia", "espiritual", "(André Luiz)");
-		l.finalizar();
-	}
-
-	// ================================================================ Ministérios
-
-	static void ministerio(Lote l, Edificio e) {
-		BlockPos o = l.origem();
-		Setor s = e.setor();
-		BlockState parede = Blocks.WHITE_CONCRETE.defaultBlockState();
-		BlockState vidro = switch (s) {
-			case UNIAO_DIVINA, ELEVACAO -> Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState();
-			case COMUNICACAO -> Blocks.YELLOW_STAINED_GLASS.defaultBlockState();
-			case ESCLARECIMENTO -> Blocks.LIME_STAINED_GLASS.defaultBlockState();
-			default -> Blocks.WHITE_STAINED_GLASS.defaultBlockState();
+	/** Parâmetros do caminho de acesso de um edifício: {início, meia-largura, comprimento máximo, canteiros (0/1)}, ou null. */
+	static int[] parametrosAcesso(Edificio e) {
+		return switch (e.tipo()) {
+			case MINISTERIO, CAMARAS -> new int[]{3, 2, 40, 1};
+			case HOSPITAL, BIBLIOTECA, ESCOLA, AUDITORIO, OFICINAS -> new int[]{3, 1, 34, 1};
+			case RESERVATORIO, TORRE, CAMPO_MUSICA, JARDIM -> new int[]{1, 1, 34, 0};
+			case POSTO -> new int[]{1, 1, 20, 0};
+			case CASA -> new int[]{2, 0, 16, 0};
+			default -> null;
 		};
-		int altura = s == Setor.UNIAO_DIVINA ? 9 : 7;
-		predio(l, e, altura, parede, vidro, QUARTZO_LISO, ChatFormatting.DARK_BLUE, s.linha1, s.linha2, "", "");
-		BlockPos c = o.offset(e.cx(), 1, e.cz());
-		Direction frente = e.porta(), fundo = frente.getOpposite(), lado = frente.getClockWise();
-		int meioLargura = (frente.getAxis() == Direction.Axis.Z ? e.largX() : e.profZ()) / 2 - 2;
-		switch (s) {
-			case AUXILIO -> {
-				// O atril do planejamento reencarnatório (EventosDimensao usa o ponto "auxilio").
-				BlockPos atril = c.relative(fundo, 4);
-				l.bloco(atril, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, frente));
-				l.bloco(atril.relative(fundo, 2).above(), TIJOLO_QUARTZO);
-				l.bloco(atril.relative(fundo, 2).above(2), TIJOLO_QUARTZO);
-				l.placa(atril.relative(fundo, 1).above(2), frente, ChatFormatting.DARK_BLUE, "Planejamento", "reencarnatório", "Clique no", "atril (púlpito)");
-				for (int fila = 0; fila < 3; fila++) {
-					banco(l, c.relative(frente, 1 + fila * 2).relative(lado, -4), lado, 3, fundo);
-					banco(l, c.relative(frente, 1 + fila * 2).relative(lado, 2), lado, 3, fundo);
-				}
-				for (int sinal : new int[]{-1, 1})
-					l.bloco(c.relative(lado, sinal * meioLargura).relative(fundo, 3), Blocks.WATER_CAULDRON.defaultBlockState()
-							.setValue(net.minecraft.world.level.block.LayeredCauldronBlock.LEVEL, 3));
-			}
-			case COMUNICACAO -> {
-				for (int i = -1; i <= 1; i++) {
-					BlockPos m = c.relative(lado, i * 4);
-					l.bloco(m, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, frente));
-				}
-				l.bloco(c.relative(fundo, 5), Blocks.BELL.defaultBlockState().setValue(BellBlock.ATTACHMENT, BellAttachType.FLOOR).setValue(BellBlock.FACING, lado));
-				l.placa(c.relative(fundo, 6).above(2), frente, ChatFormatting.DARK_BLUE, "Intercâmbio", "entre os", "setores e os", "planos");
-				l.bloco(c.relative(fundo, 7).above(2), TIJOLO_QUARTZO);
-			}
-			case ESCLARECIMENTO -> {
-				for (int i = -meioLargura; i <= meioLargura; i++)
-					for (int h = 0; h <= 2; h++)
-						l.bloco(c.relative(fundo, 6).relative(lado, i).above(h), Blocks.BOOKSHELF.defaultBlockState());
-				for (int sinal : new int[]{-1, 1})
-					l.bloco(c.relative(lado, sinal * 3), Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, frente));
-				for (int fila = 0; fila < 2; fila++)
-					banco(l, c.relative(frente, 2 + fila * 2).relative(lado, -3), lado, 7, fundo);
-			}
-			case ELEVACAO -> {
-				for (int i = -4; i <= 4; i += 2)
-					l.bloco(c.relative(fundo, 5).relative(lado, i), Blocks.NOTE_BLOCK.defaultBlockState());
-				for (int fila = 0; fila < 3; fila++)
-					banco(l, c.relative(frente, fila * 2 - 1).relative(lado, -4), lado, 9, fundo);
-				l.placa(c.relative(fundo, 6).above(2), frente, ChatFormatting.DARK_BLUE, "Arte, música", "e estudo", "elevam o", "pensamento");
-				l.bloco(c.relative(fundo, 7).above(2), TIJOLO_QUARTZO);
-			}
-			case UNIAO_DIVINA -> {
-				// Sala de recolhimento e prece: espelho d'água e flores, sem altar nem ritual.
-				for (int a = -2; a <= 2; a++)
-					for (int b = -1; b <= 1; b++) {
-						BlockPos p = c.relative(fundo, 3 + b).relative(lado, a).below();
-						boolean borda = Math.abs(a) == 2 || Math.abs(b) == 1;
-						l.bloco(p, borda ? Blocks.CHISELED_QUARTZ_BLOCK.defaultBlockState() : AGUA);
-						if (!borda)
-							l.bloco(p.below(), TIJOLO_QUARTZO);
-					}
-				for (int fila = 0; fila < 2; fila++)
-					banco(l, c.relative(frente, 2 + fila * 2).relative(lado, -3), lado, 7, fundo);
-				for (int sinal : new int[]{-1, 1})
-					l.planta(c.relative(lado, sinal * meioLargura).relative(fundo, 5), Blocks.POTTED_LILY_OF_THE_VALLEY.defaultBlockState());
-				l.placa(c.relative(fundo, 6).above(2), frente, ChatFormatting.DARK_BLUE, "Recolhimento", "e prece", "A prece não", "é ritual");
-				l.bloco(c.relative(fundo, 7).above(2), TIJOLO_QUARTZO);
-			}
-			default -> {
-			}
-		}
-		l.finalizar();
 	}
 
-	/** Câmaras de Retificação (Ministério da Regeneração): onde o recém-chegado desperta. */
-	static void camaras(Lote l, Edificio e) {
-		BlockPos o = l.origem();
-		predio(l, e, 6, Blocks.WHITE_CONCRETE.defaultBlockState(), Blocks.WHITE_STAINED_GLASS.defaultBlockState(), Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState(),
-				ChatFormatting.DARK_BLUE, "Ministério da", "Regeneração", "Câmaras de", "Retificação");
-		BlockPos c = o.offset(e.cx(), 1, e.cz());
-		Direction frente = e.porta(), fundo = frente.getOpposite(), lado = frente.getClockWise();
-		int meio = (frente.getAxis() == Direction.Axis.Z ? e.largX() : e.profZ()) / 2 - 2;
-		// Leitos em duas fileiras, cabeceira para o fundo, com vasos de lírio entre eles.
-		for (int i = -meio + 1; i <= meio - 1; i += 3) {
-			if (Math.abs(i) <= 1)
-				continue;
-			l.cama(c.relative(lado, i).relative(fundo, 4), fundo, Blocks.WHITE_BED);
-			l.cama(c.relative(lado, i).relative(frente, 0).relative(fundo, 0), fundo, Blocks.LIGHT_BLUE_BED);
-		}
-		for (int sinal : new int[]{-1, 1}) {
-			l.planta(c.relative(lado, sinal * meio).relative(fundo, 6), Blocks.POTTED_LILY_OF_THE_VALLEY.defaultBlockState());
-			l.planta(c.relative(lado, sinal * meio).relative(frente, 3), Blocks.POTTED_AZURE_BLUET.defaultBlockState());
-		}
-		BlockPos placa = c.relative(fundo, (frente.getAxis() == Direction.Axis.Z ? e.profZ() : e.largX()) / 2 - 1).above(2);
-		l.placa(placa, frente, ChatFormatting.DARK_BLUE, "Câmaras de", "Retificação", "Aqui se refaz", "o recém-chegado");
-		l.finalizar();
-	}
-
-	static void hospital(Lote l, Edificio e) {
-		BlockPos o = l.origem();
-		predio(l, e, 6, Blocks.WHITE_CONCRETE.defaultBlockState(), Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState(), QUARTZO_LISO, ChatFormatting.DARK_BLUE,
-				"Hospital", "do Auxílio", "tratamento e", "recuperação");
-		BlockPos c = o.offset(e.cx(), 1, e.cz());
-		// Porta a leste: alas de leitos ao longo do eixo Z.
-		for (int z = -11; z <= 11; z += 3) {
-			if (Math.abs(z) <= 1)
-				continue;
-			l.cama(c.offset(-7, 0, z), Direction.WEST, Blocks.WHITE_BED);
-			l.cama(c.offset(-2, 0, z), Direction.EAST, Blocks.WHITE_BED);
-			l.planta(c.offset(-4, 0, z), Blocks.POTTED_OXEYE_DAISY.defaultBlockState());
-		}
-		l.bloco(c.offset(5, 0, -3), laje(Blocks.SMOOTH_QUARTZ_SLAB, SlabType.TOP));
-		l.bloco(c.offset(5, 0, 3), laje(Blocks.SMOOTH_QUARTZ_SLAB, SlabType.TOP));
-		l.finalizar();
-	}
-
-	static void biblioteca(Lote l, Edificio e) {
-		BlockPos o = l.origem();
-		predio(l, e, 8, Blocks.WHITE_CONCRETE.defaultBlockState(), Blocks.LIME_STAINED_GLASS.defaultBlockState(), QUARTZO_LISO, ChatFormatting.DARK_GREEN,
-				"Biblioteca", "Central", "de Nosso Lar", "");
-		BlockPos c = o.offset(e.cx(), 1, e.cz());
-		for (int x = -6; x <= 6; x += 3)
-			for (int z = -10; z <= 10; z++) {
-				if (Math.abs(z) <= 1)
+	/**
+	 * Células do caminho de acesso de {@code e}: {x, z, d (afastamento lateral), k (passo)}; |d| == meio+1 são os
+	 * canteiros. Depende só do traçado (serve também para o paisagismo desviar delas).
+	 */
+	static List<int[]> celulasAcesso(Edificio e) {
+		List<int[]> cel = new ArrayList<>();
+		int[] par = parametrosAcesso(e);
+		if (par == null)
+			return cel;
+		int sx = e.porta().getStepX(), sz = e.porta().getStepZ();
+		int lx = e.porta().getClockWise().getStepX(), lz = e.porta().getClockWise().getStepZ();
+		int[] f = e.frente(par[0]);
+		for (int k = 0; k < par[2]; k++) {
+			int x = f[0] + sx * k, z = f[1] + sz * k;
+			if (LayoutColonia.chao(x, z) != Chao.GRAMA || LayoutColonia.raio(x, z) > LayoutColonia.R_MURO - 6)
+				break;
+			if (outroEdificio(x, z, e))
+				break;
+			for (int d = -par[1] - par[3]; d <= par[1] + par[3]; d++) {
+				int px = x + lx * d, pz = z + lz * d;
+				if (LayoutColonia.chao(px, pz) != Chao.GRAMA || outroEdificio(px, pz, e))
 					continue;
-				for (int h = 0; h <= 2; h++) {
-					// Estantes espíritas (catálogo da biblioteca) à beira do corredor central, ao alcance de quem entra.
-					boolean espirita = h == 0 && z == 2 && (x == -6 || x == 0 || x == 6);
-					l.bloco(c.offset(x, h, z), espirita ? net.mcreator.modespiritismominecraft.espiritismo.biblioteca.RegistroBiblioteca.ESTANTE.get().defaultBlockState()
-							: Blocks.BOOKSHELF.defaultBlockState());
-				}
+				cel.add(new int[]{px, pz, d, k});
 			}
-		for (int z : new int[]{-1, 1})
-			l.bloco(c.offset(-7, 0, z * 3), Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, Direction.EAST));
-		l.finalizar();
+		}
+		return cel;
 	}
 
-	static void escola(Lote l, Edificio e) {
+	/** Caminho calçado da porta do edifício até a via mais próxima; nos prédios públicos, ladeado por flores e postes baixos. */
+	static void acesso(Lote l, Edificio e) {
+		int[] par = parametrosAcesso(e);
+		if (par == null)
+			return;
+		RandomSource r = RandomSource.create(e.id().hashCode() * 31L + 7);
 		BlockPos o = l.origem();
-		predio(l, e, 6, Blocks.WHITE_CONCRETE.defaultBlockState(), Blocks.YELLOW_STAINED_GLASS.defaultBlockState(), QUARTZO_LISO, ChatFormatting.DARK_GREEN,
-				"Escola", "Centro de", "formação", "");
-		BlockPos c = o.offset(e.cx(), 1, e.cz());
-		// Quadro na parede leste interna, atril do instrutor e bancos voltados para ele.
-		for (int z = -4; z <= 4; z++)
-			for (int h = 1; h <= 2; h++)
-				l.bloco(c.offset(e.largX() / 2 - 1, h, z), Blocks.BLACK_CONCRETE.defaultBlockState());
-		l.bloco(c.offset(e.largX() / 2 - 3, 0, 0), Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, Direction.WEST));
-		for (int x = -5; x <= 3; x += 2)
-			for (int sinal : new int[]{-1, 1})
-				banco(l, c.offset(x, 0, sinal * 2), sinal > 0 ? Direction.SOUTH : Direction.NORTH, 5, Direction.EAST);
-		l.finalizar();
+		for (int[] c : celulasAcesso(e)) {
+			int d = Math.abs(c[2]), k = c[3];
+			if (d <= par[1])
+				l.r(c[0], 0, c[1], d == par[1] && par[1] > 0 ? DIORITO : CALCITA);
+			else if (!PlanoColonia.pertoDePonto(c[0], c[1], 1)) {
+				if (k % 6 == 3)
+					poste(l, o.offset(c[0], 1, c[1]), 2);
+				else
+					l.planta(o.offset(c[0], 1, c[1]), florDeCor(k / 6 + (c[2] > 0 ? 1 : 0), r.nextInt(4)));
+			}
+		}
 	}
 
-	static void reservatorio(Lote l, Edificio e) {
-		BlockPos o = l.origem();
-		predio(l, e, 5, Blocks.WHITE_CONCRETE.defaultBlockState(), Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState(), Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState(),
-				ChatFormatting.DARK_BLUE, "Reservatório", "Rio Azul", "(União Divina)", "");
-		BlockPos c = o.offset(e.cx(), 0, e.cz());
-		for (int x = -4; x <= 4; x++)
-			for (int z = -2; z <= 2; z++) {
-				boolean borda = Math.abs(x) == 4 || Math.abs(z) == 2;
-				l.bloco(c.offset(x, 0, z), borda ? Blocks.CHISELED_QUARTZ_BLOCK.defaultBlockState() : AGUA);
-				if (!borda)
-					l.bloco(c.offset(x, -1, z), TIJOLO_QUARTZO);
-			}
-		l.finalizar();
-	}
-
-	/** Estação do aeróbus: plataforma, atril de embarque, placa e o carro aéreo suspenso a ~5 blocos do solo. */
-	static void estacao(Lote l, Edificio e, String titulo) {
-		BlockPos o = l.origem();
-		BlockPos c = o.offset(e.cx(), 0, e.cz());
-		for (int x = -3; x <= 3; x++)
-			for (int z = -3; z <= 3; z++) {
-				boolean borda = Math.abs(x) == 3 || Math.abs(z) == 3;
-				l.bloco(c.offset(x, 0, z), borda ? Blocks.CHISELED_QUARTZ_BLOCK.defaultBlockState() : QUARTZO_LISO);
-				for (int h = 1; h <= 10; h++)
-					l.bloco(c.offset(x, h, z), AR);
-			}
-		l.bloco(c.offset(0, 1, 0), Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, Direction.SOUTH));
-		for (int h = 1; h <= 3; h++)
-			l.bloco(c.offset(0, h, -3), PILAR);
-		l.placa(c.offset(0, 3, -2), Direction.SOUTH, ChatFormatting.DARK_AQUA, "Estação do", "Aeróbus", titulo, "clique no atril");
-		// O carro: casco de quartzo com janelas de vidro, suspenso (é só cenário).
-		for (int x = -3; x <= 3; x++)
-			for (int y = 6; y <= 8; y++)
-				for (int z = -1; z <= 1; z++) {
-					boolean ponta = Math.abs(x) == 3;
-					boolean meio = y == 7 && z != 0 && !ponta;
-					l.bloco(c.offset(x, y, z), meio ? Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState() : (z == 0 && y == 7 && !ponta) ? AR : QUARTZO_LISO);
-				}
-		for (int x : new int[]{-4, 4})
-			l.bloco(c.offset(x, 7, 0), Blocks.SEA_LANTERN.defaultBlockState());
-		l.finalizar();
-	}
-
-	static void casa(Lote l, Edificio e, RandomSource r) {
-		BlockPos o = l.origem();
-		BlockState parede = switch (e.variante()) {
-			case 0 -> Blocks.WHITE_TERRACOTTA.defaultBlockState();
-			case 1 -> Blocks.CALCITE.defaultBlockState();
-			case 2 -> Blocks.BIRCH_PLANKS.defaultBlockState();
-			default -> Blocks.SMOOTH_SANDSTONE.defaultBlockState();
-		};
-		Block telhado = switch (e.variante()) {
-			case 0 -> Blocks.PRISMARINE_BRICK_SLAB;
-			case 1 -> Blocks.BIRCH_SLAB;
-			case 2 -> Blocks.QUARTZ_SLAB;
-			default -> Blocks.SMOOTH_SANDSTONE_SLAB;
-		};
-		int x0 = e.x0(), z0 = e.z0(), x1 = e.x1(), z1 = e.z1();
-		for (int x = x0; x <= x1; x++)
-			for (int z = z0; z <= z1; z++) {
-				boolean borda = x == x0 || x == x1 || z == z0 || z == z1;
-				boolean canto = (x == x0 || x == x1) && (z == z0 || z == z1);
-				l.r(x, 0, z, borda ? TIJOLO_QUARTZO : Blocks.BIRCH_PLANKS.defaultBlockState());
-				for (int h = 1; h <= 3; h++) {
-					BlockState s = !borda ? AR : canto ? Blocks.STRIPPED_BIRCH_LOG.defaultBlockState()
-							: (h == 2 && ((x - x0) % 2 == 0 || (z - z0) % 2 == 0)) ? Blocks.GLASS.defaultBlockState() : parede;
-					l.r(x, h, z, s);
-				}
-				l.r(x, 4, z, borda ? laje(telhado, SlabType.BOTTOM) : laje(telhado, SlabType.TOP));
-			}
-		l.r(e.cx(), 5, e.cz(), laje(telhado, SlabType.BOTTOM));
-		int[] f = e.frente(0);
-		l.porta(o.offset(f[0], 1, f[1]), e.porta(), Blocks.BIRCH_DOOR);
-		BlockPos c = o.offset(e.cx(), 1, e.cz());
-		Direction fundo = e.porta().getOpposite(), lado = e.porta().getClockWise();
-		l.bloco(c.relative(fundo, 2).relative(lado, -2), Blocks.BOOKSHELF.defaultBlockState());
-		l.bloco(c.relative(fundo, 2).relative(lado, 2), laje(Blocks.BIRCH_SLAB, SlabType.TOP));
-		l.planta(c.relative(fundo, 2).relative(lado, 2).above(), Blocks.POTTED_RED_TULIP.defaultBlockState());
-		l.bloco(c.relative(lado, 2), escada(Blocks.BIRCH_STAIRS, lado));
-		// Caminho até a porta e jardim
-		for (int k = 1; k <= 3; k++)
-			l.r(f[0] + e.porta().getStepX() * k, 0, f[1] + e.porta().getStepZ() * k, Blocks.DIRT_PATH.defaultBlockState());
-		for (int x = x0 - 2; x <= x1 + 2; x++)
-			for (int z = z0 - 2; z <= z1 + 2; z++) {
-				if (x >= x0 && x <= x1 && z >= z0 && z <= z1)
-					continue;
-				if (LayoutColonia.chao(x, z) != LayoutColonia.Chao.GRAMA)
-					continue;
-				if (r.nextInt(3) == 0)
-					l.planta(o.offset(x, 1, z), flor(r));
-			}
-		l.finalizar();
+	private static boolean outroEdificio(int x, int z, Edificio proprio) {
+		if (!LayoutColonia.dentroDeEdificio(x, z, 0))
+			return false;
+		return !proprio.contem(x, z, 0);
 	}
 
 	// ================================================================ Mirante (mesma geometria da versão anterior)
@@ -512,7 +485,7 @@ public final class Pecas {
 		for (int x = -3; x <= 3; x++)
 			for (int z = -3; z <= 3; z++)
 				for (int y = 1; y <= topo; y++)
-					l.bloco(c.offset(x, y, z), (y == topo) ? QUARTZO_LISO : pedra);
+					l.bloco(c.offset(x, y, z), (y == topo) ? QUARTZO_LISO : (y == topo - 1 && (Math.abs(x) == 3 || Math.abs(z) == 3)) ? PRISMARINE : pedra);
 		for (int i = 0; i < topo; i++) {
 			BlockPos p = c.offset(-8 + i, 1 + i, 0);
 			for (int dz = -1; dz <= 1; dz++) {
@@ -551,82 +524,12 @@ public final class Pecas {
 		l.finalizar();
 	}
 
-	// ================================================================ Muralha, torres e portões
-
-	/** Um arco da muralha entre os ângulos a0 e a1 (graus). */
-	static void muralha(Lote l, double a0, double a1) {
-		BlockPos o = l.origem();
-		int R = LayoutColonia.R_MURO;
-		int[] cx = PlanoColonia.caixaArco(a0, a1, R - 2, R + 2);
-		for (int x = cx[0]; x <= cx[2]; x++)
-			for (int z = cx[1]; z <= cx[3]; z++) {
-				double r = LayoutColonia.raio(x, z);
-				if (r < R - 1.5 || r > R + 1.5)
-					continue;
-				double ang = LayoutColonia.angulo(x, z);
-				if (!entre(ang, a0, a1))
-					continue;
-				boolean portao = false;
-				for (int p : LayoutColonia.PORTOES)
-					if (Math.abs(difAng(ang, p)) * Math.PI / 180 * R <= 3.5)
-						portao = true;
-				boolean externo = r > R + 0.5;
-				for (int h = 1; h <= 9; h++) {
-					BlockState s;
-					if (portao && h <= 7)
-						s = AR;
-					else if (h == 1)
-						s = QUARTZO_LISO;
-					else if (h == 6)
-						s = externo ? Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState() : TIJOLO_QUARTZO;
-					else
-						s = TIJOLO_QUARTZO;
-					l.r(x, h, z, s);
-				}
-				if (externo && ((int) Math.round(ang * R * Math.PI / 180)) % 2 == 0)
-					l.r(x, 10, z, TIJOLO_QUARTZO);
-				if (portao)
-					l.r(x, 0, z, CALCITA);
-			}
-		// Torres: duas em cada portão e uma a cada 45° entre eles
-		for (int t = 0; t < 360; t += 45) {
-			if (t % 90 == 0) {
-				double d = Math.toDegrees(7.0 / R);
-				for (double off : new double[]{-d, d})
-					if (entre(t + off, a0, a1))
-						torre(l, LayoutColonia.polar(t + off, R));
-			} else if (entre(t, a0, a1))
-				torre(l, LayoutColonia.polar(t, R));
-		}
-		l.finalizar();
-	}
-
-	private static void torre(Lote l, int[] c) {
-		BlockPos o = l.origem();
-		for (int x = -3; x <= 3; x++)
-			for (int z = -3; z <= 3; z++) {
-				double d = Math.sqrt(x * x + z * z);
-				if (d > 3.3)
-					continue;
-				boolean borda = d > 2.3;
-				for (int h = 1; h <= 15; h++) {
-					BlockState s = !borda ? (h == 15 ? QUARTZO_LISO : TIJOLO_QUARTZO)
-							: (h >= 11 && h <= 13 && (x == 0 || z == 0)) ? Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState() : (h == 1 ? QUARTZO_LISO : TIJOLO_QUARTZO);
-					l.r(c[0] + x, h, c[1] + z, s);
-				}
-				if (borda && (x + z) % 2 == 0)
-					l.r(c[0] + x, 16, c[1] + z, TIJOLO_QUARTZO);
-			}
-		l.r(c[0], 16, c[1], LANTERNA_MAR);
-	}
-
 	static boolean entre(double ang, double a0, double a1) {
 		ang = ((ang % 360) + 360) % 360;
 		return ang >= a0 && ang < a1;
 	}
 
 	static double difAng(double a, double b) {
-		double d = ((a - b) % 360 + 540) % 360 - 180;
-		return d;
+		return ((a - b) % 360 + 540) % 360 - 180;
 	}
 }
