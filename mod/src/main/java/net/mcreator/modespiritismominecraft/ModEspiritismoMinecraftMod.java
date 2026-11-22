@@ -57,12 +57,15 @@ public class ModEspiritismoMinecraftMod {
 		ModEspiritismoMinecraftModTabs.REGISTRY.register(modEventBus);
 		// Start of user code block mod init
 		net.mcreator.modespiritismominecraft.espiritismo.Moralidade.ATTACHMENTS.register(modEventBus);
+		net.mcreator.modespiritismominecraft.espiritismo.seguranca.RegistroSeguranca.registrar(modEventBus);
 		net.mcreator.modespiritismominecraft.espiritismo.RegistroBase.registrar(modEventBus);
+		net.mcreator.modespiritismominecraft.espiritismo.umbral2.RegistroUmbral2.registrar(modEventBus);
 		net.mcreator.modespiritismominecraft.espiritismo.npc.RegistroNpc.registrar(modEventBus);
 		net.mcreator.modespiritismominecraft.espiritismo.itens.RegistroItens.registrar(modEventBus);
 		net.mcreator.modespiritismominecraft.espiritismo.dimensao.RegistroDimensao.registrar(modEventBus);
 		net.mcreator.modespiritismominecraft.espiritismo.mundo.RegistroMundo.registrar(modEventBus);
 		net.mcreator.modespiritismominecraft.espiritismo.colonia.RegistroColonia.registrar(modEventBus);
+		net.mcreator.modespiritismominecraft.espiritismo.narrativa.RegistroNarrativa.registrar(modEventBus);
 		// End of user code block mod init
 	}
 

@@ -3,7 +3,7 @@ package net.mcreator.modespiritismominecraft.espiritismo;
 /** As classes do documento (seção "Classes"). */
 public enum ClasseEspiritual {
 	NENHUMA("Sem classe", "", "", 0, 0),
-	MEDIUM("Médium", "Comunica-se com os Espíritos. Agachado, vê presenças ocultas (Visão Espiritual).", "Psicografia", 30, 200),
+	MEDIUM("Médium", "Trabalha na reunião mediúnica e estuda. Educa a faculdade que você tiver (+20 de desenvolvimento); não cria vidência (LM, cap. XVII).", "Psicografia", 30, 200),
 	DOUTRINADOR("Doutrinador", "Pacifica criaturas hostis. Aura de Paz: sofre 20% menos dano de hostis próximos.", "Evangelização", 35, 300),
 	TRABALHADOR("Trabalhador Espiritual", "Pilar de caridade e perseverança. Mais resistente às obsessões.", "Prece Sincera", 30, 900);
 

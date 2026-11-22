@@ -208,7 +208,7 @@ public final class Habilidades {
 		switch (Moralidade.classe(player)) {
 			case MEDIUM -> {
 				// Visão Espiritual (agachado): presenças hostis a até 10 blocos brilham. Gasta 1 de energia/s.
-				if (player.isShiftKeyDown() && Moralidade.energia(player) > 0) {
+				if (player.isShiftKeyDown() && Moralidade.energia(player) > 0 && net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Mediunidade.tem(player, net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Faculdade.VIDENCIA)) {
 					List<Monster> vistos = level.getEntitiesOfClass(Monster.class, player.getBoundingBox().inflate(10));
 					for (Monster m : vistos)
 						m.addEffect(new MobEffectInstance(MobEffects.GLOWING, 30, 0, true, false));

@@ -84,6 +84,13 @@ PERFIS = {
     "jonas": camisa(P["morena"], "2A2420", "curto", "neutro", "DDE6F2", "8A9AB0"),
     "rui": camisa(P["clara"], "3A2A1E", "curto", "neutro", "E8E4DA", "3E4250"),
     "celina": vestido(P["negra"], "2A1E18", "coque", "sorriso", "C6D2E6", "3E4A66"),
+    # ---- Moradores fixos das histórias pessoais (pacote narrativa; fictícios)
+    "horacio": camisa(P["idosa"], "D8D4CA", "calvo", "neutro", "E6E2D6", "7A7468", punho="B8A070", manga=10),
+    "marina": vestido(P["morena"], "3A2418", "longo", "triste", "E2E8F0", "C8D2E0", detalhe="F2F4F8"),
+    "tome": camisa(P["parda"], "2A2420", "baguncado", "triste", "9A9488", "5E584E", manga=4, sapato="3A342C"),
+    "cassio": camisa(P["clara"], "7A4A22", "curto", "riso", "FFFFFF", "EEF2EE", punho="9FD0B0"),
+    "olavo": camisa(P["clara"], "B8B4AC", "curto", "sorriso", "D6C8E2", "5A5466", olho="5A6A7A"),
+    "dalva": vestido(P["negra"], "8A8680", "coque", "sorriso", "E6B8A0", "B8866E", detalhe="F2E2B6"),
     "morador_padrao": camisa(P["morena"], "3A2A1E", "curto", "sorriso", "E8E4DA", "8A8A7A"),
 }
 

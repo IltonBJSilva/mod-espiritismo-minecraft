@@ -14,6 +14,36 @@ são mecânicas abstratas de jogo, não julgamentos sobre pessoas.
 
 Recusar ajuda, explorar ou questionar **nunca** reduz a moralidade.
 
+### 1.1 Dimensões do estado (V3 §4.1) — `estado.CondicaoEspiritual`
+
+Calculadas sob demanda (`Estados.condicao(p)`), sem novas barras visíveis: **natureza** (`estado.Natureza`:
+ENCARNADO, DESDOBRADO no sono, EM_PASSAGEM, DESENCARNADO — §4.5), estado, moral, perturbação, **amparo** (NENHUM,
+OFERECIDO pela fase de resgate, EM_ATENDIMENTO), recuperação, estabilidade e afinidade com influências (internas, 0–100)
+e a **faixa de condição** (§4.4, `estado.FaixaCondicao`):
+
+| Faixa | Regra (`CondicaoEspiritual.faixa`) | Entrada autônoma em NL | Saída de NL |
+|---|---|---|---|
+| AUTONOMIA | moral ≥ 60, perturbação ≤ 25 | sim | livre |
+| AUTONOMIA_COM_CAUTELA | moral 31–59, perturbação ≤ 25 | sim | aviso + oferta de acompanhamento |
+| PERTURBACAO_PASSAGEIRA | perturbação 26–49 | não | aviso + oferta de acompanhamento |
+| DEMANDA_ACOLHIMENTO | estado de cuidado, perturbação ≥ 50 ou moral ≤ 30 | não | só acompanhado |
+| FORTE_DESORIENTACAO | perturbação ≥ 70, ou Umbral perturbado com moral ≤ 20 | não | só acompanhado |
+
+Cada faixa tem uma orientação acolhedora (comunica necessidade de apoio, nunca condenação). A **mediunidade** é
+outra dimensão, independente (ver `MEDIUNIDADE_E_PERCEPCAO.md`).
+
+**§4.3 na máquina de estados:** `Estados.transicionar` tem uma guarda extra — vindo do Umbral ou recém-desencarnado,
+ir para `EM_NOSSO_LAR` exige `entradaAutonomaNossoLar()` (desencarnado em faixa de autonomia). Os demais chegam por
+`EM_ACOLHIMENTO` (sempre permitido). `Estados.encaminharParaNossoLar(p, motivo)` escolhe o caminho coerente e nunca
+deixa beco sem saída. `EM_ACOLHIMENTO → EM_NOSSO_LAR` (fim do acolhimento) segue livre.
+
+**§4.5 sem vazamento:** `Estados.noPlanoEspiritual(p)` só é verdadeiro para desencarnado/desdobrado **numa dimensão
+coerente** (Nosso Lar, Umbral, ou desdobramento); aparência espiritual e percepção por convivência dependem disso.
+Nenhum valor novo foi acrescentado ao enum `EstadoEspiritual` (mapeamento do §4.2: "amparado em atendimento" =
+EM_ACOLHIMENTO/EM_TRATAMENTO; "em recuperação" e "estável" = EM_NOSSO_LAR conforme a faixa; "em condição de ingresso"
+= faixa com entrada autônoma; "em trânsito" = EM_VISITA_ASSISTIDA/saída autorizada; "em risco no Umbral" =
+NO_UMBRAL_*); a ordem salva ficou intacta, sem migração necessária.
+
 ## 2. Máquina de estados (`estado.Estados`)
 
 Tabela explícita `TRANSICOES` (EnumMap). `transicionar(p, novo, motivo)` recusa transições fora da tabela
@@ -139,3 +169,15 @@ o servidor executa até 256 por tick, só em chunks carregados; progresso em `Re
 No jogador: `perturbacao` (sync dono), `estado_versao`, `estado_desde`, `resgate_fase`, `resgate_ate`, `saida_ate`
 (+ os anteriores `arrependimento`, `tempo_umbral`, `resgate_em`, `sonho_*`, `ultima_terra`).
 No Level: `plano_pontos`, `plano_obras`. Tudo por jogador, compatível com multiplayer e reinício.
+
+
+## 11. Mediunidade e aparência (V3 §5, §8, §9 — área "mediunidade")
+
+Resumo (detalhes em `MEDIUNIDADE_E_PERCEPCAO.md`):
+- Attachments (registro em `mediunidade.RegistroMediunidade`, chamado por `npc.RegistroNpc`): `mediunidade_faculdades`
+  (máscara), `mediunidade_perfil` (-1 = não definido), `mediunidade_desenvolvimento` — salvos, `copyOnDeath`,
+  sincronizados **só com o dono**; `aparencia_espiritual` — não salvo, recalculado a cada segundo, sincronizado com
+  todos que veem o jogador.
+- Contrato: `Mediunidade.percebe(Player, Entity)`, `percepcao(...)`, `faculdades(Player)`.
+- Servidor autoritativo; o cliente decide só o que desenhar (renderer de Espírito, mira, camada de aparência).
+- Proximidade respeitosa dos benfeitores e nomes sobre NPCs: ver seções 6 e 7 do documento de mediunidade.

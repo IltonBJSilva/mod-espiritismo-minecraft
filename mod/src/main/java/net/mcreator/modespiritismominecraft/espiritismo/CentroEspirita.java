@@ -69,7 +69,7 @@ public final class CentroEspirita {
 		BlockPos fora = porta.north(5);
 		for (var p : overworld.players())
 			if (obra.contains(p.position()))
-				p.teleportTo(fora.getX() + 0.5, fora.getY(), fora.getZ() + 0.5);
+				net.mcreator.modespiritismominecraft.espiritismo.seguranca.TeleporteSeguro.teleportar(p, overworld, fora, "fora da obra do Centro");
 		return porta;
 	}
 
