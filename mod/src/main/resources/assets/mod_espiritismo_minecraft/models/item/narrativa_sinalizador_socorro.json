@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "mod_espiritismo_minecraft:item/narrativa/sinalizador_socorro"
+  }
+}

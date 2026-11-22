@@ -1,0 +1,23 @@
+{
+  "parent": "mod_espiritismo_minecraft:jornada/raiz",
+  "display": {
+    "icon": {
+      "id": "mod_espiritismo_minecraft:diario_jornada"
+    },
+    "title": {
+      "text": "Seis histórias"
+    },
+    "description": {
+      "text": "Ouça as histórias de Horácio, Marina, Tomé, Cássio, Olavo e Dalva"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "concedido": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

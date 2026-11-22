@@ -47,7 +47,14 @@ public final class EventosBiblioteca {
 						}))).then(Commands.literal("glossario").executes(ctx -> {
 							BibliotecaApi.abrirGlossario(ctx.getSource().getPlayerOrException(), "");
 							return 1;
-						})).then(Commands.literal("progresso").executes(ctx -> {
+						})).then(Commands.literal("tema").executes(ctx -> {
+							BibliotecaApi.abrirTema(ctx.getSource().getPlayerOrException(), "");
+							return 1;
+						}).then(Commands.argument("consulta", StringArgumentType.greedyString())
+								.suggests((ctx, b) -> SharedSuggestionProvider.suggest(Temas.TEMAS.values().stream().map(Temas.Tema::nome), b)).executes(ctx -> {
+									BibliotecaApi.abrirTema(ctx.getSource().getPlayerOrException(), StringArgumentType.getString(ctx, "consulta"));
+									return 1;
+								}))).then(Commands.literal("progresso").executes(ctx -> {
 							ServerPlayer p = ctx.getSource().getPlayerOrException();
 							ProgressoBiblioteca pr = BibliotecaApi.progresso(p);
 							p.sendSystemMessage(Component.literal("Conhecimento: " + pr.conhecimento() + " · seções lidas: " + pr.totalLidas() + " · acertos: "

@@ -108,8 +108,15 @@ public class MoradorEntity extends PathfinderMob {
 	// ---------------------------------------------------------------- IA
 
 	@Override
+	protected void doPush(net.minecraft.world.entity.Entity e) {
+		if (!(e instanceof Player))
+			super.doPush(e);
+	}
+
+	@Override
 	protected void registerGoals() {
 		this.goalSelector.addGoal(0, new FloatGoal(this));
+		this.goalSelector.addGoal(1, new net.mcreator.modespiritismominecraft.espiritismo.npc.AtencaoRespeitosaGoal(this, 3.5));
 		this.goalSelector.addGoal(2, new RotinaGoal(this));
 		this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 6F));
 		this.goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 0.4, 0.02F));

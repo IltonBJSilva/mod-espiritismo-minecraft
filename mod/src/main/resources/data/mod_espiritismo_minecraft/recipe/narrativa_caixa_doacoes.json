@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "#minecraft:planks",
+    "S": "#minecraft:wooden_slabs"
+  },
+  "pattern": [
+    "PSP",
+    "P P",
+    "PPP"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:caixa_doacoes"
+  }
+}

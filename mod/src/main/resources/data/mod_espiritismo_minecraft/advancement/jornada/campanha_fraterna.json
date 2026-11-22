@@ -1,0 +1,23 @@
+{
+  "parent": "mod_espiritismo_minecraft:jornada/raiz",
+  "display": {
+    "icon": {
+      "id": "mod_espiritismo_minecraft:caixa_doacoes"
+    },
+    "title": {
+      "text": "Campanha fraterna"
+    },
+    "description": {
+      "text": "Contribua para uma campanha de doações concluída"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "concedido": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

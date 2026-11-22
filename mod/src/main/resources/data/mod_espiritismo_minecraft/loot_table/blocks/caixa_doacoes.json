@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "mod_espiritismo_minecraft:blocks/caixa_doacoes",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mod_espiritismo_minecraft:caixa_doacoes"
+        }
+      ]
+    }
+  ]
+}

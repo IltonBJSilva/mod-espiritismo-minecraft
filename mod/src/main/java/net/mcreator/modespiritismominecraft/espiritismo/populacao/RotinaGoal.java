@@ -69,6 +69,10 @@ public class RotinaGoal extends Goal {
 		if (p == null)
 			return false;
 		String zona = zonaDoPeriodo(p, m.zona(), Periodo.de(sl.getOverworldClockTime()), m.getRandom().nextInt(16));
+		// Agenda comunitária: um em cada três moradores vai à atividade do momento (palestra, prece, música...).
+		String evento = net.mcreator.modespiritismominecraft.espiritismo.narrativa.Agenda.zonaParaMorador(p, m.getId(), sl.getOverworldClockTime());
+		if (evento != null)
+			zona = evento;
 		BlockPos centro = zona == null || zona.isEmpty() ? null : Zonas.posicao(sl, zona);
 		if (centro == null)
 			return false;

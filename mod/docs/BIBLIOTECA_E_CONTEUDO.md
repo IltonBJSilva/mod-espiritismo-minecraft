@@ -60,3 +60,16 @@ Cada termo traz definição autoral, referência e **origem**: obras básicas, o
 - Volumes e artigos da Revista Espírita: por enquanto só o guia dos anos.
 - Busca na tela: procura apenas nas obras, não no glossário nem nas trilhas.
 - NPC bibliotecário (área população) e a Biblioteca central de Nosso Lar (área colônia) devem chamar `BibliotecaApi`. Ver INTEGRACAO.md.
+
+
+## Pesquisa por tema (Fase 7 do Prompt V3, §19.6)
+
+Aba **Temas** da tela da Biblioteca (`/biblioteca tema [consulta]`, `BibliotecaApi.abrirTema(player, consulta)`), classe
+`biblioteca/Temas.java`. Há 16 temas prontos, cada um com palavras-chave, e busca livre por palavra. A pesquisa cruza o
+**glossário**, os **módulos das trilhas** e as **seções das obras** e devolve tudo numa lista só (título primeiro, corpo
+do texto depois; até 40 seções). Ignora acentos e maiúsculas. Não acrescenta texto de obra nenhuma: só aponta para o que
+já está catalogado, com as mesmas indicações de tipo de texto e de direitos.
+
+Também nesta fase: receitas para o Catálogo (livro + papel + corante amarelo) e para a Estante (estante comum + livro);
+e três itens de estudo no pacote `narrativa` que usam a Biblioteca — Fichário de Perguntas (quizzes), Marcador de Página
+(continuar a leitura) e Diário de Jornada (página "Estudos"). Ver `docs/NARRATIVA_E_ITENS.md`.

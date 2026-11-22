@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "#minecraft:planks",
+    "A": "minecraft:paper",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "PPP",
+    "PAP",
+    "S S"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:quadro_avisos"
+  }
+}

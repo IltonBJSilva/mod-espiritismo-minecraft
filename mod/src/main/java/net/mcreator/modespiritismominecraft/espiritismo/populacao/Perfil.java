@@ -60,8 +60,12 @@ public record Perfil(String id, String nome, TipoNpc tipo, Categoria categoria, 
 		}
 	}
 
+	/**
+	 * Personagem único e persistente (um de cada por nível): os literários, os históricos e os moradores FIXOS das
+	 * histórias pessoais ({@link Perfis#fixo}) — estes continuam na categoria "genérico" (criados para o jogo).
+	 */
 	public boolean nomeado() {
-		return categoria != Categoria.GENERICO;
+		return categoria != Categoria.GENERICO || Perfis.fixo(id);
 	}
 
 	// ---------------------------------------------------------------- Construtor fluente
@@ -78,6 +82,7 @@ public record Perfil(String id, String nome, TipoNpc tipo, Categoria categoria, 
 		private List<String> rotina = List.of("praca");
 		private final List<Fala> explicacoes = new ArrayList<>();
 		private final List<String> casuais = new ArrayList<>();
+		private boolean fixo;
 
 		private Construtor(String id, String nome, TipoNpc tipo) {
 			this.id = id;
@@ -96,6 +101,20 @@ public record Perfil(String id, String nome, TipoNpc tipo, Categoria categoria, 
 			this.categoria = Categoria.HISTORICO;
 			this.fonte = fonte;
 			return this;
+		}
+
+		/**
+		 * Morador FIXO de uma história pessoal (pacote narrativa): criado para o jogo (categoria genérico), mas único e
+		 * persistente como os nomeados. {@code tema} descreve o assunto e a referência doutrinária da história.
+		 */
+		public Construtor fixo(String tema) {
+			this.fixo = true;
+			this.fonte = tema;
+			return this;
+		}
+
+		public boolean ehFixo() {
+			return fixo;
 		}
 
 		public Construtor local(String local) {

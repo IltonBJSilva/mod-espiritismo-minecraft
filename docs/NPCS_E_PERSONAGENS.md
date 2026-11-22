@@ -88,3 +88,17 @@ Não usado por divergência/fonte única: data exata do casamento, local de nasc
 Só histórias **fictícias** de moradores genéricos (Adélia reencontrou uma amiga "família do coração"; Jonas aprende a
 esperar orando por um irmão encarnado), com referência às afeições que sobrevivem (LE, q. 289 e 291 a 303). Nenhum NPC
 diz ser parente do jogador; nada de promessa de reencontro.
+
+
+## Moradores fixos das histórias pessoais (Fase 7 do Prompt V3, §19.2)
+
+Seis personagens **fictícios, criados para o jogo** (categoria "genérico", mas únicos e persistentes como os nomeados —
+`Perfis.fixo(id)`, `Perfil.nomeado()`): Seu Horácio (hospital), Marina (Auxílio), Tomé (portão de chegada), Cássio
+(Regeneração), Olavo (Esclarecimento) e Dalva (oficinas). Ficam fora do sorteio dos genéricos, não saem do lugar para as
+atividades da agenda e têm skin própria (`textures/populacao/<id>.png`). O enredo de cada um está em
+`narrativa/ConteudoHistorias.java`; a descrição, em `docs/NARRATIVA_E_ITENS.md` §3. Nenhum usa nome de personagem
+literário ou de pessoa real; os personagens do livro que eles mencionam (Lísias, Narcisa, Clarêncio, Veneranda) aparecem
+só de passagem, em falas adaptadas.
+
+Um em cada três moradores genéricos passa a ir às atividades da **agenda comunitária** (`RotinaGoal` consulta
+`narrativa.Agenda.zonaParaMorador`).

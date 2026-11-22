@@ -50,6 +50,11 @@ public final class BibliotecaApi {
 		enviar(player, "glossario", termo == null ? "" : termo);
 	}
 
+	/** Abre a pesquisa por tema/conceito já com a consulta (vazia = lista de temas). Ver {@link Temas}. */
+	public static void abrirTema(ServerPlayer player, String consulta) {
+		enviar(player, "tema", consulta == null ? "" : consulta.length() > 40 ? consulta.substring(0, 40) : consulta);
+	}
+
 	public static void abrirEvangelhoNoLar(ServerPlayer player) {
 		enviar(player, "evangelho", "");
 	}

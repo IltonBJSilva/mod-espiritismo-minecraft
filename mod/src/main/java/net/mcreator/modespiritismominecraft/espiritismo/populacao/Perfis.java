@@ -27,6 +27,8 @@ public final class Perfis {
 	private static final Map<String, Perfil> TODOS = new LinkedHashMap<>();
 	private static final List<Perfil> NOMEADOS_NOSSO_LAR = new ArrayList<>();
 	private static final List<Perfil> GENERICOS = new ArrayList<>();
+	/** Moradores fixos das histórias pessoais (criados para o jogo, um de cada por nível). */
+	private static final Map<String, Perfil> FIXOS = new LinkedHashMap<>();
 
 	private static Perfil add(Perfil p) {
 		TODOS.put(p.id(), p);
@@ -35,6 +37,23 @@ public final class Perfis {
 		else if (p.categoria() == Perfil.Categoria.GENERICO)
 			GENERICOS.add(p);
 		return p;
+	}
+
+	/** Morador fixo de história: garantido como os nomeados, fora do sorteio dos genéricos (nunca vira clone temporário). */
+	private static Perfil addFixo(Perfil p) {
+		TODOS.put(p.id(), p);
+		FIXOS.put(p.id(), p);
+		NOMEADOS_NOSSO_LAR.add(p);
+		return p;
+	}
+
+	/** O perfil é de um morador fixo de história? */
+	public static boolean fixo(String id) {
+		return id != null && FIXOS.containsKey(id);
+	}
+
+	public static List<Perfil> fixos() {
+		return List.copyOf(FIXOS.values());
 	}
 
 	@Nullable
@@ -233,6 +252,33 @@ public final class Perfis {
 				.explica("espera", c -> !c.primeiroEncontro(),
 						"No começo eu queria correr até ele. Aqui me ensinaram que ajudar quem amamos começa por nos equilibrar; aflito, eu só o perturbaria.")
 				.criar());
+		// ============================================================ Moradores fixos das histórias pessoais (PROMPT V3 §19.2)
+		// Personagens FICTÍCIOS, criados para o jogo. O enredo de cada um fica em narrativa.Historias; aqui só quem são.
+		addFixo(Perfil.de("horacio", "Seu Horácio", TipoNpc.PACIENTE).fixo("História \"O relógio parado\": a perturbação depois da morte (LE, q. 163 a 165)")
+				.local("hospital").rotina("hospital", "bosque").descanso("hospital")
+				.ola("Ah, finalmente alguém que não é enfermeiro! Sou Horácio, relojoeiro. Estou só de passagem por este hospital: segunda-feira reabro a loja.")
+				.diz("Relógio bom não corre nem atrasa. Gente também devia ser assim.", "Os enfermeiros daqui são pacientes comigo. Mais do que eu fui com muita gente.").criar());
+		addFixo(Perfil.de("marina", "Marina", TipoNpc.RECEM_CHEGADO).fixo("História \"A janela acesa\": a saudade dos que ficaram (LE, q. 934 a 936; ESE, cap. V, item 21)")
+				.local("auxilio").rotina("auxilio", "praca").descanso("residencias")
+				.ola("Desculpe, eu estava longe... Sou Marina. Cheguei há pouco. Deixei dois filhos pequenos e não paro de pensar neles.")
+				.diz("À noite fico imaginando a janela da cozinha acesa.", "Aqui me tratam bem. É por isso mesmo que me sinto culpada de estar aqui.").criar());
+		addFixo(Perfil.de("tome", "Tomé", TipoNpc.RECEM_CHEGADO).fixo("História \"De braços cruzados\": recusar ajuda por medo, e o respeito ao livre-arbítrio (LE, q. 843 a 850)")
+				.local("chegada").rotina("chegada").descanso("chegada")
+				.ola("Fique onde está. Já me prometeram muita coisa lá fora e nada era de graça. Meu nome é Tomé, e é só o que você vai saber por enquanto.")
+				.diz("Estou bem aqui perto do portão. Dá para ver quem entra e quem sai.", "Ninguém me obrigou a nada até agora. Ainda estou esperando a cobrança.").criar());
+		addFixo(Perfil.de("cassio", "Cássio, aprendiz de enfermagem", TipoNpc.ENFERMEIRO).fixo("História \"A pressa de curar\": a paciência com o tempo do outro (ESE, cap. IX, item 7)")
+				.local("regeneracao").rotina("regeneracao", "hospital").descanso("residencias")
+				.ola("Bom dia! Sou Cássio, aprendiz de enfermagem. Tenho tanta coisa a fazer que nem sei por onde começo. Você tem um minuto?")
+				.diz("Se eu pudesse, curava todo mundo até o fim da semana.", "A Irmã Narcisa diz que eu corro demais. Ela deve ter razão; ela sempre tem.").criar());
+		addFixo(Perfil.de("olavo", "Olavo", TipoNpc.MORADOR).fixo("História \"O que eu vi e o que eu concluí\": percepção e interpretação na mediunidade (LM, caps. XX e XXIV)")
+				.local("esclarecimento").rotina("esclarecimento", "biblioteca", "praca").descanso("residencias")
+				.ola("Prazer, Olavo. Na Terra fui médium por trinta anos. Vejo e ouço muita coisa... e nem sempre soube o que fazer com isso.")
+				.diz("Estudo O Livro dos Médiuns pela terceira vez. Na primeira eu só procurava elogios.", "Perceber é uma coisa. Explicar o que se percebeu é outra, e é aí que a gente tropeça.").criar());
+		addFixo(Perfil.de("dalva", "Dalva", TipoNpc.ARTIFICE).fixo("História \"Linha e agulha\": a reparação pelo bem e a caridade como recomeço (CI, 1ª parte, cap. VII; ESE, cap. XV)")
+				.local("comunicacao").rotina("regeneracao", "auxilio", "praca").descanso("residencias")
+				.ola("Pode entrar, só não repare na bagunça de retalhos. Sou Dalva. Costuro agasalhos para quem chega com frio, e com isso me aqueço também.")
+				.diz("Ponto por ponto. Não conheço outro jeito de fazer um agasalho, nem de refazer uma vida.", "Quem recebe o agasalho não precisa saber quem costurou.").criar());
+
 		add(Perfil.de("rui", "Rui, auxiliar", TipoNpc.ADMINISTRADOR).local("governadoria")
 				.ola("Registro os pedidos de serviço. Cada um é lido com atenção.").criar());
 		add(Perfil.de("celina", "Celina, auxiliar", TipoNpc.ADMINISTRADOR).local("governadoria")

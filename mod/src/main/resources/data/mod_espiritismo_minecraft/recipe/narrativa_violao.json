@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "#minecraft:planks",
+    "S": "minecraft:string",
+    "K": "minecraft:stick"
+  },
+  "pattern": [
+    " SK",
+    "PPS",
+    "PP "
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:violao"
+  }
+}

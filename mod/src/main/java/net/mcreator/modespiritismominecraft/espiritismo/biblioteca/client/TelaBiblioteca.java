@@ -17,6 +17,7 @@ import net.mcreator.modespiritismominecraft.espiritismo.biblioteca.Glossario;
 import net.mcreator.modespiritismominecraft.espiritismo.biblioteca.PacotesBiblioteca;
 import net.mcreator.modespiritismominecraft.espiritismo.biblioteca.ProgressoBiblioteca;
 import net.mcreator.modespiritismominecraft.espiritismo.biblioteca.RegistroBiblioteca;
+import net.mcreator.modespiritismominecraft.espiritismo.biblioteca.Temas;
 import net.mcreator.modespiritismominecraft.espiritismo.biblioteca.Trilhas;
 
 import java.util.ArrayList;
@@ -31,7 +32,7 @@ import java.util.function.IntConsumer;
  */
 public class TelaBiblioteca extends Screen {
 	private enum Modo {
-		CATALOGO, OBRA, SECAO, QUIZ, TRILHAS, MODULO, GLOSSARIO, EVANGELHO, PROGRESSO
+		CATALOGO, OBRA, SECAO, QUIZ, TRILHAS, MODULO, GLOSSARIO, EVANGELHO, PROGRESSO, TEMAS
 	}
 
 	private static final int BRANCO = 0xFFFFFFFF, CINZA = 0xFFAAAAAA, OURO = 0xFFFFD86B, AZUL = 0xFF8FD3FF, VERDE = 0xFF7FD67F;
@@ -40,7 +41,7 @@ public class TelaBiblioteca extends Screen {
 	private Modo modo = Modo.CATALOGO;
 	private int pagina = 0, rolagem = 0;
 	private int agrupar = 2, grupo = 0;
-	private String busca = "", nota = "";
+	private String busca = "", nota = "", buscaTema = "";
 	private String obraId, moduloId, termoId;
 	private int secaoIdx = 0;
 	private String trilhaId = "fundamentos";
@@ -84,6 +85,10 @@ public class TelaBiblioteca extends Screen {
 					t.termoId = alvo;
 			}
 			case "evangelho" -> t.modo = Modo.EVANGELHO;
+			case "tema" -> {
+				t.modo = Modo.TEMAS;
+				t.buscaTema = alvo == null ? "" : alvo;
+			}
 			default -> t.modo = Modo.CATALOGO;
 		}
 		Minecraft.getInstance().setScreen(t);
@@ -121,8 +126,8 @@ public class TelaBiblioteca extends Screen {
 		linhas.clear();
 
 		// Abas
-		String[] abas = {"Catálogo", "Trilhas", "Glossário", "Evangelho no Lar", "Progresso"};
-		Modo[] destinos = {Modo.CATALOGO, Modo.TRILHAS, Modo.GLOSSARIO, Modo.EVANGELHO, Modo.PROGRESSO};
+		String[] abas = {"Catálogo", "Temas", "Trilhas", "Glossário", "Evangelho no Lar", "Progresso"};
+		Modo[] destinos = {Modo.CATALOGO, Modo.TEMAS, Modo.TRILHAS, Modo.GLOSSARIO, Modo.EVANGELHO, Modo.PROGRESSO};
 		int wa = (pw - 8) / abas.length;
 		for (int i = 0; i < abas.length; i++) {
 			Modo d = destinos[i];
@@ -140,6 +145,7 @@ public class TelaBiblioteca extends Screen {
 			case GLOSSARIO -> initGlossario(topo, base);
 			case EVANGELHO -> initEvangelho(topo, base);
 			case PROGRESSO -> initProgresso(topo, base);
+			case TEMAS -> initTemas(topo, base);
 		}
 	}
 
@@ -522,6 +528,91 @@ public class TelaBiblioteca extends Screen {
 			par(t.referencia(), CINZA);
 			titulo("Origem", AZUL);
 			par(t.origem().rotulo, CINZA);
+		}
+	}
+
+	// ---------------------------------------------------------------- Temas (pesquisa por conceito, PROMPT V3 §19.6)
+
+	private void initTemas(int topo, int base) {
+		int lw = pw * 11 / 20;
+		EditBox caixa = new EditBox(font, px + 6, topo, lw - 30, 16, Component.literal("Tema"));
+		caixa.setMaxLength(40);
+		caixa.setHint(Component.literal("Tema ou palavra (ex.: reencarnação)"));
+		caixa.setValue(buscaTema);
+		caixa.setResponder(s -> {
+			if (!s.equals(buscaTema)) {
+				buscaTema = s;
+				pagina = 0;
+				rebuildWidgets();
+				setFocused(children().stream().filter(c -> c instanceof EditBox).findFirst().orElse(null));
+			}
+		});
+		addRenderableWidget(caixa);
+		Button limpar = botao("✕", px + lw - 22, topo, 20, b -> {
+			buscaTema = "";
+			pagina = 0;
+			rebuildWidgets();
+		});
+		limpar.active = !buscaTema.isEmpty();
+		int y = topo + 19;
+		areaTexto(px + lw + 6, topo, pw - lw - 12, base - topo);
+		Temas.Resultado r = Temas.buscar(buscaTema);
+		if (Temas.normalizar(buscaTema).length() < 3) {
+			List<Temas.Tema> temas = new ArrayList<>(Temas.TEMAS.values());
+			List<String> rot = new ArrayList<>();
+			for (Temas.Tema t : temas)
+				rot.add(t.nome());
+			lista(rot, i -> {
+				buscaTema = temas.get(i).nome();
+				pagina = 0;
+				rebuildWidgets();
+			}, px + 6, y, lw - 6, base - y);
+			par("Pesquisa por tema", OURO);
+			par("Escolha um tema ou digite uma palavra. A Biblioteca cruza o glossário, as trilhas de aprendizagem e as seções das obras e mostra tudo o que trata do assunto.", BRANCO);
+			titulo("Como ler os resultados", OURO);
+			par("Glossário › definição curta do termo, com a origem.", AZUL);
+			par("Trilha › módulo de estudo com situação, explicação e reflexão.", VERDE);
+			par("Obra › seção da obra onde o assunto aparece (trecho com referência ou resumo do mod).", BRANCO);
+			par("A busca ignora acentos e maiúsculas. Os resultados apontam para textos já catalogados: nada aqui é citação nova.", CINZA);
+			return;
+		}
+		List<String> rot = new ArrayList<>();
+		List<Runnable> acoes = new ArrayList<>();
+		for (Glossario.Termo g : r.termos()) {
+			rot.add("Glossário › " + g.nome());
+			acoes.add(() -> {
+				termoId = g.id();
+				ir(Modo.GLOSSARIO);
+			});
+		}
+		for (Trilhas.Modulo m : r.modulos()) {
+			rot.add((visto.concluiu(m.id()) ? "✔ " : "") + "Trilha › " + m.titulo());
+			acoes.add(() -> {
+				moduloId = m.id();
+				trilhaId = m.trilha();
+				ir(Modo.MODULO);
+			});
+		}
+		for (String s : r.secoes()) {
+			String[] partes = s.split("/");
+			Catalogo.Obra o = Catalogo.get(partes[0]);
+			rot.add((visto.lida(partes[0], partes[1]) ? "✔ " : "") + o.titulo() + " › " + o.secao(partes[1]).titulo());
+			acoes.add(() -> abrirSecao(partes[0], partes[1]));
+		}
+		lista(rot, i -> acoes.get(i).run(), px + 6, y, lw - 6, base - y);
+		par(r.tema() != null ? r.tema().nome() : "\"" + buscaTema.strip() + "\"", OURO);
+		if (r.tema() != null)
+			par(r.tema().descricao(), BRANCO);
+		if (r.vazio())
+			par("Nada encontrado. Tente outra palavra ou um dos temas prontos (apague a busca para ver a lista).", CINZA);
+		else {
+			titulo("Encontrado", OURO);
+			par("Glossário: " + r.termos().size(), AZUL);
+			par("Módulos de trilha: " + r.modulos().size(), VERDE);
+			par("Seções de obras: " + r.secoes().size() + (r.secoes().size() >= Temas.MAX_SECOES ? " (as primeiras)" : ""), BRANCO);
+			titulo("Sugestão de estudo", OURO);
+			par("Comece pela definição do glossário, estude um módulo da trilha e só então leia as seções das obras: do simples para o aprofundado.", CINZA);
+			par("Voltar a esta lista: aba \"Temas\".", CINZA);
 		}
 	}
 

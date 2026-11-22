@@ -73,6 +73,9 @@ public final class Dialogos {
 			return;
 		if (JornadaRecemChegado.conversar(player, m, p, ctx))
 			return;
+		// Histórias pessoais dos moradores fixos (pacote narrativa): escolhas, confiança e desfechos.
+		if (net.mcreator.modespiritismominecraft.espiritismo.narrativa.Historias.conversar(player, m, p))
+			return;
 		if (ctx.primeiroEncontro())
 			return;
 		if (SaidaAcompanhada.conversar(player, p))

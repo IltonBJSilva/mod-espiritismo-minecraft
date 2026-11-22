@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:feather",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:diario_jornada"
+  }
+}

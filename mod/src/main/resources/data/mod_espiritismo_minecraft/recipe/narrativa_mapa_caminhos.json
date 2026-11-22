@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:map",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:mapa_caminhos"
+  }
+}
