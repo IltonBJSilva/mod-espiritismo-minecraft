@@ -113,9 +113,9 @@ educativo e fonte.
 - **Perigos:** escorregões (empurrão leve, sem dano de queda), frio crescente.
 
 ### R6 — VALE (região-piloto) — inspirado no “Vale dos Suicidas” de *Memórias de um Suicida*
-**Nome visível sugerido [D]:** “Vale das Sombras (inspirado em *Memórias de um Suicida*)”. O nome da obra aparece
+**Nome visível sugerido [D]:** “Vale dos Suicidas (inspirado em *Memórias de um Suicida*)”. O nome da obra aparece
 no painel e no livro de estudo, mas não em letreiros gigantes nem em falas de NPC. (Decisão do orquestrador; ver
-FF §7.)
+FF §7.) **Decidido em 22/11/2026: "Vale dos Suicidas"** (ver `UMBRAL_2_0_IMPLEMENTACAO.md` §3).
 
 | Item | Conteúdo | Classe |
 |---|---|---|
