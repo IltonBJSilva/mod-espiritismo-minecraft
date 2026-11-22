@@ -40,6 +40,14 @@ public final class RegistroColonia {
 	public static final Supplier<net.minecraft.server.level.TicketType> TICKET_OBRA = TICKETS.register("colonia_obra",
 			() -> new net.minecraft.server.level.TicketType(net.minecraft.server.level.TicketType.NO_TIMEOUT, net.minecraft.server.level.TicketType.FLAG_LOADING | net.minecraft.server.level.TicketType.FLAG_KEEP_DIMENSION_ACTIVE));
 
+	/**
+	 * Ticket dos GameTests (ver {@code teste.AreaTeste}): carrega e simula (entidades ativas), sem expirar; separado do
+	 * "forçado" do Minecraft, que o GameTestRunner usa e que um teste não pode soltar.
+	 */
+	public static final Supplier<net.minecraft.server.level.TicketType> TICKET_TESTE = TICKETS.register("teste_area",
+			() -> new net.minecraft.server.level.TicketType(net.minecraft.server.level.TicketType.NO_TIMEOUT, net.minecraft.server.level.TicketType.FLAG_LOADING
+					| net.minecraft.server.level.TicketType.FLAG_SIMULATION | net.minecraft.server.level.TicketType.FLAG_KEEP_DIMENSION_ACTIVE));
+
 	public static final Supplier<AttachmentType<EstadoObra>> OBRA = ATTACHMENTS.register("colonia_obra",
 			() -> AttachmentType.builder(() -> EstadoObra.NENHUMA).serialize(EstadoObra.CODEC.fieldOf("valor")).build());
 

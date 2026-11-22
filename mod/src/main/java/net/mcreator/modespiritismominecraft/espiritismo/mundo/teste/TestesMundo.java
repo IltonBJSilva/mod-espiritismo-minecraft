@@ -36,6 +36,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.util.RandomSource;
 import net.minecraft.server.level.ServerLevel;
+
+import net.mcreator.modespiritismominecraft.espiritismo.teste.AreaTeste;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.gametest.framework.TestEnvironmentDefinition;
@@ -79,7 +81,7 @@ import java.util.ArrayList;
 /**
  * GameTests da área "mundo" (estruturas, cidades, Mansão do Caminho). Só registrados com o GameTest habilitado.
  * <p>
- * Construções: no chunk do próprio teste (origem alinhada ao início do chunk, 150 blocos acima), sobre uma
+ * Construções: no chunk do próprio teste (origem alinhada ao início do chunk, 185 blocos acima), sobre uma
  * plataforma provisória (a fundação não desce até o chão), com limpeza ao final. Cada teste de construção tem
  * ambiente próprio, logo roda em lote próprio (nunca dois prédios grandes ao mesmo tempo no mesmo lugar).
  */
@@ -101,10 +103,10 @@ public final class TestesMundo {
 		TESTES.put("mundo_vizinhanca_sem_sobreposicao", new Teste(20, false, TestesMundo::vizinhanca));
 		TESTES.put("mundo_mansao_missoes", new Teste(40, false, TestesMundo::mansaoMissoes));
 		TESTES.put("mundo_caridade_na_cidade", new Teste(40, false, TestesMundo::caridadeNaCidade));
-		TESTES.put("mundo_centro_pequeno_construido", new Teste(100, true, TestesMundo::centroPequeno));
-		TESTES.put("mundo_todos_modelos_constroem", new Teste(100, true, TestesMundo::todosModelos));
-		TESTES.put("mundo_mansao_setores", new Teste(100, true, TestesMundo::mansaoSetores));
-		TESTES.put("mundo_lotes_cidade_constroem", new Teste(400, true, TestesMundo::lotesCidade));
+		TESTES.put("mundo_centro_pequeno_construido", new Teste(400, true, TestesMundo::centroPequeno));
+		TESTES.put("mundo_todos_modelos_constroem", new Teste(400, true, TestesMundo::todosModelos));
+		TESTES.put("mundo_mansao_setores", new Teste(400, true, TestesMundo::mansaoSetores));
+		TESTES.put("mundo_lotes_cidade_constroem", new Teste(600, true, TestesMundo::lotesCidade));
 		TESTES.put("mundo_estrada_ponte", new Teste(100, true, TestesMundo::estradaPonte));
 	}
 
@@ -139,24 +141,27 @@ public final class TestesMundo {
 
 	// ---------------------------------------------------------------- utilidades de construção
 
-	/** Origem alinhada ao início do chunk do teste, 150 blocos acima. */
-	private static BlockPos origem(GameTestHelper helper) {
+	/**
+	 * Altura base das construções de teste acima do chão dos testes (y = -59). Acima das construções de teste de outras
+	 * áreas (y+150 a y+183). Cada teste de construção daqui usa a sua própria faixa (ALTURA, +30, +60, +90, +120):
+	 * os testes rodam em paralelo e a Mansão (89x79) e os lotes invadem os chunks dos testes vizinhos; na mesma altura,
+	 * a limpeza de um apagava os voluntários do outro.
+	 */
+	private static final int ALTURA = 185;
+
+	/** Origem alinhada ao início do chunk do teste, {@code altura} blocos acima. */
+	private static BlockPos origem(GameTestHelper helper, int altura) {
 		BlockPos b = helper.absolutePos(BlockPos.ZERO);
-		return new BlockPos(b.getX() & ~15, b.getY() + 150, b.getZ() & ~15);
+		return new BlockPos(b.getX() & ~15, b.getY() + altura, b.getZ() & ~15);
 	}
 
-	private static List<long[]> forcar(ServerLevel level, int x0, int z0, int x1, int z1) {
-		List<long[]> chunks = new ArrayList<>();
-		for (int cx = x0 >> 4; cx <= x1 >> 4; cx++)
-			for (int cz = z0 >> 4; cz <= z1 >> 4; cz++) {
-				level.setChunkForced(cx, cz, true);
-				chunks.add(new long[]{cx, cz});
-			}
-		return chunks;
+	/** Mantém a área da construção carregada e ativa (ver {@link AreaTeste}: nunca usar setChunkForced nos testes). */
+	private static List<ChunkPos> forcar(ServerLevel level, int x0, int z0, int x1, int z1) {
+		return AreaTeste.carregar(level, x0, z0, x1, z1);
 	}
 
-	private static void soltar(ServerLevel level, List<long[]> chunks) {
-		chunks.forEach(c -> level.setChunkForced((int) c[0], (int) c[1], false));
+	private static void soltar(ServerLevel level, List<ChunkPos> chunks) {
+		AreaTeste.soltar(level, chunks);
 	}
 
 	/** Plataforma provisória sob o lote (a fundação para nela). */
@@ -420,6 +425,23 @@ public final class TestesMundo {
 		}
 	}
 
+	/**
+	 * Espera (até 100 ticks, melhor esforço: os chunks ficam longe e precisam ser gerados) até todos os chunks da área terem entidades ativas e só então roda. Construir antes
+	 * disso, com o servidor atrasado, perdia aldeões colocados em chunks que ainda não estavam ativos.
+	 */
+	private static void quandoAtivos(GameTestHelper helper, ServerLevel level, List<ChunkPos> chunks, Runnable corpo) {
+		quandoAtivos(helper, level, chunks, corpo, 0);
+	}
+
+	private static void quandoAtivos(GameTestHelper helper, ServerLevel level, List<ChunkPos> chunks, Runnable corpo, int tentativa) {
+		boolean prontos = chunks.stream().allMatch(c -> level.isPositionEntityTicking(c.getMiddleBlockPosition(level.getSeaLevel())));
+		if (prontos || tentativa >= 100) { // melhor esforço: alguns chunks recém-gerados demoram muito sob carga
+			corpo.run();
+			return;
+		}
+		helper.runAfterDelay(1, () -> quandoAtivos(helper, level, chunks, corpo, tentativa + 1));
+	}
+
 	private static void rodar(GameTestHelper helper, List<Etapa> etapas, int i, Runnable fim) {
 		if (i >= etapas.size()) {
 			fim.run();
@@ -435,11 +457,11 @@ public final class TestesMundo {
 
 	private static void centroPequeno(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
-		BlockPos origem = origem(helper);
+		BlockPos origem = origem(helper, ALTURA);
 		Modelo m = Modelo.CENTRO_PEQUENO;
-		List<long[]> chunks = forcar(level, origem.getX() - 4, origem.getZ() - 4, origem.getX() + m.largura + 4, origem.getZ() + m.profundidade + 4);
+		List<ChunkPos> chunks = forcar(level, origem.getX() - 4, origem.getZ() - 4, origem.getX() + m.largura + 4, origem.getZ() + m.profundidade + 4);
 		BlockPos[] porta = new BlockPos[1];
-		rodar(helper, List.of(new Etapa(() -> {
+		quandoAtivos(helper, level, chunks, () -> rodar(helper, List.of(new Etapa(() -> {
 			plataforma(level, origem, m.largura, m.profundidade);
 			porta[0] = MundoApi.colocarCentroPequeno(level, origem, true);
 		}, () -> {
@@ -467,13 +489,13 @@ public final class TestesMundo {
 		})), 0, () -> {
 			soltar(level, chunks);
 			helper.succeed();
-		});
+		}));
 	}
 
 	private static void todosModelos(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
-		BlockPos origem = origem(helper);
-		List<long[]> chunks = forcar(level, origem.getX() - 4, origem.getZ() - 4, origem.getX() + 48, origem.getZ() + 48);
+		BlockPos origem = origem(helper, ALTURA + 30);
+		List<ChunkPos> chunks = forcar(level, origem.getX() - 4, origem.getZ() - 4, origem.getX() + 48, origem.getZ() + 48);
 		List<Etapa> etapas = new ArrayList<>();
 		for (Modelo m : Modelo.values()) {
 			if (m.lote || m == Modelo.MANSAO_DO_CAMINHO)
@@ -494,19 +516,19 @@ public final class TestesMundo {
 				limpar(level, origem, m.largura, m.profundidade, m.altura + 8);
 			}));
 		}
-		rodar(helper, etapas, 0, () -> {
+		quandoAtivos(helper, level, chunks, () -> rodar(helper, etapas, 0, () -> {
 			soltar(level, chunks);
 			helper.succeed();
-		});
+		}));
 	}
 
 	private static void mansaoSetores(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
-		BlockPos origem = origem(helper);
+		BlockPos origem = origem(helper, ALTURA + 60);
 		Modelo m = Modelo.MANSAO_DO_CAMINHO;
-		List<long[]> chunks = forcar(level, origem.getX() - 4, origem.getZ() - 4, origem.getX() + m.largura + 4, origem.getZ() + m.profundidade + 4);
+		List<ChunkPos> chunks = forcar(level, origem.getX() - 4, origem.getZ() - 4, origem.getX() + m.largura + 4, origem.getZ() + m.profundidade + 4);
 		AABB caixa = new AABB(origem).expandTowards(m.largura, m.altura, m.profundidade).inflate(2);
-		rodar(helper, List.of(new Etapa(() -> {
+		quandoAtivos(helper, level, chunks, () -> rodar(helper, List.of(new Etapa(() -> {
 			plataforma(level, origem, m.largura, m.profundidade);
 			MundoApi.colocar(level, origem, m, Estilo.BAIANO, true);
 		}, () -> {
@@ -538,13 +560,13 @@ public final class TestesMundo {
 		}, 40)), 0, () -> {
 			soltar(level, chunks);
 			helper.succeed();
-		});
+		}));
 	}
 
 	private static void lotesCidade(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
-		BlockPos origem = origem(helper);
-		List<long[]> chunks = forcar(level, origem.getX() - 4, origem.getZ() - 4, origem.getX() + 36, origem.getZ() + 36);
+		BlockPos origem = origem(helper, ALTURA + 90);
+		List<ChunkPos> chunks = forcar(level, origem.getX() - 4, origem.getZ() - 4, origem.getX() + 36, origem.getZ() + 36);
 		int var = (1 << EstruturaCidade.BIT_MORADOR) | (1 << EstruturaCidade.BIT_PAVIMENTO) | (1 << EstruturaCidade.BIT_RUA_LESTE) | (1 << EstruturaCidade.BIT_RUA_FUNDO);
 		EnumSet<Modelo> publicos = EnumSet.of(Modelo.PRACA, Modelo.CENTRO_BAIRRO, Modelo.CENTRO_CIDADE, Modelo.ESCOLINHA, Modelo.ESCOLA, Modelo.POSTO_SAUDE, Modelo.HOSPITAL,
 				Modelo.MERCADO, Modelo.BIBLIOTECA, Modelo.HOSPEDARIA, Modelo.OFICINA, Modelo.CENTRO_COMUNITARIO);
@@ -571,17 +593,17 @@ public final class TestesMundo {
 				limpar(level, origem, m.largura, m.profundidade, m.altura);
 			}));
 		}
-		rodar(helper, etapas, 0, () -> {
+		quandoAtivos(helper, level, chunks, () -> rodar(helper, etapas, 0, () -> {
 			soltar(level, chunks);
 			helper.succeed();
-		});
+		}));
 	}
 
 	/** Estrada sobre terreno com um lago: caminho no chão e ponte de tábuas sobre a água. */
 	private static void estradaPonte(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
-		BlockPos o = origem(helper);
-		List<long[]> chunks = forcar(level, o.getX() - 2, o.getZ() - 2, o.getX() + 18, o.getZ() + 18);
+		BlockPos o = origem(helper, ALTURA + 120);
+		List<ChunkPos> chunks = forcar(level, o.getX() - 2, o.getZ() - 2, o.getX() + 18, o.getZ() + 18);
 		// Céu limpo acima do terreno de teste (os mapas de altura vivos precisam disso).
 		BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos();
 		for (int x = 0; x < 16; x++)

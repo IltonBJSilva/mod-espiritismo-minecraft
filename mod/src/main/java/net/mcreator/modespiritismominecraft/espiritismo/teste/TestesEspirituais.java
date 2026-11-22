@@ -268,12 +268,8 @@ public final class TestesEspirituais {
 		BlockPos base = helper.absolutePos(BlockPos.ZERO);
 		// Bem acima da área de testes e alinhado ao início do chunk: o Centro (13x11) cabe inteiro no chunk do teste, que já está ativo.
 		BlockPos origem = new BlockPos(base.getX() & ~15, base.getY() + 170, base.getZ() & ~15);
-		java.util.List<long[]> chunks = new java.util.ArrayList<>();
-		for (int cx = (origem.getX() - 4) >> 4; cx <= (origem.getX() + 16) >> 4; cx++)
-			for (int cz = (origem.getZ() - 8) >> 4; cz <= (origem.getZ() + 14) >> 4; cz++) {
-				level.setChunkForced(cx, cz, true);
-				chunks.add(new long[]{cx, cz});
-			}
+		// Ver AreaTeste: nunca setChunkForced nos testes.
+		var chunks = AreaTeste.carregar(level, origem.getX() - 4, origem.getZ() - 8, origem.getX() + 16, origem.getZ() + 14);
 		BlockPos porta = CentroEspirita.construir(level, origem, false);
 		helper.assertTrue(level.getBlockState(porta).is(Blocks.SPRUCE_DOOR), "porta ausente: " + level.getBlockState(porta));
 		helper.assertTrue(level.getBlockState(origem.offset(6, 2, 8)).is(net.mcreator.modespiritismominecraft.espiritismo.itens.RegistroItens.LIVRO_1857.get()), "livro na mesa ausente");
@@ -298,7 +294,7 @@ public final class TestesEspirituais {
 			kardecs.forEach(Mob::discard);
 			chicos.forEach(Mob::discard);
 			haroldos.forEach(Mob::discard);
-			chunks.forEach(c -> level.setChunkForced((int) c[0], (int) c[1], false));
+			AreaTeste.soltar(level, chunks);
 		});
 	}
 

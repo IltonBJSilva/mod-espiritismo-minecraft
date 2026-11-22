@@ -406,9 +406,8 @@ public final class TestesUmbral {
 	private static void postoIncremental(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
 		BlockPos base = helper.absolutePos(BlockPos.ZERO).offset(-1500, 0, 1500);
-		for (int cx = (base.getX() - 24) >> 4; cx <= (base.getX() + 24) >> 4; cx++)
-			for (int cz = (base.getZ() - 24) >> 4; cz <= (base.getZ() + 24) >> 4; cz++)
-				level.setChunkForced(cx, cz, true);
+		// Ver AreaTeste: nunca setChunkForced nos testes.
+		var area = net.mcreator.modespiritismominecraft.espiritismo.teste.AreaTeste.carregar(level, base.getX() - 24, base.getZ() - 24, base.getX() + 24, base.getZ() + 24);
 		int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, base.getX(), base.getZ()) - 1;
 		BlockPos o = new BlockPos(base.getX(), Math.max(y, level.getSeaLevel() + 1), base.getZ());
 		int indice = 90;
@@ -428,9 +427,7 @@ public final class TestesUmbral {
 			helper.assertTrue(level.getBlockState(centro.offset(0, 5, 0)).is(Blocks.BEACON), "farol do posto: " + level.getBlockState(centro.offset(0, 5, 0)));
 			helper.assertTrue(level.getBlockState(BlockPos.of(Planos.pontos(level).get("posto_" + indice + "_conversa"))).is(Blocks.LECTERN), "ponto de conversa");
 			helper.assertTrue(level.getBlockState(centro.offset(-6, 0, -4)).getBlock() instanceof net.minecraft.world.level.block.BedBlock, "leitos");
-			for (int cx = (base.getX() - 24) >> 4; cx <= (base.getX() + 24) >> 4; cx++)
-				for (int cz = (base.getZ() - 24) >> 4; cz <= (base.getZ() + 24) >> 4; cz++)
-					level.setChunkForced(cx, cz, false);
+			net.mcreator.modespiritismominecraft.espiritismo.teste.AreaTeste.soltar(level, area);
 		});
 	}
 
