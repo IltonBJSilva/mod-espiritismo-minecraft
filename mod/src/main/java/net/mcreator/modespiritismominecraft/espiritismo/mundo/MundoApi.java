@@ -46,6 +46,24 @@ public final class MundoApi {
 	}
 
 	/**
+	 * Constrói um lote de cidade (ou qualquer modelo) com bits de variante e rótulo (nome da cidade), orientação fixa
+	 * (frente para o sul). Usado pelos testes e por comandos de depuração.
+	 */
+	public static PecaEspirita colocarLote(ServerLevel level, BlockPos origemNoChao, Modelo modelo, Estilo estilo, int variante, String rotulo) {
+		PecaEspirita peca = new PecaEspirita(modelo, estilo, origemNoChao.getX(), origemNoChao.getY(), origemNoChao.getZ(), Direction.NORTH, true, variante, rotulo);
+		BoundingBox b = peca.getBoundingBox();
+		peca.construir(level, new BoundingBox(b.minX() - 2, level.getMinY(), b.minZ() - 2, b.maxX() + 2, level.getMaxY(), b.maxZ() + 2));
+		return peca;
+	}
+
+	/** Nome da cidade procedural em {@code pos}, ou null se não estiver numa. */
+	@Nullable
+	public static String cidadeEm(ServerLevel level, BlockPos pos) {
+		var st = level.structureManager().getStructureWithPieceAt(pos, RegistroMundo.CIDADES);
+		return st.isValid() ? EventosMundo.nomeDaCidade(st) : null;
+	}
+
+	/**
 	 * Posição da estrutura mais próxima da tag (ex.: {@link RegistroMundo#CENTROS_ESPIRITAS}), ou null se não houver
 	 * no raio padrão (ou se a geração de estruturas estiver desligada).
 	 */

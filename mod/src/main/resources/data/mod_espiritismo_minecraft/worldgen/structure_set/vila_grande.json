@@ -6,8 +6,8 @@
       "other_set": "minecraft:villages"
     },
     "salt": 73019281,
-    "separation": 24,
-    "spacing": 64
+    "separation": 20,
+    "spacing": 48
   },
   "structures": [
     {
@@ -28,6 +28,18 @@
     },
     {
       "structure": "mod_espiritismo_minecraft:vila_grande_neve",
+      "weight": 1
+    },
+    {
+      "structure": "mod_espiritismo_minecraft:povoado",
+      "weight": 3
+    },
+    {
+      "structure": "mod_espiritismo_minecraft:cidade_pequena",
+      "weight": 2
+    },
+    {
+      "structure": "mod_espiritismo_minecraft:cidade_media",
       "weight": 1
     }
   ]

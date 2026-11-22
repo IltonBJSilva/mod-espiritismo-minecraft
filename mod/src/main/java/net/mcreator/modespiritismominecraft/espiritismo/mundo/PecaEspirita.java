@@ -33,7 +33,32 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.block.state.properties.RotationSegment;
+import net.minecraft.world.level.block.entity.SignText;
+import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.block.entity.LecternBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.WallSignBlock;
+import net.minecraft.world.level.block.StandingSignBlock;
+import net.minecraft.world.level.block.LecternBlock;
+import net.minecraft.world.item.component.WrittenBookContent;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.npc.villager.VillagerProfession;
+import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.server.network.Filterable;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.network.chat.Component;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.HolderLookup;
+
+import javax.annotation.Nullable;
+
 import java.util.Optional;
+import java.util.List;
+import java.util.ArrayList;
 
 /**
  * Peça única das construções espíritas. Segue o padrão do {@code SwampHutPiece}: tudo é desenhado em coordenadas
@@ -48,6 +73,10 @@ public class PecaEspirita extends ScatteredFeaturePiece {
 	private final Modelo modelo;
 	private final Estilo estilo;
 	private final boolean comNpcs;
+	/** Bits de variação (lotes de cidade: ruas extras, morador, sub-variante). Ver {@link PlantasCidade}. */
+	private final int variante;
+	/** Texto livre (nome da cidade nos lotes). */
+	private final String rotulo;
 
 	// Estado transitório durante a construção
 	private WorldGenLevel level;
@@ -56,10 +85,16 @@ public class PecaEspirita extends ScatteredFeaturePiece {
 	private int ox, oz;
 
 	public PecaEspirita(Modelo modelo, Estilo estilo, int oeste, int piso, int norte, Direction direcao, boolean comNpcs) {
+		this(modelo, estilo, oeste, piso, norte, direcao, comNpcs, 0, "");
+	}
+
+	public PecaEspirita(Modelo modelo, Estilo estilo, int oeste, int piso, int norte, Direction direcao, boolean comNpcs, int variante, String rotulo) {
 		super(RegistroMundo.PECA_ESPIRITA.get(), oeste, piso, norte, modelo.largura, modelo.altura, modelo.profundidade, direcao);
 		this.modelo = modelo;
 		this.estilo = estilo;
 		this.comNpcs = comNpcs;
+		this.variante = variante;
+		this.rotulo = rotulo == null ? "" : rotulo;
 		this.heightPosition = piso; // altura já decidida na estrutura
 	}
 
@@ -68,6 +103,8 @@ public class PecaEspirita extends ScatteredFeaturePiece {
 		this.modelo = Modelo.porId(tag.getStringOr("Modelo", "centro_pequeno"));
 		this.estilo = Estilo.porNome(tag.getStringOr("Estilo", "CARVALHO"));
 		this.comNpcs = tag.getBooleanOr("Npcs", true);
+		this.variante = tag.getIntOr("Variante", 0);
+		this.rotulo = tag.getStringOr("Rotulo", "");
 	}
 
 	@Override
@@ -76,6 +113,8 @@ public class PecaEspirita extends ScatteredFeaturePiece {
 		tag.putString("Modelo", modelo.id);
 		tag.putString("Estilo", estilo.name());
 		tag.putBoolean("Npcs", comNpcs);
+		tag.putInt("Variante", variante);
+		tag.putString("Rotulo", rotulo);
 	}
 
 	@Override
@@ -112,6 +151,22 @@ public class PecaEspirita extends ScatteredFeaturePiece {
 
 	public RandomSource aleatorio() {
 		return aleatorio;
+	}
+
+	public int variante() {
+		return variante;
+	}
+
+	public boolean bit(int b) {
+		return (variante & (1 << b)) != 0;
+	}
+
+	public String rotulo() {
+		return rotulo;
+	}
+
+	public boolean comNpcs() {
+		return comNpcs;
 	}
 
 	/** Desloca a origem local (para reutilizar uma planta dentro de outra). */
@@ -247,7 +302,8 @@ public class PecaEspirita extends ScatteredFeaturePiece {
 	public void cama(int x, int y, int z, Block cama, Direction lado) {
 		BlockState s = cama.defaultBlockState().setValue(BedBlock.FACING, lado);
 		b(x, y, z, s.setValue(BedBlock.PART, BedPart.FOOT));
-		b(x + lado.getStepX(), y, z + lado.getStepZ(), s.setValue(BedBlock.PART, BedPart.HEAD));
+		// Coordenadas locais: o eixo z local é invertido em relação ao mundo ("SOUTH" = frente = z menor).
+		b(x + lado.getStepX(), y, z - lado.getStepZ(), s.setValue(BedBlock.PART, BedPart.HEAD));
 	}
 
 	private static final Block[] VASOS = {Blocks.POTTED_FERN, Blocks.POTTED_RED_TULIP, Blocks.POTTED_OXEYE_DAISY, Blocks.POTTED_AZURE_BLUET, Blocks.POTTED_CORNFLOWER,
@@ -298,6 +354,103 @@ public class PecaEspirita extends ScatteredFeaturePiece {
 					b(x, y + 1, z, Blocks.WHITE_CARPET);
 				}
 			}
+	}
+
+	// ------------------------------------------------------------------ placas e livros
+
+	/**
+	 * Placa educativa (até 4 linhas curtas, ~15 letras). {@code parede}: placa de parede presa ao bloco atrás dela
+	 * (no sentido oposto a {@code frente}); senão, placa em pé. O texto fica dos dois lados e a placa vem encerada
+	 * (ninguém edita).
+	 */
+	public void placa(int x, int y, int z, Direction frente, boolean parede, String... linhas) {
+		BlockState s = parede ? Blocks.SPRUCE_WALL_SIGN.defaultBlockState().setValue(WallSignBlock.FACING, frente)
+				: Blocks.SPRUCE_SIGN.defaultBlockState().setValue(StandingSignBlock.ROTATION, RotationSegment.convertToSegment(frente));
+		b(x, y, z, s);
+		BlockPos pos = mundo(x, y, z);
+		if (!caixaChunk.isInside(pos))
+			return;
+		BlockEntity be = level.getBlockEntity(pos);
+		if (!(be instanceof SignBlockEntity placa))
+			return;
+		escreverPlaca(placa, texto(linhas), level.registryAccess());
+	}
+
+	public static SignText texto(String... linhas) {
+		SignText texto = new SignText();
+		for (int i = 0; i < Math.min(4, linhas.length); i++)
+			texto = texto.setMessage(i, Component.literal(linhas[i]));
+		return texto;
+	}
+
+	/** Escreve numa placa já colocada (no mundo carregado ou numa região de worldgen, sem nível ligado). */
+	public static void escreverPlaca(SignBlockEntity placa, SignText texto, HolderLookup.Provider registros) {
+		if (placa.getLevel() != null) {
+			placa.setText(texto, true);
+			placa.setText(texto, false);
+			placa.setWaxed(true);
+			return;
+		}
+		CompoundTag t = new CompoundTag();
+		t.store("front_text", SignText.DIRECT_CODEC, texto);
+		t.store("back_text", SignText.DIRECT_CODEC, texto);
+		t.putBoolean("is_waxed", true);
+		placa.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, registros, t));
+	}
+
+	/** Livro escrito (para atris). */
+	public static ItemStack livroEscrito(String titulo, String autor, String... paginas) {
+		ItemStack livro = new ItemStack(Items.WRITTEN_BOOK);
+		List<Filterable<Component>> pags = new ArrayList<>();
+		for (String pg : paginas)
+			pags.add(Filterable.passThrough(Component.literal(pg)));
+		livro.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(Filterable.passThrough(titulo), autor, 0, pags, true));
+		return livro;
+	}
+
+	/** Atril com um livro informativo (lugar de estudo, não de culto). */
+	public void atrilComLivro(int x, int y, int z, Direction lado, ItemStack livro) {
+		b(x, y, z, virado(Blocks.LECTERN, lado).setValue(LecternBlock.HAS_BOOK, true));
+		BlockPos pos = mundo(x, y, z);
+		if (!caixaChunk.isInside(pos))
+			return;
+		if (level.getBlockEntity(pos) instanceof LecternBlockEntity atril)
+			atril.setBook(livro.copy());
+	}
+
+	// ------------------------------------------------------------------ aldeões com papel
+
+	/**
+	 * Coloca um aldeão (vanilla) com papel, profissão e nome, se a posição cair neste chunk. {@code posto}: guarda a
+	 * posição para que ele volte ao seu setor (voluntários da Mansão).
+	 */
+	@Nullable
+	public Villager aldeao(String papel, @Nullable ResourceKey<VillagerProfession> profissao, @Nullable String nome, int x, int y, int z, boolean posto) {
+		if (!comNpcs || !ConfigMundo.npcsNasEstruturas())
+			return null;
+		BlockPos pos = mundo(x, y, z);
+		if (!caixaChunk.isInside(pos))
+			return null;
+		Villager v = EntityType.VILLAGER.create(level.getLevel(), EntitySpawnReason.STRUCTURE);
+		if (v == null)
+			return null;
+		v.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, aleatorio.nextFloat() * 360F, 0F);
+		v.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.STRUCTURE, null);
+		if (profissao != null) {
+			v.setVillagerData(v.getVillagerData().withProfession(level.registryAccess(), profissao));
+			if (profissao != VillagerProfession.NONE && profissao != VillagerProfession.NITWIT)
+				v.setVillagerXp(1); // fixa a profissão mesmo sem bloco de trabalho por perto
+		}
+		if (nome != null)
+			v.setCustomName(Component.literal(nome));
+		v.setPersistenceRequired();
+		v.setData(RegistroMundo.PAPEL, papel);
+		if (posto) {
+			v.setData(RegistroMundo.POSTO, pos.asLong());
+			v.setHomeTo(pos, 8);
+		}
+		level.addFreshEntityWithPassengers(v);
+		return v;
 	}
 
 	// ------------------------------------------------------------------ NPCs

@@ -40,6 +40,11 @@ public class EstruturaEspirita extends Structure {
 	protected Optional<Structure.GenerationStub> findGenerationPoint(Structure.GenerationContext ctx) {
 		Direction direcao = Direction.Plane.HORIZONTAL.getRandomDirection(ctx.random());
 		ChunkPos chunk = ctx.chunkPos();
+		// Não nascer em cima de cidades/vilas grandes nem (os centros) da Mansão: o exclusion_zone do JSON só cobre as vilas vanilla.
+		if (Vizinhanca.candidatoPerto(ctx.registryAccess(), ctx.seed(), Vizinhanca.ASSENTAMENTOS, chunk, modelo == Modelo.MANSAO_DO_CAMINHO ? 11 : 9))
+			return Optional.empty();
+		if (modelo != Modelo.MANSAO_DO_CAMINHO && Vizinhanca.candidatoPerto(ctx.registryAccess(), ctx.seed(), Vizinhanca.MANSAO, chunk, 7))
+			return Optional.empty();
 		int x0 = chunk.getMinBlockX(), z0 = chunk.getMinBlockZ();
 		boolean girado = direcao.getAxis() == Direction.Axis.X;
 		int sx = girado ? modelo.profundidade : modelo.largura;

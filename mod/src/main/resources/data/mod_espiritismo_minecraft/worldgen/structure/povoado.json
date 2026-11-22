@@ -1,0 +1,8 @@
+{
+  "type": "mod_espiritismo_minecraft:cidade",
+  "biomes": "#mod_espiritismo_minecraft:has_structure/povoado",
+  "porte": "povoado",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_box"
+}

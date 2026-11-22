@@ -16,8 +16,26 @@ public enum Modelo implements StringRepresentable {
 	CENTRO_GRANDE("centro_grande", 41, 40, 10, null),
 	CASA_KARDEC("casa_kardec", 21, 21, 19, Estilo.PARIS),
 	CASA_CHICO("casa_chico", 27, 22, 13, Estilo.MINEIRO),
-	MANSAO_DO_CAMINHO("mansao_do_caminho", 57, 51, 11, Estilo.BAIANO),
-	AUDITORIO_HAROLDO("auditorio_haroldo", 33, 36, 14, Estilo.AUDITORIO);
+	MANSAO_DO_CAMINHO("mansao_do_caminho", 89, 79, 12, Estilo.BAIANO),
+	AUDITORIO_HAROLDO("auditorio_haroldo", 33, 36, 14, Estilo.AUDITORIO),
+	// ---- lotes das cidades procedurais (múltiplos de 16; ruas nas bordas x = 0..2 e z = 0..2 do lote)
+	CASA_TERREA("casa_terrea", 16, 16, 12, null, true),
+	CASA_SOBRADO("casa_sobrado", 16, 16, 12, null, true),
+	CASA_VARANDA("casa_varanda", 16, 16, 12, null, true),
+	HORTA("horta", 16, 16, 12, null, true),
+	PRACINHA("pracinha", 16, 16, 12, null, true),
+	PRACA("praca", 32, 32, 12, null, true),
+	CENTRO_BAIRRO("centro_bairro", 16, 16, 12, null, true),
+	CENTRO_CIDADE("centro_cidade", 32, 32, 12, null, true),
+	ESCOLINHA("escolinha", 16, 16, 12, null, true),
+	ESCOLA("escola", 32, 16, 12, null, true),
+	POSTO_SAUDE("posto_saude", 16, 16, 12, null, true),
+	HOSPITAL("hospital", 32, 16, 12, null, true),
+	MERCADO("mercado", 16, 16, 12, null, true),
+	BIBLIOTECA("biblioteca", 16, 16, 12, null, true),
+	HOSPEDARIA("hospedaria", 16, 16, 12, null, true),
+	OFICINA("oficina", 16, 16, 12, null, true),
+	CENTRO_COMUNITARIO("centro_comunitario", 16, 16, 12, null, true);
 
 	public static final Codec<Modelo> CODEC = StringRepresentable.fromEnum(Modelo::values);
 
@@ -26,8 +44,15 @@ public enum Modelo implements StringRepresentable {
 	/** Estilo fixo (locais especiais) ou null para escolher pelo bioma. */
 	@Nullable
 	public final Estilo estiloFixo;
+	/** Lote de cidade (não é estrutura isolada; não tem JSON próprio). */
+	public final boolean lote;
 
 	Modelo(String id, int largura, int profundidade, int altura, @Nullable Estilo estiloFixo) {
+		this(id, largura, profundidade, altura, estiloFixo, false);
+	}
+
+	Modelo(String id, int largura, int profundidade, int altura, @Nullable Estilo estiloFixo, boolean lote) {
+		this.lote = lote;
 		this.id = id;
 		this.largura = largura;
 		this.profundidade = profundidade;

@@ -1,0 +1,8 @@
+{
+  "type": "mod_espiritismo_minecraft:cidade",
+  "biomes": "#mod_espiritismo_minecraft:has_structure/cidade_media",
+  "porte": "cidade_media",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_box"
+}

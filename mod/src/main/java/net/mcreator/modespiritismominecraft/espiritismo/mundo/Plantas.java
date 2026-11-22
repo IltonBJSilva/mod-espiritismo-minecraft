@@ -23,7 +23,7 @@ public final class Plantas {
 
 	private static final Direction S = Direction.SOUTH, N = Direction.NORTH, E = Direction.EAST, W = Direction.WEST;
 
-	private static final Block[] TAPETES_CORES = {Blocks.RED_CARPET, Blocks.YELLOW_CARPET, Blocks.LIME_CARPET, Blocks.LIGHT_BLUE_CARPET, Blocks.ORANGE_CARPET, Blocks.PINK_CARPET};
+	static final Block[] TAPETES_CORES = {Blocks.RED_CARPET, Blocks.YELLOW_CARPET, Blocks.LIME_CARPET, Blocks.LIGHT_BLUE_CARPET, Blocks.ORANGE_CARPET, Blocks.PINK_CARPET};
 
 	private Plantas() {
 	}
@@ -44,11 +44,12 @@ public final class Plantas {
 			case CASA_CHICO -> casaChico(p);
 			case MANSAO_DO_CAMINHO -> mansaoDoCaminho(p);
 			case AUDITORIO_HAROLDO -> auditorioHaroldo(p);
+			default -> PlantasCidade.construir(p);
 		}
 		p.deslocar(0, 0);
 	}
 
-	private static BlockState chaoExterno(Estilo e) {
+	static BlockState chaoExterno(Estilo e) {
 		return switch (e) {
 			case ARENITO -> Blocks.SAND.defaultBlockState();
 			case TERRACOTA -> Blocks.RED_SAND.defaultBlockState();
@@ -58,21 +59,21 @@ public final class Plantas {
 		};
 	}
 
-	private static boolean temGrama(Estilo e) {
+	static boolean temGrama(Estilo e) {
 		return chaoExterno(e).is(Blocks.GRASS_BLOCK);
 	}
 
 	// ================================================================== utilidades de decoração
 
 	/** Poste de luz: cerca de 2 blocos + lanterna. */
-	private static void poste(PecaEspirita p, int x, int z) {
+	static void poste(PecaEspirita p, int x, int z) {
 		p.b(x, 1, z, p.estilo().cerca);
 		p.b(x, 2, z, p.estilo().cerca);
 		p.lanterna(x, 3, z, false);
 	}
 
 	/** Canteiro de flores (só onde há grama). */
-	private static void canteiro(PecaEspirita p, int x0, int z0, int x1, int z1) {
+	static void canteiro(PecaEspirita p, int x0, int z0, int x1, int z1) {
 		if (!temGrama(p.estilo()))
 			return;
 		for (int x = x0; x <= x1; x++)
@@ -81,12 +82,12 @@ public final class Plantas {
 					p.flor(x, 1, z);
 	}
 
-	private static void caminho(PecaEspirita p, int x0, int z0, int x1, int z1) {
+	static void caminho(PecaEspirita p, int x0, int z0, int x1, int z1) {
 		p.caixa(x0, 0, z0, x1, 0, z1, p.estilo().caminho);
 	}
 
 	/** Árvore pequena (folhas persistentes para não sumirem). */
-	private static void arvore(PecaEspirita p, int x, int z, Block tronco, Block folha) {
+	static void arvore(PecaEspirita p, int x, int z, Block tronco, Block folha) {
 		BlockState f = folha.defaultBlockState().trySetValue(LeavesBlock.PERSISTENT, true);
 		for (int y = 3; y <= 5; y++) {
 			int r = y == 5 ? 1 : 2;
@@ -101,26 +102,26 @@ public final class Plantas {
 	}
 
 	/** Mesa comprida (lajes em cima) de x0 a x1 em z. */
-	private static void mesa(PecaEspirita p, int x0, int x1, int z) {
+	static void mesa(PecaEspirita p, int x0, int x1, int z) {
 		for (int x = x0; x <= x1; x++)
 			p.b(x, 1, z, PecaEspirita.lajeCima(p.estilo().laje));
 	}
 
-	private static void cadeiras(PecaEspirita p, int x0, int x1, int y, int z, Direction encosto) {
+	static void cadeiras(PecaEspirita p, int x0, int x1, int y, int z, Direction encosto) {
 		for (int x = x0; x <= x1; x++)
 			p.b(x, y, z, PecaEspirita.escada(p.estilo().banco, encosto));
 	}
 
-	private static void estante(PecaEspirita p, int x0, int y0, int z0, int x1, int y1, int z1) {
+	static void estante(PecaEspirita p, int x0, int y0, int z0, int x1, int y1, int z1) {
 		p.caixa(x0, y0, z0, x1, y1, z1, Blocks.BOOKSHELF);
 	}
 
-	private static BlockState caldeiraoCheio() {
+	static BlockState caldeiraoCheio() {
 		return Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3);
 	}
 
 	/** Fonte rasa: água em y = 0 cercada por pedra, borda de laje em y = 1. */
-	private static void fonte(PecaEspirita p, int x0, int z0, int x1, int z1) {
+	static void fonte(PecaEspirita p, int x0, int z0, int x1, int z1) {
 		p.caixa(x0, -1, z0, x1, -1, z1, Blocks.STONE_BRICKS);
 		p.caixa(x0, 0, z0, x1, 0, z1, Blocks.STONE_BRICKS);
 		p.contorno(x0, 1, z0, x1, z1, Blocks.STONE_BRICK_SLAB.defaultBlockState());
@@ -174,7 +175,7 @@ public final class Plantas {
 
 	// ================================================================== Centro médio
 
-	private static void centroMedio(PecaEspirita p) {
+	static void centroMedio(PecaEspirita p) {
 		Estilo e = p.estilo();
 		p.edificio(1, 2, 25, 23, 5, Telhado.PLANO);
 		caminho(p, 7, 0, 9, 1);
@@ -480,7 +481,216 @@ public final class Plantas {
 
 	// ================================================================== Mansão do Caminho (obra social)
 
+	/** Livro da portaria (fatos com fonte em docs/MANSAO_DO_CAMINHO.md). */
+	public static net.minecraft.world.item.ItemStack livroMansao() {
+		return PecaEspirita.livroEscrito("A Mansão do Caminho", "Portaria", //
+				"A Mansão do Caminho é uma obra social espírita de Salvador (BA), fundada em 15 de agosto de 1952 por Divaldo Pereira Franco e Nilson de Souza Pereira.",
+				"O nome lembra a Casa do Caminho dos primeiros cristãos. O trabalho começou no bairro da Calçada e depois se transferiu para Pau da Lima.",
+				"A obra se dedica à educação (da creche ao ensino médio, com oficinas de arte-educação e cursos profissionalizantes), à saúde (atendimento gratuito) e à ação social (cestas básicas, convivência de idosos, apoio às famílias).",
+				"Por décadas, crianças sem família foram acolhidas em casas-lar dentro da obra, cada casa aos cuidados de uma mulher responsável por poucas crianças.",
+				"Há também um centro espírita, com estudo, atendimento fraterno e passe gratuitos. A obra se mantém com doações e com o trabalho de muitos voluntários.",
+				"Caridade, segundo O Livro dos Espíritos (q. 886): benevolência para com todos, indulgência para as imperfeições alheias e perdão das ofensas.",
+				"Nota do jogo: esta construção é uma homenagem simplificada. A planta, os nomes dos setores e as pessoas que você encontra aqui são representações do jogo, não retratos da instituição real.");
+	}
+
+	/** Voluntário de um setor da Mansão (aldeão que volta ao seu posto e não negocia: conversa e recebe ajuda). */
+	private static void voluntario(PecaEspirita p, Mansao.Setor s, int x, int z) {
+		p.aldeao("mansao:" + s.id, s.profissao, s.nomeNpc, x, 1, z, true);
+	}
+
 	private static void mansaoDoCaminho(PecaEspirita p) {
+		Estilo e = p.estilo();
+		// Calçada da frente e ruas internas laterais e do fundo.
+		caminho(p, 1, 1, 87, 2);
+		caminho(p, 14, 3, 15, 50);
+		caminho(p, 73, 3, 74, 50);
+		caminho(p, 1, 51, 87, 52);
+		caminho(p, 43, 51, 45, 77);
+		p.placa(39, 1, 2, S, false, "Mansão do", "Caminho", "Obra social", "desde 1952");
+
+		// Núcleo central (salão, escola, creche, refeitório, praça e casas-lar), deslocado 16 blocos para leste.
+		p.deslocar(16, 0);
+		nucleoMansao(p);
+		p.deslocar(0, 0);
+
+		// ---- Faixa oeste: portaria/acolhimento, centro de saúde, convivência de idosos.
+		p.edificio(1, 3, 13, 13, 4, Telhado.PLANO);
+		p.porta(13, 8, E);
+		p.porta(7, 3, S);
+		p.paredeInterna(2, 9, 12, 9, 4);
+		p.abrirPorta(5, 9, S);
+		mesa(p, 4, 8, 6);
+		cadeiras(p, 4, 8, 1, 7, N);
+		cadeiras(p, 10, 12, 1, 4, S); // espera
+		p.atrilComLivro(11, 1, 7, W, livroMansao());
+		p.vaso(2, 1, 4);
+		// Sala de atendimento fraterno (conversa reservada, gratuita).
+		p.b(6, 1, 11, PecaEspirita.lajeCima(e.laje));
+		p.b(5, 1, 11, PecaEspirita.escada(e.banco, E));
+		p.b(7, 1, 11, PecaEspirita.escada(e.banco, W));
+		p.jarraAgua(11, 1, 12);
+		p.vaso(2, 1, 12);
+		p.lanterna(6, 4, 6, true);
+		p.lanterna(6, 4, 11, true);
+		p.placa(12, 1, 2, S, false, "Portaria e", "Acolhimento", "Atendimento", "fraterno");
+		voluntario(p, Mansao.Setor.ACOLHIMENTO, 8, 5);
+
+		p.edificio(1, 17, 13, 33, 4, Telhado.PLANO);
+		p.porta(13, 20, E);
+		p.caixa(2, 1, 18, 12, 1, 32, Blocks.WHITE_CARPET);
+		p.paredeInterna(2, 23, 12, 23, 4);
+		p.paredeInterna(2, 28, 12, 28, 4);
+		p.abrirPorta(9, 23, S);
+		p.abrirPorta(9, 28, S);
+		cadeiras(p, 2, 6, 1, 18, S); // recepção / espera
+		mesa(p, 9, 11, 21);
+		p.cama(3, 1, 25, Blocks.WHITE_BED, N); // consultórios
+		p.cama(6, 1, 25, Blocks.WHITE_BED, N);
+		mesa(p, 10, 11, 26);
+		mesa(p, 2, 5, 31); // laboratório e dispensário
+		p.b(2, 1, 30, caldeiraoCheio());
+		for (int x = 8; x <= 12; x++)
+			p.b(x, 1, 32, Blocks.BARREL);
+		estante(p, 12, 1, 29, 12, 2, 30);
+		p.lanterna(6, 4, 20, true);
+		p.lanterna(6, 4, 25, true);
+		p.lanterna(6, 4, 30, true);
+		p.placa(14, 1, 17, E, false, "Centro de Saúde", "Atendimento", "gratuito", "");
+		voluntario(p, Mansao.Setor.SAUDE, 8, 20);
+
+		// Convivência de idosos: pérgola com bancos, mesas de jogos, flores e música.
+		for (int[] c : new int[][]{{2, 37}, {12, 37}, {2, 49}, {12, 49}, {7, 37}, {7, 49}})
+			p.caixa(c[0], 1, c[1], c[0], 3, c[1], e.cerca);
+		p.caixa(2, 4, 37, 12, 4, 49, Blocks.OAK_SLAB);
+		p.caixa(3, 0, 38, 11, 0, 48, e.piso);
+		mesa(p, 5, 6, 42);
+		cadeiras(p, 5, 6, 1, 41, S);
+		cadeiras(p, 5, 6, 1, 43, N);
+		mesa(p, 9, 10, 45);
+		cadeiras(p, 9, 10, 1, 44, S);
+		cadeiras(p, 9, 10, 1, 46, N);
+		p.b(3, 1, 48, Blocks.JUKEBOX);
+		canteiro(p, 1, 35, 13, 36);
+		p.lanterna(7, 3, 43, true);
+		p.placa(14, 1, 41, E, false, "Convivência", "Espaço para a", "pessoa idosa", "");
+		voluntario(p, Mansao.Setor.CONVIVENCIA, 7, 40);
+
+		// ---- Faixa leste: oficinas, biblioteca, coordenação.
+		p.edificio(75, 3, 87, 15, 4, Telhado.PLANO);
+		p.porta(75, 9, W);
+		p.b(77, 1, 4, Blocks.LOOM);
+		p.b(78, 1, 4, Blocks.LOOM);
+		p.b(80, 1, 4, Blocks.CRAFTING_TABLE);
+		p.b(81, 1, 4, Blocks.CRAFTING_TABLE);
+		p.b(83, 1, 4, Blocks.CARTOGRAPHY_TABLE);
+		p.b(86, 1, 4, Blocks.STONECUTTER);
+		p.b(86, 1, 7, PecaEspirita.virado(Blocks.SMOKER, W)); // padaria-escola
+		p.b(86, 1, 8, PecaEspirita.virado(Blocks.SMOKER, W));
+		mesa(p, 78, 84, 9);
+		cadeiras(p, 78, 84, 1, 8, S);
+		cadeiras(p, 78, 84, 1, 10, N);
+		p.b(86, 1, 14, Blocks.BARREL);
+		p.b(85, 1, 14, Blocks.BARREL);
+		p.lanterna(81, 4, 6, true);
+		p.lanterna(81, 4, 12, true);
+		p.placa(73, 1, 3, W, false, "Oficinas", "Arte-educação", "e cursos", "profissionais");
+		voluntario(p, Mansao.Setor.OFICINAS, 80, 12);
+
+		p.edificio(75, 19, 87, 31, 5, Telhado.PLANO);
+		p.porta(75, 25, W);
+		estante(p, 76, 1, 30, 86, 3, 30);
+		estante(p, 86, 1, 20, 86, 3, 29);
+		estante(p, 76, 1, 20, 84, 3, 20);
+		mesa(p, 79, 83, 25);
+		cadeiras(p, 79, 83, 1, 24, S);
+		cadeiras(p, 79, 83, 1, 26, N);
+		p.livroNaMesa(78, 1, 28, S);
+		p.vaso(76, 1, 29);
+		p.lanterna(81, 5, 25, true);
+		p.placa(73, 1, 19, W, false, "Biblioteca", "Sala de", "leitura", "");
+		voluntario(p, Mansao.Setor.BIBLIOTECA, 84, 27);
+
+		p.edificio(75, 35, 87, 45, 4, Telhado.PLANO);
+		p.porta(75, 40, W);
+		mesa(p, 79, 80, 38);
+		mesa(p, 83, 84, 38);
+		p.b(79, 1, 37, PecaEspirita.escada(e.banco, S));
+		p.b(83, 1, 37, PecaEspirita.escada(e.banco, S));
+		for (int z = 41; z <= 44; z++)
+			p.b(86, 1, z, Blocks.BARREL); // arquivo
+		p.b(80, 1, 44, Blocks.CARTOGRAPHY_TABLE);
+		p.vaso(76, 1, 44);
+		p.lanterna(81, 4, 40, true);
+		p.placa(73, 1, 35, W, false, "Coordenação", "Organização", "dos trabalhos", "e voluntários");
+		voluntario(p, Mansao.Setor.COORDENACAO, 81, 41);
+
+		// ---- Fundo: quadra, depósito da ação social, jardim, mais casas-lar e parquinho.
+		p.caixa(2, 0, 55, 30, 0, 76, Blocks.GREEN_TERRACOTTA);
+		p.contorno(3, 0, 56, 29, 75, Blocks.WHITE_CONCRETE.defaultBlockState());
+		p.caixa(3, 0, 65, 29, 0, 65, Blocks.WHITE_CONCRETE);
+		for (int[] g : new int[][]{{14, 57}, {18, 57}, {14, 74}, {18, 74}})
+			p.caixa(g[0], 1, g[1], g[0], 2, g[1], e.cerca);
+		p.caixa(14, 3, 57, 18, 3, 57, e.cerca);
+		p.caixa(14, 3, 74, 18, 3, 74, e.cerca);
+		for (int z = 58; z <= 73; z++)
+			p.b(1, 1, z, PecaEspirita.escada(e.banco, W));
+		p.placa(31, 1, 53, S, false, "Quadra", "Esporte e", "convivência", "");
+
+		p.edificio(34, 55, 54, 66, 4, Telhado.PLANO);
+		p.porta(44, 55, S);
+		for (int x = 35; x <= 53; x += 2) {
+			p.b(x, 1, 65, Blocks.BARREL);
+			p.b(x, 2, 65, Blocks.BARREL);
+		}
+		for (int x = 35; x <= 41; x++)
+			p.b(x, 1, 57, Blocks.HAY_BLOCK);
+		mesa(p, 38, 50, 61);
+		cadeiras(p, 38, 50, 1, 60, S);
+		p.b(53, 1, 57, Blocks.CHEST.defaultBlockState().trySetValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, W));
+		p.lanterna(40, 4, 60, true);
+		p.lanterna(48, 4, 60, true);
+		p.placa(41, 1, 53, S, false, "Ação Social", "Cestas básicas", "e apoio às", "famílias");
+		voluntario(p, Mansao.Setor.DEPOSITO, 44, 59);
+
+		if (temGrama(e)) {
+			arvore(p, 37, 71, Blocks.OAK_LOG, Blocks.OAK_LEAVES);
+			arvore(p, 51, 71, Blocks.JUNGLE_LOG, Blocks.JUNGLE_LEAVES);
+			canteiro(p, 40, 69, 48, 70);
+			canteiro(p, 40, 74, 48, 76);
+		}
+		cadeiras(p, 41, 42, 1, 72, S);
+		cadeiras(p, 46, 47, 1, 72, S);
+		poste(p, 44, 68);
+		p.b(53, 1, 76, Blocks.COMPOSTER);
+		p.b(52, 1, 76, Blocks.BARREL);
+		p.placa(46, 1, 67, S, false, "Jardim", "Cuidar do", "espaço é cuidar", "de todos");
+		voluntario(p, Mansao.Setor.MANUTENCAO, 48, 72);
+
+		for (int xa : new int[]{58, 69, 79}) {
+			p.edificio(xa, 56, xa + 8, 62, 4, Telhado.DUAS_AGUAS_X);
+			p.porta(xa + 4, 56, S);
+			p.cama(xa + 1, 1, 60, Blocks.RED_BED, N);
+			p.cama(xa + 3, 1, 60, Blocks.BLUE_BED, N);
+			p.cama(xa + 7, 1, 60, Blocks.YELLOW_BED, N);
+			mesa(p, xa + 5, xa + 6, 59);
+			estante(p, xa + 7, 1, 57, xa + 7, 2, 57);
+			p.lanterna(xa + 4, 4, 59, true);
+		}
+		voluntario(p, Mansao.Setor.CASA_LAR, 62, 54);
+		p.placa(57, 1, 53, S, false, "Casas-lar", "Lares para", "crianças", "acolhidas");
+		// Parquinho.
+		p.caixa(58, 0, 66, 86, 0, 76, Blocks.SAND);
+		p.caixa(58, -1, 66, 86, -1, 76, e.fundacao);
+		for (int[] c : new int[][]{{62, 70}, {66, 70}})
+			p.caixa(c[0], 1, c[1], c[0], 3, c[1], e.cerca);
+		p.caixa(62, 4, 70, 66, 4, 70, e.cerca);
+		p.caixa(74, 1, 70, 78, 1, 72, e.laje);
+		cadeiras(p, 82, 85, 1, 67, S);
+		poste(p, 80, 75);
+	}
+
+	/** O núcleo original (57 x 51), agora com placas e voluntários por setor. */
+	private static void nucleoMansao(PecaEspirita p) {
 		Estilo e = p.estilo();
 		// Avenida central, portão, praça com fonte e rua das casas-lar.
 		caminho(p, 27, 0, 29, 50);
@@ -512,7 +722,7 @@ public final class Plantas {
 		poste(p, 26, 38);
 		poste(p, 30, 38);
 
-		// Salão de palestras (x 2..22, z 3..20): tribuna a oeste, plateia olhando para o oeste.
+		// Salão do centro espírita (x 2..22, z 3..20): tribuna a oeste, plateia olhando para o oeste.
 		p.edificio(2, 3, 22, 20, 5, Telhado.PLANO);
 		p.porta(22, 11, E);
 		p.caixa(3, 1, 6, 5, 1, 16, e.piso);
@@ -533,6 +743,7 @@ public final class Plantas {
 			p.lanterna(x, 5, 7, true);
 			p.lanterna(x, 5, 16, true);
 		}
+		p.placa(23, 1, 9, E, false, "Centro Espírita", "Estudo, passe e", "atendimento", "gratuitos");
 
 		// Escola (x 34..54, z 3..15): três salas de aula com lousa.
 		p.edificio(34, 3, 54, 15, 4, Telhado.PLANO);
@@ -549,6 +760,8 @@ public final class Plantas {
 			p.livroNaMesa(meio, 1, 6, N);
 			p.lanterna(meio, 4, 9, true);
 		}
+		p.placa(33, 1, 17, N, false, "Escolas", "Da creche ao", "ensino médio", "");
+		voluntario(p, Mansao.Setor.ESCOLA, 51, 9);
 
 		// Creche (x 34..54, z 19..31): caminhas e tapetes coloridos.
 		p.edificio(34, 19, 54, 31, 4, Telhado.PLANO);
@@ -564,6 +777,8 @@ public final class Plantas {
 		p.jarraAgua(53, 1, 24);
 		p.lanterna(40, 4, 26, true);
 		p.lanterna(48, 4, 26, true);
+		p.placa(33, 1, 27, W, false, "Creche", "Cuidado e", "alimentação", "das crianças");
+		voluntario(p, Mansao.Setor.CRECHE, 50, 27);
 
 		// Refeitório (x 2..22, z 23..38) com cozinha.
 		p.edificio(2, 23, 22, 38, 4, Telhado.PLANO);
@@ -583,6 +798,8 @@ public final class Plantas {
 		p.lanterna(10, 4, 30, true);
 		p.lanterna(16, 4, 30, true);
 		p.lanterna(13, 4, 36, true);
+		p.placa(23, 1, 31, E, false, "Refeitório", "Refeições para", "alunos e", "assistidos");
+		voluntario(p, Mansao.Setor.REFEITORIO, 5, 30);
 
 		// Casas-lar (z 43..49).
 		for (int xa : new int[]{2, 13, 34, 45}) {
