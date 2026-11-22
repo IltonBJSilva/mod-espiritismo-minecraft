@@ -47,7 +47,7 @@ public final class Estados {
 		// Nosso Lar
 		permitir(EM_ACOLHIMENTO, EM_NOSSO_LAR, EM_TRATAMENTO, NO_UMBRAL_ORIENTADO, NO_UMBRAL_PERTURBADO, RECEM_DESENCARNADO);
 		permitir(EM_NOSSO_LAR, EM_TRATAMENTO, PRONTO_PARA_REENCARNAR, NO_UMBRAL_ORIENTADO, NO_UMBRAL_PERTURBADO, RECEM_DESENCARNADO);
-		permitir(EM_TRATAMENTO, EM_NOSSO_LAR, PRONTO_PARA_REENCARNAR, RECEM_DESENCARNADO);
+		permitir(EM_TRATAMENTO, EM_NOSSO_LAR, PRONTO_PARA_REENCARNAR, RECEM_DESENCARNADO, NO_UMBRAL_ORIENTADO);
 		// Desdobramento no sono (visita assistida) e o despertar na cama
 		permitir(EM_VISITA_ASSISTIDA, ENCARNADO_ESTAVEL, ENCARNADO_PERTURBADO);
 		// Umbral
@@ -95,12 +95,72 @@ public final class Estados {
 		EstadoEspiritual atual = get(player);
 		if (atual == novo)
 			return true;
-		if (!valida(atual, novo)) {
+		if (!valida(atual, novo) || !guardaNossoLar(player, atual, novo)) {
 			ModEspiritismoMinecraftMod.LOGGER.debug("Estados: transição recusada {} -> {} ({}) para {}", atual, novo, motivo, player.getName().getString());
 			return false;
 		}
 		aplicar(player, atual, novo, motivo);
 		return true;
+	}
+
+	/**
+	 * Guarda do §4.3 (V3): vindo do Umbral (ou recém-desencarnado), só se passa a circular em Nosso Lar por conta
+	 * própria ({@code EM_NOSSO_LAR}) quem tem condição de autonomia. Os demais chegam pelo acolhimento
+	 * ({@code EM_ACOLHIMENTO}), que é sempre permitido — nunca há beco sem saída.
+	 */
+	static boolean guardaNossoLar(Player player, EstadoEspiritual atual, EstadoEspiritual novo) {
+		if (novo != EM_NOSSO_LAR || !atual.exigeAmparoParaNossoLar())
+			return true;
+		return CondicaoEspiritual.de(player).entradaAutonomaNossoLar();
+	}
+
+	/**
+	 * Encaminha o jogador desencarnado para Nosso Lar pelo caminho coerente (§4.3): com autonomia, {@code EM_NOSSO_LAR};
+	 * sem ela, {@code EM_ACOLHIMENTO} (amparado). Não teleporta (isso é da área de dimensões). Devolve o estado
+	 * resultante, ou null se nenhuma transição válida existir a partir do estado atual.
+	 */
+	public static EstadoEspiritual encaminharParaNossoLar(Player player, String motivo) {
+		EstadoEspiritual atual = get(player);
+		if (atual == EM_NOSSO_LAR || atual == EM_ACOLHIMENTO || atual == EM_TRATAMENTO)
+			return atual;
+		if (CondicaoEspiritual.de(player).entradaAutonomaNossoLar() && transicionar(player, EM_NOSSO_LAR, motivo))
+			return EM_NOSSO_LAR;
+		return transicionar(player, EM_ACOLHIMENTO, motivo + " (com amparo)") ? EM_ACOLHIMENTO : null;
+	}
+
+	/** Dimensões do estado (§4.1). */
+	public static CondicaoEspiritual condicao(Player player) {
+		return CondicaoEspiritual.de(player);
+	}
+
+	/** Faixa de condição atual (§4.4). */
+	public static FaixaCondicao faixa(Player player) {
+		return condicao(player).faixa();
+	}
+
+	/** Natureza fundamental (§4.5). */
+	public static Natureza natureza(Player player) {
+		return get(player).natureza();
+	}
+
+	public static boolean encarnado(Player player) {
+		return natureza(player) == Natureza.ENCARNADO;
+	}
+
+	public static boolean desencarnado(Player player) {
+		return natureza(player) == Natureza.DESENCARNADO;
+	}
+
+	/**
+	 * Vive agora a realidade do plano espiritual (desencarnado ou desdobrado no sono) — e está numa dimensão coerente com
+	 * isso. Usado para que efeitos de um plano não vazem para o outro (§4.5): aparência espiritual, percepção por convivência.
+	 */
+	public static boolean noPlanoEspiritual(Player player) {
+		EstadoEspiritual e = get(player);
+		if (!e.natureza().noPlanoEspiritual())
+			return false;
+		var dim = player.level().dimension();
+		return dim == Planos.NOSSO_LAR || dim == Planos.UMBRAL || e == EM_VISITA_ASSISTIDA;
 	}
 
 	/**
@@ -189,7 +249,7 @@ public final class Estados {
 			};
 		if (dim == Planos.UMBRAL)
 			return switch (e) {
-				case NO_UMBRAL_ORIENTADO, NO_UMBRAL_PERTURBADO, EM_RESGATE, EM_ACOLHIMENTO, EM_VISITA_ASSISTIDA, RECEM_DESENCARNADO -> true;
+				case NO_UMBRAL_ORIENTADO, NO_UMBRAL_PERTURBADO, EM_RESGATE, EM_ACOLHIMENTO, EM_VISITA_ASSISTIDA, RECEM_DESENCARNADO, EM_TRATAMENTO -> true;
 				default -> false;
 			};
 		return switch (e) {

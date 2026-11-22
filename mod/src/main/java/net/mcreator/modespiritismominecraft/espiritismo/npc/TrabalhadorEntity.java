@@ -53,6 +53,7 @@ public class TrabalhadorEntity extends PathfinderMob {
 	@Override
 	protected void registerGoals() {
 		this.goalSelector.addGoal(1, new FloatGoal(this));
+		this.goalSelector.addGoal(2, new AtencaoRespeitosaGoal(this, 3.5));
 		this.goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(this, 0.5));
 		this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 8F));
 		this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
@@ -64,6 +65,13 @@ public class TrabalhadorEntity extends PathfinderMob {
 		// Fica perto de onde foi colocado (no Centro), salvo se quem o colocou já definiu outra "casa".
 		if (!level().isClientSide() && tickCount == 20 && !hasHome())
 			setHomeTo(blockPosition(), 10);
+	}
+
+	/** Não empurra pessoas (V3 §6): só entidades que não são jogadores. */
+	@Override
+	protected void doPush(net.minecraft.world.entity.Entity entity) {
+		if (!(entity instanceof Player))
+			super.doPush(entity);
 	}
 
 	@Override

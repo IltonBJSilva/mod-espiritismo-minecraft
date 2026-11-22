@@ -90,7 +90,7 @@ public final class Espiritos {
 					return false;
 				sofredor.iniciarResgate();
 				if (quem != null) {
-					Falas.falar(quem, Tipo.SOFREDOR.nome, "Por que... por que você ora por mim? Eu só lhe quis mal... Estou tão cansado.", Tipo.SOFREDOR.cor);
+					Falas.falarEspirito(quem, sofredor, Tipo.SOFREDOR, "Por que... por que você ora por mim? Eu só lhe quis mal... Estou tão cansado.");
 					Falas.narrar(quem, "Tocado pela prece, o obsessor reconhece o próprio sofrimento. Ele também é um irmão que precisa de ajuda.");
 					Moralidade.ganhoRotina(quem, 5, "Ajudou um obsessor a se esclarecer");
 				}
@@ -98,7 +98,7 @@ public final class Espiritos {
 			}
 			case ZOMBETEIRO -> {
 				if (quem != null) {
-					Falas.falar(quem, Tipo.ZOMBETEIRO.nome, "Está bem, está bem! Já entendi... vou procurar algo útil para fazer.", Tipo.ZOMBETEIRO.cor);
+					Falas.falarEspirito(quem, e, Tipo.ZOMBETEIRO, "Está bem, está bem! Já entendi... vou procurar algo útil para fazer.");
 					Moralidade.ganhoRotina(quem, 2, "Respondeu à zombaria com uma prece");
 				}
 				e.sumir(level);
@@ -109,7 +109,7 @@ public final class Espiritos {
 					return false;
 				e.iniciarResgate();
 				if (quem != null) {
-					Falas.falar(quem, Tipo.SOFREDOR.nome, "Que alívio... sinto um calor bom. Obrigado...", Tipo.SOFREDOR.cor);
+					Falas.falarEspirito(quem, e, Tipo.SOFREDOR, "Que alívio... sinto um calor bom. Obrigado...");
 					Moralidade.ganhoRotina(quem, 3, "Orou por um Espírito sofredor");
 				}
 				return true;
@@ -144,7 +144,7 @@ public final class Espiritos {
 		if (moral < MORAL_ZOMBETEIRO && r.nextInt(80) == 0 && semEspirito(level, p, Tipo.ZOMBETEIRO) && Moralidade.pronto(p, "npc_zombeteiro", RECARGA_ZOMBETEIRO)) {
 			EspiritoEntity z = criar(level, Tipo.ZOMBETEIRO, aoRedor(p, 5), p, 2400);
 			if (z != null)
-				Falas.falar(p, Tipo.ZOMBETEIRO.nome, "Hihihi! Olá, olá! Tenho tanta coisa para lhe contar...", Tipo.ZOMBETEIRO.cor);
+				Falas.falarEspirito(p, z, Tipo.ZOMBETEIRO, "Hihihi! Olá, olá! Tenho tanta coisa para lhe contar...");
 		}
 	}
 
@@ -163,13 +163,13 @@ public final class Espiritos {
 	/** Faz o Espírito protetor aparecer por ~30 s, com uma orientação e regeneração leve. */
 	@Nullable
 	public static EspiritoEntity mentor(ServerLevel level, Player p, int fala) {
-		EspiritoEntity m = criar(level, Tipo.MENTOR, aoRedor(p, 2.5), p, 600);
+		EspiritoEntity m = criar(level, Tipo.MENTOR, aoRedor(p, EspiritoEntity.DISTANCIA_RESPEITOSA + 0.5), p, 600);
 		if (m == null)
 			return null;
 		level.sendParticles(ParticleTypes.END_ROD, m.getX(), m.getY() + 1, m.getZ(), 30, 0.3, 0.8, 0.3, 0.02);
 		level.playSound(null, m.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1F, 1.4F);
 		String texto = fala >= 0 && fala < Falas.MENTOR.size() ? Falas.MENTOR.get(fala) : Falas.aleatorio(Falas.MENTOR, p.getRandom());
-		Falas.falar(p, Tipo.MENTOR.nome, texto, Tipo.MENTOR.cor);
+		Falas.falarEspirito(p, m, Tipo.MENTOR, texto);
 		p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
 		return m;
 	}
@@ -198,7 +198,7 @@ public final class Espiritos {
 			return;
 		var r = e.getRandom();
 		switch (r.nextInt(3)) {
-			case 0 -> Falas.falar(p, Tipo.ZOMBETEIRO.nome, Falas.aleatorio(Falas.ZOMBETEIRO_DICAS, r), Tipo.ZOMBETEIRO.cor);
+			case 0 -> Falas.falarEspirito(p, e, Tipo.ZOMBETEIRO, Falas.aleatorio(Falas.ZOMBETEIRO_DICAS, r));
 			case 1 -> {
 				Vec3 atras = p.position().subtract(p.getLookAngle().scale(2));
 				level.playSound(null, atras.x, atras.y, atras.z, SUSTOS.get(r.nextInt(SUSTOS.size())), SoundSource.HOSTILE, 0.8F, 1.0F);
@@ -221,9 +221,9 @@ public final class Espiritos {
 			ItemEntity item = new ItemEntity(level, pos.x, pos.y, pos.z, um);
 			item.setPickUpDelay(20);
 			level.addFreshEntity(item);
-			Falas.falar(p, Tipo.ZOMBETEIRO.nome, "Opa! Caiu alguma coisa sua ali. Hihihi!", Tipo.ZOMBETEIRO.cor);
+			Falas.falarEspirito(p, e, Tipo.ZOMBETEIRO, "Opa! Caiu alguma coisa sua ali. Hihihi!");
 			return;
 		}
-		Falas.falar(p, Tipo.ZOMBETEIRO.nome, Falas.aleatorio(Falas.ZOMBETEIRO_DICAS, e.getRandom()), Tipo.ZOMBETEIRO.cor);
+		Falas.falarEspirito(p, e, Tipo.ZOMBETEIRO, Falas.aleatorio(Falas.ZOMBETEIRO_DICAS, e.getRandom()));
 	}
 }

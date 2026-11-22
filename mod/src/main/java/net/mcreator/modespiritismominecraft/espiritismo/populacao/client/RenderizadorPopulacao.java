@@ -12,7 +12,11 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.HumanoidModel;
 
+import net.minecraft.network.chat.Component;
+
 import net.mcreator.modespiritismominecraft.espiritismo.populacao.RegistroPopulacao;
+import net.mcreator.modespiritismominecraft.espiritismo.populacao.Perfil;
+import net.mcreator.modespiritismominecraft.espiritismo.npc.client.NomesNpc;
 import net.mcreator.modespiritismominecraft.espiritismo.populacao.MoradorEntity;
 
 /** Renderizador dos moradores/personagens: modelo de jogador (skin 64x64) escolhida pelo perfil (textures/populacao/<perfil>.png). */
@@ -46,6 +50,27 @@ public final class RenderizadorPopulacao {
 		public void extractRenderState(MoradorEntity entity, Estado state, float partialTicks) {
 			super.extractRenderState(entity, state, partialTicks);
 			state.perfil = entity.perfilId();
+			Perfil p = entity.perfil();
+			NomesNpc.completar(state, p == null ? null : p.tipo().rotulo);
+		}
+
+		/** Nomes (V3 §18): personagens nomeados são "importantes"; moradores genéricos só com a opção "todos". */
+		@Override
+		protected boolean shouldShowName(MoradorEntity entity, double distanceToCameraSq) {
+			return entity.perfil() != null && NomesNpc.mostrar(entity, distanceToCameraSq, entity.nomeado());
+		}
+
+		@Override
+		protected Component getNameTag(MoradorEntity entity) {
+			Perfil p = entity.perfil();
+			if (p == null)
+				return entity.getDisplayName();
+			NomesNpc.Categoria cat = switch (p.categoria()) {
+				case HISTORICO -> NomesNpc.Categoria.HISTORICO;
+				case LITERARIO -> NomesNpc.Categoria.BENFEITOR;
+				case GENERICO -> NomesNpc.Categoria.COMUM;
+			};
+			return NomesNpc.nome(p.nome(), cat);
 		}
 
 		@Override

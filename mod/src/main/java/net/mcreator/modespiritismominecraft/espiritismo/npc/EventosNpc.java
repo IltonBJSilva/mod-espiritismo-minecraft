@@ -36,10 +36,20 @@ public final class EventosNpc {
 		}
 	}
 
+	/** Não se golpeia o que não se percebe (sem interações "fantasma" com Espíritos invisíveis para o jogador). */
+	@SubscribeEvent
+	public static void aoAtacar(net.neoforged.neoforge.event.entity.player.AttackEntityEvent event) {
+		if (event.getTarget() instanceof EspiritoEntity e && !net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Mediunidade.percebe(event.getEntity(), e))
+			event.setCanceled(true);
+	}
+
 	@SubscribeEvent
 	public static void aoConversar(PlayerInteractEvent.EntityInteract event) {
 		Entity alvo = event.getTarget();
 		if (!(alvo instanceof TrabalhadorEntity || alvo instanceof EspiritoEntity) || event.getHand() != InteractionHand.MAIN_HAND)
+			return;
+		// Percepção individual (V3 §8.4): ninguém conversa com um Espírito que não percebe. O servidor decide.
+		if (alvo instanceof EspiritoEntity && !net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Mediunidade.percebe(event.getEntity(), alvo))
 			return;
 		event.setCanceled(true);
 		event.setCancellationResult(InteractionResult.SUCCESS);

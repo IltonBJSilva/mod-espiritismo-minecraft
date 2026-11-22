@@ -101,7 +101,7 @@ public final class Prece {
 			if (aceita && Espiritos.esclarecer(e, player))
 				ajudados++;
 			else if (!aceita)
-				Falas.falar(player, e.tipo().nome, "Hunf... palavras bonitas não me convencem. Ainda.", e.tipo().cor);
+				Falas.falarEspirito(player, e, e.tipo(), "Hunf... palavras bonitas não me convencem. Ainda.");
 		}
 		Moralidade.ganhoRotina(player, 1, "Orou com sinceridade");
 		if (ajudados == 0)
