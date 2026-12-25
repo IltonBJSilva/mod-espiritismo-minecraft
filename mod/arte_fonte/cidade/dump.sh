@@ -5,7 +5,7 @@ export MSYS2_ARG_CONV_EXCL="*"
 cd "$(dirname "$0")/../.."
 OUT=${1:-build/previa_tracado}
 JDK="C:/Program Files/Pylo/MCreator/jdk/bin"
-G=C:/Users/ilton/.mcreator/gradle/caches/modules-2/files-2.1
+G="${GRADLE_USER_HOME:-$USERPROFILE/.mcreator/gradle}"/caches/modules-2/files-2.1
 mkdir -p "$OUT/classes"
 if [ -f "$OUT/cp.txt" ]; then CP=$(cat "$OUT/cp.txt"); else
 CP="build/moddev/artifacts/$(ls build/moddev/artifacts | grep 'minecraft-patched.*[0-9]\.jar$' | head -1)"
