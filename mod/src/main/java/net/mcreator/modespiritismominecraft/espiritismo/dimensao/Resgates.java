@@ -275,7 +275,7 @@ public final class Resgates {
 	public static void avaliar(ServerPlayer p) {
 		if (fase(p) != NENHUM || Estados.get(p) != EstadoEspiritual.NO_UMBRAL_PERTURBADO)
 			return;
-		if (p.level() instanceof ServerLevel level && (ConstrucoesUmbral.distanciaPosto(level, p.blockPosition()) < 24
+		if (p.level() instanceof ServerLevel level && (ConstrucoesUmbral.distanciaPosto(level, p.blockPosition()) < 24 || Escudos.protegido(level, p.blockPosition())
 				|| net.mcreator.modespiritismominecraft.espiritismo.umbral2.Umbral2Api.emAmparo(level, p.blockPosition())))
 			return; // já está no posto / zona de amparo
 		if (Moralidade.restante(p, CHAVE_VOLTA) > 0)

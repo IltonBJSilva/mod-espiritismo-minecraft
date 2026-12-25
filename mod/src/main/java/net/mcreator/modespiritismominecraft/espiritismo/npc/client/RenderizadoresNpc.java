@@ -25,11 +25,11 @@ public final class RenderizadoresNpc {
 	public static void registrar(EntityRenderersEvent.RegisterRenderers event) {
 		RegistroNpc.TRABALHADORES.forEach((papel, holder) -> event.registerEntityRenderer(holder.get(), ctx -> new TrabalhadorRenderer(ctx, skin(papel.id))));
 		RegistroNpc.ESPIRITOS.forEach((tipo, holder) -> event.registerEntityRenderer(holder.get(), ctx -> switch (tipo) {
-			case MENTOR -> new EspiritoRenderer(ctx, skin(tipo.id), 0xDDF4FF, 0.55F, true);
-			case SOCORRISTA -> new EspiritoRenderer(ctx, skin(tipo.id), 0xE6FFEE, 0.6F, true);
-			case OBSESSOR -> new EspiritoRenderer(ctx, skin(tipo.id), 0x8A7A99, 0.5F, false);
-			case SOFREDOR -> new EspiritoRenderer(ctx, skin(tipo.id), 0xB8BCC4, 0.45F, false);
-			case ZOMBETEIRO -> new EspiritoRenderer(ctx, skin(tipo.id), 0xF0D8FF, 0.55F, false);
+			case MENTOR -> new EspiritoRenderer(ctx, skin(tipo.id), 0xDDF4FF, 0.55F, true, false);
+			case SOCORRISTA -> new EspiritoRenderer(ctx, skin(tipo.id), 0xE6FFEE, 0.6F, true, true);
+			case OBSESSOR -> new EspiritoRenderer(ctx, skin(tipo.id), 0x8A7A99, 0.5F, false, false);
+			case SOFREDOR -> new EspiritoRenderer(ctx, skin(tipo.id), 0xB8BCC4, 0.45F, false, false);
+			case ZOMBETEIRO -> new EspiritoRenderer(ctx, skin(tipo.id), 0xF0D8FF, 0.55F, false, false);
 		}));
 	}
 }

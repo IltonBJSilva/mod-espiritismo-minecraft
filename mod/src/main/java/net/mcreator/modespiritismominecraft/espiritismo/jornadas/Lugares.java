@@ -19,6 +19,8 @@ import net.mcreator.modespiritismominecraft.ModEspiritismoMinecraftMod;
 import net.mcreator.modespiritismominecraft.espiritismo.Jornada;
 import net.mcreator.modespiritismominecraft.espiritismo.Moralidade;
 import net.mcreator.modespiritismominecraft.espiritismo.colonia.ColoniaApi;
+import net.mcreator.modespiritismominecraft.espiritismo.dimensao.ConstrucoesUmbral;
+import net.mcreator.modespiritismominecraft.espiritismo.dimensao.Escudos;
 import net.mcreator.modespiritismominecraft.espiritismo.dimensao.Planos;
 import net.mcreator.modespiritismominecraft.espiritismo.narrativa.DadosNarrativa;
 import net.mcreator.modespiritismominecraft.espiritismo.umbral2.ConfigUmbral2;
@@ -55,7 +57,7 @@ public final class Lugares {
 		}
 	}
 
-	/** {@code alvo}: Terra = id da estrutura ou "#tag"; Nosso Lar = local da colônia; Umbral = "posto" ou nome da {@link Regiao}. */
+	/** {@code alvo}: Terra = id da estrutura ou "#tag"; Nosso Lar = local da colônia; Umbral = "posto", "transitoria", "avancado" ou nome da {@link Regiao}. */
 	public record Lugar(String id, String nome, Plano plano, String alvo, String comoChegar) {
 		public String marca() {
 			return "lugar:" + id;
@@ -96,6 +98,8 @@ public final class Lugares {
 		l("nl_residencias", "Residências", Plano.NOSSO_LAR, "residencias", nl);
 
 		l("umb_posto", "Posto de Socorro", Plano.UMBRAL, "posto", "No Umbral, siga o farol ou aperte H para pedir ajuda.");
+		l("umb_transitoria", "Casa Transitória", Plano.UMBRAL, "transitoria", "Abrigo redondo com faixas de luz no chão. No Umbral, clique em Seguir ou use o quadro de rotas do Posto de Socorro.");
+		l("umb_avancado", "Posto avançado", Plano.UMBRAL, "avancado", "Refúgio pequeno, com farol. No Umbral, clique em Seguir ou siga os postes de lanterna que saem do Posto de Socorro.");
 		l("umb_vale", "Trilha do Desfiladeiro", Plano.UMBRAL, "DESFILADEIRO", "No Umbral, siga a Trilha das Lanternas Azuis. O tema é sensível: ir é opcional.");
 		l("umb_colonia", "Colônia de Recuperação", Plano.UMBRAL, "COLONIA", "Chega-se com a Caravana de socorro. É opcional.");
 	}
@@ -136,7 +140,13 @@ public final class Lugares {
 		for (Lugar l : TODOS.values()) {
 			if (l.plano() != plano)
 				continue;
-			if (plano == Plano.UMBRAL && !l.alvo().equals("posto")) {
+			if (plano == Plano.UMBRAL && doPosto(l)) {
+				var e = Escudos.em(level, p.position());
+				if (e != null && (l.alvo().equals("avancado") ? e.tamanho() < ConstrucoesUmbral.T_CASTELO : e.indice() == (l.alvo().equals("posto") ? 0 : ConstrucoesUmbral.TRANSITORIA)))
+					return l;
+				if (!l.alvo().equals("posto"))
+					continue;
+			} else if (plano == Plano.UMBRAL) {
 				Regiao r = Regioes.atual(p);
 				if (r != null && r.name().equals(l.alvo()))
 					return l;
@@ -147,6 +157,30 @@ public final class Lugares {
 				return l;
 		}
 		return null;
+	}
+
+	/** Lugar do Umbral que é um posto de socorro (e não uma {@link Regiao}). */
+	public static boolean doPosto(Lugar l) {
+		return l.alvo().equals("posto") || l.alvo().equals("transitoria") || l.alvo().equals("avancado");
+	}
+
+	/** Entrada do posto se ele já existe; senão, o lugar planejado (a construção começa quando alguém se aproxima). */
+	private static BlockPos posto(ServerLevel level, Lugar l, BlockPos de) {
+		BlockPos melhor = null;
+		for (var pl : ConstrucoesUmbral.planejar(level.getSeed())) {
+			if (l.alvo().equals("transitoria") ? pl.indice() != ConstrucoesUmbral.TRANSITORIA : pl.tamanho() >= ConstrucoesUmbral.T_CASTELO)
+				continue;
+			BlockPos b = ConstrucoesUmbral.ponto(level, pl.indice(), "_porta");
+			if (b == null)
+				b = new BlockPos(pl.x(), level.getSeaLevel() + 2, pl.z());
+			if (melhor == null || plana(b, de) < plana(melhor, de))
+				melhor = b;
+		}
+		return melhor;
+	}
+
+	private static double plana(BlockPos a, BlockPos b) {
+		return Math.hypot(a.getX() - b.getX(), a.getZ() - b.getZ());
 	}
 
 	private static boolean perto(Player p, BlockPos b, int raio) {
@@ -177,6 +211,8 @@ public final class Lugares {
 		if (l.plano() == Plano.UMBRAL) {
 			if (l.alvo().equals("posto"))
 				return Planos.ponto(level, "posto_porta");
+			if (doPosto(l))
+				return posto(level, l, p.blockPosition());
 			return visivel(p, l) && Regioes.valeAtivo(level) ? Regioes.layout(level).entrada() : null;
 		}
 		if (level != level.getServer().overworld())

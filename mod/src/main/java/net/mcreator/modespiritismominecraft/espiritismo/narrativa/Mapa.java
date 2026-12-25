@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
+import net.mcreator.modespiritismominecraft.espiritismo.dimensao.ConstrucoesUmbral;
 import net.mcreator.modespiritismominecraft.espiritismo.BussolaEspiritual;
 import net.mcreator.modespiritismominecraft.espiritismo.Jornada;
 import net.mcreator.modespiritismominecraft.espiritismo.Moralidade;
@@ -95,6 +96,11 @@ public final class Mapa {
 			BlockPos posto = Planos.ponto(l, "posto_porta");
 			if (posto != null)
 				r.add(new Ponto("Posto de Socorro", posto.asLong(), SOCORRO));
+			for (int i = 1; i < ConstrucoesUmbral.POSTOS; i++) { // só os que já foram encontrados
+				BlockPos b = ConstrucoesUmbral.ponto(l, i, "_porta");
+				if (b != null)
+					r.add(new Ponto(i == ConstrucoesUmbral.TRANSITORIA ? "Casa Transitória" : "Posto avançado nº " + i, b.asLong(), SOCORRO));
+			}
 		} else {
 			if (l == l.getServer().overworld()) {
 				BlockPos tutorial = Jornada.centro(l);

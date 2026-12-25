@@ -5,6 +5,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
+import net.mcreator.modespiritismominecraft.espiritismo.dimensao.AcoesPostos;
 import net.mcreator.modespiritismominecraft.ModEspiritismoMinecraftMod;
 import net.mcreator.modespiritismominecraft.espiritismo.ClasseEspiritual;
 import net.mcreator.modespiritismominecraft.espiritismo.Jornada;
@@ -194,6 +195,14 @@ public final class Missoes {
 
 		m("umb_posto", UMBRAL, "Luz na neblina", "umb_posto", "Conheça um Posto de Socorro.", "O sofrimento não é condenação eterna: sempre há socorro.", "O Céu e o Inferno, 1ª parte, cap. VII; Nosso Lar, cap. 12",
 				"perturbação", "", visitou("umb_posto"));
+		m("umb_caldo", UMBRAL, "Um caldo e companhia", "umb_posto", "Sereno e orientado, sirva-se no caldeirão do refeitório e leve caldo a três leitos.", "Cuidar começa pelo simples: alimento, água e presença.",
+				"Os Mensageiros, cap. 21", "caridade", "umb_posto", p -> DadosNarrativa.valor(p, AcoesPostos.CALDOS, 0) >= AcoesPostos.CALDOS_MISSAO);
+		m("umb_transitoria", UMBRAL, "A casa de passagem", "umb_transitoria", "Opcional: visite a Casa Transitória.", "Quem está de passagem também precisa de abrigo.", "Obreiros da Vida Eterna, caps. 4 a 10",
+				"caridade", "umb_posto", visitou("umb_transitoria"));
+		m("umb_defesas", UMBRAL, "Defesas que não ferem", "umb_transitoria", "Na Casa Transitória, clique na agulha de aviso do átrio e num gerador do pátio.", "É possível proteger sem ferir e sem odiar quem ataca.",
+				"Obreiros da Vida Eterna, caps. 4 e 10; Os Mensageiros, cap. 20", "caridade", "umb_transitoria", AcoesPostos::conheceDefesas);
+		m("umb_avancado", UMBRAL, "Luzes no caminho", "umb_avancado", "Opcional: encontre um posto avançado.", "Há socorro espalhado pelo caminho, não só num lugar.", "Os Mensageiros, cap. 30",
+				"perturbação", "umb_posto", visitou("umb_avancado"));
 		m("umb_vale", UMBRAL, "Aprendiz da caravana", "umb_vale", "Opcional, tema sensível: acompanhe a caravana de socorro até o fim.", "Presença e escuta valem mais que discurso.",
 				"Inspirado em Memórias de um Suicida, 1ª parte", "caridade", "umb_posto", p -> p instanceof ServerPlayer sp && ValeSombras.missao(sp) >= ValeSombras.MISSAO_CONCLUIDA);
 		m("umb_colonia", UMBRAL, "Um lugar para se refazer", "umb_colonia", "Opcional: conheça a Colônia de Recuperação.", "A recuperação é gradual e acompanhada.",

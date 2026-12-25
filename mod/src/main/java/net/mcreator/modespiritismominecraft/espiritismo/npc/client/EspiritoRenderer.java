@@ -30,17 +30,22 @@ public class EspiritoRenderer extends HumanoidMobRenderer<EspiritoEntity, Espiri
 	private final int rgb;
 	private final float alfa;
 	private final boolean luminoso;
+	/** Socorrista: veste a capa branca e mostra o que leva na mão. */
+	private final boolean equipe;
 
 	public static class Estado extends HumanoidRenderState {
 		public float nitidez = 1F;
 	}
 
-	public EspiritoRenderer(EntityRendererProvider.Context context, Identifier textura, int rgb, float alfa, boolean luminoso) {
+	public EspiritoRenderer(EntityRendererProvider.Context context, Identifier textura, int rgb, float alfa, boolean luminoso, boolean equipe) {
 		super(context, new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER)), 0F);
 		this.textura = textura;
 		this.rgb = rgb;
 		this.alfa = alfa;
 		this.luminoso = luminoso;
+		this.equipe = equipe;
+		if (equipe)
+			addLayer(new CamadaCapa(this));
 	}
 
 	@Override
@@ -91,6 +96,6 @@ public class EspiritoRenderer extends HumanoidMobRenderer<EspiritoEntity, Espiri
 
 	@Override
 	protected boolean shouldRenderLayers(Estado state) {
-		return false;
+		return equipe;
 	}
 }

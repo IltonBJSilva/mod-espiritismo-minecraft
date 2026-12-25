@@ -14,8 +14,14 @@ import java.awt.image.BufferedImage;
  * Prévias em PNG da cidade construída (só para validação visual sem cliente; usadas pelo teste pesado quando
  * {@code -Despiritismo.colonia.previa=<pasta>} é passado): mapa visto de cima e vistas isométricas.
  */
-final class Previa {
+public final class Previa {
 	private Previa() {
+	}
+
+	/** Mapa e vista isométrica de uma construção qualquer (usado também pelos testes dos postos do Umbral). */
+	public static void gerar(ServerLevel level, BlockPos centro, int raio, int altura, File pasta, String nome) {
+		mapa(level, centro, raio, 8, new File(pasta, nome + "_mapa.png"));
+		isometrica(level, centro, raio, -3, altura, new File(pasta, nome + "_iso.png"));
 	}
 
 	private static int cor(ServerLevel level, BlockPos p, BlockState s) {

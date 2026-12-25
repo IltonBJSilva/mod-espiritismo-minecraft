@@ -146,8 +146,8 @@ public final class TestesDimensao {
 		helper.assertTrue(level.getBlockState(mirante.north(2).above()).is(Blocks.BIRCH_WALL_SIGN), "placas da escala dos mundos ausentes: " + level.getBlockState(mirante.north(2).above()));
 		Map<String, Long> um = Planos.construir(level, base.getX() + 700, base.getZ() - 700, false);
 		BlockPos posto = BlockPos.of(um.get("posto"));
-		helper.assertTrue(level.getBlockState(posto.below()).is(Blocks.SPRUCE_PLANKS), "piso do Posto de Socorro ausente");
-		helper.assertTrue(level.getBlockState(posto.offset(-2, 2, -2)).is(Blocks.LANTERN), "luz do Posto ausente");
+		helper.assertTrue(level.getBlockState(posto.below()).is(Blocks.SEA_LANTERN), "piso do Posto de Socorro ausente");
+		helper.assertTrue(level.getBlockState(posto.offset(-4, 2, 4)).is(Blocks.LANTERN), "luz do Posto ausente");
 		BlockPos chegadaUm = BlockPos.of(um.get("chegada"));
 		helper.assertTrue(level.getBlockState(chegadaUm).isAir() && level.getBlockState(chegadaUm.below()).is(Blocks.MUD), "chegada no Umbral");
 		// Dá tempo ao servidor de se recuperar da construção antes do próximo lote de testes (que mede chunks ativos).

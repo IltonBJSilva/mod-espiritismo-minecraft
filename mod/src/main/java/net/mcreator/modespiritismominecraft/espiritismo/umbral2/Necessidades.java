@@ -274,7 +274,8 @@ public final class Necessidades {
 		congelarFomeVanilla(p);
 		EstadoEspiritual e = Estados.get(p);
 		ServerLevel level = (ServerLevel) p.level();
-		boolean amparo = regiao == null || regiao.amparo() || !ativasNoEstado(e) || ConstrucoesUmbral.distanciaPosto(level, p.blockPosition()) <= 20;
+		boolean amparo = regiao == null || regiao.amparo() || !ativasNoEstado(e) || ConstrucoesUmbral.distanciaPosto(level, p.blockPosition()) <= 20
+				|| net.mcreator.modespiritismominecraft.espiritismo.dimensao.Escudos.protegido(level, p.blockPosition());
 		aplicarSegundo(p, regiao, amparo, mov);
 	}
 

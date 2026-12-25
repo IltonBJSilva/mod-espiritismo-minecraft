@@ -571,7 +571,7 @@ public final class EventosDimensao {
 					}
 					for (ConstrucoesUmbral.Planejado pl : ConstrucoesUmbral.planejar(umbral.getSeed())) {
 						String st = ConstrucoesUmbral.concluido(umbral, pl.indice()) ? "concluído" : ConstrucoesUmbral.iniciado(umbral, pl.indice()) ? "em construção" : "aguardando aproximação";
-						ctx.getSource().sendSuccess(() -> Component.literal("Posto " + pl.indice() + " (" + new String[]{"pequeno", "médio", "avançado"}[pl.tamanho()] + ") ~ " + pl.x() + ", "
+						ctx.getSource().sendSuccess(() -> Component.literal("Posto " + pl.indice() + " (" + ConstrucoesUmbral.NOMES_TAMANHO[pl.tamanho()] + ") ~ " + pl.x() + ", "
 								+ pl.z() + ": " + st), false);
 					}
 					return 1;

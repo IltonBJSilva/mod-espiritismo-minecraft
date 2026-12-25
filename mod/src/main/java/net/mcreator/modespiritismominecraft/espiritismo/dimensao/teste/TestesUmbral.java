@@ -424,9 +424,9 @@ public final class TestesUmbral {
 			helper.assertTrue(ConstrucoesUmbral.concluido(level, indice), "obra não concluída");
 			BlockPos centro = BlockPos.of(Planos.pontos(level).get("posto_" + indice));
 			helper.assertTrue(level.getBlockState(centro.below()).is(Blocks.SPRUCE_PLANKS), "piso do posto");
-			helper.assertTrue(level.getBlockState(centro.offset(0, 5, 0)).is(Blocks.BEACON), "farol do posto: " + level.getBlockState(centro.offset(0, 5, 0)));
+			helper.assertTrue(level.getBlockState(centro.offset(0, 13, -3)).is(Blocks.BEACON), "farol do posto: " + level.getBlockState(centro.offset(0, 13, -3)));
 			helper.assertTrue(level.getBlockState(BlockPos.of(Planos.pontos(level).get("posto_" + indice + "_conversa"))).is(Blocks.LECTERN), "ponto de conversa");
-			helper.assertTrue(level.getBlockState(centro.offset(-6, 0, -4)).getBlock() instanceof net.minecraft.world.level.block.BedBlock, "leitos");
+			helper.assertTrue(level.getBlockState(centro.offset(-6, 0, -6)).getBlock() instanceof net.minecraft.world.level.block.BedBlock, "leitos");
 			net.mcreator.modespiritismominecraft.espiritismo.teste.AreaTeste.soltar(level, area);
 		});
 	}
