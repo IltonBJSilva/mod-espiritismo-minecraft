@@ -28,7 +28,7 @@ public final class Guia {
 	}
 
 	/** Suba a cada versão com conteúdo novo: quem já jogava recebe o aviso e a página "Novidades" uma vez. */
-	public static final int EDICAO = 2;
+	public static final int EDICAO = 3;
 	private static final String DADO = "guia:recebido", EDICAO_VISTA = "guia:edicao";
 
 	/** Tipos de linha. PASSO e FEITO mostram a caixa de progresso; com {@code missao}, a linha é clicável e passa a seguir. */
@@ -179,6 +179,10 @@ public final class Guia {
 				.p("O Livro dos Espíritos: livro, corante branco e saco de tinta.").p("Catálogo da Biblioteca: livro, papel e corante amarelo.").p("Estante Espírita: estante e livro.").t("Para se orientar")
 				.p("Bússola Espiritual: bússola e livro. Clique para apontar o Centro; agachado, os locais especiais.").p("Mapa dos Caminhos: mapa vazio e pena.").p("Diário de Jornada: livro, pena e corante azul.")
 				.p("Livro de Missões (este): livro e papel.").t("Para cuidar").p("Jarra d'água: 7 vidros e um balde de água. A prece por perto fluidifica a água.").p("Manta de Repouso: 6 lãs.")
+				.p("Pão Caseiro: 3 trigos e açúcar.").p("Kit de Higiene: papel, lã, farinha de osso e graveto.").p("Flor de Gratidão: flor, papel e linha. Ofereça a alguém.").t("Para montar o seu Centro ou a sua casa")
+				.p("Banco do Salão: 3 lajes, 3 tábuas e 2 gravetos (dá dois).").p("Cadeira de Estudo e Cadeira de Passe: tábuas e lã.").p("Filtro de Barro: tijolos, carvão e uma laje.").p("Luminária de Mesa: tocha, vidraças e pepitas de ouro.")
+				.p("Vaso de Flores: 3 flores e 3 tijolos.").p("Globo de Estudo: lã azul, corante verde, pepitas de ouro e tábua.").p("Máquina de Escrever: ferro, botão e papel.").p("Mural do Evangelho: tábuas, papel e livro.")
+				.p("Retrato da Galeria dos Pioneiros: gravetos, papel e corante marrom. Clique para ler; agache e clique para trocar.").t("Para estudar as obras").p("Ficha de Estudo: papel e saco de tinta.").p("Caderneta de Livros: livro, pena e linha.")
 				.d("Nenhum item é amuleto. Passe e água fluidificada são apoio e não substituem tratamento médico.").l;
 	}
 
@@ -200,9 +204,10 @@ public final class Guia {
 	private static List<Linha> pessoas() {
 		return new Escritor().p("Clique com o botão direito para conversar. Quem tem nome sobre a cabeça costuma ter algo a dizer ou a pedir.").t("No Centro Espírita").p("Dirigente: conduz os primeiros passos e a escolha do caminho.")
 				.p("Passista: passe e água fluidificada.").p("Evangelizadora, Médium e Orador: histórias, explicações e palestras.").t("Pelo mundo").p("Allan Kardec e Amélie Boudet: na Casa de Allan Kardec.")
-				.p("Voluntários da Mansão do Caminho: cada setor diz o que precisa. Clique com o item na mão.").p("Quem tem fome: procure a coluna de fumaça acima da pessoa e ofereça comida.").t("Espíritos")
-				.p("Você pode ver, ouvir ou só pressentir, conforme a sua mediunidade. Um Espírito em desequilíbrio não é inimigo: a prece acalma, e o esclarecimento leva tempo.").t("Em Nosso Lar")
-				.p("Clarêncio, Lísias, Laura, Narcisa e outros personagens do livro Nosso Lar recebem você na colônia.").l;
+				.p("Voluntários da Mansão do Caminho: cada setor diz o que precisa. Clique com o item na mão.").p("No Colégio Allan Kardec há uma evangelizadora. Nos outros lugares novos, leia o livro no atril da entrada ou da sala.")
+				.p("Personagens dos livros: aparecem nos lugares ligados à sua obra. O capítulo \"Pelos livros\" mostra quem procurar.").p("Quem tem fome: procure a coluna de fumaça acima da pessoa e ofereça comida.").t("Espíritos")
+				.p("Você pode ver, ouvir ou só pressentir, conforme a sua mediunidade. Um Espírito em desequilíbrio não é inimigo: a prece abre a conversa, e escutar com paciência é o que ajuda. Clique com o botão direito para escutar; ele pode precisar de mais de uma conversa.").t("Em Nosso Lar")
+				.p("Clarêncio, Lísias, Laura, Narcisa e outros personagens do livro Nosso Lar recebem você na colônia.").p("Os outros moradores têm nome, casa, trabalho e rotina próprios. Cada um responde conforme o que já aprendeu e se lembra de você.").l;
 	}
 
 	private static List<Linha> escolhas(Player p) {
@@ -236,8 +241,11 @@ public final class Guia {
 	}
 
 	private static List<Linha> novidades() {
-		return new Escritor().t("Nesta versão").p("Livro de Missões com guia, missões e lugares ligados entre si.").p("Moradores com aparência humana nas cidades, nas vilas do mod e na Mansão do Caminho.")
-				.p("Novas aparências para todos os personagens.").p("Itens com modelo 3D na mão e no chão.").d("Em mundos antigos, os lugares novos só surgem em terreno ainda não explorado.").l;
+		return new Escritor().t("Lugares").p("Na Terra: Colégio Allan Kardec, casa de Pedro Leopoldo, consultório dos pobres, horta comunitária e Gruta da Prece.")
+				.p("No Umbral: Posto Central com muralhas e enfermarias, Casa Transitória e postos avançados, protegidos por escudo e ronda.").t("Pessoas").p("Moradores com aparência humana nas cidades, nas vilas do mod e na Mansão do Caminho.")
+				.p("Milhares de moradores em Nosso Lar, cada um com nome, história e rotina.").p("Personagens das obras e a Galeria dos Pioneiros.").p("Espírito em sofrimento agora se ajuda com escuta e paciência, e não só com prece.")
+				.p("Os aeróbus circulam por Nosso Lar com moradores a bordo. Clique no carro ou no atril da estação para embarcar.").t("Objetos e sons").p("Livro de Missões, itens em 3D e nove móveis para o seu Centro ou a sua casa.").p("Músicas, sons de ambiente e efeitos. O volume está em Opções, Sons; {k:musica_do_mod} liga e desliga.")
+				.d("Em mundos antigos, os lugares novos só surgem em terreno ainda não explorado.").l;
 	}
 
 	// ---------------------------------------------------------------- Abrir e entregar

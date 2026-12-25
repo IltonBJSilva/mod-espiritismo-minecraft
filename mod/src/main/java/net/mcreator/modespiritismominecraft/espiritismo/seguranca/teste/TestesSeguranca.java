@@ -94,6 +94,18 @@ public final class TestesSeguranca {
 		return new BlockPos(b.getX() & ~15, b.getY() + 150, b.getZ() & ~15);
 	}
 
+	private static int areas;
+
+	/**
+	 * Canto de um chunk só deste teste, longe dos demais. No chunk do próprio GameTest, outro teste pode pôr blocos na mesma
+	 * coluna de céu; o teleporte pousava neles e o teste falhava de vez em quando.
+	 */
+	private static BlockPos ceuProprio(GameTestHelper helper) {
+		BlockPos a = alto(helper).offset(40_000, 0, 64 * areas++);
+		helper.getLevel().getChunk(a.getX() >> 4, a.getZ() >> 4);
+		return a;
+	}
+
 	/** Piso de pedra 7x7 com centro em (c.x+8, c.z+8) na altura c.y; devolve o centro do piso. */
 	private static BlockPos piso(ServerLevel level, BlockPos c) {
 		BlockPos centro = c.offset(8, 0, 8);
@@ -147,7 +159,7 @@ public final class TestesSeguranca {
 
 	private static void jogadorNoAr(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
-		BlockPos centro = piso(level, alto(helper));
+		BlockPos centro = piso(level, ceuProprio(helper));
 		ServerPlayer p = helper.makeMockServerPlayerInLevel();
 		try {
 			// O jogador está no ar (caindo) e o ponto pedido também está 20 blocos acima do piso.
@@ -169,7 +181,7 @@ public final class TestesSeguranca {
 
 	private static void pontoInvalido(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
-		BlockPos centro = piso(level, alto(helper));
+		BlockPos centro = piso(level, ceuProprio(helper));
 		try {
 			BlockPos pes = centro.above();
 			// Dentro de pedra.
@@ -203,7 +215,7 @@ public final class TestesSeguranca {
 
 	private static void colunaVazia(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
-		BlockPos c = alto(helper).offset(8, 0, 8);
+		BlockPos c = ceuProprio(helper).offset(8, 0, 8);
 		// "Void" de verdade: 3x3 colunas sem NENHUM bloco, do fundo do mundo ao topo do terreno.
 		for (int dx = -1; dx <= 1; dx++)
 			for (int dz = -1; dz <= 1; dz++) {
@@ -240,7 +252,7 @@ public final class TestesSeguranca {
 
 	private static void resgateDoVoid(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
-		BlockPos centro = piso(level, alto(helper));
+		BlockPos centro = piso(level, ceuProprio(helper));
 		ServerPlayer p = helper.makeMockServerPlayerInLevel();
 		try {
 			helper.assertTrue(TeleporteSeguro.teleportar(p, level, centro.above(), "teste guarda", 2), "teleporte inicial falhou");
@@ -266,7 +278,7 @@ public final class TestesSeguranca {
 			helper.assertTrue(p.getY() > level.getMinY() + 1, "ir terra no fundo do mundo: " + p.position());
 			helper.assertTrue(TeleporteSeguro.seguro(level, p.blockPosition()), "ir terra em local inseguro: " + p.blockPosition());
 			// Retorno do sonho com ponto de retorno inválido (no ar, longe): volta a chão firme.
-			BlockPos noAr = alto(helper).offset(8, 60, 8);
+			BlockPos noAr = ceuProprio(helper).offset(8, 60, 8);
 			p.setData(RegistroDimensao.SONHO_FIM, level.getGameTime() + 100);
 			p.setData(RegistroDimensao.SONHO_RETORNO, noAr.asLong());
 			p.setData(RegistroDimensao.SONHO_DIM, level.dimension().identifier().toString());
@@ -322,7 +334,7 @@ public final class TestesSeguranca {
 		if (tipoMorador.isPresent())
 			helper.assertFalse(ConfigEspiritismo.podeSurgirAgora(level, tipoMorador.get(), helper.absolutePos(BlockPos.ZERO)), "gancho de spawn deveria recusar morador na Terra");
 		// Assento órfão (sem ninguém sentado) é contado e limpo; um bloco qualquer não.
-		BlockPos pos = alto(helper).offset(4, 2, 4);
+		BlockPos pos = alto(helper).offset(4, 2, 4); // no chunk do teste: precisa de entidades ativas
 		Entity assento = EntityType.BLOCK_DISPLAY.create(level, EntitySpawnReason.TRIGGERED);
 		helper.assertTrue(assento != null, "não criou o block_display");
 		assento.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0F, 0F);
@@ -346,7 +358,7 @@ public final class TestesSeguranca {
 
 	private static void livros(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
-		BlockPos c = alto(helper).offset(8, 5, 8);
+		BlockPos c = ceuProprio(helper).offset(8, 5, 8);
 		try {
 			// Bloco MCreator "livro": pequeno, deitado, gira com FACING (antes: OBJ de quase 2 blocos, sem rotação).
 			var livro = net.mcreator.modespiritismominecraft.init.ModEspiritismoMinecraftModBlocks.LIVRO.get();
