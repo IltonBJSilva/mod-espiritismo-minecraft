@@ -190,6 +190,26 @@ public class EspiritoEntity extends PathfinderMob {
 		return expiraEm;
 	}
 
+	/** Obsessor: quanto ele já se abriu ao diálogo (0 = fechado). Ver {@link Espiritos#aproximar}. */
+	private int confianca;
+	private long proximaConversa;
+
+	public int confianca() {
+		return confianca;
+	}
+
+	void confianca(int v) {
+		confianca = v;
+	}
+
+	long proximaConversa() {
+		return proximaConversa;
+	}
+
+	public void proximaConversa(long t) {
+		proximaConversa = t;
+	}
+
 	public boolean emResgate() {
 		return resgate >= 0;
 	}
@@ -468,6 +488,7 @@ public class EspiritoEntity extends PathfinderMob {
 		super.addAdditionalSaveData(output);
 		output.putInt("espiritismo_vida", vida);
 		output.putInt("espiritismo_resgate", resgate);
+		output.putInt("espiritismo_confianca", confianca);
 		output.putLong("espiritismo_expira", expiraEm);
 		output.putBoolean("espiritismo_manifesto", manifesto());
 		if (alvo != null)
@@ -479,6 +500,7 @@ public class EspiritoEntity extends PathfinderMob {
 		super.readAdditionalSaveData(input);
 		vida = input.getIntOr("espiritismo_vida", -1);
 		resgate = input.getIntOr("espiritismo_resgate", -1);
+		confianca = input.getIntOr("espiritismo_confianca", 0);
 		expiraEm = input.getLongOr("espiritismo_expira", -1L);
 		definirManifesto(input.getBooleanOr("espiritismo_manifesto", false));
 		String a = input.getStringOr("espiritismo_alvo", "");

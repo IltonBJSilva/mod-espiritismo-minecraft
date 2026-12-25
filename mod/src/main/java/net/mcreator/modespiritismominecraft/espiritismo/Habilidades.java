@@ -150,7 +150,7 @@ public final class Habilidades {
 		// Obsessores e zombeteiros também ouvem a Evangelização: são Espíritos a esclarecer, não a destruir.
 		for (var e : level.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, player.getBoundingBox().inflate(8), net.mcreator.modespiritismominecraft.espiritismo.npc.NpcApi::ehEspirito))
 			if (sucesso(player))
-				net.mcreator.modespiritismominecraft.espiritismo.npc.Espiritos.esclarecer(e, player);
+				net.mcreator.modespiritismominecraft.espiritismo.npc.Espiritos.aproximar(e, player);
 		List<Monster> alvos = level.getEntitiesOfClass(Monster.class, player.getBoundingBox().inflate(8));
 		level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 0.9F);
 		level.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1, player.getZ(), 40, 4, 0.5, 4, 0.02);

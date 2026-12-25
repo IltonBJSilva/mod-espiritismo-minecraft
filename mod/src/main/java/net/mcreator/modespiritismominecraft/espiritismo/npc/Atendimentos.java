@@ -112,6 +112,10 @@ public final class Atendimentos {
 		switch (tipo) {
 			case MENTOR -> Falas.falar(p, tipo.nome, Falas.aleatorio(Falas.MENTOR, p.getRandom()), tipo.cor);
 			case OBSESSOR -> {
+				if (e.confianca() > 0) {
+					Espiritos.dialogar(p, e);
+					return;
+				}
 				Falas.falar(p, tipo.nome, Falas.aleatorio(Falas.OBSESSOR_CONVERSA, p.getRandom()), tipo.cor);
 				Falas.narrar(p, Falas.DICA_OBSESSOR);
 			}

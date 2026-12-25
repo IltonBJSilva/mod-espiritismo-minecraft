@@ -96,7 +96,7 @@ public final class Prece {
 			if (!podeAjudar && e.tipo() != EspiritoEntity.Tipo.OBSESSOR)
 				continue;
 			boolean aceita = e.tipo() == EspiritoEntity.Tipo.SOFREDOR || player.getRandom().nextInt(100) < chance(player);
-			if (aceita && Espiritos.esclarecer(e, player))
+			if (aceita && Espiritos.aproximar(e, player))
 				ajudados++;
 			else if (!aceita)
 				Falas.falarEspirito(player, e, e.tipo(), "Hunf... palavras bonitas não me convencem. Ainda.");

@@ -56,6 +56,7 @@ public final class TestesNpc {
 		TESTES.put("npc_passe_remove_nocivo_e_recarga", new Teste(40, TestesNpc::passe));
 		TESTES.put("npc_espada_nao_fere_obsessor", new Teste(40, TestesNpc::espadaObsessor));
 		TESTES.put("npc_esclarecer_obsessor_vira_sofredor", new Teste(40, TestesNpc::esclarecer));
+		TESTES.put("npc_obsessor_pede_dialogo", new Teste(40, TestesNpc::dialogo));
 		TESTES.put("npc_prece_gasta_energia", new Teste(40, TestesNpc::prece));
 		TESTES.put("npc_espirito_temporario_expira", new Teste(60, TestesNpc::expira));
 	}
@@ -154,6 +155,31 @@ public final class TestesNpc {
 		helper.assertValueEqual(Moralidade.get(p), 55, "moralidade após esclarecer");
 		helper.assertFalse(Espiritos.esclarecer(p, p), "jogador não é Espírito");
 		sofredores.forEach(EspiritoEntity::discard);
+		helper.succeed();
+	}
+
+	/** A prece só abre a conversa: é preciso escutar, esperar e estar mudando também. */
+	private static void dialogo(GameTestHelper helper) {
+		Player p = jogador(helper, new Vec3(0.5, 1, 1.5));
+		EspiritoEntity o = helper.spawn(NpcApi.OBSESSOR.get(), new Vec3(0.5, 2, 0.5));
+		for (int i = 0; i < 5; i++)
+			helper.assertTrue(Espiritos.aproximar(o, p), "a prece chega até ele");
+		helper.assertTrue(o.isAlive(), "a prece sozinha não encerra o caso");
+		helper.assertValueEqual(o.confianca(), 1, "a prece abre a conversa");
+		Atendimentos.conversar(p, o);
+		helper.assertValueEqual(o.confianca(), 2, "ele desabafa");
+		Atendimentos.conversar(p, o);
+		helper.assertValueEqual(o.confianca(), 2, "precisa de tempo para pensar");
+		int antes = Moralidade.get(p);
+		p.setData(Moralidade.MORALIDADE, Espiritos.MORAL_OBSESSOR);
+		o.proximaConversa(0);
+		Atendimentos.conversar(p, o);
+		helper.assertTrue(o.isAlive(), "sem mudança do jogador, ele não acredita");
+		p.setData(Moralidade.MORALIDADE, antes);
+		o.proximaConversa(0);
+		Atendimentos.conversar(p, o);
+		helper.assertFalse(o.isAlive(), "ouvido, ele aceita ajuda");
+		helper.getLevel().getEntitiesOfClass(EspiritoEntity.class, new AABB(o.position(), o.position()).inflate(3), x -> x.tipo() == EspiritoEntity.Tipo.SOFREDOR).forEach(EspiritoEntity::discard);
 		helper.succeed();
 	}
 

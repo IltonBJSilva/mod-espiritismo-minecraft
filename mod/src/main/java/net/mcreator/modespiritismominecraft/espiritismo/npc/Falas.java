@@ -191,8 +191,8 @@ public final class Falas {
 			"Por que eu iria embora? Seus pensamentos me agradam.",
 			"Você não me engana com essa cara de bonzinho.");
 
-	public static final String DICA_OBSESSOR = "Obsessores não se vencem pela força: a prece sincera (tecla B), a mudança dos pensamentos e o bem praticado "
-			+ "afastam a influência e ajudam o próprio Espírito a se esclarecer (LM, cap. XXIII).";
+	public static final String DICA_OBSESSOR = "Obsessores não se vencem pela força. A prece sincera (tecla B) abre a conversa; depois, escute-o com paciência "
+			+ "e mude os próprios hábitos pelo bem. É assim que ele também se esclarece (LM, cap. XXIII, itens 249 a 254).";
 
 	public static final List<String> SOFREDOR = List.of(
 			"Onde estou? Está tudo tão escuro...",
@@ -216,7 +216,7 @@ public final class Falas {
 			"Os diamantes estão bem embaixo de você. Confie em mim!",
 			"Se pular três vezes, a chuva para. Juro!",
 			"Eu sou um Espírito muito importante, sabia? Fui rei, general e sábio, tudo ao mesmo tempo!",
-			"Aquele aldeão ali está tramando contra você. Hihihi!");
+			"Aquele morador ali está tramando contra você. Hihihi!");
 
 	public static final String DICA_ZOMBETEIRO = "Espíritos levianos gostam de pregar peças e de dar falsas notícias (LE, q. 100–103). "
 			+ "Não lhes dê crédito nem atenção: avalie tudo com a razão. Uma prece também os afasta.";

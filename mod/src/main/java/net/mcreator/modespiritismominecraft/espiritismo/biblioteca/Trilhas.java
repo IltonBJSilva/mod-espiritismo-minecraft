@@ -55,7 +55,7 @@ public final class Trilhas {
 				"Você acabou de chegar ao mundo e ainda está aprendendo quem é o seu personagem.",
 				"Para a Doutrina Espírita, o ser humano tem três partes: o Espírito (o ser inteligente), o corpo físico e o perispírito, um envoltório "
 						+ "semimaterial que liga os dois e acompanha o Espírito depois da morte.",
-				"LE, q. 23, 93 a 95 e 135", "Quando o corpo do jogador \"morre\" no jogo, ele continua sendo o mesmo: memórias, escolhas e moralidade seguem com ele.",
+				"LE, q. 76, 93 a 95 e 135", "Quando o corpo do jogador \"morre\" no jogo, ele continua sendo o mesmo: memórias, escolhas e moralidade seguem com ele.",
 				"Se o corpo muda a cada existência, o que permanece em você?", "o_livro_dos_espiritos",
 				"O que liga o Espírito ao corpo durante a vida?", 2, "É o perispírito, envoltório semimaterial (LE, q. 135).", "O cérebro, apenas", "Nada liga os dois",
 				"O perispírito");
@@ -118,7 +118,7 @@ public final class Trilhas {
 				"o_evangelho_segundo_o_espiritismo",
 				"O que dá valor à prece?", 0, "O sentimento sincero (ESE, cap. XXVII).", "O sentimento sincero", "Velas e incenso", "O número de repetições");
 		m("fundamentos", "caridade", "Caridade material e moral",
-				"Um aldeão passa fome perto de você.",
+				"Um morador passa fome perto de você.",
 				"Caridade é benevolência para com todos, indulgência para as imperfeições dos outros e perdão das ofensas. Inclui o pão e também a palavra, a "
 						+ "paciência e o respeito.",
 				"LE, q. 886; ESE, cap. XIII", "Dar comida ao faminto é caridade material; ouvi-lo sem humilhar é caridade moral.",
@@ -187,7 +187,7 @@ public final class Trilhas {
 
 		// ------------------------------------------------------------ Caridade cotidiana (§9)
 		m("caridade", "sem_recompensa", "Ajudar sem buscar recompensa",
-				"Você poderia ajudar o aldeão faminto escondido, sem ninguém ver.",
+				"Você poderia ajudar o morador faminto escondido, sem ninguém ver.",
 				"O bem feito sem ostentação é o que tem mérito: que a mão esquerda não saiba o que faz a direita.", "ESE, cap. XIII; Mt 6:3",
 				"No jogo, boas ações discretas são registradas em silêncio e reveladas só no plano espiritual.", "Você ajudaria se ninguém nunca soubesse?",
 				"o_evangelho_segundo_o_espiritismo", "Segundo ESE cap. XIII, qual caridade tem mais mérito?", 0, "A discreta, sem ostentação (ESE, cap. XIII).",

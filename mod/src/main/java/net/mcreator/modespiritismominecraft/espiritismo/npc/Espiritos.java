@@ -90,8 +90,8 @@ public final class Espiritos {
 					return false;
 				sofredor.iniciarResgate();
 				if (quem != null) {
-					Falas.falarEspirito(quem, sofredor, Tipo.SOFREDOR, "Por que... por que você ora por mim? Eu só lhe quis mal... Estou tão cansado.");
-					Falas.narrar(quem, "Tocado pela prece, o obsessor reconhece o próprio sofrimento. Ele também é um irmão que precisa de ajuda.");
+					Falas.falarEspirito(quem, sofredor, Tipo.SOFREDOR, "Eu só lhe quis mal, e você ficou para me ouvir... Estou tão cansado.");
+					Falas.narrar(quem, "Ouvido com paciência, ele reconhece o próprio sofrimento. Ele também é um irmão que precisa de ajuda, e um socorrista vem buscá-lo.");
 					Moralidade.ganhoRotina(quem, 5, "Ajudou um obsessor a se esclarecer");
 				}
 				return true;
@@ -118,6 +118,56 @@ public final class Espiritos {
 				return false;
 			}
 		}
+	}
+
+	/** Conversas necessárias depois que a prece abre a porta. */
+	static final int CONFIANCA_PLENA = 3;
+	/** Tempo para o obsessor pensar entre uma conversa e outra. */
+	static final int PAUSA_CONVERSA = 160;
+
+	/**
+	 * A prece e a palavra amiga chegam até o Espírito. Com o obsessor elas só abrem a conversa: esclarecer pede também
+	 * paciência, diálogo e mudança de quem sofre a influência (LM, cap. XXIII, itens 249 a 254).
+	 *
+	 * @return true se o Espírito foi tocado
+	 */
+	public static boolean aproximar(Entity espirito, Player quem) {
+		if (!(espirito instanceof EspiritoEntity e) || e.tipo() != Tipo.OBSESSOR)
+			return esclarecer(espirito, quem);
+		if (!e.isAlive() || !(e.level() instanceof ServerLevel))
+			return false;
+		if (e.confianca() == 0) {
+			e.confianca(1);
+			e.expirarEm(12000);
+			e.prolongar(12000);
+			Falas.falarEspirito(quem, e, Tipo.OBSESSOR, "Você... ora por mim? Ninguém faz isso. O que quer comigo?");
+			Falas.narrar(quem, "A prece abriu uma porta, e ele parou de perturbar. Agora chegue perto e converse (botão direito): escutar com paciência também é caridade.");
+		} else
+			Falas.narrar(quem, "A prece o acalma. O que ele precisa agora é ser ouvido: converse com ele (botão direito).");
+		return true;
+	}
+
+	/** Diálogo com o obsessor já tocado pela prece. Só se esclarece quem é ouvido, e o jogador também precisa mudar. */
+	static void dialogar(Player p, EspiritoEntity e) {
+		long agora = e.level().getGameTime();
+		if (agora < e.proximaConversa()) {
+			Falas.narrar(p, "Ele está em silêncio, pensando no que ouviu. Dê um tempo a ele.");
+			return;
+		}
+		e.proximaConversa(agora + PAUSA_CONVERSA);
+		if (e.confianca() == 1) {
+			e.confianca(2);
+			Falas.falarEspirito(p, e, Tipo.OBSESSOR, "Fui ferido há muito tempo. A raiva foi tudo o que me sobrou, e eu a joguei em você.");
+			Falas.narrar(p, "Você escuta sem discutir e sem acusar. Espere um pouco e volte a conversar.");
+			return;
+		}
+		if (Moralidade.get(p) <= MORAL_OBSESSOR) {
+			Falas.falarEspirito(p, e, Tipo.OBSESSOR, "Você fala de paz, mas a sua vida ainda se parece com a minha...");
+			Falas.narrar(p, "Ele só acredita no exemplo. Pratique o bem até sua moralidade passar de " + MORAL_OBSESSOR + " e volte a falar com ele.");
+			return;
+		}
+		e.confianca(CONFIANCA_PLENA);
+		esclarecer(e, p);
 	}
 
 	// ---------------------------------------------------------------- Aparições (chamado a cada tick do jogador)
@@ -178,6 +228,8 @@ public final class Espiritos {
 
 	/** Obsessor: sussurra e aplica efeitos leves; vai embora de dia ou se o jogador elevar os pensamentos. */
 	static void tickObsessor(EspiritoEntity e, ServerLevel level, Player p) {
+		if (e.confianca() > 0)
+			return; // tocado pela prece: espera a conversa e já não perturba
 		if (level.isBrightOutside() && level.dimension() == Level.OVERWORLD || Moralidade.get(p) > 50) {
 			p.sendOverlayMessage(Component.literal("A presença sombria se afasta, sem afinidade com seus pensamentos.").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
 			e.sumir(level);

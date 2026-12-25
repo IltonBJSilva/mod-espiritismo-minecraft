@@ -27,9 +27,9 @@ public final class Ensinamentos {
 	/** Falas de Allan Kardec — o guia que ensina os fundamentos (doc: NPCs > Allan Kardec). */
 	public static final List<String> KARDEC = List.of(
 			"Fora da caridade não há salvação.",
-			"Nascer, morrer, renascer ainda e progredir sempre, tal é a lei.",
+			"A cada nova existência o Espírito dá mais um passo no caminho do progresso (LE, q. 168).",
 			"Estude O Livro dos Espíritos: cada leitura ilumina um pouco mais o caminho.",
-			"Suas ações moldam sua moralidade. Ajude os aldeões, cuide dos animais, plante árvores.",
+			"Suas ações moldam sua moralidade. Ajude os moradores, cuide dos animais, plante árvores.",
 			"Tirar vidas inocentes pesa sobre o Espírito. Lembre-se disso ao empunhar a espada.",
 			"Contra as influências perturbadoras, o remédio é a prece e a reforma íntima. A água fluidificada é um apoio, não um remédio mágico.");
 
@@ -41,7 +41,7 @@ public final class Ensinamentos {
 			"Os amigos espirituais pedem que você não desanime. Siga fazendo o bem.",
 			"Quando a moralidade está baixa, Espíritos imperfeitos encontram as portas abertas. Ore, vigie os pensamentos e faça o bem: é assim que as portas se fecham.",
 			"Se escolheu ser médium, use a Psicografia com humildade: nem todo espírito que se comunica é sério.",
-			"Há aldeões precisando de ajuda. Negociar com honestidade também é caridade.",
+			"Há moradores precisando de ajuda. Negociar com honestidade também é caridade.",
 			"Descanse quando a energia espiritual acabar. Ela volta mais rápido para quem vive no bem.");
 
 	/** Falas de Haroldo Dutra — leis morais (O Livro dos Espíritos, Parte Terceira). */
@@ -49,7 +49,7 @@ public final class Ensinamentos {
 			"O Livro dos Espíritos apresenta dez leis morais: adoração, trabalho, reprodução, conservação, destruição, sociedade, progresso, igualdade, liberdade e, acima de todas, justiça, amor e caridade.",
 			"Lei do Trabalho: o trabalho é lei da natureza e meio de progresso.",
 			"Lei de Destruição: destruir além da necessidade é abuso. Caçar para se alimentar não é o mesmo que matar por prazer.",
-			"Lei de Sociedade: ninguém foi feito para viver isolado. Os aldeões também são seus irmãos de caminhada.",
+			"Lei de Sociedade: ninguém foi feito para viver isolado. Os moradores também são seus irmãos de caminhada.",
 			"Lei de Progresso: todo Espírito progride; ninguém está condenado a permanecer no erro.",
 			"Lei de Justiça, Amor e Caridade: fazer aos outros o que gostaríamos que nos fizessem.");
 
@@ -76,7 +76,7 @@ public final class Ensinamentos {
 					"Os Espíritos ensinam que o ser humano foi feito para viver em sociedade.",
 					"Ninguém tem todas as faculdades: precisamos uns dos outros para progredir.",
 					"O isolamento absoluto é contrário à lei natural.",
-					"Os aldeões, os animais, os outros jogadores: todos são companheiros de jornada.")),
+					"Os moradores, os animais, os outros jogadores: todos são companheiros de jornada.")),
 			new Palestra("Lei do Progresso", List.of(
 					"O progresso é lei da natureza: todos os seres caminham, ainda que devagar.",
 					"Nenhum Espírito está condenado a permanecer no erro para sempre.",

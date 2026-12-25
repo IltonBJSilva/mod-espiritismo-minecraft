@@ -48,7 +48,7 @@ public final class Jornada {
 			"Visite o Centro Espírita e fale com o Dirigente",
 			"Leia O Livro dos Espíritos (botão direito)",
 			"Receba o passe com o Passista do Centro",
-			"Dê comida a um aldeão faminto",
+			"Dê comida a um morador faminto",
 			"Volte ao Dirigente e escolha seu caminho",
 			"");
 
