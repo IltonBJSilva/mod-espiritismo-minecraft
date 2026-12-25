@@ -44,7 +44,7 @@ public final class RegistroItens {
 
 	// ---------------------------------------------------------------- Formas (FACING = north)
 
-	private static VoxelShape b(double x0, double y0, double z0, double x1, double y1, double z1) {
+	static VoxelShape b(double x0, double y0, double z0, double x1, double y1, double z1) {
 		return Block.box(x0, y0, z0, x1, y1, z1);
 	}
 
@@ -106,6 +106,7 @@ public final class RegistroItens {
 	// ---------------------------------------------------------------- Registro
 
 	public static void registrar(IEventBus modBus) {
+		RegistroMoveis.registrar(modBus); // móveis e itens novos (usa BLOCOS e ITENS desta classe)
 		BLOCOS.register(modBus);
 		ITENS.register(modBus);
 		ATTACHMENTS.register(modBus);
@@ -127,5 +128,6 @@ public final class RegistroItens {
 		event.accept(SOPA_FRATERNA.get());
 		event.accept(AGASALHO.get());
 		event.accept(CESTA_BASICA.get());
+		RegistroMoveis.TODOS.forEach(i -> event.accept(i.get()));
 	}
 }

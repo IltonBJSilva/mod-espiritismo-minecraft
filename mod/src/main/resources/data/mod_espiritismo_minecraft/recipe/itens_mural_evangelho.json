@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "#minecraft:planks",
+    "A": "minecraft:paper",
+    "B": "minecraft:book"
+  },
+  "pattern": [
+    "PPP",
+    "ABA",
+    "PPP"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:mural_evangelho"
+  }
+}

@@ -13,7 +13,13 @@ A = f"{R}/assets/{NS}"
 D = f"{R}/data/{NS}"
 
 
+NAO_SOBRESCREVER = ("models/block/narrativa_quadro_avisos", "models/block/narrativa_caixa_doacoes", "/items/")
+
+
 def w(path, obj):
+    # Desde 25/12/2026 estes modelos vêm de arte_fonte/moveis_3d.py e modelos_3d.py (não sobrescrever).
+    if any(q in path for q in NAO_SOBRESCREVER):
+        return
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, indent=2)

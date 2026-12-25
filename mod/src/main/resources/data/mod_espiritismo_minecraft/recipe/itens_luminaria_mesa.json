@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": "minecraft:glass_pane",
+    "T": "minecraft:torch",
+    "N": "minecraft:gold_nugget"
+  },
+  "pattern": [
+    "GTG",
+    " N ",
+    "NNN"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:luminaria_mesa"
+  }
+}

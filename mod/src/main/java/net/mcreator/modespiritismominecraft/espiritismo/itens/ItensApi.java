@@ -11,7 +11,7 @@ public final class ItensApi {
 	private ItensApi() {
 	}
 
-	/** O item é uma doação feita para a caridade (sopa fraterna, agasalho, cesta básica)? */
+	/** O item é uma doação feita para a caridade (sopa fraterna, pão caseiro, agasalho, kit de higiene, cesta básica)? */
 	public static boolean ehDoacao(ItemStack stack) {
 		return valorDoacao(stack) > 0;
 	}
@@ -22,8 +22,10 @@ public final class ItensApi {
 			return 0;
 		if (stack.is(RegistroItens.CESTA_BASICA.get()))
 			return 5;
-		if (stack.is(RegistroItens.SOPA_FRATERNA.get()) || stack.is(RegistroItens.AGASALHO.get()))
+		if (stack.is(RegistroItens.SOPA_FRATERNA.get()) || stack.is(RegistroItens.AGASALHO.get()) || stack.is(RegistroMoveis.KIT_HIGIENE.get()))
 			return 3;
+		if (stack.is(RegistroMoveis.PAO_CASEIRO.get()))
+			return 2;
 		return 0;
 	}
 

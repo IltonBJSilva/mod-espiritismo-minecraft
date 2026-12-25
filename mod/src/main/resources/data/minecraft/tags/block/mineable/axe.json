@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "mod_espiritismo_minecraft:banco_centro",
+    "mod_espiritismo_minecraft:cadeira_estudo",
+    "mod_espiritismo_minecraft:caixa_doacoes",
+    "mod_espiritismo_minecraft:globo_estudo",
+    "mod_espiritismo_minecraft:livro_1857_atril",
+    "mod_espiritismo_minecraft:maca_passe",
+    "mod_espiritismo_minecraft:mesa_mediunica",
+    "mod_espiritismo_minecraft:mural_evangelho",
+    "mod_espiritismo_minecraft:quadro_avisos",
+    "mod_espiritismo_minecraft:tribuna"
+  ]
+}

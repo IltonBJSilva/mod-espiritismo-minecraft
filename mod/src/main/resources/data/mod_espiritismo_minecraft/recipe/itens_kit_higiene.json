@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "#minecraft:wool",
+    "minecraft:bone_meal",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:kit_higiene"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": "minecraft:green_dye",
+    "N": "minecraft:gold_nugget",
+    "W": "minecraft:blue_wool",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    " G ",
+    "NWN",
+    " P "
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:globo_estudo"
+  }
+}

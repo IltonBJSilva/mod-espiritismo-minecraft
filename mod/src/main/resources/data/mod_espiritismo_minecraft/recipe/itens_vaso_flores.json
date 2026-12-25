@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "F": "#minecraft:small_flowers",
+    "B": "minecraft:brick"
+  },
+  "pattern": [
+    "FFF",
+    "B B",
+    " B "
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:vaso_flores"
+  }
+}

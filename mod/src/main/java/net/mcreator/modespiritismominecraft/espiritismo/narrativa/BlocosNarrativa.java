@@ -142,7 +142,7 @@ public final class BlocosNarrativa {
 		protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 			if (level instanceof ServerLevel l && Moralidade.pronto(player, "caixa_doacoes", 40)) {
 				player.sendSystemMessage(Component.literal("Caixa de doações — campanha fraterna: " + total(l) + " de " + META + " doações, de " + participantes(l)
-						+ " pessoa(s). Deixe aqui sopa fraterna, agasalho ou cesta básica. A caixa não guarda nomes.").withStyle(ChatFormatting.YELLOW));
+						+ " pessoa(s). Deixe aqui sopa fraterna, pão caseiro, cesta básica, agasalho ou kit de higiene. A caixa não guarda nomes.").withStyle(ChatFormatting.YELLOW));
 				if (Moralidade.pronto(player, "dica_caixa", 24000))
 					player.sendSystemMessage(Component.literal("A caridade discreta não espera retorno (O Evangelho segundo o Espiritismo, cap. XIII). Aqui todos somam: o resultado é de todos.")
 							.withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));

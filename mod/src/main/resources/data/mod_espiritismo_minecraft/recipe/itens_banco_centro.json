@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "L": "#minecraft:wooden_slabs",
+    "P": "#minecraft:planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "LLL",
+    "PPP",
+    "S S"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:banco_centro",
+    "count": 2
+  }
+}

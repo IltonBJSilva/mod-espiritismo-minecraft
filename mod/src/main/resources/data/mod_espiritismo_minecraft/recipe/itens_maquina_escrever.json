@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "A": "minecraft:paper",
+    "N": "minecraft:iron_nugget",
+    "B": "#minecraft:wooden_buttons",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    " A ",
+    "NBN",
+    "III"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:maquina_escrever"
+  }
+}

@@ -401,7 +401,6 @@ def previews(tex_moderno, tex_1857):
     mad = Image.new("RGBA", (16, 16), (114, 84, 48, 255))
     aberto = Image.open(os.path.join(A, "textures", "block", "itens", "livro_aberto.png")).convert("RGBA")
     livro = {"elements": elementos_livro()}
-    atril = json.load(open(os.path.join(A, "models", "block", "itens_livro_1857_atril.json"), encoding="utf-8"))
     linhas = []
     for nome, tex in (("livro (moderno)", tex_moderno), ("livro_1857", tex_1857)):
         t = {"all": arr(tex)}
@@ -411,8 +410,6 @@ def previews(tex_moderno, tex_1857):
         quadros.append(render(livro, t, "gui", display=DISPLAY_LIVRO["gui"]))
         quadros.append(render(livro, t, "gui", display=DISPLAY_LIVRO["ground"]))
         linhas.append((nome, quadros))
-    ta = {"madeira": arr(mad), "aberto": arr(aberto), "paginas": arr(tex_1857)}
-    linhas.append(("livro_1857_atril", [render(atril, ta, "topo"), render(atril, ta, "frente"), render(atril, ta, "iso"), render(atril, ta, "gui", display=atril["display"]["gui"])]))
     legendas = ["topo N", "topo L (y90)", "topo S (y180)", "topo O (y270)", "quem colocou", "iso", "inventário", "chão (drop)"]
     folha = Image.new("RGBA", (8 * 260, len(linhas) * 290), (40, 40, 44, 255))
     d = ImageDraw.Draw(folha)
@@ -435,7 +432,7 @@ def main():
     t1857.save(os.path.join(A, "textures", "block", "itens", "livro_1857.png"))
     modelo_mcreator()
     modelo_1857()
-    modelo_atril()
+    # modelo_atril()  # desde 25/12/2026 o modelo do atril vem de arte_fonte/moveis_3d.py (não sobrescrever)
     previews(moderno, t1857)
     print("ok ->", PREVIEW)
 

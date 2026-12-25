@@ -46,7 +46,7 @@ def material(nome, cor, variacao=7, desenho=None):
             c = tuple(max(0, min(255, v + d)) for v in cor)
             if desenho:
                 c = desenho(x, y, c)
-            im.putpixel((x, y), c + (255,))
+            im.putpixel((x, y), c if len(c) == 4 else c + (255,))
     p = os.path.join(A, "textures", "block", "modelos", nome + ".png")
     os.makedirs(os.path.dirname(p), exist_ok=True)
     im.save(p)
@@ -72,6 +72,19 @@ def paginas(x, y, c):
     return mult(c, 0.86 if x % 2 else 1)
 
 
+def trico(x, y, c):
+    return mult(c, 0.92 if (x + y // 2) % 2 else 1.03)
+
+
+def canelado(x, y, c):
+    return mult(c, 0.82 if x % 2 else 1.08)
+
+
+def xadrez(x, y, c):
+    a, b = x % 4 < 2, y % 4 < 2
+    return (190, 62, 58) if a and b else (222, 142, 136) if a or b else c
+
+
 def lombadas(x, y, c):
     return mult(c, 0.75 if y in (2, 3, 12, 13) else 1)
 
@@ -89,18 +102,25 @@ for n, cor, v, d in [
     ("madeira", (150, 102, 58), 6, tabua), ("madeira_escura", (92, 58, 30), 5, tabua), ("pergaminho", (232, 214, 160), 7, None),
     ("livro_a", (150, 40, 40), 5, lombadas), ("livro_b", (44, 74, 150), 5, lombadas), ("livro_c", (52, 116, 66), 5, lombadas),
     ("livro_d", (182, 142, 52), 5, lombadas), ("livro_e", (108, 58, 134), 5, lombadas), ("coracao", (250, 244, 230), 3, None),
+    ("la", (184, 70, 58), 7, trico), ("la_barra", (142, 48, 42), 5, canelado), ("la_clara", (240, 232, 214), 5, trico), ("la_azul", (74, 118, 168), 6, trico),
+    ("papel_carta", (246, 243, 232), 3, None), ("verde_agua", (79, 176, 154), 6, None), ("flor_azul", (86, 126, 196), 8, None), ("fita", (184, 56, 58), 6, None),
+    ("pano_xadrez", (244, 238, 226), 3, xadrez), ("miolo", (244, 212, 150), 6, None), ("sabonete", (250, 240, 214), 3, None),
+    ("petala", (250, 196, 84), 8, None), ("petala_clara", (255, 226, 146), 6, None),
 ]:
     material(n, cor, v, d)
 
 
 # ------------------------------------------------------------------ Peças
 def T(n):
-    return f"{NS}:block/modelos/{n}"
+    """Nome curto = textures/block/modelos/<n>; com barra = textures/<n> (ex.: "block/itens/papel")."""
+    return f"{NS}:{n}" if "/" in n else f"{NS}:block/modelos/{n}"
 
 
 class M:
-    def __init__(self, nome, display=GERADO, bloco=False):
+    def __init__(self, nome, display=GERADO, bloco=False, vidros=(), escala=None):
+        """vidros: texturas translúcidas; escala: ampliação só na prévia."""
         self.nome, self.display, self.bloco, self.tex, self.el = nome, display, bloco, {}, []
+        self.vidros, self.escala = set(vidros), escala
         MODELOS[nome] = self
 
     def cx(self, a, b, tex, rot=None, luz=0, faces=None, so=None):
@@ -119,9 +139,10 @@ class M:
                 v0 = ((16 - y1) if lado in ("north", "south", "east", "west") else z0) % 16
                 u0, v0 = min(u0, 16 - min(16, lu)), min(v0, 16 - min(16, lv))
                 uv = [round(u0, 2), round(v0, 2), round(min(16, u0 + lu), 2), round(min(16, v0 + lv), 2)]
-            self.tex[t] = T(t)
-            f[lado] = {"uv": uv, "texture": "#" + t}
-            if self.bloco:
+            chave = t.split("/")[-1]
+            self.tex[chave] = T(t)
+            f[lado] = {"uv": uv, "texture": "#" + chave}
+            if self.bloco and not rot:
                 borda = {"north": a[2] == 0, "south": b[2] == 16, "west": a[0] == 0, "east": b[0] == 16, "down": a[1] == 0, "up": b[1] == 16}[lado]
                 if borda:
                     f[lado]["cullface"] = lado
@@ -133,11 +154,11 @@ class M:
         self.el.append(e)
 
     def json(self):
-        t = dict(self.tex)
-        t["particle"] = next(iter(t.values()))
+        t = {k: {"sprite": v, "force_translucent": True} if k in self.vidros else v for k, v in self.tex.items()}
+        t["particle"] = next(iter(self.tex.values()))
         o = {"textures": t, "elements": self.el}
         if self.bloco:
-            return {"parent": "minecraft:block/block", **o}
+            return {"parent": "minecraft:block/block", **({"display": self.display} if self.display is not GERADO else {}), **o}
         return {"gui_light": "front", **o, "display": self.display}
 
 
@@ -303,6 +324,92 @@ for x in (1.5, 12.5):
     p.cx((x + .5, .5, 7.5), (x + 1.5, 1.5, 8.5), "faixa")
     p.cx((x + .5, 14.5, 7.5), (x + 1.5, 15.5, 8.5), "faixa")
 
+# ------------------------------------------------------------------ Agasalho dobrado, cartão e marcador
+la, claro = "la", "la_clara"
+t = M("agasalho")
+t.cx((2.5, 2, 3), (13.5, 3.4, 13), la)                        # costas e frente, dobradas uma sobre a outra
+t.cx((2.5, 3.4, 12.4), (13.5, 4.2, 13.2), "la_barra")         # dobra de baixo
+t.cx((2.2, 4.2, 3), (13.8, 5.6, 13.2), la)
+t.cx((2.1, 4.15, 8.2), (13.9, 5.7, 9.6), claro)               # faixa clara
+t.cx((2.1, 4.15, 10.2), (13.9, 5.7, 10.6), claro)
+for x in (2.4, 10.6):                    # mangas dobradas sobre o peito
+    t.cx((x, 5.6, 3.4), (x + 3, 6.7, 11), la)
+    t.cx((x - .05, 5.62, 8.2), (x + 3.05, 6.78, 9.6), claro)
+    t.cx((x + .1, 5.6, 11), (x + 2.9, 6.9, 12.6), "la_barra")
+t.cx((5.6, 5.6, 2.4), (10.4, 7.6, 3.4), "la_barra")           # gola em pé, com a abertura escura
+t.cx((5, 5.6, 3), (6, 7.2, 5.4), "la_barra")
+t.cx((10, 5.6, 3), (11, 7.2, 5.4), "la_barra")
+t.cx((5.6, 5.6, 5.2), (10.4, 6.5, 6.2), "la_barra")
+t.cx((6, 5.6, 3.4), (10, 5.75, 5.2), "escuro")
+t.cx((7.3, 5.75, 3.5), (8.7, 6.3, 3.8), "coracao")            # etiqueta
+c = M("cartao_acolhimento")
+Image.open(os.path.join(A, "textures", "item", "narrativa", "cartao_acolhimento.png")).convert("RGBA").save(
+    os.path.join(A, "textures", "block", "modelos", "cartao_desenho.png"))
+AB = {"origin": [2, 8, 8], "axis": "y", "angle": -22.5}      # aberto como um cartão dobrado
+c.cx((2, 3.5, 6.4), (14, 12.5, 6.8), "papel_carta", rot={"origin": [2, 8, 6.6], "axis": "y", "angle": 22.5})
+c.cx((2, 3.5, 8), (14, 12.5, 8.4), "papel_carta", faces={"south": ("cartao_desenho", [1.5, 3.5, 14.5, 12.5])}, rot=AB)
+c.cx((3.4, 7.2, 8.4), (4.4, 10.2, 8.8), "verde_agua", rot=AB)     # coração em relevo
+c.cx((4.4, 6.2, 8.4), (5.4, 9.6, 8.8), "verde_agua", rot=AB)
+c.cx((5.4, 7.2, 8.4), (6.4, 10.2, 8.8), "verde_agua", rot=AB)
+c.cx((1.7, 3.2, 6.3), (2.2, 12.8, 8.5), "verde_agua")             # lombada de fita
+m = M("marcador_pagina")
+IN = {"origin": [8, 8, 8], "axis": "z", "angle": -22.5}
+m.cx((5.5, 2.5, 7.75), (10.5, 14, 8.25), "pergaminho", rot=IN)
+for a, d in [((5, 2, 7.65), (5.5, 14.5, 8.35)), ((10.5, 2, 7.65), (11, 14.5, 8.35)), ((5.5, 14, 7.65), (10.5, 14.5, 8.35)), ((5.5, 2, 7.65), (10.5, 2.5, 8.35))]:
+    m.cx(a, d, "ouro", rot=IN)
+for z0, z1 in ((8.25, 8.45), (7.55, 7.75)):
+    m.cx((7.6, 4, z0), (8.4, 8.5, z1), "folha", rot=IN)          # ramo com uma flor azul
+    m.cx((6.4, 5.5, z0), (7.6, 6.5, z1), "folha", rot=IN)
+    m.cx((8.4, 6.8, z0), (9.6, 7.8, z1), "folha", rot=IN)
+    m.cx((7.25, 8.75, z0), (8.75, 12.25, z1), "flor_azul", rot=IN)
+    m.cx((6.25, 9.75, z0), (9.75, 11.25, z1), "flor_azul", rot=IN)
+    m.cx((7.25, 9.75, z0 - .1), (8.75, 11.25, z1 + .1), "ouro", rot=IN)
+m.cx((7.75, 14.5, 7.75), (8.25, 16.5, 8.25), "fita", rot=IN)      # cordão e borla
+m.cx((7.25, 16.5, 7.25), (8.75, 17.5, 8.75), "ouro", rot=IN)
+for x in (7.1, 7.8, 8.5):
+    m.cx((x, 17.5, 7.6), (x + .5, 20, 8.4), "fita", rot=IN)
+
+# ------------------------------------------------------------------ Pão caseiro, kit de higiene e flor da gratidão
+p = M("pao_caseiro")
+p.cx((1.5, 2, 3.5), (14.5, 2.75, 12.5), "pano_xadrez")
+p.cx((2, 2.75, 5), (14, 6, 11), "pao")
+p.cx((3, 2.75, 4.25), (13, 6, 11.75), "pao")
+p.cx((2.75, 6, 5), (13.25, 7.75, 11), "pao")
+p.cx((4, 7.75, 5.75), (12, 8.75, 10.25), "pao")
+for x in (4.25, 7.25, 10.25):
+    p.cx((x, 7.4, 4.9), (x + 1.5, 8.95, 11.1), "miolo")
+k = M("kit_higiene")
+k.cx((2, 1.5, 5), (14, 8.5, 11), "la_azul")                      # nécessaire
+k.cx((2.75, 8.5, 5.5), (13.25, 9, 10.5), "escuro")
+k.cx((1.9, 7.5, 4.9), (14.1, 8.3, 11.1), "la_clara")
+k.cx((6.75, 3, 11), (9.25, 6.75, 11.35), "coracao")              # cruz do cuidado, em verde
+k.cx((7.6, 3.4, 11.35), (8.4, 6.35, 11.5), "verde_agua")
+k.cx((7, 4.5, 11.35), (9, 5.3, 11.5), "verde_agua")
+k.cx((3, 8.75, 6), (6.5, 12.5, 10), "sabonete")                  # sabonete, toalha enrolada, creme e escova
+k.cx((2.9, 9, 5.9), (6.6, 11, 10.1), "verde_agua")
+k.cx((7, 8.75, 6.25), (9.75, 13.75, 9.75), "la_clara")
+k.cx((6.9, 11.75, 6.15), (9.85, 12.5, 9.85), "la")
+k.cx((10.4, 8.75, 6.25), (11.4, 14.5, 7.25), "flor_azul")
+k.cx((10.4, 14.5, 6.25), (11.4, 16.5, 7.25), "flor_azul")
+k.cx((10.5, 14.7, 7.25), (11.3, 16.4, 8), "coracao")
+k.cx((11.25, 8.75, 8.25), (13, 12.5, 9.75), "coracao")
+k.cx((11.6, 12.5, 8.6), (12.6, 13.5, 9.5), "fita")
+f = M("flor_gratidao")
+CA = {"origin": [8, 8, 8], "axis": "z", "angle": -22.5}
+f.cx((7.6, 0, 7.6), (8.4, 9, 8.4), "folha", rot=CA)
+f.cx((5.2, 3, 7.5), (7.6, 4.4, 8.5), "folha", rot=CA)
+f.cx((8.4, 4.8, 7.5), (10.8, 6.2, 8.5), "folha", rot=CA)
+f.cx((7, 1.8, 7), (9, 2.8, 9), "fita", rot=CA)                    # laço
+f.cx((5.4, 1.4, 7.6), (7, 3.2, 8.4), "fita", rot=CA)
+f.cx((9, 1.4, 7.6), (10.6, 3.2, 8.4), "fita", rot=CA)
+for a, d in [((6.6, 13.2), (9.4, 16.2)), ((6.6, 7.6), (9.4, 10.6)), ((3.8, 10.5), (6.8, 13.3)), ((9.2, 10.5), (12.2, 13.3))]:
+    f.cx((a[0], a[1], 7.5), (d[0], d[1], 8.5), "petala", rot=CA)
+for x in (4.9, 9.1):
+    for y in (8.6, 12.4):
+        f.cx((x, y, 7.3), (x + 2, y + 2.4, 8.3), "petala_clara", rot=CA)
+f.cx((6.4, 10.3, 7), (9.6, 13.5, 9), "ouro", rot=CA)
+f.cx((7.1, 11, 6.8), (8.9, 12.8, 9.2), "luz", rot=CA)
+
 # ------------------------------------------------------------------ Blocos: estante com livros de verdade
 e = M("bloco_estante", bloco=True)
 e.cx((0, 0, 0), (16, 1, 16), "madeira_escura")
@@ -343,7 +450,8 @@ def gravar():
             continue
         salvar(f"{A}/models/item/modelo3d_{nome}.json", m.json())
         arq = f"{A}/items/{nome}.json"
-        atual = json.load(open(arq, encoding="utf-8"))["model"]
+        novo = {"model": {"type": "minecraft:model", "model": f"{NS}:item/itens_{nome}"}}  # item novo: ícone de moveis_3d.py
+        atual = (json.load(open(arq, encoding="utf-8")) if os.path.exists(arq) else novo)["model"]
         icone = atual["cases"][0]["model"] if atual["type"] == "minecraft:select" else atual
         salvar(arq, {"model": {"type": "minecraft:select", "property": "minecraft:display_context",
                                "cases": [{"when": ["gui", "on_shelf"], "model": icone}],
@@ -352,22 +460,26 @@ def gravar():
 
 
 # ------------------------------------------------------------------ Prévia (desenho simples, sem abrir o jogo)
-def previa(saida):
+def previa(saida, modelos=None, W=6, S=210):
+    modelos = modelos or MODELOS
     import numpy as np
     from math import cos, sin, radians
     from PIL import ImageDraw
-    S, W = 210, 6
-    folha = Image.new("RGB", (W * S, (len(MODELOS) + W - 1) // W * (S + 14)), (96, 104, 112))
+    folha = Image.new("RGB", (W * S, (len(modelos) + W - 1) // W * (S + 14)), (96, 104, 112))
     d = ImageDraw.Draw(folha)
     ay, ax = radians(-32), radians(24)
     sombra = {"up": 1, "down": .5, "north": .8, "south": .85, "east": .65, "west": .65}
-    for i, (nome, m) in enumerate(MODELOS.items()):
+    for i, (nome, m) in enumerate(modelos.items()):
+        gira = radians(180) if m.bloco else 0  # a frente dos blocos é o norte
         cor = np.zeros((S, S, 3)); cor[:] = (96, 104, 112)
         zb = np.full((S, S), -1e9)
-        esc = S / (30 if nome == "violao" else 23)
-        for el in m.el:
+        esc = S / (30 if nome == "violao" else 23) * (m.escala or 1)
+        solidos = [(el, k) for el in m.el for k in el["faces"]]
+        eh_vidro = lambda q: q[0]["faces"][q[1]]["texture"][1:] in m.vidros
+        for el, lado in sorted(solidos, key=eh_vidro):
             (x0, y0, z0), (x1, y1, z1) = el["from"], el["to"]
-            for lado, fc in el["faces"].items():
+            fc = el["faces"][lado]
+            if True:
                 o, du, dv = {"south": ((x0, y1, z1), (x1 - x0, 0, 0), (0, y0 - y1, 0)), "north": ((x1, y1, z0), (x0 - x1, 0, 0), (0, y0 - y1, 0)),
                              "east": ((x1, y1, z1), (0, 0, z0 - z1), (0, y0 - y1, 0)), "west": ((x0, y1, z0), (0, 0, z1 - z0), (0, y0 - y1, 0)),
                              "up": ((x0, y1, z0), (x1 - x0, 0, 0), (0, 0, z1 - z0)), "down": ((x0, y0, z1), (x1 - x0, 0, 0), (0, 0, z0 - z1))}[lado]
@@ -379,24 +491,32 @@ def previa(saida):
                 if r:
                     g, q = radians(r["angle"]), np.array(r["origin"], float)
                     p3 = p3 - q
-                    X, Y = p3[..., 0].copy(), p3[..., 1].copy()
-                    p3[..., 0], p3[..., 1] = X * cos(g) - Y * sin(g), X * sin(g) + Y * cos(g)
+                    e0, e1 = {"x": (1, 2), "y": (2, 0), "z": (0, 1)}[r["axis"]]
+                    X, Y = p3[..., e0].copy(), p3[..., e1].copy()
+                    p3[..., e0], p3[..., e1] = X * cos(g) - Y * sin(g), X * sin(g) + Y * cos(g)
                     p3 = p3 + q
                 p3 = p3 - 8
                 X, Y, Z = p3[..., 0], p3[..., 1], p3[..., 2]
-                X, Z = X * cos(ay) + Z * sin(ay), -X * sin(ay) + Z * cos(ay)
+                X, Z = X * cos(ay + gira) + Z * sin(ay + gira), -X * sin(ay + gira) + Z * cos(ay + gira)
                 Y, Z = Y * cos(ax) - Z * sin(ax), Y * sin(ax) + Z * cos(ax)
                 sx, sy = (X * esc + S / 2).astype(int), (S / 2 - Y * esc).astype(int)
                 uv = fc["uv"]
                 tx = np.clip(((uv[0] + (uv[2] - uv[0]) * u) / 16 * img.shape[1]).astype(int), 0, img.shape[1] - 1)
                 ty = np.clip(((uv[1] + (uv[3] - uv[1]) * vv) / 16 * img.shape[0]).astype(int), 0, img.shape[0] - 1)
                 c = img[ty, tx]
+                if fc.get("rotation") == 180:
+                    c = img[np.clip(((uv[3] - (uv[3] - uv[1]) * vv) / 16 * img.shape[0]).astype(int), 0, img.shape[0] - 1),
+                            np.clip(((uv[2] - (uv[2] - uv[0]) * u) / 16 * img.shape[1]).astype(int), 0, img.shape[1] - 1)]
                 ok = (sx >= 0) & (sx < S) & (sy >= 0) & (sy < S) & (c[..., 3] > 25)
+                alfa = c[ok][:, 3:] / 255
                 sx, sy, z, c = sx[ok], sy[ok], Z[ok], c[ok][:, :3] * (1 if el.get("light_emission", 0) > 10 else sombra[lado])
                 ordem = np.argsort(z)
-                sx, sy, z, c = sx[ordem], sy[ordem], z[ordem], c[ordem]
+                sx, sy, z, c, alfa = sx[ordem], sy[ordem], z[ordem], c[ordem], alfa[ordem]
                 vis = z > zb[sy, sx]
-                zb[sy[vis], sx[vis]], cor[sy[vis], sx[vis]] = z[vis], c[vis]
+                if eh_vidro((el, lado)):  # vidro/água: mistura com o que está atrás
+                    cor[sy[vis], sx[vis]] = c[vis] * alfa[vis] + cor[sy[vis], sx[vis]] * (1 - alfa[vis])
+                else:
+                    zb[sy[vis], sx[vis]], cor[sy[vis], sx[vis]] = z[vis], c[vis]
         X, Y = i % W * S, i // W * (S + 14)
         folha.paste(Image.fromarray(cor.clip(0, 255).astype("uint8")), (X, Y))
         d.text((X + 6, Y + S), nome, fill="white")

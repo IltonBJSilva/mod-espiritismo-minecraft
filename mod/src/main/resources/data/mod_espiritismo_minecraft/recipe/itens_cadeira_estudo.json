@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "#minecraft:planks",
+    "W": "#minecraft:wool",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "P ",
+    "PW",
+    "SS"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:cadeira_estudo"
+  }
+}
