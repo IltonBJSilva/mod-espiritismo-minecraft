@@ -18,7 +18,8 @@ coordenadas local dos prédios em `Quadro`; aeróbus em `Aerobus`; proteção em
 | Bônus-hora (ficha de serviço) | cap. 22 "O bônus-hora" — https://search.nepebrasil.org/book-part/?book=53&id=4185 | Placa nas Oficinas |
 | Notícias da Terra só com preparo, pelo Ministério da Comunicação | cap. 23 "Saber ouvir" — https://search.nepebrasil.org/book-part/?book=53&id=4186 | Placas do Ministério da Comunicação |
 | Campo da Música | cap. 45 "No campo da música" — https://search.nepebrasil.org/book-part/?book=53&id=4208 | Anfiteatro ao ar livre no setor da Elevação |
-| Muralha, portões, torres, feixe de luz central, avenidas radiais e anéis | Filme *Nosso Lar* (2010) e imagens de `referencias_v3/` — o livro **não** descreve muralhas | Muralha (r = 240) com 4 portões e 12 torres; farol azul-claro no alto da Governadoria |
+| Muralha com grande porta | Livro, caps. 3 e 9 (conferido em 25/12/2026; ver `FONTES_PLANO_ESPIRITUAL.md`) | Muralha com portões |
+| Formato da muralha, quatro portões, doze torres, feixe de luz central, avenidas radiais e anéis | Filme *Nosso Lar* (2010) e imagens de `referencias_v3/` | Muralha (r = 240) com 4 portões e 12 torres; farol azul-claro no alto da Governadoria |
 | Canal circular, pontes, Torre de Comunicação, Oficinas e Distribuição, Postos de Orientação, Jardins de Cura, Hospital Central, Biblioteca, Escola, Auditório, totens de sinalização | **Adaptação do jogo** (PROMPT V3 §15.2–15.4); o livro cita parques hospitalares, escolas e casas de família | Prédios funcionais; as placas dizem "adaptação do jogo" onde cabe (Torre) |
 
 Textos de placas são orientações do jogo ou paráfrases com a referência (ex.: LE q. 167, 659 e 675; ESE cap. VI, item 5,
