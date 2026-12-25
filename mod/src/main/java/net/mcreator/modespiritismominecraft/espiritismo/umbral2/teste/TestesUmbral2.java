@@ -14,6 +14,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.gametest.framework.TestEnvironmentDefinition;
+import net.minecraft.world.level.ChunkPos;
+import net.mcreator.modespiritismominecraft.espiritismo.teste.AreaTeste;
 import net.minecraft.gametest.framework.TestData;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.FunctionGameTestInstance;
@@ -443,9 +445,8 @@ public final class TestesUmbral2 {
 		BlockPos base = helper.absolutePos(new BlockPos(0, 150, 0));
 		LayoutVale mini = LayoutVale.miniatura(base.getX(), base.getZ(), base.getY());
 		int raio = 30;
-		for (int cx = (base.getX() - raio) >> 4; cx <= (base.getX() + raio) >> 4; cx++)
-			for (int cz = (base.getZ() - raio) >> 4; cz <= (base.getZ() + raio) >> 4; cz++)
-				level.setChunkForced(cx, cz, true);
+		// Ver AreaTeste: setChunkForced(false) soltava o chunk de testes vizinhos ainda não iniciados e travava a bateria.
+		List<ChunkPos> chunks = AreaTeste.carregar(level, base.getX() - raio, base.getZ() - raio, base.getX() + raio, base.getZ() + raio);
 		String obra = "teste_vale_mini";
 		ObrasUmbral2.reiniciar(level, obra);
 		List<ObrasUmbral2.Op> plano = PlanoVale.plano(mini);
@@ -476,9 +477,7 @@ public final class TestesUmbral2 {
 			helper.assertFalse(level.getBlockState(new BlockPos(mini.cx(), mini.fundo() - 1, mini.cz())).isAir(), "chão do vale");
 			helper.assertTrue(level.getBlockState(mini.mirante().above(6)).is(Blocks.SEA_LANTERN), "farol do Mirante");
 			helper.assertTrue(level.getBlockState(PlanoVale.painelEntrada(mini)).is(Blocks.LECTERN), "painel de estudo na entrada");
-			for (int cx = (base.getX() - raio) >> 4; cx <= (base.getX() + raio) >> 4; cx++)
-				for (int cz = (base.getZ() - raio) >> 4; cz <= (base.getZ() + raio) >> 4; cz++)
-					level.setChunkForced(cx, cz, false);
+			AreaTeste.soltar(level, chunks);
 		});
 	}
 }
