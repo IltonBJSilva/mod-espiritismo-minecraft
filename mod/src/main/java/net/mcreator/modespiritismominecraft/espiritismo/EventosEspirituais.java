@@ -199,9 +199,9 @@ public final class EventosEspirituais {
 				return;
 			Ensinamentos.Questao q = Ensinamentos.aleatorio(Ensinamentos.LIVRO_DOS_ESPIRITOS, player.getRandom());
 			level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0F, 1.0F);
-			player.sendSystemMessage(Component.literal("— O Livro dos Espíritos, questão " + q.numero() + " —").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.BOLD));
+			player.sendSystemMessage(Component.literal("— O Livro dos Espíritos, questão " + q.numero() + " (resumo) —").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.BOLD));
 			player.sendSystemMessage(Component.literal(q.pergunta()).withStyle(ChatFormatting.YELLOW));
-			player.sendSystemMessage(Component.literal("“" + q.resposta() + "”").withStyle(ChatFormatting.WHITE, ChatFormatting.ITALIC));
+			player.sendSystemMessage(Component.literal(q.resposta()).withStyle(ChatFormatting.WHITE));
 			if (pronto(player, "estudar", 6000))
 				Moralidade.ganhoRotina(player, 1, "Estudou a Doutrina");
 			Jornada.conquista(player, "primeira_leitura");
