@@ -1,6 +1,6 @@
 # Mod Espiritismo — Guia Completo
 
-Atualizado em 22/11/2026.
+Atualizado em 25/12/2026.
 
 ## Sumário
 
@@ -47,12 +47,19 @@ Você começa como um Espírito que acabou de reencarnar e recebe uma **Bússola
 mais próximo. O jogo segue três grandes momentos: a vida na Terra, o plano espiritual (Nosso Lar ou Umbral, conforme a
 moralidade) e a volta pela reencarnação.
 
+### Comece pelo Livro de Missões
+
+Ao entrar pela primeira vez no survival, você recebe o **Livro de Missões**. Clique nele com o botão direito, aperte **K**
+ou digite `/guia`. A primeira página, "Para você agora", muda conforme o lugar onde você está e as escolhas que fez.
+Clique numa missão ou num lugar para segui-lo: uma seta no canto da tela mostra a direção. O livro também traz as
+receitas, as teclas, quem procurar e um roteiro para experimentar o mod inteiro.
+
 ### 1. Na Terra: a Jornada Espiritual (tutorial)
 
 1. Siga a seta da bússola até o Centro Espírita e fale com o **Dirigente**. Ele entrega *O Livro dos Espíritos*.
 2. Leia o livro (botão direito).
 3. Receba o **passe** e a **água fluidificada** com o Passista.
-4. Ajude um **aldeão faminto** (procure a coluna de fumaça) com sopa fraterna, cesta básica ou agasalho.
+4. Ajude um **morador faminto** (procure a coluna de fumaça) com sopa fraterna, cesta básica ou agasalho.
 5. Volte ao Dirigente e escolha um caminho: **Médium**, **Doutrinador** ou **Trabalhador Espiritual**.
 
 Depois disso o mundo fica aberto. Você pode estudar na Biblioteca, explorar cidades, centros e locais especiais (casa de
@@ -138,7 +145,7 @@ O mod tem três planos, cada um numa dimensão própria: a **Terra** (o mundo no
 | Mansão do Caminho (`mansao_do_caminho`) | Lote de 89 × 79 blocos em estilo baiano: acolhimento, saúde, convivência, escola, creche, refeitório, casas-lar, oficinas, biblioteca, depósito da ação social e quadra | Voluntariado: entregar itens úteis aos setores, montar cestas básicas e o mutirão semanal coletivo. Divaldo Franco fica no salão |
 | Auditório (`auditorio_haroldo`) | Auditório de palestras | Homenagem a Haroldo Dutra |
 | Povoado, cidade pequena, cidade média (`#cidades`) | Cidades procedurais de 4×4 a 8×8 lotes: casas, praça com coreto, centro espírita de bairro, escola, posto de saúde ou hospital, mercado, biblioteca, hortas | Exploração, caridade, moradores com falas. O estilo muda com o bioma |
-| Vilas grandes (`vila_grande` e variantes por bioma) | Vilas maiores com aldeões famintos (coluna de fumaça) | Provas de caridade |
+| Vilas grandes (`vila_grande` e variantes por bioma) | Vilas maiores com moradores famintos (coluna de fumaça) | Provas de caridade |
 
 ### Nosso Lar
 
@@ -238,7 +245,7 @@ O pior desfecho nunca tranca nada: meio dia de jogo depois, o morador reabre a c
 
 ### Outros
 
-Os voluntários da Mansão do Caminho (aldeões com função: cozinha, educadora, zelador...), os moradores das cidades e,
+Os voluntários da Mansão do Caminho (moradores com função: cozinha, educadora, zelador...), os moradores das cidades e,
 no Vale, o batedor da caravana.
 
 ---
@@ -255,7 +262,7 @@ poder.
 | Bússola Espiritual | Botão direito (agachado: locais especiais) | Aponta o Centro Espírita ou o local especial mais próximo |
 | Obras (*O Livro dos Espíritos*, *O Livro dos Médiuns*, *O Evangelho segundo o Espiritismo*, *O Céu e o Inferno*, *A Gênese*, *O que é o Espiritismo*, *Revista Espírita*, *Nosso Lar*) | Botão direito lê; agachado abre a ficha na Biblioteca | A leitura conta para o tutorial, as jornadas e as missões |
 | Água fluidificada / jarra d'água | Fluidificada pela prece ou pelo passe | Apoio, não cura; acelera uma recuperação que já está em curso |
-| Sopa fraterna, cesta básica, agasalho | Dar a aldeões famintos ou pôr na Caixa de Doações | Caridade (moralidade oculta); abrem respostas nas histórias de Tomé e Dalva |
+| Sopa fraterna, cesta básica, agasalho | Dar a moradores famintos ou pôr na Caixa de Doações | Caridade (moralidade oculta); abrem respostas nas histórias de Tomé e Dalva |
 | Caderno de psicografia | Classe Médium / reunião | Mensagens escritas em contexto |
 | Diário de Jornada | Botão direito ou `/diario` | 9 páginas: jornada, descobertas, personagens, estudos, estados vividos, histórias, comunidade, mentor e reflexões pessoais |
 | Mapa dos Caminhos | Botão direito ou `/mapa` | Mostra os pontos conhecidos; clicar marca o objetivo na seta do HUD. Não teleporta |
@@ -285,7 +292,7 @@ Obras protegidas aparecem só como resumo e vêm marcadas com ©. A Biblioteca i
 
 | Cadeia | Etapas |
 | --- | --- |
-| Jornada Espiritual (tutorial) | Dirigente → ler o livro → passe e água → ajudar um aldeão faminto → escolher a classe |
+| Jornada Espiritual (tutorial) | Dirigente → ler o livro → passe e água → ajudar um morador faminto → escolher a classe |
 | Jornada do recém-chegado (Nosso Lar) | Recepção com Clarêncio → acolhimento com Lísias → visitar 3 Ministérios → Biblioteca → conversar com um mentor → escolher estudo ou trabalho → recuperação (depois de 1 dia de jogo) |
 | Missões de Amélie | Encontro → 6 folhas de papel → estudar uma obra básica → levar um livro ao Dirigente |
 | Histórias pessoais | Seis histórias de 3 etapas (veja Personagens e NPCs) |
@@ -368,7 +375,6 @@ foram conferidas visualmente no jogo.
 | O aeróbus e a retirada da área de obra do Centro ainda não usam o teleporte seguro | Risco pequeno de chegar num lugar ruim |
 | Cidades só são geradas em terreno pouco acidentado | Mundos montanhosos têm menos cidades |
 | Estruturas de outros mods podem se sobrepor (a única proteção é o espaçamento grande) | Possível conflito em packs de mods |
-| Os voluntários da Mansão são aldeões comuns, sem skin própria | Visual genérico |
 | O servidor de GameTest não carrega Nosso Lar e o Umbral | Parte da lógica dessas dimensões só é testada indiretamente |
 
 ### Conteúdo planejado e ainda não feito
