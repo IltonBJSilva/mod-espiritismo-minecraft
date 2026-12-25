@@ -1,0 +1,6 @@
+{
+  "parent": "mod_espiritismo_minecraft:block/personagens_retrato",
+  "textures": {
+    "retrato": "mod_espiritismo_minecraft:block/galeria/bezerra"
+  }
+}

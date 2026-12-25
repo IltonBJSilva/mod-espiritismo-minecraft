@@ -44,6 +44,8 @@ public final class NpcApi {
 	public static boolean ehBenfeitorOuTrabalhador(Entity e) {
 		if (e instanceof AllanKardecEntity || e instanceof ChicoXavierEntity || e instanceof HaroldoDutraEntity || e instanceof TrabalhadorEntity)
 			return true;
+		if (e instanceof net.mcreator.modespiritismominecraft.espiritismo.personagens.PersonagemEntity)
+			return true; // personagens literários
 		if (e instanceof net.mcreator.modespiritismominecraft.espiritismo.populacao.MoradorEntity)
 			return true; // moradores e personagens de Nosso Lar, Amélie Boudet
 		return e instanceof EspiritoEntity esp && (esp.tipo() == Tipo.MENTOR || esp.tipo() == Tipo.SOCORRISTA);

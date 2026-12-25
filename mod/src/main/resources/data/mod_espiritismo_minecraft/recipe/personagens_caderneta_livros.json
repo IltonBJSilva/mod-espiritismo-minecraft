@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:feather",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:caderneta_livros"
+  }
+}

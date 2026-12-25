@@ -42,7 +42,8 @@ public final class Missoes {
 
 	public static final Map<String, Missao> TODAS = new LinkedHashMap<>();
 	public static final String INICIO = "Primeiros passos", TERRA = "Explorar a Terra", AMELIE = "Com Amélie Boudet", ESTUDO = "Estudar", BEM = "Fazer o bem",
-			CHEGADA = "Chegar a Nosso Lar", COLONIA = "Conhecer Nosso Lar", HISTORIAS = "Ouvir histórias", COMUNIDADE = "Viver em comunidade", UMBRAL = "Socorro no Umbral", CAMINHO = "Seu caminho";
+			CHEGADA = "Chegar a Nosso Lar", COLONIA = "Conhecer Nosso Lar", HISTORIAS = "Ouvir histórias", COMUNIDADE = "Viver em comunidade", UMBRAL = "Socorro no Umbral", CAMINHO = "Seu caminho",
+			LIVROS = "Pelos livros";
 
 	private static void m(String id, String cap, String titulo, String lugar, String objetivo, String aprende, String ref, String tema, String requer, Predicate<Player> feita) {
 		if (TODAS.put(id, new Missao(id, cap, titulo, lugar, objetivo, aprende, ref, tema, requer, feita)) != null)
@@ -187,6 +188,9 @@ public final class Missoes {
 		for (Agenda.Evento e : Agenda.EVENTOS)
 			m("com_" + e.id(), COMUNIDADE, e.titulo(), "", "Participe em Nosso Lar às " + Agenda.hora(e.inicio()) + ". Veja o local em /agenda.", "A vida em comum, com horários e tarefas partilhadas.",
 					"Nosso Lar (rotina adaptada para o jogo)", "caridade", "nl_despertar", p -> DadosNarrativa.tem(p, "agenda:" + e.id()));
+
+		// Capítulo "Pelos livros" (área "personagens"); os trabalhadores dos postos ficam no capítulo do Umbral, que nunca é sugerido sozinho.
+		MissoesLivros.registrar(Missoes::m);
 
 		m("umb_posto", UMBRAL, "Luz na neblina", "umb_posto", "Conheça um Posto de Socorro.", "O sofrimento não é condenação eterna: sempre há socorro.", "O Céu e o Inferno, 1ª parte, cap. VII; Nosso Lar, cap. 12",
 				"perturbação", "", visitou("umb_posto"));

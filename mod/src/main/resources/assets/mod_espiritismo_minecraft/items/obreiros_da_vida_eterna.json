@@ -1,0 +1,22 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "on_shelf"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "mod_espiritismo_minecraft:item/personagens_obreiros_da_vida_eterna"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "mod_espiritismo_minecraft:item/modelo3d_obreiros_da_vida_eterna"
+    }
+  }
+}

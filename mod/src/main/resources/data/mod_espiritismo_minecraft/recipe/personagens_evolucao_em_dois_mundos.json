@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:paper",
+    "minecraft:slime_ball"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:evolucao_em_dois_mundos"
+  }
+}

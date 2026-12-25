@@ -1,0 +1,229 @@
+{
+  "variants": {
+    "facing=north,pioneiro=0": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_kardec"
+    },
+    "facing=east,pioneiro=0": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_kardec",
+      "y": 90
+    },
+    "facing=south,pioneiro=0": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_kardec",
+      "y": 180
+    },
+    "facing=west,pioneiro=0": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_kardec",
+      "y": 270
+    },
+    "facing=north,pioneiro=1": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_amelie"
+    },
+    "facing=east,pioneiro=1": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_amelie",
+      "y": 90
+    },
+    "facing=south,pioneiro=1": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_amelie",
+      "y": 180
+    },
+    "facing=west,pioneiro=1": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_amelie",
+      "y": 270
+    },
+    "facing=north,pioneiro=2": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_denis"
+    },
+    "facing=east,pioneiro=2": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_denis",
+      "y": 90
+    },
+    "facing=south,pioneiro=2": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_denis",
+      "y": 180
+    },
+    "facing=west,pioneiro=2": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_denis",
+      "y": 270
+    },
+    "facing=north,pioneiro=3": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_delanne"
+    },
+    "facing=east,pioneiro=3": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_delanne",
+      "y": 90
+    },
+    "facing=south,pioneiro=3": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_delanne",
+      "y": 180
+    },
+    "facing=west,pioneiro=3": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_delanne",
+      "y": 270
+    },
+    "facing=north,pioneiro=4": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_bezerra"
+    },
+    "facing=east,pioneiro=4": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_bezerra",
+      "y": 90
+    },
+    "facing=south,pioneiro=4": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_bezerra",
+      "y": 180
+    },
+    "facing=west,pioneiro=4": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_bezerra",
+      "y": 270
+    },
+    "facing=north,pioneiro=5": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_euripedes"
+    },
+    "facing=east,pioneiro=5": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_euripedes",
+      "y": 90
+    },
+    "facing=south,pioneiro=5": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_euripedes",
+      "y": 180
+    },
+    "facing=west,pioneiro=5": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_euripedes",
+      "y": 270
+    },
+    "facing=north,pioneiro=6": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_analia"
+    },
+    "facing=east,pioneiro=6": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_analia",
+      "y": 90
+    },
+    "facing=south,pioneiro=6": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_analia",
+      "y": 180
+    },
+    "facing=west,pioneiro=6": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_analia",
+      "y": 270
+    },
+    "facing=north,pioneiro=7": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_cairbar"
+    },
+    "facing=east,pioneiro=7": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_cairbar",
+      "y": 90
+    },
+    "facing=south,pioneiro=7": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_cairbar",
+      "y": 180
+    },
+    "facing=west,pioneiro=7": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_cairbar",
+      "y": 270
+    },
+    "facing=north,pioneiro=8": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_batuira"
+    },
+    "facing=east,pioneiro=8": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_batuira",
+      "y": 90
+    },
+    "facing=south,pioneiro=8": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_batuira",
+      "y": 180
+    },
+    "facing=west,pioneiro=8": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_batuira",
+      "y": 270
+    },
+    "facing=north,pioneiro=9": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_yvonne"
+    },
+    "facing=east,pioneiro=9": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_yvonne",
+      "y": 90
+    },
+    "facing=south,pioneiro=9": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_yvonne",
+      "y": 180
+    },
+    "facing=west,pioneiro=9": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_yvonne",
+      "y": 270
+    },
+    "facing=north,pioneiro=10": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_chico"
+    },
+    "facing=east,pioneiro=10": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_chico",
+      "y": 90
+    },
+    "facing=south,pioneiro=10": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_chico",
+      "y": 180
+    },
+    "facing=west,pioneiro=10": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_chico",
+      "y": 270
+    },
+    "facing=north,pioneiro=11": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_divaldo"
+    },
+    "facing=east,pioneiro=11": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_divaldo",
+      "y": 90
+    },
+    "facing=south,pioneiro=11": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_divaldo",
+      "y": 180
+    },
+    "facing=west,pioneiro=11": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_divaldo",
+      "y": 270
+    },
+    "facing=north,pioneiro=12": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_nilson"
+    },
+    "facing=east,pioneiro=12": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_nilson",
+      "y": 90
+    },
+    "facing=south,pioneiro=12": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_nilson",
+      "y": 180
+    },
+    "facing=west,pioneiro=12": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_nilson",
+      "y": 270
+    },
+    "facing=north,pioneiro=13": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_teles"
+    },
+    "facing=east,pioneiro=13": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_teles",
+      "y": 90
+    },
+    "facing=south,pioneiro=13": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_teles",
+      "y": 180
+    },
+    "facing=west,pioneiro=13": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_teles",
+      "y": 270
+    },
+    "facing=north,pioneiro=14": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_zilda"
+    },
+    "facing=east,pioneiro=14": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_zilda",
+      "y": 90
+    },
+    "facing=south,pioneiro=14": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_zilda",
+      "y": 180
+    },
+    "facing=west,pioneiro=14": {
+      "model": "mod_espiritismo_minecraft:block/personagens_retrato_zilda",
+      "y": 270
+    }
+  }
+}

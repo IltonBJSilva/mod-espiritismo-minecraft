@@ -384,6 +384,17 @@ public final class Catalogo {
 		andre("acao_e_reacao", "Ação e Reação", "1957", "Causa e efeito",
 				"Casos que ilustram a lei de causa e efeito sem fatalismo: o passado influencia, mas o esforço no bem renova o caminho.");
 
+		andre("entre_a_terra_e_o_ceu", "Entre a Terra e o Céu", "1954", "Família",
+				"A prece de uma menina mobiliza um socorro de anos: uma mãe ciumenta aprende a proteger a família que perturbava.");
+		andre("evolucao_em_dois_mundos", "Evolução em Dois Mundos", "1958", "Perispírito", "Francisco Cândido Xavier e Waldo Vieira",
+				"Livro de estudo, sem enredo, sobre o corpo espiritual e a caminhada da alma nos dois planos. A biologia citada é afirmação da obra, não ciência estabelecida.");
+		andre("mecanismos_da_mediunidade", "Mecanismos da Mediunidade", "1960", "Mediunidade", "Francisco Cândido Xavier e Waldo Vieira",
+				"Livro de estudo, sem enredo, que explica a mediunidade como sintonia de pensamentos. As comparações com a física são imagens com limites, como o próprio autor avisa.");
+		andre("sexo_e_destino", "Sexo e Destino", "1963", "Família", "Francisco Cândido Xavier e Waldo Vieira",
+				"Duas famílias enredadas em mágoas são amparadas sem condenação. Fala de afeto com responsabilidade e de recomeço; trata de temas adultos.");
+		andre("e_a_vida_continua", "E a Vida Continua...", "1968", "Desencarnação",
+				"Duas pessoas desencarnam, demoram a perceber e, com estudo e serviço, passam a ajudar as famílias que deixaram.");
+
 		// ------------------------------------------------------------ Emmanuel (Chico Xavier)
 		emmanuel("ha_dois_mil_anos", "Há Dois Mil Anos", "1939", "Romance histórico",
 				"Romance ambientado no Império Romano do tempo de Jesus; segundo a obra, narra uma existência passada do próprio Emmanuel como senador romano.");
@@ -394,7 +405,11 @@ public final class Catalogo {
 	}
 
 	private static void andre(String id, String titulo, String ano, String assunto, String sinopse) {
-		obra(id).t(titulo, "André Luiz (Espírito)", SERIE_ANDRE, ano).psico("Francisco Cândido Xavier").assuntos(assunto, "Vida espiritual")
+		andre(id, titulo, ano, assunto, "Francisco Cândido Xavier", sinopse);
+	}
+
+	private static void andre(String id, String titulo, String ano, String assunto, String medium, String sinopse) {
+		obra(id).t(titulo, "André Luiz (Espírito)", SERIE_ANDRE, ano).psico(medium).assuntos(assunto, "Vida espiritual")
 				.edicao("FEB, " + ano + ".", "Sinopse do mod.").direitos(Direitos.PROTEGIDA, NOTA_CHICO)
 				.contexto("Volume da coleção de André Luiz. Descrições do plano espiritual pertencem a esta obra mediúnica, não às obras básicas de Kardec.")
 				.sec("sinopse", "Sinopse (do mod)", TipoTexto.RESUMO, sinopse, titulo + " (FEB, " + ano + ")")

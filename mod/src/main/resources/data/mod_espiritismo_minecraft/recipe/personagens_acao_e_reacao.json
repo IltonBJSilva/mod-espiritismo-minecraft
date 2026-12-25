@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:paper",
+    "minecraft:wheat_seeds"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:acao_e_reacao"
+  }
+}

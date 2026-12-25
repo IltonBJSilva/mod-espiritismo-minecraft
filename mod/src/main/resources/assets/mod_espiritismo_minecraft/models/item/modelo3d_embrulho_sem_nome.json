@@ -1,0 +1,480 @@
+{
+  "gui_light": "front",
+  "textures": {
+    "kraft": "mod_espiritismo_minecraft:block/modelos/kraft",
+    "barbante": "mod_espiritismo_minecraft:block/modelos/barbante",
+    "particle": "mod_espiritismo_minecraft:block/modelos/kraft"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        1,
+        3.5
+      ],
+      "to": [
+        14,
+        9,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            7,
+            14,
+            15
+          ],
+          "texture": "#kraft"
+        },
+        "south": {
+          "uv": [
+            2,
+            7,
+            14,
+            15
+          ],
+          "texture": "#kraft"
+        },
+        "east": {
+          "uv": [
+            3.5,
+            7,
+            12.5,
+            15
+          ],
+          "texture": "#kraft"
+        },
+        "west": {
+          "uv": [
+            3.5,
+            7,
+            12.5,
+            15
+          ],
+          "texture": "#kraft"
+        },
+        "up": {
+          "uv": [
+            2,
+            3.5,
+            14,
+            12.5
+          ],
+          "texture": "#kraft"
+        },
+        "down": {
+          "uv": [
+            2,
+            3.5,
+            14,
+            12.5
+          ],
+          "texture": "#kraft"
+        }
+      }
+    },
+    {
+      "from": [
+        7.4,
+        0.9,
+        3.4
+      ],
+      "to": [
+        8.6,
+        9.1,
+        12.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.4,
+            6.9,
+            8.6,
+            15.1
+          ],
+          "texture": "#barbante"
+        },
+        "south": {
+          "uv": [
+            7.4,
+            6.9,
+            8.6,
+            15.1
+          ],
+          "texture": "#barbante"
+        },
+        "east": {
+          "uv": [
+            3.4,
+            6.9,
+            12.6,
+            15.1
+          ],
+          "texture": "#barbante"
+        },
+        "west": {
+          "uv": [
+            3.4,
+            6.9,
+            12.6,
+            15.1
+          ],
+          "texture": "#barbante"
+        },
+        "up": {
+          "uv": [
+            7.4,
+            3.4,
+            8.6,
+            12.6
+          ],
+          "texture": "#barbante"
+        },
+        "down": {
+          "uv": [
+            7.4,
+            3.4,
+            8.6,
+            12.6
+          ],
+          "texture": "#barbante"
+        }
+      }
+    },
+    {
+      "from": [
+        1.9,
+        4.5,
+        3.4
+      ],
+      "to": [
+        14.1,
+        5.5,
+        12.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.9,
+            10.5,
+            14.1,
+            11.5
+          ],
+          "texture": "#barbante"
+        },
+        "south": {
+          "uv": [
+            1.9,
+            10.5,
+            14.1,
+            11.5
+          ],
+          "texture": "#barbante"
+        },
+        "east": {
+          "uv": [
+            3.4,
+            10.5,
+            12.6,
+            11.5
+          ],
+          "texture": "#barbante"
+        },
+        "west": {
+          "uv": [
+            3.4,
+            10.5,
+            12.6,
+            11.5
+          ],
+          "texture": "#barbante"
+        },
+        "up": {
+          "uv": [
+            1.9,
+            3.4,
+            14.1,
+            12.6
+          ],
+          "texture": "#barbante"
+        },
+        "down": {
+          "uv": [
+            1.9,
+            3.4,
+            14.1,
+            12.6
+          ],
+          "texture": "#barbante"
+        }
+      }
+    },
+    {
+      "from": [
+        5.2,
+        9.1,
+        7.4
+      ],
+      "to": [
+        7.4,
+        11,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.2,
+            5,
+            7.4,
+            6.9
+          ],
+          "texture": "#barbante"
+        },
+        "south": {
+          "uv": [
+            5.2,
+            5,
+            7.4,
+            6.9
+          ],
+          "texture": "#barbante"
+        },
+        "east": {
+          "uv": [
+            7.4,
+            5,
+            8.6,
+            6.9
+          ],
+          "texture": "#barbante"
+        },
+        "west": {
+          "uv": [
+            7.4,
+            5,
+            8.6,
+            6.9
+          ],
+          "texture": "#barbante"
+        },
+        "up": {
+          "uv": [
+            5.2,
+            7.4,
+            7.4,
+            8.6
+          ],
+          "texture": "#barbante"
+        },
+        "down": {
+          "uv": [
+            5.2,
+            7.4,
+            7.4,
+            8.6
+          ],
+          "texture": "#barbante"
+        }
+      }
+    },
+    {
+      "from": [
+        8.6,
+        9.1,
+        7.4
+      ],
+      "to": [
+        10.8,
+        11,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.6,
+            5,
+            10.8,
+            6.9
+          ],
+          "texture": "#barbante"
+        },
+        "south": {
+          "uv": [
+            8.6,
+            5,
+            10.8,
+            6.9
+          ],
+          "texture": "#barbante"
+        },
+        "east": {
+          "uv": [
+            7.4,
+            5,
+            8.6,
+            6.9
+          ],
+          "texture": "#barbante"
+        },
+        "west": {
+          "uv": [
+            7.4,
+            5,
+            8.6,
+            6.9
+          ],
+          "texture": "#barbante"
+        },
+        "up": {
+          "uv": [
+            8.6,
+            7.4,
+            10.8,
+            8.6
+          ],
+          "texture": "#barbante"
+        },
+        "down": {
+          "uv": [
+            8.6,
+            7.4,
+            10.8,
+            8.6
+          ],
+          "texture": "#barbante"
+        }
+      }
+    },
+    {
+      "from": [
+        7.4,
+        9.1,
+        7.4
+      ],
+      "to": [
+        8.6,
+        10,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.4,
+            6,
+            8.6,
+            6.9
+          ],
+          "texture": "#barbante"
+        },
+        "south": {
+          "uv": [
+            7.4,
+            6,
+            8.6,
+            6.9
+          ],
+          "texture": "#barbante"
+        },
+        "east": {
+          "uv": [
+            7.4,
+            6,
+            8.6,
+            6.9
+          ],
+          "texture": "#barbante"
+        },
+        "west": {
+          "uv": [
+            7.4,
+            6,
+            8.6,
+            6.9
+          ],
+          "texture": "#barbante"
+        },
+        "up": {
+          "uv": [
+            7.4,
+            7.4,
+            8.6,
+            8.6
+          ],
+          "texture": "#barbante"
+        },
+        "down": {
+          "uv": [
+            7.4,
+            7.4,
+            8.6,
+            8.6
+          ],
+          "texture": "#barbante"
+        }
+      }
+    }
+  ],
+  "display": {
+    "ground": {
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        13,
+        7
+      ]
+    },
+    "thirdperson_righthand": {
+      "translation": [
+        0,
+        3,
+        1
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        25
+      ],
+      "translation": [
+        1.13,
+        3.2,
+        1.13
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ]
+    }
+  }
+}

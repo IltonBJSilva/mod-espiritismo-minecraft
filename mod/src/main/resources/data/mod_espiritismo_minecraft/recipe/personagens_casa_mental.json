@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#minecraft:planks",
+    "#minecraft:planks",
+    "#minecraft:planks",
+    "minecraft:clay_ball"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:casa_mental"
+  }
+}

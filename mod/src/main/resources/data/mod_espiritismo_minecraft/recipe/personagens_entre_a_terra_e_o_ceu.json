@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:paper",
+    "minecraft:white_wool"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:entre_a_terra_e_o_ceu"
+  }
+}

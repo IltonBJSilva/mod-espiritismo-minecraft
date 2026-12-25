@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:string",
+    "minecraft:bread"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:embrulho_sem_nome"
+  }
+}

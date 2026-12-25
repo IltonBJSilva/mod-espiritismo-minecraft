@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:paper",
+    "minecraft:glass_pane"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:nos_dominios_da_mediunidade"
+  }
+}

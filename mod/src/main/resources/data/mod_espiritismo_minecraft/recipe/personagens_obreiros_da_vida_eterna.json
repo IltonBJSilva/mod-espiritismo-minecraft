@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:paper",
+    "minecraft:candle"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:obreiros_da_vida_eterna"
+  }
+}

@@ -72,6 +72,8 @@ public final class RegistroNpc {
 		net.mcreator.modespiritismominecraft.espiritismo.jornadas.RegistroJornadas.registrar(modBus);
 		// Área "mediunidade" (faculdades, perfil de nascimento, aparência espiritual): idem.
 		net.mcreator.modespiritismominecraft.espiritismo.mediunidade.RegistroMediunidade.registrar(modBus);
+		// Área "personagens" (personagens literários, Galeria dos Pioneiros e itens dos livros): idem.
+		net.mcreator.modespiritismominecraft.espiritismo.personagens.RegistroPersonagens.registrar(modBus);
 	}
 
 	private static void atributos(EntityAttributeCreationEvent event) {
