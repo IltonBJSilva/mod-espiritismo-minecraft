@@ -1,0 +1,253 @@
+{
+  "musica.nosso_lar_dia": {
+    "sounds": [
+      {
+        "name": "espiritismo_som:musica/nosso_lar_dia",
+        "stream": true,
+        "volume": 0.6
+      },
+      {
+        "name": "espiritismo_som:musica/nosso_lar_jardins",
+        "stream": true,
+        "volume": 0.6
+      }
+    ]
+  },
+  "musica.nosso_lar_noite": {
+    "sounds": [
+      {
+        "name": "espiritismo_som:musica/nosso_lar_noite",
+        "stream": true,
+        "volume": 0.6
+      }
+    ]
+  },
+  "musica.campo_da_musica": {
+    "sounds": [
+      {
+        "name": "espiritismo_som:musica/campo_da_musica",
+        "stream": true,
+        "volume": 0.6
+      }
+    ]
+  },
+  "musica.umbral": {
+    "sounds": [
+      {
+        "name": "espiritismo_som:musica/umbral",
+        "stream": true,
+        "volume": 0.6
+      }
+    ]
+  },
+  "musica.posto_de_socorro": {
+    "sounds": [
+      {
+        "name": "espiritismo_som:musica/posto_de_socorro",
+        "stream": true,
+        "volume": 0.6
+      }
+    ]
+  },
+  "musica.centro_espirita": {
+    "sounds": [
+      {
+        "name": "espiritismo_som:musica/centro_espirita",
+        "stream": true,
+        "volume": 0.6
+      }
+    ]
+  },
+  "musica.casa_de_kardec": {
+    "sounds": [
+      {
+        "name": "espiritismo_som:musica/casa_de_kardec",
+        "stream": true,
+        "volume": 0.6
+      }
+    ]
+  },
+  "musica.abertura": {
+    "sounds": [
+      {
+        "name": "espiritismo_som:musica/abertura",
+        "stream": true,
+        "volume": 0.6
+      }
+    ]
+  },
+  "ambiente.fonte": {
+    "subtitle": "subtitles.espiritismo_som.ambiente.fonte",
+    "sounds": [
+      {
+        "name": "espiritismo_som:ambiente/fonte",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "ambiente.jardim": {
+    "subtitle": "subtitles.espiritismo_som.ambiente.jardim",
+    "sounds": [
+      {
+        "name": "espiritismo_som:ambiente/jardim",
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "ambiente.vento_umbral": {
+    "subtitle": "subtitles.espiritismo_som.ambiente.vento_umbral",
+    "sounds": [
+      {
+        "name": "espiritismo_som:ambiente/vento_umbral",
+        "stream": true
+      }
+    ]
+  },
+  "ambiente.enfermaria": {
+    "subtitle": "subtitles.espiritismo_som.ambiente.enfermaria",
+    "sounds": [
+      {
+        "name": "espiritismo_som:ambiente/enfermaria",
+        "stream": true
+      }
+    ]
+  },
+  "ambiente.cidade": {
+    "subtitle": "subtitles.espiritismo_som.ambiente.cidade",
+    "sounds": [
+      {
+        "name": "espiritismo_som:ambiente/cidade",
+        "stream": true
+      }
+    ]
+  },
+  "efeito.prece": {
+    "subtitle": "subtitles.espiritismo_som.efeito.prece",
+    "sounds": [
+      {
+        "name": "espiritismo_som:efeito/prece"
+      }
+    ]
+  },
+  "efeito.passe": {
+    "subtitle": "subtitles.espiritismo_som.efeito.passe",
+    "sounds": [
+      {
+        "name": "espiritismo_som:efeito/passe"
+      }
+    ]
+  },
+  "efeito.agua_fluidificada": {
+    "subtitle": "subtitles.espiritismo_som.efeito.agua_fluidificada",
+    "sounds": [
+      {
+        "name": "espiritismo_som:efeito/agua_fluidificada"
+      }
+    ]
+  },
+  "efeito.missao_concluida": {
+    "subtitle": "subtitles.espiritismo_som.efeito.missao_concluida",
+    "sounds": [
+      {
+        "name": "espiritismo_som:efeito/missao_concluida"
+      }
+    ]
+  },
+  "efeito.lugar_descoberto": {
+    "subtitle": "subtitles.espiritismo_som.efeito.lugar_descoberto",
+    "sounds": [
+      {
+        "name": "espiritismo_som:efeito/lugar_descoberto"
+      }
+    ]
+  },
+  "efeito.livro_abrir": {
+    "subtitle": "subtitles.espiritismo_som.efeito.livro_abrir",
+    "sounds": [
+      {
+        "name": "espiritismo_som:efeito/livro_abrir"
+      }
+    ]
+  },
+  "efeito.livro_pagina": {
+    "subtitle": "subtitles.espiritismo_som.efeito.livro_pagina",
+    "sounds": [
+      {
+        "name": "espiritismo_som:efeito/livro_pagina1"
+      },
+      {
+        "name": "espiritismo_som:efeito/livro_pagina2"
+      },
+      {
+        "name": "espiritismo_som:efeito/livro_pagina3"
+      }
+    ]
+  },
+  "efeito.conversa": {
+    "subtitle": "subtitles.espiritismo_som.efeito.conversa",
+    "sounds": [
+      {
+        "name": "espiritismo_som:efeito/conversa1"
+      },
+      {
+        "name": "espiritismo_som:efeito/conversa2"
+      },
+      {
+        "name": "espiritismo_som:efeito/conversa3"
+      }
+    ]
+  },
+  "efeito.chegada_nosso_lar": {
+    "subtitle": "subtitles.espiritismo_som.efeito.chegada_nosso_lar",
+    "sounds": [
+      {
+        "name": "espiritismo_som:efeito/chegada_nosso_lar"
+      }
+    ]
+  },
+  "efeito.escudo_pulso": {
+    "subtitle": "subtitles.espiritismo_som.efeito.escudo_pulso",
+    "sounds": [
+      {
+        "name": "espiritismo_som:efeito/escudo_pulso",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "efeito.aerobus_partida": {
+    "subtitle": "subtitles.espiritismo_som.efeito.aerobus_partida",
+    "sounds": [
+      {
+        "name": "espiritismo_som:efeito/aerobus_partida",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "efeito.aerobus_cruzeiro": {
+    "subtitle": "subtitles.espiritismo_som.efeito.aerobus_cruzeiro",
+    "sounds": [
+      {
+        "name": "espiritismo_som:efeito/aerobus_cruzeiro",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "efeito.aerobus_parada": {
+    "subtitle": "subtitles.espiritismo_som.efeito.aerobus_parada",
+    "sounds": [
+      {
+        "name": "espiritismo_som:efeito/aerobus_parada",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "efeito.aerobus_aviso": {
+    "subtitle": "subtitles.espiritismo_som.efeito.aerobus_aviso",
+    "sounds": [
+      {
+        "name": "espiritismo_som:efeito/aerobus_aviso",
+        "attenuation_distance": 24
+      }
+    ]
+  }
+}

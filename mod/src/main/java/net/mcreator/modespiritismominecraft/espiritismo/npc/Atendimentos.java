@@ -3,8 +3,6 @@ package net.mcreator.modespiritismominecraft.espiritismo.npc;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.particles.ParticleTypes;
@@ -157,7 +155,7 @@ public final class Atendimentos {
 		Falas.falar(p, Papel.PASSISTA.nome, "Pronto, irmão. Que Jesus o ampare. O passe é sempre gratuito.");
 		if (p.level() instanceof ServerLevel sl) {
 			sl.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1.5, p.getZ(), 15, 0.3, 0.5, 0.3, 0.01);
-			sl.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.8F, 1.3F);
+			net.mcreator.modespiritismominecraft.espiritismo.som.Sons.passe(p);
 		}
 		Moralidade.ganhoRotina(p, 1, "Recebeu o passe");
 		return true;

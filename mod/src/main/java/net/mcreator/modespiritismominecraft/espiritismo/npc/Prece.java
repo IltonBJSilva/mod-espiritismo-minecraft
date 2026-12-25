@@ -4,8 +4,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.Identifier;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -88,7 +86,7 @@ public final class Prece {
 			}
 		player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1, false, false, true));
 		level.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1.2, player.getZ(), 12, 0.4, 0.6, 0.4, 0.01);
-		level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8F, 1.2F);
+		net.mcreator.modespiritismominecraft.espiritismo.som.Sons.prece(player);
 
 		// Esclarece Espíritos imperfeitos/sofredores próximos.
 		int ajudados = 0;

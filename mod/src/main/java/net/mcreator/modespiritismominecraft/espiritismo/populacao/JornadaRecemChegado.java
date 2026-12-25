@@ -3,8 +3,6 @@ package net.mcreator.modespiritismominecraft.espiritismo.populacao;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.Identifier;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -77,8 +75,7 @@ public final class JornadaRecemChegado {
 			return false;
 		Memoria.definir(p, ETAPA, de + 1);
 		Jornada.conquista(p, CONQUISTAS.get(de));
-		if (p.level() instanceof ServerLevel sl)
-			sl.playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.5F, 1.5F);
+		net.mcreator.modespiritismominecraft.espiritismo.som.Sons.missaoConcluida(p);
 		if (de + 1 < CONCLUIDA) {
 			Dialogos.objetivo(p, "Jornada do recém-chegado", OBJETIVOS.get(de + 1));
 			apontar(p);

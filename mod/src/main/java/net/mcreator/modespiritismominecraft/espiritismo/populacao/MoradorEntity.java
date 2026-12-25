@@ -177,6 +177,7 @@ public class MoradorEntity extends PathfinderMob {
 		if (!level().isClientSide() && Moralidade.pronto(player, "pop_conversar", 20)) {
 			getNavigation().stop();
 			getLookControl().setLookAt(player, 30F, 30F);
+			net.mcreator.modespiritismominecraft.espiritismo.som.Sons.conversa(this);
 			Dialogos.conversar(player, this);
 		}
 		return InteractionResult.SUCCESS;

@@ -63,6 +63,7 @@ public class JarraAguaBlock extends BlocoOrientado {
 		}
 		if (pode) {
 			level.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 6, 0.15, 0.2, 0.15, 0.01);
+			net.mcreator.modespiritismominecraft.espiritismo.som.Sons.aguaFluidificada(level, pos);
 			if (player != null)
 				player.sendSystemMessage(Component.literal("A água recebeu os fluidos benéficos da prece e do amparo espiritual. É água fluidificada.")
 						.withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC));
@@ -93,6 +94,7 @@ public class JarraAguaBlock extends BlocoOrientado {
 			return InteractionResult.SUCCESS;
 		if (Fluidificacao.registrarPrece(player)) {
 			Fluidificacao.registrarPrece(sl, pos);
+			net.mcreator.modespiritismominecraft.espiritismo.som.Sons.prece(player);
 			sl.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 4, 0.2, 0.2, 0.2, 0.005);
 			player.sendSystemMessage(Component.literal("Você faz uma prece em silêncio, pedindo a Deus amparo para quem beber desta água. "
 					+ "Por alguns minutos, a água desta jarra sairá fluidificada.").withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC));

@@ -8,8 +8,6 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 
 import net.mcreator.modespiritismominecraft.espiritismo.Jornada;
@@ -163,6 +161,7 @@ public final class Central {
 		// O que já dava para fazer ANTES de marcar a visita (a própria visita pode ser a missão).
 		if (!DadosNarrativa.marcar(p, l.marca()))
 			return false;
+		net.mcreator.modespiritismominecraft.espiritismo.som.Sons.lugarDescoberto(p);
 		p.sendSystemMessage(Component.literal("✦ Lugar descoberto: " + l.nome()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
 		for (Missoes.Missao m : Missoes.TODAS.values())
 			if (m.lugar().equals(l.id()) && m.id().startsWith("ver_") && m.feita().test(p))
@@ -190,7 +189,7 @@ public final class Central {
 			Objetivo.limpar(p);
 		p.sendSystemMessage(Component.literal("✔ " + m.titulo()).withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD));
 		dizer(p, "O que fica: " + m.aprende() + " (" + m.referencia() + ")", ChatFormatting.AQUA);
-		p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8F, 1.3F);
+		net.mcreator.modespiritismominecraft.espiritismo.som.Sons.missaoConcluida(p);
 		Missoes.Missao prox = Missoes.proxima(p, m);
 		if (prox != null)
 			p.sendSystemMessage(Component.literal("Próximo passo, se quiser: " + prox.titulo() + " ").withStyle(ChatFormatting.YELLOW).append(botao("[Seguir]", "/jornadas seguir " + prox.id())));

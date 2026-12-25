@@ -39,8 +39,10 @@ public class TelaGuia extends Screen {
 	}
 
 	public static void abrir(PacotesJornadas.AbrirGuia dados) {
-		if (!dados.paginas().isEmpty())
-			Minecraft.getInstance().setScreen(new TelaGuia(dados));
+		if (dados.paginas().isEmpty())
+			return;
+		Minecraft.getInstance().setScreen(new TelaGuia(dados));
+		net.mcreator.modespiritismominecraft.espiritismo.som.client.ClienteSom.livroAbrir();
 	}
 
 	/** Troca {k:prece} pelo nome da tecla que o jogador configurou. */
@@ -69,7 +71,7 @@ public class TelaGuia extends Screen {
 				pagina = k;
 				rolagem = 0;
 				rebuildWidgets();
-			}).bounds(px + 6, py + 6 + i * passo, lw, passo - 2).build());
+			}).bounds(px + 6, py + 6 + i * passo, lw, passo - 2).build(BotaoCapitulo::new));
 			b.active = i != pagina;
 		}
 		int bw = (pw - 20) / 3, by = py + ph - 22;
@@ -77,6 +79,18 @@ public class TelaGuia extends Screen {
 		addRenderableWidget(Button.builder(Component.literal("Mapa"), b -> ClienteJornadas.pedir(Central.MAPA, "")).bounds(px + 10 + bw, by, bw, 16).build());
 		addRenderableWidget(Button.builder(Component.literal("Fechar"), b -> onClose()).bounds(px + 14 + bw * 2, by, bw, 16).build());
 		montar();
+	}
+
+	/** Capítulo: em vez do clique de botão, o som de virar a página. */
+	private static final class BotaoCapitulo extends Button.Plain {
+		BotaoCapitulo(Button.Builder b) {
+			super(b);
+		}
+
+		@Override
+		public void playDownSound(net.minecraft.client.sounds.SoundManager som) {
+			net.mcreator.modespiritismominecraft.espiritismo.som.client.ClienteSom.livroPagina();
+		}
 	}
 
 	private int x() {

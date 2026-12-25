@@ -6,8 +6,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.Identifier;
@@ -77,8 +75,7 @@ public final class Jornada {
 		if (de + 1 == CONCLUIDA)
 			Objetivo.limpar(player);
 		atualizarObjetivo(player);
-		if (player.level() instanceof ServerLevel sl)
-			sl.playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6F, 1.4F);
+		net.mcreator.modespiritismominecraft.espiritismo.som.Sons.missaoConcluida(player);
 		if (de + 1 < CONCLUIDA)
 			player.sendSystemMessage(Component.literal("✦ Novo objetivo: ").withStyle(ChatFormatting.GOLD).append(Component.literal(objetivo(de + 1)).withStyle(ChatFormatting.YELLOW)));
 		else

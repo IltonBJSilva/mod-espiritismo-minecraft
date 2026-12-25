@@ -106,7 +106,7 @@ public final class TestesJornadas {
 			if (l.plano() == Lugares.Plano.TERRA)
 				h.assertTrue(l.alvo().startsWith("#") ? estruturas.get(TagKey.create(Registries.STRUCTURE, id(l.alvo().substring(1)))).isPresent()
 						: estruturas.get(ResourceKey.create(Registries.STRUCTURE, id(l.alvo()))).isPresent(), l.id() + ": estrutura não existe");
-			else if (l.plano() == Lugares.Plano.UMBRAL && !l.alvo().equals("posto"))
+			else if (l.plano() == Lugares.Plano.UMBRAL && !Lugares.doPosto(l))
 				h.assertTrue(Regiao.valueOf(l.alvo()).implementada, l.id() + ": região ainda não existe no mundo");
 		}
 		h.succeed();
@@ -182,7 +182,7 @@ public final class TestesJornadas {
 	/** Todas as páginas têm conteúdo, cabem no pacote, só citam teclas que existem e só ligam a missões abertas. */
 	private static void guia(GameTestHelper h) {
 		Player p = h.makeMockPlayer(GameType.SURVIVAL);
-		Set<String> teclas = Set.of("jornadas", "prece", "habilidade", "pedir_ajuda", "diario_umbral", "efeitos_perturbacao");
+		Set<String> teclas = Set.of("jornadas", "prece", "habilidade", "pedir_ajuda", "diario_umbral", "efeitos_perturbacao", "musica_do_mod");
 		var msg = new PacotesJornadas.AbrirGuia(0, Guia.paginas(p));
 		for (Guia.Pagina pg : msg.paginas()) {
 			h.assertTrue(pg.linhas().size() >= 4, pg.titulo() + ": página vazia");

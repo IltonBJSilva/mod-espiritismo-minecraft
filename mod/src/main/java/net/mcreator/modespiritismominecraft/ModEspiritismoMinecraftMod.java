@@ -66,6 +66,7 @@ public class ModEspiritismoMinecraftMod {
 		net.mcreator.modespiritismominecraft.espiritismo.mundo.RegistroMundo.registrar(modEventBus);
 		net.mcreator.modespiritismominecraft.espiritismo.colonia.RegistroColonia.registrar(modEventBus);
 		net.mcreator.modespiritismominecraft.espiritismo.narrativa.RegistroNarrativa.registrar(modEventBus);
+		net.mcreator.modespiritismominecraft.espiritismo.som.Sons.registrar(modEventBus);
 		// End of user code block mod init
 	}
 

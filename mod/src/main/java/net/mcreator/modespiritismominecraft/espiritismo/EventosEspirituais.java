@@ -182,6 +182,7 @@ public final class EventosEspirituais {
 			player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0, true, false, true));
 
 			level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 1.0F, 1.0F);
+			net.mcreator.modespiritismominecraft.espiritismo.som.Sons.aguaFluidificada(level, player.blockPosition());
 			player.sendSystemMessage(Component.literal(nocivos.isEmpty() ? "Uma sensação de paz percorre seu corpo." : "Os fluidos benéficos trazem alívio. Para afastar de vez as más influências: prece e reforma íntima.")
 					.withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC));
 			Moralidade.alterarEnergia(player, 25);
@@ -225,6 +226,7 @@ public final class EventosEspirituais {
 		Player player = event.getEntity();
 		if (player.level().isClientSide() || !pronto(player, "conversar", 20))
 			return;
+		net.mcreator.modespiritismominecraft.espiritismo.som.Sons.conversa(alvo);
 		if (alvo instanceof AllanKardecEntity)
 			conversarKardec(player);
 		else if (alvo instanceof ChicoXavierEntity)

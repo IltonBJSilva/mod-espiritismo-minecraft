@@ -168,8 +168,9 @@ public final class Guia {
 	private static List<Linha> teclas() {
 		return new Escritor().t("Teclas").p("{k:jornadas}  Missões e lugares (também no botão do inventário)").p("{k:prece}  Prece: acalma, ajuda Espíritos perturbados e fluidifica a água das jarras")
 				.p("{k:habilidade}  Habilidade do caminho que você escolheu").p("{k:pedir_ajuda}  Pedir ajuda no plano espiritual").p("{k:diario_umbral}  Diário do Umbral").p("{k:efeitos_perturbacao}  Diminuir ou desligar os efeitos de perturbação na tela")
+				.p("{k:musica_do_mod}  Ligar ou desligar as músicas do mod (sem tecla de fábrica: escolha uma em Controles)")
 				.d("Para trocar as teclas: Opções, Controles, Espiritismo.").t("Comandos úteis (não precisam de trapaças)").p("/jornadas  abre as missões. /guia  abre este livro.").p("/diario  sua história. /mapa  pontos conhecidos.")
-				.p("/biblioteca  livros, glossário e trilhas. /agenda  atividades de Nosso Lar.").p("/centro  coordenadas do Centro Espírita. /moralidade  suas condutas até aqui.").l;
+				.p("/biblioteca  livros, glossário e trilhas. /agenda  atividades de Nosso Lar.").p("/espiritismo_som musica desligar  cala as músicas do mod (também: ambiente, tudo; e ligar).").p("/centro  coordenadas do Centro Espírita. /moralidade  suas condutas até aqui.").l;
 	}
 
 	private static List<Linha> receitas() {

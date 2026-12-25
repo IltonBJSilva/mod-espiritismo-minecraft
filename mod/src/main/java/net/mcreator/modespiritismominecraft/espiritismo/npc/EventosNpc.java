@@ -56,6 +56,7 @@ public final class EventosNpc {
 		Player player = event.getEntity();
 		if (player.level().isClientSide() || !Moralidade.pronto(player, "npc_conversar", 20))
 			return;
+		net.mcreator.modespiritismominecraft.espiritismo.som.Sons.conversa(alvo);
 		if (alvo instanceof TrabalhadorEntity t) {
 			// Missão de Amélie Boudet: entregar um livro ao Dirigente de um Centro.
 			if (t.papel() == TrabalhadorEntity.Papel.DIRIGENTE && net.mcreator.modespiritismominecraft.espiritismo.populacao.MissoesAmelie.entregarAoDirigente(player)) {

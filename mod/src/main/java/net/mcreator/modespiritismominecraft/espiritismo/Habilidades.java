@@ -183,7 +183,7 @@ public final class Habilidades {
 	/** Trabalhador — Prece Sincera: fortalece a si e aos aliados próximos; exige parar por um instante. */
 	private static void preceSincera(Player player) {
 		ServerLevel level = (ServerLevel) player.level();
-		level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 1.4F);
+		net.mcreator.modespiritismominecraft.espiritismo.som.Sons.prece(player);
 		player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 3)); // custo: pausar as atividades
 		int ajudados = 0;
 		for (Player aliado : level.getEntitiesOfClass(Player.class, player.getBoundingBox().inflate(8))) {
