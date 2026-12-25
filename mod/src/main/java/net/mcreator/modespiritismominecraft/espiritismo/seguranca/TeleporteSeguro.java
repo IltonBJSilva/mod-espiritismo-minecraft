@@ -130,6 +130,8 @@ public final class TeleporteSeguro {
 		Orcamento orc = new Orcamento(ConfigEspiritismo.chunksSincronosTeleporte());
 		// 1. O ponto pedido (validado, com busca limitada em volta).
 		if (sugestao != null) {
+			// Em Nosso Lar, num mundo antigo, o destino e os chunks vizinhos passam ao traçado novo antes da chegada.
+			net.mcreator.modespiritismominecraft.espiritismo.colonia.ConstrucaoColonia.garantirArea(destino, sugestao, 1);
 			BlockPos pos = procurarPerto(destino, sugestao, raio, orc);
 			if (pos != null)
 				return new Plano(destino, pos, Etapa.SUGESTAO);

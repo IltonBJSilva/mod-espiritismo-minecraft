@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "mod_espiritismo_minecraft:block/folhas_alaranjadas"
+  }
+}

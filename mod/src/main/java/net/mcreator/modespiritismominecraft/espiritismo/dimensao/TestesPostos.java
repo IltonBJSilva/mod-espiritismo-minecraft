@@ -95,7 +95,7 @@ public final class TestesPostos {
 	@SubscribeEvent
 	public static void registrarTestes(RegisterGameTestsEvent event) {
 		Holder<TestEnvironmentDefinition<?>> ambiente = event.registerEnvironment(id("postos"));
-		TESTES.forEach((nome, t) -> event.registerTest(id(nome), new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, id(nome)),
+		TESTES.forEach((nome, t) -> net.mcreator.modespiritismominecraft.espiritismo.teste.AreaTeste.registrar(event, id(nome), new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, id(nome)),
 				new TestData<>(ambiente, Identifier.withDefaultNamespace("empty"), t.maxTicks(), 0, true))));
 	}
 
@@ -220,7 +220,7 @@ public final class TestesPostos {
 	private static void previa(ServerLevel level, BlockPos o, int raio, String nome) {
 		String pasta = System.getenv("ESPIRITISMO_PREVIA");
 		if (pasta != null)
-			net.mcreator.modespiritismominecraft.espiritismo.colonia.teste.Previa.gerar(level, o, raio, 40, new java.io.File(pasta), nome);
+			net.mcreator.modespiritismominecraft.espiritismo.colonia.teste.PreviaMundo.gerar(level, o, raio, 40, new java.io.File(pasta), nome);
 	}
 
 	// ---------------------------------------------------------------- Mundos existentes

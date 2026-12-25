@@ -96,7 +96,11 @@ public final class Aerobus {
 	/** A estação já está construída (atril no lugar)? */
 	public static boolean pronta(ServerLevel level, Map<String, Long> pontos, String id) {
 		Long p = pontos.get(id);
-		return p != null && level.getBlockState(atrilDe(BlockPos.of(p))).is(Blocks.LECTERN);
+		if (p == null)
+			return false;
+		// Longe daqui o chunk nem está carregado: a estação nasce com ele (consultar o bloco geraria a cidade inteira agora).
+		BlockPos atril = atrilDe(BlockPos.of(p));
+		return level.dimension() == net.mcreator.modespiritismominecraft.espiritismo.dimensao.Planos.NOSSO_LAR && !level.isLoaded(atril) || level.getBlockState(atril).is(Blocks.LECTERN);
 	}
 
 	/** Mostra o painel de destinos (componentes clicáveis que rodam /aerobus &lt;destino&gt;). */
@@ -157,6 +161,7 @@ public final class Aerobus {
 		p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, DURACAO + 20, 0, false, false));
 		p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, DURACAO + 40, 0, false, false));
 		p.sendOverlayMessage(Component.literal("O aeróbus desliza suavemente acima das ruas... próxima parada: " + nome).withStyle(ChatFormatting.AQUA));
+		ColoniaApi.prepararArea(level, BlockPos.of(pontos.get(destino)), 4);
 		EM_VIAGEM.put(p.getUUID(), new Viagem(level, BlockPos.of(pontos.get(destino)), nome, level.getGameTime() + DURACAO));
 		return null;
 	}

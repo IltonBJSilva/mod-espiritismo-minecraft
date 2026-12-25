@@ -5,7 +5,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.WallBannerBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.util.RandomSource;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.ChatFormatting;
@@ -15,7 +14,7 @@ import net.mcreator.modespiritismominecraft.espiritismo.colonia.LayoutColonia.Se
 
 import static net.mcreator.modespiritismominecraft.espiritismo.colonia.Pecas.*;
 
-/** Centro administrativo: a Governadoria monumental (cúpula, quatro torres e farol) e a praça central. */
+/** Centro administrativo: a Governadoria monumental (claustro, seis torres, uma por Ministério, torre central com cúpulas e farol) e a praça central. */
 final class PecasCentro {
 	private PecasCentro() {
 	}
@@ -62,18 +61,64 @@ final class PecasCentro {
 	static void governadoria(Lote l, Edificio e) {
 		Quadro q = new Quadro(l, e);
 		Estilo est = new Estilo(TIJOLO_QUARTZO, DIORITO, PRISMARINE, VIDRO, QUARTZO_LISO, ChatFormatting.DARK_GREEN);
-		// Pódio de dois degraus, com escadaria por todos os lados.
-		for (int x = -22; x <= 22; x++)
-			for (int z = -22; z <= 22; z++) {
-				int m = Math.max(Math.abs(x), Math.abs(z));
-				boolean canto = Math.abs(x) == Math.abs(z);
-				q.s(x, 1, z, m == 22 ? (canto ? CINZELADO : degrau(x, z)) : TIJOLO_QUARTZO);
-				if (m <= 20)
-					q.s(x, 2, z, m == 20 ? (canto ? CINZELADO : degrau(x, z)) : m > 15 ? ((x + z) & 1) == 0 ? QUARTZO_LISO : CALCITA : QUARTZO_LISO);
+		// Pódio redondo: sobe-se de meio em meio bloco, por qualquer lado, até o piso em y = 2.
+		BlockState meio = laje(Blocks.SMOOTH_QUARTZ_SLAB, SlabType.BOTTOM);
+		for (int x = -48; x <= 48; x++)
+			for (int z = -48; z <= 48; z++) {
+				double r = LayoutColonia.raio(x, z);
+				if (r > 48.4)
+					continue;
+				if (r > 47.2) {
+					q.s(x, 1, z, meio);
+					continue;
+				}
+				q.s(x, 1, z, TIJOLO_QUARTZO);
+				if (r > 46 && r <= 47.2)
+					continue;
+				if (r > 44.8) {
+					q.s(x, 2, z, meio);
+					continue;
+				}
+				int ri = (int) Math.round(r);
+				boolean eixo = Math.abs(x) <= 2 || Math.abs(z) <= 2;
+				boolean jardim = !eixo && r > 24.5 && r < 31.5;
+				q.s(x, 2, z, jardim ? GRAMA : ri == 24 || ri == 32 || ri == 40 ? CINZELADO : eixo && (x == 0 || z == 0) ? PRISMARINE : ((x + z) & 1) == 0 ? QUARTZO_LISO : CALCITA);
+				if (jardim)
+					q.planta(x, 3, z, florDeCor(new int[]{BRANCO, AZUL, BRANCO, ROSA, LILAS, BRANCO, AMARELO}[Math.floorMod(ri, 7)], x * 3 + z));
 			}
-		for (int[] c : new int[][]{{-22, -22}, {22, -22}, {-22, 22}, {22, 22}}) {
-			q.s(c[0], 2, c[1], PILAR);
-			q.s(c[0], 3, c[1], LUZ);
+		// Claustro: anel de 36 colunas com cobertura, aberto para a praça.
+		for (int a = 5; a < 360; a += 10) {
+			int[] c = LayoutColonia.polar(a, 36);
+			for (int y = 3; y <= 12; y++)
+				q.s(c[0], y, c[1], y == 12 ? CINZELADO : PILAR);
+		}
+		for (int x = -39; x <= 39; x++)
+			for (int z = -39; z <= 39; z++) {
+				double r = LayoutColonia.raio(x, z);
+				if (r < 33 || r > 39.2)
+					continue;
+				q.s(x, 13, z, r < 34 || r > 38.2 ? PRISMARINE : (int) Math.round(LayoutColonia.angulo(x, z)) % 10 == 0 && Math.abs(r - 36) < 0.8 ? LANTERNA_MAR : QUARTZO_LISO);
+				q.s(x, 14, z, r < 34 || r > 38.2 ? meio : COBRE_CORTADO);
+			}
+		// Seis torres altas, uma por Ministério (as torres estão em Nosso Lar, cap. 8), com passagem por baixo.
+		for (Setor s : Setor.values()) {
+			int[] c = LayoutColonia.polar(s.angulo, 42);
+			BlockState cor = corSetor(s);
+			q.disco(c[0], 2, c[1], 5, QUARTZO_LISO);
+			q.tamborJanelas(c[0], 3, 62, c[1], 5, TIJOLO_QUARTZO, VIDRO, 6, 14, 58);
+			for (int y : new int[]{3, 13, 25, 37, 49, 61})
+				q.anel(c[0], y, c[1], 5, y == 3 ? DIORITO : y == 13 || y == 61 ? cor : PRISMARINE);
+			for (int y : new int[]{13, 25, 37, 49}) {
+				q.disco(c[0], y, c[1], 4, QUARTZO_LISO);
+				q.s(c[0], y + 1, c[1], LUZ);
+			}
+			q.caixa(c[0] - 5, 3, c[1] - 1, c[0] + 5, 7, c[1] + 1, AR);
+			q.caixa(c[0] - 1, 3, c[1] - 5, c[0] + 1, 7, c[1] + 5, AR);
+			q.disco(c[0], 63, c[1], 6, QUARTZO_LISO);
+			q.anel(c[0], 63, c[1], 6, PRISMARINE);
+			q.cone(c[0], 64, c[1], 5, 15, COBRE);
+			q.s(c[0], 79, c[1], OURO);
+			q.s(c[0], 80, c[1], Blocks.END_ROD.defaultBlockState());
 		}
 		// Corpo principal 31x31 e o grande salão.
 		corpo(q, -15, -15, 15, 15, 3, 12, est, false);
@@ -90,7 +135,7 @@ final class PecasCentro {
 				else
 					piso = ((x + z) & 1) == 0 ? QUARTZO_LISO : CALCITA;
 				q.s(x, 2, z, piso);
-				// Cobertura em terraço, aberta sob a cúpula (átrio de 30 blocos de altura).
+				// Cobertura em terraço, aberta sob a cúpula (átrio de mais de 50 blocos de altura).
 				if (!Quadro.dentro(x, z, 9))
 					q.s(x, 15, z, Math.floorMod(x, 5) == 0 && Math.floorMod(z, 5) == 0 ? LANTERNA_MAR : QUARTZO_LISO);
 			}
@@ -119,17 +164,27 @@ final class PecasCentro {
 			for (int y = 9; y <= 27; y += 6)
 				q.s(c[0], y, c[1], LUZ);
 		}
-		// Tambor e cúpula verde-água.
-		q.tamborJanelas(0, 16, 25, 0, 10, TIJOLO_QUARTZO, VIDRO, 12, 18, 23);
+		// Torre central: tambor alto, cúpula de vidro com nervuras, segundo tambor e segunda cúpula.
+		q.tamborJanelas(0, 16, 57, 0, 10, TIJOLO_QUARTZO, VIDRO, 12, 19, 55);
 		q.anel(0, 16, 0, 10, CINZELADO);
-		q.anel(0, 25, 0, 10, PRISMARINE);
-		q.anel(0, 26, 0, 11, QUARTZO_LISO);
-		q.cupula(0, 26, 0, 10, COBRE, COBRE_CORTADO);
+		for (int y : new int[]{26, 36, 46})
+			q.anel(0, y, 0, 10, PRISMARINE);
+		q.anel(0, 57, 0, 10, CINZELADO);
+		for (int y = 58; y <= 59; y++) {
+			q.anel(0, y, 0, 11, QUARTZO_LISO);
+			q.anel(0, y, 0, y == 58 ? 12 : 10, y == 58 ? PRISMARINE : QUARTZO_LISO);
+		}
+		q.cupula(0, 60, 0, 10, VIDRO, QUARTZO_LISO);
+		q.tamborJanelas(0, 69, 86, 0, 5, TIJOLO_QUARTZO, VIDRO, 8, 72, 84);
+		q.anel(0, 78, 0, 5, PRISMARINE);
+		q.anel(0, 86, 0, 5, CINZELADO);
+		q.disco(0, 87, 0, 7, QUARTZO_LISO);
+		q.anel(0, 87, 0, 7, PRISMARINE);
+		q.cupula(0, 88, 0, 6, COBRE, COBRE_CORTADO);
 		// Lanternim e farol: o feixe azul-claro é visto de toda a colônia.
-		q.tamborJanelas(0, 36, 44, 0, 3, PILAR, VIDRO, 4, 38, 43);
-		q.disco(0, 45, 0, 4, QUARTZO_LISO);
-		q.anel(0, 45, 0, 4, PRISMARINE);
-		q.disco(0, 46, 0, 2, CINZELADO);
+		q.tamborJanelas(0, 94, 101, 0, 2, PILAR, VIDRO, 4, 95, 100);
+		q.disco(0, 102, 0, 3, QUARTZO_LISO);
+		q.anel(0, 102, 0, 3, PRISMARINE);
 		for (int x = -1; x <= 1; x++)
 			for (int z = -1; z <= 1; z++)
 				q.s(x, Y_FAROL - 1, z, Blocks.IRON_BLOCK.defaultBlockState());
@@ -167,11 +222,6 @@ final class PecasCentro {
 		l.finalizar();
 	}
 
-	private static BlockState degrau(int x, int z) {
-		Direction sobe = Math.abs(x) > Math.abs(z) ? (x > 0 ? Direction.WEST : Direction.EAST) : (z > 0 ? Direction.NORTH : Direction.SOUTH);
-		return escada(Blocks.QUARTZ_STAIRS, sobe);
-	}
-
 	/** Canteiro redondo desenhado: borda cinzelada, anéis de flores por cor e uma azaleia florida no centro. */
 	static void canteiro(Lote l, BlockPos c, int raio, int[] cores) {
 		for (int x = -raio; x <= raio; x++)
@@ -190,49 +240,59 @@ final class PecasCentro {
 			}
 	}
 
-	/** Canteiros, fontes, bancos, postes, totens e a estela da praça; e as fontes do anel verde em volta. */
-	static void praca(Lote l, RandomSource r) {
+	/** Canteiros, fontes, espelhos d'água, árvores, bancos, postes, totens e a estela da praça. */
+	static void praca(Lote l) {
 		BlockPos o = l.origem();
 		Quadro q = new Quadro(l, o, Direction.SOUTH, 0, 0);
 		int[][] paletas = {{BRANCO, AZUL, BRANCO}, {ROSA, BRANCO, LILAS}, {AMARELO, BRANCO, LARANJA}, {AZUL, BRANCO, ROSA}};
 		for (int i = 0; i < 8; i++) {
-			int[] c = LayoutColonia.polar(22.5 + 45 * i, 34);
-			canteiro(l, o.offset(c[0], 0, c[1]), 4, paletas[i % 4]);
+			int[] c = LayoutColonia.polar(22.5 + 45 * i, 80);
+			canteiro(l, o.offset(c[0], 0, c[1]), 8, paletas[i % 4]);
 		}
 		for (int i = 0; i < 4; i++) {
-			int[] c = LayoutColonia.polar(45 + 90 * i, 37);
-			fonte(l, o.offset(c[0], 0, c[1]), 3, 3);
+			int[] c = LayoutColonia.polar(45 + 90 * i, 84);
+			fonte(l, o.offset(c[0], 0, c[1]), 6, 5);
 			// bancos voltados para a fonte
-			int sx = c[0] > 0 ? -1 : 1;
-			q.banco(c[0] + sx * 6, 1, c[1] - 1, Direction.SOUTH, 3, sx > 0 ? Direction.EAST : Direction.WEST);
+			for (int s : new int[]{-1, 1})
+				q.banco(c[0] + s * 9, 1, c[1] - 2, Direction.SOUTH, 5, s < 0 ? Direction.EAST : Direction.WEST);
 		}
-		for (int a = 15; a < 360; a += 30) {
-			int[] c = LayoutColonia.polar(a, 42);
-			poste(l, o.offset(c[0], 1, c[1]), 4);
+		// Espelhos d'água compridos dos dois lados da entrada sul e da norte.
+		for (int sz : new int[]{-1, 1})
+			for (int sx : new int[]{-1, 1})
+				espelho(q, sx > 0 ? 10 : -14, sz > 0 ? 66 : -96, sx > 0 ? 14 : -10, sz > 0 ? 96 : -66, 0);
+		for (int a = 15; a < 360; a += 30)
+			for (int r : new int[]{56, 100}) {
+				int[] c = LayoutColonia.polar(a, r);
+				poste(l, o.offset(c[0], 1, c[1]), 5);
+			}
+		// Coroa de árvores lilás, alaranjadas e cerejeiras.
+		for (int k = 0; k < 48; k++) {
+			double a = 3.75 + 7.5 * k;
+			boolean via = false;
+			for (int e = 0; e < 360; e += 30)
+				via |= Math.abs(difAng(a, e)) < 5;
+			if (via)
+				continue;
+			int[] c = LayoutColonia.polar(a, 104);
+			for (int x = -1; x <= 1; x++)
+				for (int z = -1; z <= 1; z++)
+					l.r(c[0] + x, 0, c[1] + z, x == 0 && z == 0 ? GRAMA : CINZELADO);
+			arvoreAlameda(l, o.offset(c[0], 1, c[1]), new int[]{4, 2, 5}[k % 3]);
 		}
 		for (int a : LayoutColonia.AVENIDAS) {
-			int[] c = LayoutColonia.polar(a + 9, 41);
+			int[] c = LayoutColonia.local(a, 106, 7);
 			totem(l, c[0], c[1]);
 		}
-		// (praca.south(5) = (0, 1, 38) é onde o sonho de desdobramento chega: o eixo sul fica livre)
+		// (praca.south(5) = (0, 1, 67) é onde o sonho de desdobramento chega: o eixo sul fica livre)
 		for (int s : new int[]{-1, 1}) {
-			q.s(s * 6, 1, 40, CINZELADO);
-			q.s(s * 6, 2, 40, TIJOLO_QUARTZO);
-			q.s(s * 6, 3, 40, LUZ);
+			q.s(s * 6, 1, 72, CINZELADO);
+			q.s(s * 6, 2, 72, TIJOLO_QUARTZO);
+			q.s(s * 6, 3, 72, LUZ);
 		}
-		q.placa(-6, 2, 41, Direction.SOUTH, ChatFormatting.DARK_GREEN, "Nosso Lar", "colônia", "espiritual", "(André Luiz)");
-		q.placa(6, 2, 41, Direction.SOUTH, ChatFormatting.DARK_GREEN, "Praça da", "Governadoria", "centro dos seis", "Ministérios");
-		q.placa(-6, 2, 39, Direction.NORTH, ChatFormatting.DARK_BLUE, "Aqui ninguém", "quebra nem", "ergue: tudo é", "de todos");
-		q.placa(6, 2, 39, Direction.NORTH, ChatFormatting.DARK_BLUE, "Aeróbus:", "estação central", "a leste da", "praça");
-		// Anel verde: cinco fontes menores nos eixos dos setores (o sexto eixo, a leste, é da estação central).
-		for (int a = 60; a < 360; a += 60) {
-			int[] c = LayoutColonia.polar(a, 51);
-			fonte(l, o.offset(c[0], 0, c[1]), 2, 2);
-			for (int k = 0; k < 12; k++) {
-				int[] f = LayoutColonia.polar(a + k * 30, 4.6);
-				l.planta(o.offset(c[0] + f[0], 1, c[1] + f[1]), florDeCor(a / 60, k));
-			}
-		}
+		q.placa(-6, 2, 73, Direction.SOUTH, ChatFormatting.DARK_GREEN, "Nosso Lar", "colônia", "espiritual", "(André Luiz)");
+		q.placa(6, 2, 73, Direction.SOUTH, ChatFormatting.DARK_GREEN, "Praça da", "Governadoria", "centro dos seis", "Ministérios");
+		q.placa(-6, 2, 71, Direction.NORTH, ChatFormatting.DARK_BLUE, "Aqui ninguém", "quebra nem", "ergue: tudo é", "de todos");
+		q.placa(6, 2, 71, Direction.NORTH, ChatFormatting.DARK_BLUE, "Aeróbus:", "estação central", "a leste da", "praça");
 		l.finalizar();
 	}
 }

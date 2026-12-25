@@ -268,6 +268,13 @@ final class PecasServicos {
 			q.s(s * 6, 1, pz + 1, LUZ);
 		}
 		q.s(0, 1, pz - 5, Blocks.JUKEBOX.defaultBlockState());
+		// Piano ao ar livre (filme): caixa escura, teclado claro e banquinho.
+		for (int x = -4; x <= -3; x++) {
+			q.s(x, 1, pz - 2, Blocks.POLISHED_BLACKSTONE.defaultBlockState());
+			q.s(x, 2, pz - 2, laje(Blocks.POLISHED_BLACKSTONE_SLAB, SlabType.BOTTOM));
+			q.s(x, 1, pz - 1, laje(Blocks.SMOOTH_QUARTZ_SLAB, SlabType.TOP));
+		}
+		q.banco(-3, 1, pz, Direction.EAST, 1, Direction.NORTH);
 		// Plateia: três arcos de bancos voltados para o palco, com corredor central.
 		for (int raio : new int[]{10, 13, 16})
 			for (int x = -raio; x <= raio; x++)

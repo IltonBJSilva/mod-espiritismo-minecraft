@@ -58,8 +58,11 @@ public final class ColoniaApi {
 	 * junto aos portões — bom lugar para mensageiros) e as novas estações "estacao_biblioteca", "estacao_musica",
 	 * "estacao_hospital", "estacao_residencias", "estacao_torre", "estacao_portao_norte|sul|leste|oeste". Atenção: "auxilio" e "mirante" são a posição dos
 	 * ATRIS (blocos), não de chão livre — para pôr NPCs use "auxilio_entrada"/"mirante_npc". Os demais pontos são
-	 * posições de pé (bloco de ar sobre o chão). A cidade é construída aos poucos: o ponto existe antes de o prédio
-	 * ficar pronto (use {@link #pronta(ServerLevel)} se precisar).
+	 * posições de pé (bloco de ar sobre o chão). A cidade nasce junto com o terreno: o ponto existe sempre, e o prédio
+	 * está lá assim que o chunk carrega.
+	 * <p>
+	 * Traçado v4 (estrela): "mirante_terra" (no terraço, de pé) e "mirante_terra_entrada", "tunel_glicinias", "cascata",
+	 * "pavilhao_saber|aguas|musica|cura|glicinias|oficinas" e 36 estações (ver {@link LayoutColonia#linhasAerobus()}).
 	 */
 	public static BlockPos local(ServerLevel level, String nome) {
 		if (level.dimension() != Planos.NOSSO_LAR)
@@ -74,11 +77,16 @@ public final class ColoniaApi {
 		return level.getData(RegistroColonia.OBRA).versao();
 	}
 
-	/** A construção incremental da cidade já terminou? */
+	/** Tudo o que está carregado já mostra o traçado atual? (falso só enquanto um mundo antigo é atualizado) */
 	public static boolean pronta(ServerLevel level) {
 		if (level.dimension() != Planos.NOSSO_LAR)
 			return false;
-		RegistroColonia.EstadoObra e = level.getData(RegistroColonia.OBRA);
-		return e.existe() && e.concluida();
+		return level.getData(RegistroColonia.OBRA).existe() && !ConstrucaoColonia.emObras(level);
+	}
+
+	/** Gera em segundo plano a área em volta de {@code pos} para quem vai chegar lá (aeróbus). Pode repetir à vontade. */
+	public static void prepararArea(ServerLevel level, BlockPos pos, int raioEmChunks) {
+		if (level.dimension() == Planos.NOSSO_LAR)
+			ConstrucaoColonia.prepararArea(level, pos, raioEmChunks);
 	}
 }

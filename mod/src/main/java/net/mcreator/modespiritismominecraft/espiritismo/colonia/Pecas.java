@@ -57,9 +57,13 @@ public final class Pecas {
 	static final BlockState FOLHAS = Blocks.AZALEA_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
 	static final BlockState FOLHAS_FLOR = Blocks.FLOWERING_AZALEA_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
 	static final BlockState TABUA = Blocks.BIRCH_PLANKS.defaultBlockState();
+	static final BlockState FUNDO_LAGO = Blocks.LIGHT_BLUE_TERRACOTTA.defaultBlockState();
+	static final BlockState TERRA_CLARA = Blocks.WHITE_CONCRETE.defaultBlockState();
+	/** Lilás das cenas do filme: usado só em detalhes de cobertura. */
+	static final BlockState LILAS_CLARO = Blocks.PURPUR_BLOCK.defaultBlockState();
 
 	/** Altura (relativa ao chão) do farol no alto da Governadoria. */
-	public static final int Y_FAROL = 48;
+	public static final int Y_FAROL = 104;
 
 	/**
 	 * Identidade visual de um prédio: parede, rodapé, faixa de remate, vidro, forro e cor do texto das placas.
@@ -78,7 +82,7 @@ public final class Pecas {
 				double d = LayoutColonia.eixoAvenida(dx, dz);
 				if (d < 0.6) {
 					int r = (int) Math.round(LayoutColonia.raio(dx, dz));
-					yield r % 8 == 0 ? LANTERNA_MAR : DIORITO;
+					yield r % 10 == 0 ? LANTERNA_MAR : DIORITO;
 				}
 				yield CALCITA;
 			}
@@ -95,14 +99,20 @@ public final class Pecas {
 	/** Piso da praça: anéis de diorito, doze raios de prismarine e miolo xadrez de quartzo e calcita. */
 	static BlockState pisoPraca(int dx, int dz) {
 		double r = LayoutColonia.raio(dx, dz);
-		if (r > LayoutColonia.R_PRACA - 1.2)
+		if (r > LayoutColonia.R_PRACA - 1.6)
 			return CINZELADO;
 		int ri = (int) Math.round(r);
-		if (ri % 8 == 0 && ri > 0)
+		if (ri == 58 || ri == 59)
+			return PRISMARINE;
+		if (ri % 12 == 0 && ri > 0)
 			return DIORITO;
-		for (int a = 0; a < 360; a += 30)
-			if (LayoutColonia.distRaio(dx, dz, a) < 0.6 && r > 24)
+		for (int a = 0; a < 360; a += 30) {
+			double d = LayoutColonia.distRaio(dx, dz, a);
+			if (d < 0.6 && ri % 12 == 6)
+				return LANTERNA_MAR;
+			if (d < 1.6 && r > 48)
 				return PRISMARINE;
+		}
 		return ((dx + dz) & 1) == 0 ? QUARTZO_LISO : CALCITA;
 	}
 
@@ -144,63 +154,94 @@ public final class Pecas {
 		return b.defaultBlockState().setValue(SlabBlock.TYPE, t);
 	}
 
-	/** Árvore: 0 carvalho, 1 bétula, 2 cerejeira, 3 azaleia florida (tronco de carvalho). */
+	/** Tronco e folhas: 0 carvalho, 1 bétula, 2 cerejeira, 3 azaleia florida, 4 lilás, 5 alaranjada (as duas do mod). */
+	private static BlockState[] madeira(int tipo) {
+		Block t = switch (tipo) {
+			case 1, 5 -> Blocks.BIRCH_LOG;
+			case 2 -> Blocks.CHERRY_LOG;
+			case 4 -> Blocks.PALE_OAK_LOG;
+			default -> Blocks.OAK_LOG;
+		};
+		Block f = switch (tipo) {
+			case 1 -> Blocks.BIRCH_LEAVES;
+			case 2 -> Blocks.CHERRY_LEAVES;
+			case 3 -> Blocks.FLOWERING_AZALEA_LEAVES;
+			case 4 -> RegistroColonia.FOLHAS_LILASES.get();
+			case 5 -> RegistroColonia.FOLHAS_ALARANJADAS.get();
+			default -> Blocks.OAK_LEAVES;
+		};
+		return new BlockState[]{t.defaultBlockState(), f.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true)};
+	}
+
+	/** Árvore solta, de tamanho e copa variados. */
 	static void arvore(Lote l, BlockPos base, RandomSource r, int tipo) {
-		BlockState tronco, folha;
-		switch (tipo) {
-			case 1 -> {
-				tronco = Blocks.BIRCH_LOG.defaultBlockState();
-				folha = Blocks.BIRCH_LEAVES.defaultBlockState();
-			}
-			case 2 -> {
-				tronco = Blocks.CHERRY_LOG.defaultBlockState();
-				folha = Blocks.CHERRY_LEAVES.defaultBlockState();
-			}
-			case 3 -> {
-				tronco = Blocks.OAK_LOG.defaultBlockState();
-				folha = Blocks.FLOWERING_AZALEA_LEAVES.defaultBlockState();
-			}
-			default -> {
-				tronco = Blocks.OAK_LOG.defaultBlockState();
-				folha = Blocks.OAK_LEAVES.defaultBlockState();
-			}
-		}
-		folha = folha.setValue(LeavesBlock.PERSISTENT, true);
-		BlockState folha2 = tipo == 3 ? FOLHAS : folha;
-		int h = 4 + r.nextInt(3);
+		BlockState[] m = madeira(tipo);
+		BlockState folha = m[1], folha2 = tipo == 3 ? FOLHAS : folha;
+		int h = 4 + r.nextInt(4);
+		boolean larga = tipo == 2 || tipo == 4 || r.nextInt(3) == 0;
 		for (int y = 0; y < h; y++)
-			l.bloco(base.above(y), tronco);
-		int raioMax = tipo == 2 ? 3 : 2;
+			l.bloco(base.above(y), m[0]);
+		int raioMax = larga ? 3 : 2;
 		for (int dy = h - 2; dy <= h + 1; dy++) {
 			int raio = dy >= h ? raioMax - 1 : raioMax;
 			for (int dx = -raio; dx <= raio; dx++)
 				for (int dz = -raio; dz <= raio; dz++) {
-					if (Math.abs(dx) == raio && Math.abs(dz) == raio && (dy == h + 1 || r.nextBoolean()))
+					boolean corta = r.nextBoolean(), outra = r.nextInt(3) == 0; // (sorteia sempre: o desenho não depende do chunk)
+					if (Math.abs(dx) == raio && Math.abs(dz) == raio && (dy == h + 1 || corta || raio == 3))
 						continue;
 					if (dx == 0 && dz == 0 && dy < h)
 						continue;
-					l.seLivre(base.offset(dx, dy, dz), r.nextInt(3) == 0 ? folha2 : folha);
+					l.seLivre(base.offset(dx, dy, dz), outra ? folha2 : folha);
 				}
 		}
 	}
 
 	/** Árvore de alameda: copa arredondada e regular, tronco de 5. */
 	static void arvoreAlameda(Lote l, BlockPos base, int tipo) {
-		BlockState tronco = (tipo == 2 ? Blocks.CHERRY_LOG : tipo == 1 ? Blocks.BIRCH_LOG : Blocks.OAK_LOG).defaultBlockState();
-		BlockState folha = (tipo == 2 ? Blocks.CHERRY_LEAVES : tipo == 1 ? Blocks.BIRCH_LEAVES : tipo == 3 ? Blocks.FLOWERING_AZALEA_LEAVES : Blocks.OAK_LEAVES).defaultBlockState()
-				.setValue(LeavesBlock.PERSISTENT, true);
+		BlockState[] m = madeira(tipo);
 		for (int y = 0; y < 5; y++)
-			l.bloco(base.above(y), tronco);
+			l.bloco(base.above(y), m[0]);
 		for (int dy = -2; dy <= 2; dy++)
 			for (int dx = -2; dx <= 2; dx++)
 				for (int dz = -2; dz <= 2; dz++) {
 					if (dx * dx + dy * dy + dz * dz > 6 || (dx == 0 && dz == 0 && dy < 0))
 						continue;
-					l.seLivre(base.offset(dx, 5 + dy, dz), folha);
+					l.seLivre(base.offset(dx, 5 + dy, dz), m[1]);
 				}
 	}
 
 	// ================================================================ Mobiliário urbano
+
+	/**
+	 * Banco oval que paira a meio bloco do gramado (inspirado nas cenas do filme): plataforma clara, três assentos virados
+	 * para o sul, onde está a Terra, e um degrau para subir.
+	 */
+	static void bancoOval(Lote l, BlockPos c) {
+		for (int x = -3; x <= 3; x++)
+			for (int z = -1; z <= 2; z++) {
+				if (Math.abs(x) == 3 && (z == -1 || z == 2))
+					continue;
+				l.bloco(c.offset(x, 0, z), laje(Blocks.SMOOTH_QUARTZ_SLAB, SlabType.TOP));
+			}
+		for (int x = -1; x <= 1; x++)
+			l.bloco(c.offset(x, 1, 0), escada(Blocks.QUARTZ_STAIRS, Direction.NORTH));
+		for (int s : new int[]{-1, 1}) {
+			l.bloco(c.offset(s * 2, 1, 0), laje(Blocks.SMOOTH_QUARTZ_SLAB, SlabType.BOTTOM));
+			l.bloco(c.offset(s * 3, 1, 0), Blocks.PEARLESCENT_FROGLIGHT.defaultBlockState());
+		}
+		for (int x = -1; x <= 1; x++)
+			l.bloco(c.offset(x, 0, 3), laje(Blocks.SMOOTH_QUARTZ_SLAB, SlabType.BOTTOM));
+	}
+
+	/** Feixe fino de luz azul que sobe do gramado: um farol embutido no chão, sob vidro. {@code c} no nível do chão. */
+	static void feixe(Lote l, BlockPos c) {
+		for (int x = -1; x <= 1; x++)
+			for (int z = -1; z <= 1; z++) {
+				l.bloco(c.offset(x, -1, z), Blocks.IRON_BLOCK.defaultBlockState());
+				l.bloco(c.offset(x, 0, z), x == 0 && z == 0 ? Blocks.BEACON.defaultBlockState() : CINZELADO);
+			}
+		l.bloco(c.above(), VIDRO);
+	}
 
 	/** Poste de luz: base cinzelada, fuste fino (muro de diorito) e luminária morna com tampa. */
 	static void poste(Lote l, BlockPos base, int altura) {
@@ -399,25 +440,17 @@ public final class Pecas {
 		q.planta(x, y - corrente, z, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
 	}
 
-	// ================================================================ Terreno de uma zona essencial
-
-	static void terrenoRetangulo(Lote l, LayoutColonia.Retangulo r) {
-		BlockPos o = l.origem();
-		for (int x = r.x0(); x <= r.x1(); x++)
-			for (int z = r.z0(); z <= r.z1(); z++) {
-				Chao c = LayoutColonia.chao(x, z);
-				// (as zonas essenciais ficam longe da água; por garantia, água vira gramado)
-				l.coluna(o.getX() + x, o.getZ() + z, o.getY(), chaoBloco(c == Chao.AGUA || c == Chao.PONTE || c == Chao.MARGEM ? Chao.GRAMA : c, x, z), false);
-			}
-	}
+	// ================================================================ Caminhos de acesso
 
 	/** Parâmetros do caminho de acesso de um edifício: {início, meia-largura, comprimento máximo, canteiros (0/1)}, ou null. */
 	static int[] parametrosAcesso(Edificio e) {
 		return switch (e.tipo()) {
 			case MINISTERIO, CAMARAS -> new int[]{3, 2, 40, 1};
-			case HOSPITAL, BIBLIOTECA, ESCOLA, AUDITORIO, OFICINAS -> new int[]{3, 1, 34, 1};
-			case RESERVATORIO, TORRE, CAMPO_MUSICA, JARDIM -> new int[]{1, 1, 34, 0};
-			case POSTO -> new int[]{1, 1, 20, 0};
+			case HOSPITAL, BIBLIOTECA, ESCOLA, AUDITORIO, OFICINAS -> new int[]{3, 1, 90, 1};
+			case RESERVATORIO, TORRE, CAMPO_MUSICA, JARDIM, PAVILHAO, GLICINIAS, CASCATA, MIRANTE_TERRA -> new int[]{1, 1, 90, 0};
+			case POSTO, MIRANTE -> new int[]{1, 1, 40, 0};
+			case PREDIO, PRACINHA -> new int[]{1, 1, 14, 0};
+			case ESTACAO -> new int[]{1, 1, 14, 0};
 			case CASA -> new int[]{2, 0, 16, 0};
 			default -> null;
 		};
@@ -437,13 +470,13 @@ public final class Pecas {
 		int[] f = e.frente(par[0]);
 		for (int k = 0; k < par[2]; k++) {
 			int x = f[0] + sx * k, z = f[1] + sz * k;
-			if (LayoutColonia.chao(x, z) != Chao.GRAMA || LayoutColonia.raio(x, z) > LayoutColonia.R_MURO - 6)
+			if (LayoutColonia.chao(x, z) != Chao.GRAMA || LayoutColonia.raio(x, z) > LayoutColonia.R_MURO - 6 || LayoutColonia.relevo(x, z) > 0)
 				break;
 			if (outroEdificio(x, z, e))
 				break;
 			for (int d = -par[1] - par[3]; d <= par[1] + par[3]; d++) {
 				int px = x + lx * d, pz = z + lz * d;
-				if (LayoutColonia.chao(px, pz) != Chao.GRAMA || outroEdificio(px, pz, e))
+				if (LayoutColonia.chao(px, pz) != Chao.GRAMA || outroEdificio(px, pz, e) || LayoutColonia.relevo(px, pz) > 0)
 					continue;
 				cel.add(new int[]{px, pz, d, k});
 			}
@@ -462,7 +495,7 @@ public final class Pecas {
 			int d = Math.abs(c[2]), k = c[3];
 			if (d <= par[1])
 				l.r(c[0], 0, c[1], d == par[1] && par[1] > 0 ? DIORITO : CALCITA);
-			else if (!PlanoColonia.pertoDePonto(c[0], c[1], 1)) {
+			else if (!Paisagem.pertoDePonto(c[0], c[1])) {
 				if (k % 6 == 3)
 					poste(l, o.offset(c[0], 1, c[1]), 2);
 				else

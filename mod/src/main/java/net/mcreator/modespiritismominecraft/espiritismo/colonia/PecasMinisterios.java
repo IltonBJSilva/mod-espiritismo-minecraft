@@ -15,7 +15,8 @@ import net.mcreator.modespiritismominecraft.espiritismo.colonia.LayoutColonia.Se
 import static net.mcreator.modespiritismominecraft.espiritismo.colonia.Pecas.*;
 
 /**
- * Os seis Ministérios (37 de fachada × 27 de fundo). Mesmo porte, identidades diferentes: cor dos vidros, da faixa e
+ * Os seis Ministérios (91 de fachada × 45 de fundo: corpo central de 37 × 27, duas alas com torre, bloco alto atrás e
+ * pátio na frente). Mesmo porte, identidades diferentes: cor dos vidros, da faixa e
  * dos estandartes, e uma coroa própria no telhado (lanternim, cúpula, torre de antena, colunata com frontão, agulhas
  * gêmeas, grande cúpula dourada). Dentro: salão central e duas salas laterais com função e placas.
  */
@@ -63,6 +64,9 @@ final class PecasMinisterios {
 						boolean vao = Math.abs(z) <= 1 && y <= 3;
 						q.s(sx * 11, y, z, vao ? AR : (z % 4 == 0 || y == 1 || y == topo - 1) ? est.parede() : est.vidro());
 					}
+		alas(q, s, est);
+		blocoAlto(q, s, est);
+		patio(q, s, est);
 		coroa(q, s, est, topo);
 		switch (s) {
 			case REGENERACAO -> camaras(q, est);
@@ -73,6 +77,168 @@ final class PecasMinisterios {
 			case UNIAO_DIVINA -> uniaoDivina(q, est);
 		}
 		l.finalizar();
+	}
+
+	// ================================================================ Alas, bloco alto e pátio
+
+	private static void alas(Quadro q, Setor s, Estilo est) {
+		for (int sx : new int[]{-1, 1}) {
+			int x0 = sx > 0 ? 20 : -44, x1 = sx > 0 ? 44 : -20;
+			piso(q, x0, -11, x1, 11, 0, QUARTZO_LISO, CALCITA);
+			corpo(q, x0, -11, x1, 11, 1, 13, est, true);
+			// Pavimento de cima, aberto no meio.
+			for (int x = x0 + 1; x < x1; x++)
+				for (int z = -10; z <= 10; z++) {
+					boolean vao = Math.abs(x - sx * 32) <= 5 && Math.abs(z) <= 4, beira = Math.abs(x - sx * 32) <= 6 && Math.abs(z) <= 5 && !vao;
+					if (!vao)
+						q.s(x, 7, z, beira ? CINZELADO : Math.floorMod(x, 5) == 0 && Math.floorMod(z, 5) == 0 ? LANTERNA_MAR : QUARTZO_LISO);
+					if (beira)
+						q.s(x, 8, z, laje(Blocks.SMOOTH_QUARTZ_SLAB, SlabType.BOTTOM));
+				}
+			escadaReta(q, sx * 24, 1, sx > 0 ? -9 : 8, sx > 0 ? Direction.EAST : Direction.WEST, 7, 2);
+			// Passagem do corpo central para a ala.
+			for (int x = 18; x <= 20; x++)
+				for (int z = -2; z <= 2; z++)
+					for (int y = 0; y <= 4; y++)
+						q.s(sx * x, y, z, y == 0 ? CALCITA : Math.abs(z) == 2 || y == 4 ? PILAR : AR);
+			// Fonte interna e bancos em volta; vasos e estantes nas paredes.
+			espelho(q, Math.min(sx * 30, sx * 34), -2, Math.max(sx * 30, sx * 34), 2, 0);
+			for (int z : new int[]{-5, 5})
+				q.banco(sx * 32 - 2, 1, z, Direction.EAST, 5, z > 0 ? Direction.NORTH : Direction.SOUTH);
+			for (int y : new int[]{1, 8})
+				for (int z = -7; z <= 7; z++)
+					if (z % 4 != 0 && Math.abs(z) > 1)
+						for (int h = 0; h < 2; h++)
+							q.s(sx * 43, y + h, z, ESTANTE);
+			vaso(q, sx * 43, 1, 0, sx + 3);
+			vaso(q, sx * 43, 8, 0, sx + 4);
+			q.placa(sx * 21, 3, sx * 4, sx > 0 ? Direction.EAST : Direction.WEST, est.cor(), "Ala de serviço", s.linha2, sx > 0 ? "(direita)" : "(esquerda)", "");
+			coroaDaAla(q, s, est, sx);
+		}
+	}
+
+	/**
+	 * O que se vê de longe sobre cada ala. As silhuetas (pirâmides de vidro, cúpula em meia-lua, galeria de arcos de vidro,
+	 * painel rendilhado, torres com cúpula) seguem a ideia dos Ministérios do filme; as formas e medidas são do jogo.
+	 */
+	private static void coroaDaAla(Quadro q, Setor s, Estilo est, int sx) {
+		int c = sx * 32;
+		switch (s) {
+			case UNIAO_DIVINA -> { // uma pirâmide alta de vidro e outra menor ao lado
+				int raio = sx > 0 ? 9 : 6, passo = sx > 0 ? 3 : 2;
+				for (int h = 0; h < (raio + 1) * passo; h++) {
+					int r = raio - h / passo;
+					for (int x = -r; x <= r; x++)
+						for (int z = -r; z <= r; z++)
+							if (Math.max(Math.abs(x), Math.abs(z)) == r)
+								q.s(c + x, 15 + h, z, Math.abs(x) == Math.abs(z) || h == 0 ? QUARTZO_LISO : h % (2 * passo) == 0 ? CINZELADO : VIDRO);
+				}
+				q.s(c, 15, 0, LUZ);
+				q.s(c, 15 + (raio + 1) * passo, 0, Blocks.END_ROD.defaultBlockState());
+			}
+			case ELEVACAO -> { // cúpula de vidro em meia-lua
+				q.anel(c, 15, 0, 10, CINZELADO);
+				q.cupula(c, 16, 0, 10, VIDRO, est.vidro());
+				q.s(c, 15, 0, LUZ);
+				q.s(c, 27, 0, Blocks.END_ROD.defaultBlockState());
+			}
+			case COMUNICACAO -> { // galeria de arcos de vidro
+				for (int x = c - 11; x <= c + 11; x++)
+					for (int z = -8; z <= 8; z++) {
+						double d = Math.sqrt(z * z);
+						int h = (int) Math.round(Math.sqrt(Math.max(0, 8.4 * 8.4 - d * d)));
+						int h2 = (int) Math.round(Math.sqrt(Math.max(0, 8.4 * 8.4 - (d + 1) * (d + 1))));
+						boolean nervura = Math.floorMod(x - c + 11, 4) == 3, ponta = Math.abs(x - c) == 11;
+						for (int y = ponta ? 0 : Math.min(h, h2 + (h2 < h ? 1 : 0)); y <= h; y++)
+							q.s(x, 15 + y, z, nervura || y == h && ponta ? QUARTZO_LISO : z == 0 ? est.vidro() : VIDRO);
+					}
+				q.s(c, 15, 0, LUZ);
+			}
+			case ESCLARECIMENTO -> { // bloco baixo e horizontal com painel rendilhado
+				for (int x = c - 12; x <= c + 12; x++)
+					for (int z : new int[]{-11, 11})
+						for (int h = 0; h < 7; h++) {
+							int a = Math.floorMod(x - c, 6), b = h % 6;
+							boolean renda = a == b || a == (6 - b) % 6 || h == 0 || h == 6 || Math.abs(x - c) == 12;
+							q.s(x, 15 + h, z, renda ? QUARTZO_LISO : est.vidro());
+						}
+				q.caixa(c - 9, 15, -7, c + 9, 15, 7, GRAMA);
+				for (int x = -8; x <= 8; x++)
+					for (int z = -6; z <= 6; z++)
+						if ((x + z) % 2 == 0)
+							q.planta(c + x, 16, z, florDeCor(z % 4 == 0 ? BRANCO : AZUL, x));
+			}
+			default -> { // torre redonda com cúpula
+				q.tamborJanelas(sx * 32, 15, 34, 0, 6, est.parede(), est.vidro(), 8, 17, 32);
+				q.anel(sx * 32, 24, 0, 6, est.faixa());
+				q.anel(sx * 32, 34, 0, 6, CINZELADO);
+				q.disco(sx * 32, 24, 0, 5, QUARTZO_LISO);
+				q.s(sx * 32, 25, 0, LUZ);
+				q.anel(sx * 32, 35, 0, 7, QUARTZO_LISO);
+				q.cupula(sx * 32, 35, 0, 6, s == Setor.UNIAO_DIVINA ? QUARTZO_LISO : COBRE, est.vidro());
+				q.s(sx * 32, 42, 0, OURO);
+				q.s(sx * 32, 43, 0, Blocks.END_ROD.defaultBlockState());
+			}
+		}
+	}
+
+	/** Bloco alto atrás do corpo central: cinco pavimentos de gabinetes, com entrada pelas alas. */
+	private static void blocoAlto(Quadro q, Setor s, Estilo est) {
+		int alt = s == Setor.UNIAO_DIVINA || s == Setor.ELEVACAO ? 36 : 30;
+		piso(q, -30, -22, 30, -14, 0, QUARTZO_LISO, CALCITA);
+		corpo(q, -30, -22, 30, -14, 1, alt, est, true);
+		int k = 0;
+		for (int y = 7; y < alt; y += 6, k++) {
+			for (int x = -29; x <= 29; x++)
+				for (int z = -21; z <= -15; z++)
+					q.s(x, y, z, Math.floorMod(x, 6) == 0 && z == -18 ? LANTERNA_MAR : QUARTZO_LISO);
+			for (int x = -30; x <= 30; x++)
+				for (int z : new int[]{-22, -14})
+					q.s(x, y, z, est.faixa());
+		}
+		k = 0;
+		for (int y = 1; y + 6 < alt; y += 6, k++) {
+			int sx = k % 2 == 0 ? 1 : -1;
+			escadaReta(q, sx * 3, y, -21, sx > 0 ? Direction.EAST : Direction.WEST, 6, 2);
+			for (int x : new int[]{-20, -14, 14, 20}) {
+				q.s(x, y, -20, laje(Blocks.SMOOTH_QUARTZ_SLAB, SlabType.TOP));
+				q.s(x + 1, y, -20, laje(Blocks.SMOOTH_QUARTZ_SLAB, SlabType.TOP));
+				q.banco(x, y, -19, Direction.EAST, 2, Direction.NORTH);
+			}
+			for (int x : new int[]{-27, -26, 26, 27})
+				for (int h = 0; h < 3; h++)
+					q.s(x, y + h, -21, ESTANTE);
+		}
+		for (int x = -6; x <= 6; x++)
+			for (int h = 1; h <= 6 - Math.abs(x) / 2; h++)
+				q.s(x, 1 + alt + h, -14, x == 0 ? LUZ : Math.abs(x) % 2 == 0 ? PILAR : est.faixa());
+		// Corredores fechados entre as alas e o bloco.
+		for (int sx : new int[]{-1, 1})
+			for (int x = 24; x <= 28; x++)
+				for (int z = -14; z <= -11; z++)
+					for (int y = 0; y <= 4; y++)
+						q.s(sx * x, y, z, y == 0 ? CALCITA : x == 24 || x == 28 || y == 4 ? est.parede() : AR);
+	}
+
+	/** Pátio de honra: piso claro, dois espelhos d'água, canteiros e postes. */
+	private static void patio(Quadro q, Setor s, Estilo est) {
+		for (int x = -44; x <= 44; x++)
+			for (int z = 16; z <= 22; z++)
+				q.s(x, 0, z, z == 22 || Math.abs(x) == 44 ? CINZELADO : Math.abs(x) <= 1 ? PRISMARINE : ((x + z) & 1) == 0 ? QUARTZO_LISO : CALCITA);
+		int[] cores = {LILAS, BRANCO, AMARELO, AZUL, ROSA, BRANCO};
+		for (int sx : new int[]{-1, 1}) {
+			espelho(q, Math.min(sx * 8, sx * 20), 17, Math.max(sx * 8, sx * 20), 20, 0);
+			for (int x = 20; x <= 43; x++)
+				for (int z = 12; z <= 15; z++) {
+					q.s(sx * x, 0, z, GRAMA);
+					if (z > 12)
+						q.planta(sx * x, 1, z, florDeCor(z == 14 ? BRANCO : cores[s.ordinal()], x));
+				}
+			for (int x : new int[]{6, 23, 42})
+				poste(q.l, q.p(sx * x, 1, 21), 5);
+			for (int x : new int[]{28, 35})
+				q.banco(sx * x - 1, 1, 17, Direction.EAST, 3, Direction.SOUTH);
+		}
 	}
 
 	// ================================================================ Coroas (identidade pela forma)

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "FFF",
+    "FCF",
+    "FFF"
+  ],
+  "key": {
+    "F": "minecraft:oak_leaves",
+    "C": "minecraft:orange_dye"
+  },
+  "result": {
+    "id": "mod_espiritismo_minecraft:folhas_alaranjadas",
+    "count": 8
+  }
+}

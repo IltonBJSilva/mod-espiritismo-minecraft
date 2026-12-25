@@ -3,7 +3,7 @@ package net.mcreator.modespiritismominecraft.espiritismo.colonia;
 import com.mojang.brigadier.arguments.StringArgumentType;
 
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.entity.EntityMountEvent;
@@ -34,7 +34,7 @@ import net.mcreator.modespiritismominecraft.espiritismo.dimensao.Planos;
 
 import java.util.Map;
 
-/** Eventos da área "colonia": obra incremental, aeróbus, sentar nos bancos e comandos. */
+/** Eventos da área "colonia": abertura da dimensão, atualização de mundos antigos, aeróbus, sentar nos bancos e comandos. */
 @EventBusSubscriber
 public final class EventosColonia {
 	public static final String TAG_ASSENTO = "espiritismo_assento";
@@ -47,8 +47,27 @@ public final class EventosColonia {
 		ConstrucaoColonia.aoIniciarServidor(event.getServer());
 	}
 
+	/** Antes de gerar qualquer chunk de Nosso Lar. */
 	@SubscribeEvent
-	public static void parando(ServerStoppingEvent event) {
+	public static void dimensaoAberta(net.neoforged.neoforge.event.level.LevelEvent.Load event) {
+		if (event.getLevel() instanceof ServerLevel level)
+			ConstrucaoColonia.aoAbrir(level);
+	}
+
+	@SubscribeEvent
+	public static void chunkCarregado(net.neoforged.neoforge.event.level.ChunkEvent.Load event) {
+		if (event.getLevel() instanceof ServerLevel level)
+			ConstrucaoColonia.chunkCarregado(level, event.getChunk());
+	}
+
+	@SubscribeEvent
+	public static void chunkDescarregado(net.neoforged.neoforge.event.level.ChunkEvent.Unload event) {
+		if (event.getLevel() instanceof ServerLevel level && event.getChunk() instanceof net.minecraft.world.level.chunk.LevelChunk c)
+			ConstrucaoColonia.chunkDescarregado(level, c);
+	}
+
+	@SubscribeEvent
+	public static void parou(ServerStoppedEvent event) {
 		ConstrucaoColonia.aoPararServidor();
 		FrotaAerobus.limpar();
 	}
@@ -66,22 +85,22 @@ public final class EventosColonia {
 		if (obra == null)
 			return;
 		for (ServerPlayer p : nl.players()) {
-			p.fallDistance = 0; // o chão ao redor ainda está sendo nivelado
+			p.fallDistance = 0; // o chão ao redor ainda está sendo trocado
 			desencalhar(p);
-			if (server.getTickCount() % 600 == 0)
+			if (obra.total() > 40 && server.getTickCount() % 200 == 0)
 				p.sendOverlayMessage(Component.literal("Nosso Lar se revela aos poucos ao seu redor... (" + obra.porcentagem() + "%)").withStyle(ChatFormatting.GRAY));
 		}
 	}
 
 	/**
-	 * Enquanto a cidade é (re)construída, uma parede pode nascer onde alguém estava: se o jogador ficou preso dentro de
-	 * blocos, sobe para o primeiro espaço livre na mesma coluna (ou vai para a chegada).
+	 * Num mundo antigo, uma parede nova pode nascer onde alguém estava: quem ficou preso dentro de blocos sobe para o
+	 * primeiro espaço livre na mesma coluna (um jogador, se não houver, vai para a chegada).
 	 */
-	public static boolean desencalhar(ServerPlayer p) {
+	public static boolean desencalhar(net.minecraft.world.entity.LivingEntity p) {
 		if (!(p.level() instanceof ServerLevel level) || level.dimension() != Planos.NOSSO_LAR || p.isSpectator() || !p.isInWall())
 			return false;
 		BlockPos b = p.blockPosition();
-		for (int dy = 1; dy <= 70; dy++) {
+		for (int dy = 1; dy <= 110; dy++) {
 			BlockPos t = b.above(dy);
 			if (level.isOutsideBuildHeight(t))
 				break;
@@ -93,7 +112,8 @@ public final class EventosColonia {
 			}
 		}
 		BlockPos chegada = ColoniaApi.local(level, "chegada");
-		if (chegada != null && net.mcreator.modespiritismominecraft.espiritismo.seguranca.TeleporteSeguro.teleportar(p, level, chegada, "colonia_desencalhar")) {
+		if (p instanceof ServerPlayer sp && chegada != null
+				&& net.mcreator.modespiritismominecraft.espiritismo.seguranca.TeleporteSeguro.teleportar(sp, level, chegada, "colonia_desencalhar")) {
 			p.fallDistance = 0;
 			return true;
 		}
@@ -105,8 +125,9 @@ public final class EventosColonia {
 		if (event.getEntity() instanceof ServerPlayer p)
 			FrotaAerobus.entrou(p);
 		if (event.getEntity() instanceof ServerPlayer p && p.level().dimension() == Planos.NOSSO_LAR) {
-			desencalhar(p);
 			ServerLevel nl = (ServerLevel) p.level();
+			ConstrucaoColonia.garantirArea(nl, p.blockPosition(), 1); // mundo antigo: o que está em volta muda já
+			desencalhar(p);
 			if (ConstrucaoColonia.obra(nl) != null)
 				p.sendSystemMessage(Component.literal("Nosso Lar está sendo ampliada: a cidade se revela aos poucos ao seu redor.").withStyle(ChatFormatting.GRAY));
 		}
@@ -215,10 +236,10 @@ public final class EventosColonia {
 				return 0;
 			}
 			Obra o = ConstrucaoColonia.obra(nl);
-			RegistroColonia.EstadoObra e = nl.getData(RegistroColonia.OBRA);
-			String txt = o != null
-					? "Obra em andamento: peça " + o.indice() + "/" + o.total() + " (" + o.porcentagem() + "%), " + o.operacoes + " operações, máx. " + o.nanosMaxTick / 1_000_000 + " ms/tick"
-					: e.existe() ? (e.concluida() ? "Nosso Lar concluída (traçado v" + e.versao() + ")." : "Obra parada na peça " + e.indice()) : "Nosso Lar ainda não foi construída.";
+			long n = Math.max(1, GeracaoColonia.chunksGerados.get());
+			String txt = "Nosso Lar, traçado v" + nl.getData(RegistroColonia.OBRA).versao() + ", centro " + GeracaoColonia.origem(nl).toShortString() + ". Gerados " + GeracaoColonia.chunksGerados.get()
+					+ " chunks, média " + GeracaoColonia.nanosGeracao.get() / n / 1000 + " µs, máx. " + GeracaoColonia.nanosMaximo.get() / 1_000_000 + " ms (fora do tick)."
+					+ (o == null ? "" : " Atualizando mundo antigo: " + o.indice() + "/" + o.total() + " chunks, máx. " + o.nanosMaxTick / 1_000_000 + " ms/tick.");
 			ctx.getSource().sendSuccess(() -> Component.literal(txt), false);
 			return 1;
 		})).then(Commands.literal("orcamento").then(Commands.argument("ms", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 40)).executes(ctx -> {
@@ -228,7 +249,7 @@ public final class EventosColonia {
 			Obra o = nl == null ? null : ConstrucaoColonia.obra(nl);
 			if (o != null)
 				o.orcamentoNanos = ms * 1_000_000L;
-			ctx.getSource().sendSuccess(() -> Component.literal("Orçamento da obra de Nosso Lar: " + ms + " ms por tick."), true);
+			ctx.getSource().sendSuccess(() -> Component.literal("Orçamento da atualização de Nosso Lar: " + ms + " ms por tick."), true);
 			return 1;
 		}))).then(Commands.literal("local").then(Commands.argument("nome", StringArgumentType.word())
 				.suggests((ctx, b) -> SharedSuggestionProvider.suggest(LayoutColonia.pontosRelativos().keySet(), b)).executes(ctx -> {

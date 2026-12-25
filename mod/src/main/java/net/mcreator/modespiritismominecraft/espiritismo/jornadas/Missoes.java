@@ -199,6 +199,10 @@ public final class Missoes {
 				p -> DadosNarrativa.tem(p, net.mcreator.modespiritismominecraft.espiritismo.colonia.FrotaAerobus.MARCA_VIAGEM));
 		visita("nl_oficinas", "Oficinas", "O trabalho é medido em horas de serviço: o bônus-hora.", "Nosso Lar, caps. 11 e 22", "trabalho");
 
+		m("ver_nl_mirante_terra", COLONIA, "A Terra, lá longe", "nl_mirante_terra", "Vá de aeróbus até a estação Mirante da Terra e suba ao terraço para ver a Terra.",
+				"Os mundos são solidários: a Terra é uma das muitas moradas onde o Espírito aprende.", "O Livro dos Espíritos, q. 55 e 176 (mirante criado para o jogo)", "pluralidade dos mundos", "nl_despertar",
+				visitou("nl_mirante_terra"));
+
 		for (Historias.Historia h : Historias.TODAS.values()) {
 			Perfil perfil = Perfis.get(h.perfil());
 			String lugar = switch (perfil == null ? "" : perfil.local()) {

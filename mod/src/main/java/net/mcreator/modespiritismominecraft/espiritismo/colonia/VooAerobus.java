@@ -161,7 +161,7 @@ public final class VooAerobus {
 
 	private boolean girar(float alvo, float max) {
 		float d = Mth.wrapDegrees(alvo - yaw);
-		float passo = Math.max(0.3F, Math.min(max, Math.abs(d) * 0.35F));
+		float passo = Math.max(0.3F, Math.min(max, Math.abs(d) * 0.6F));
 		if (Math.abs(d) <= passo) {
 			yaw = Mth.wrapDegrees(alvo);
 			return true;
@@ -214,7 +214,7 @@ public final class VooAerobus {
 			// Tudo o que fica debaixo do casco inteiro, na direção que ele tem ali (nas curvas, proa e popa varrem os lados).
 			double r = Math.toRadians(rumo[j]), fx = -Math.sin(r), fz = Math.cos(r);
 			for (double c = -8; c <= 8; c++)
-				for (double q = -2.7; q <= 2.7; q += 0.9) {
+				for (double q = -3.2; q <= 3.21; q += 0.8) {
 					int h = a.em(Mth.floor(ox + px[j] + fx * c + fz * q), Mth.floor(oz + pz[j] + fz * c - fx * q));
 					if (h == DESCONHECIDA)
 						return DESCONHECIDA;

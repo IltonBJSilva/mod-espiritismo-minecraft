@@ -23,6 +23,7 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 import net.mcreator.modespiritismominecraft.ModEspiritismoMinecraftMod;
 import net.mcreator.modespiritismominecraft.espiritismo.colonia.Aerobus;
 import net.mcreator.modespiritismominecraft.espiritismo.colonia.AerobusEntity;
+import net.mcreator.modespiritismominecraft.espiritismo.colonia.Cidade;
 import net.mcreator.modespiritismominecraft.espiritismo.colonia.FrotaAerobus;
 import net.mcreator.modespiritismominecraft.espiritismo.colonia.LayoutColonia;
 import net.mcreator.modespiritismominecraft.espiritismo.colonia.Lote;
@@ -83,7 +84,7 @@ public final class TestesAerobus {
 
 	@SubscribeEvent
 	public static void registrarTestes(RegisterGameTestsEvent event) {
-		TESTES.forEach((nome, t) -> event.registerTest(id(nome), new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, id(nome)),
+		TESTES.forEach((nome, t) -> net.mcreator.modespiritismominecraft.espiritismo.teste.AreaTeste.registrar(event, id(nome), new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, id(nome)),
 				new TestData<>(event.registerEnvironment(id("amb_" + nome)), Identifier.withDefaultNamespace("empty"), t.maxTicks(), 0, true))));
 	}
 
@@ -97,25 +98,9 @@ public final class TestesAerobus {
 	private static void rotas(GameTestHelper helper) {
 		BlockPos origem = new BlockPos(1000, 70, -2000);
 		int g = origem.getY();
-		PlanoColonia plano = new PlanoColonia(origem);
-		Set<Long> ocupado = new HashSet<>();
-		Map<Long, Integer> altura = new HashMap<>();
-		List<PlanoColonia.Peca> pecas = new ArrayList<>(plano.essenciais());
-		for (PlanoColonia.Peca p : plano.incrementais())
-			if (p.fase() >= 2)
-				pecas.add(p);
-		for (PlanoColonia.Peca p : pecas) {
-			Lote l = plano.loteDe(p);
-			p.gerar().accept(helper.getLevel(), l);
-			l.visitar((b, s) -> {
-				if (b.getY() <= g || s.isAir())
-					return;
-				ocupado.add(b.asLong());
-				altura.merge(coluna(b.getX(), b.getZ()), b.getY() + 1, Math::max);
-			});
-		}
-		helper.assertTrue(ocupado.size() > 20_000, "a cidade em memória está vazia demais: " + ocupado.size());
-		VooAerobus.Alturas alturas = (x, z) -> altura.getOrDefault(coluna(x, z), g + 1);
+		Ocupacao cidade = new Ocupacao(origem);
+		helper.assertTrue(cidade.blocos.sum() > 20_000, "a cidade em memória está vazia demais: " + cidade.blocos.sum());
+		VooAerobus.Alturas alturas = cidade::altura;
 
 		List<String[]> trechos = new ArrayList<>();
 		for (String a : estacoes()) {
@@ -150,7 +135,7 @@ public final class TestesAerobus {
 				px = v.x();
 				pz = v.z();
 				py = v.y();
-				BlockPos bate = batida(v.x(), v.y(), v.z(), v.yaw(), ocupado);
+				BlockPos bate = batida(v.x(), v.y(), v.z(), v.yaw(), cidade);
 				helper.assertTrue(bate == null, "o aeróbus bate em " + (bate == null ? "" : bate.subtract(origem).toShortString()) + ": " + nome + " (" + v.fase() + ", ponto " + v.indice() + "/" + n + ")");
 				maisAlto = Math.max(maisAlto, v.y() - g);
 				if (v.fase() == VooAerobus.Fase.PERCURSO) {
@@ -167,18 +152,61 @@ public final class TestesAerobus {
 		helper.succeed();
 	}
 
-	private static long coluna(int x, int z) {
-		return ChunkPos.pack(x, z);
+	/** Todos os blocos da cidade acima do chão, três longs por coluna (a cidade v4 tem milhões de blocos). */
+	private static final class Ocupacao {
+		private static final int R = LayoutColonia.R_MARGEM + 16, LADO = 2 * R;
+		private final BlockPos origem;
+		private final long[] bits = new long[LADO * LADO * 3];
+		private final short[] topo = new short[LADO * LADO];
+		final java.util.concurrent.atomic.LongAdder blocos = new java.util.concurrent.atomic.LongAdder();
+
+		Ocupacao(BlockPos origem) {
+			this.origem = origem;
+			int m = LayoutColonia.R_MARGEM >> 4;
+			java.util.stream.IntStream.rangeClosed(-m, m).parallel().forEach(cx -> {
+				for (int cz = -m; cz <= m; cz++)
+					if (Cidade.toca(cx * 16, cz * 16))
+						marcar(Cidade.quadra(cx * 16, cz * 16), cx * 16, cz * 16);
+			});
+		}
+
+		private void marcar(Cidade.Quadra q, int ox, int oz) {
+			for (int lx = 0; lx < 16; lx++)
+				for (int lz = 0; lz < 16; lz++) {
+					int k = (ox + lx + R) * LADO + oz + lz + R;
+					for (int y = 1; y <= Cidade.Y1; y++)
+						if (!q.ler(lx, y, lz).isAir()) {
+							bits[k * 3 + (y >> 6)] |= 1L << (y & 63);
+							topo[k] = (short) y;
+							blocos.increment();
+						}
+				}
+		}
+
+		private int indice(int x, int z) {
+			int dx = x - origem.getX() + R, dz = z - origem.getZ() + R;
+			return dx < 0 || dz < 0 || dx >= LADO || dz >= LADO ? -1 : dx * LADO + dz;
+		}
+
+		int altura(int x, int z) {
+			int k = indice(x, z);
+			return origem.getY() + 1 + (k < 0 ? 0 : topo[k]);
+		}
+
+		boolean tem(BlockPos b) {
+			int k = indice(b.getX(), b.getZ()), y = b.getY() - origem.getY();
+			return k >= 0 && y > 0 && y <= Cidade.Y1 && (bits[k * 3 + (y >> 6)] >>> (y & 63) & 1) != 0;
+		}
 	}
 
 	/** Primeiro bloco ocupado dentro do casco, ou null. */
-	private static BlockPos batida(double x, double y, double z, float yaw, Set<Long> ocupado) {
+	private static BlockPos batida(double x, double y, double z, float yaw, Ocupacao ocupado) {
 		double r = Math.toRadians(yaw), fx = -Math.sin(r), fz = Math.cos(r);
 		for (double c = -VooAerobus.MEIO_COMPRIMENTO; c <= VooAerobus.MEIO_COMPRIMENTO; c += 0.69)
 			for (double l = -VooAerobus.MEIA_LARGURA; l <= VooAerobus.MEIA_LARGURA; l += 0.7)
 				for (double h = 0.05; h < 3.2; h += 0.75) {
 					BlockPos b = BlockPos.containing(x + fx * c + fz * l, y + h, z + fz * c - fx * l);
-					if (ocupado.contains(b.asLong()))
+					if (ocupado.tem(b))
 						return b;
 				}
 		return null;
@@ -193,13 +221,15 @@ public final class TestesAerobus {
 		final List<ChunkPos> chunks = new ArrayList<>();
 		ServerPlayer jogador;
 		boolean fim;
+		int ticks;
+		boolean ativa;
 
 		Cena(GameTestHelper helper, List<double[][]> rotas, String... estacoes) {
 			this.helper = helper;
 			level = helper.getLevel();
 			BlockPos base = helper.absolutePos(BlockPos.ZERO);
 			BlockPos origem = new BlockPos(base.getX() + 6000, base.getY() + 150, base.getZ() + 6000);
-			pontos = new PlanoColonia(origem).pontos();
+			pontos = PlanoColonia.pontos(origem);
 			Set<Long> quais = new LinkedHashSet<>();
 			for (double[][] r : rotas)
 				for (int i = 0; i < r[0].length; i += 4)
@@ -247,7 +277,19 @@ public final class TestesAerobus {
 				if (fim)
 					return;
 				try {
-					if (passo.getAsBoolean()) {
+					ticks++;
+					// O servidor de testes não dorme: sem isto, milhares de ticks passam antes de os chunks ficarem ativos e de
+					// as rotas (calculadas em segundo plano) saírem, e o pedido de embarque vence.
+					boolean esperando = chunks.stream().anyMatch(c -> !level.isPositionEntityTicking(c.getMiddleBlockPosition(level.getSeaLevel())));
+					if (esperando || FrotaAerobus.veiculos(level).stream().anyMatch(v -> v.estacao() != null))
+						java.util.concurrent.locks.LockSupport.parkNanos(esperando ? 50_000_000L : 3_000_000L);
+					if (ticks == 5900)
+						throw helper.assertionException("parado: chunks ativos=" + !esperando + ", carros=" + FrotaAerobus.veiculos(level).stream()
+								.map(v -> v.estacao() + ">" + v.destino() + " " + (v.voo() == null ? "" : v.voo().fase() + " " + v.voo().indice()) + " ativo=" + level.isPositionEntityTicking(v.blockPosition())).toList()
+								+ (jogador == null ? "" : ", viajando=" + FrotaAerobus.viajando(jogador) + ", a bordo=" + (jogador.getVehicle() != null)));
+					// Só começa com a área ativa: a frota retira, de propósito, o carro que está onde o servidor não simula.
+					ativa |= !esperando;
+					if (ativa && passo.getAsBoolean()) {
 						encerrar();
 						helper.succeed();
 					}

@@ -1,6 +1,9 @@
 package net.mcreator.modespiritismominecraft.espiritismo.colonia;
 
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.util.Util;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.BlockPos;
@@ -9,133 +12,154 @@ import net.mcreator.modespiritismominecraft.espiritismo.dimensao.Planos;
 import net.mcreator.modespiritismominecraft.espiritismo.dimensao.RegistroDimensao;
 import net.mcreator.modespiritismominecraft.ModEspiritismoMinecraftMod;
 
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.Map;
 import java.util.HashMap;
 
 /**
- * Ponto de entrada da construção de Nosso Lar.
- * <p>
- * {@link #construir} (chamado por {@code ConstrucoesPlanos.construirNossoLar}, que {@code Planos.garantir} chama na
- * primeira chegada): faz de uma vez só as zonas essenciais (Câmaras de Retificação — onde se desperta —, o atril do
- * Ministério do Auxílio e o Mirante), devolve TODOS os pontos nomeados e, na dimensão Nosso Lar, agenda o resto da
- * cidade para a obra incremental ({@link Obra}), que roda no tick do servidor e é retomada após reiniciar.
+ * Ponto de entrada de Nosso Lar. Na dimensão Nosso Lar a cidade nasce com o terreno ({@link GeracaoColonia}); aqui se
+ * decide onde fica o centro, guardam-se os pontos nomeados e trocam-se os chunks de mundos antigos ({@link Obra}).
+ * Fora dela (testes, comando de administrador) só se constroem as zonas essenciais.
  */
 public final class ConstrucaoColonia {
-	private static final Map<ResourceKey<Level>, Obra> ATIVAS = new HashMap<>();
+	private static final Map<ResourceKey<Level>, Obra> OBRAS = new ConcurrentHashMap<>();
 
 	private ConstrucaoColonia() {
 	}
 
-	/** Constrói o essencial agora e agenda o resto (só em Nosso Lar). {@code sugestao}: centro (x, z); y é recalculado. */
-	public static Map<String, Long> construir(ServerLevel level, BlockPos sugestao) {
-		int g = PlanoColonia.alturaDaCidade(level, sugestao.getX(), sugestao.getZ());
-		return construirEm(level, new BlockPos(sugestao.getX(), g, sugestao.getZ()));
-	}
-
-	/** Igual a {@link #construir}, com a origem (centro e altura do chão) já decidida — usada na atualização de mundos existentes. */
-	public static Map<String, Long> construirEm(ServerLevel level, BlockPos origem) {
-		PlanoColonia plano = new PlanoColonia(origem);
-		long t0 = System.nanoTime();
-		boolean nossoLar = level.dimension() == Planos.NOSSO_LAR;
-		if (nossoLar) {
-			// Só a área de chegada agora; Auxílio e Mirante são as primeiras peças da obra (segundos depois).
-			Lote l = plano.loteEssencial();
-			plano.chegada().gerar().accept(level, l);
-			l.executarTudo(level);
-		} else
-			construirEssenciais(level, plano);
-		ModEspiritismoMinecraftMod.LOGGER.info("[Colonia] Zona(s) essencial(is) de Nosso Lar prontas em {} ms (origem {}, {})", (System.nanoTime() - t0) / 1_000_000, origem,
-				level.dimension().identifier());
-		if (nossoLar)
-			iniciarObra(level, plano, 0);
-		return plano.pontos();
-	}
-
-	public static void construirEssenciais(ServerLevel level, PlanoColonia plano) {
-		for (PlanoColonia.Peca p : plano.essenciais()) {
-			Lote l = plano.loteEssencial();
-			p.gerar().accept(level, l);
-			l.executarTudo(level);
-		}
-	}
-
-	static Obra iniciarObra(ServerLevel level, PlanoColonia plano, int indice) {
-		Obra o = new Obra(level, plano, indice, true);
-		o.salvar();
-		if (!o.concluida())
-			ATIVAS.put(level.dimension(), o);
-		ModEspiritismoMinecraftMod.LOGGER.info("[Colonia] Obra de Nosso Lar {} na peça {}/{}", indice == 0 ? "iniciada" : "retomada", indice, o.total());
-		return o;
-	}
-
-	public static Obra obra(ServerLevel level) {
-		return ATIVAS.get(level.dimension());
-	}
-
-	/** Uma obra está em andamento nesse Level? */
-	public static boolean emObras(Level level) {
-		return ATIVAS.containsKey(level.dimension());
-	}
-
-	static void tick(net.minecraft.server.MinecraftServer server) {
-		if (ATIVAS.isEmpty())
-			return;
-		var it = ATIVAS.entrySet().iterator();
-		while (it.hasNext()) {
-			var e = it.next();
-			Obra o = e.getValue();
-			if (server.getLevel(e.getKey()) != o.level()) {
-				it.remove();
-				continue;
-			}
-			o.tick();
-			if (o.concluida())
-				it.remove();
-		}
-	}
+	// ================================================================ Abertura do mundo
 
 	/**
-	 * Ao iniciar o servidor: retoma a obra salva; ou, num save antigo (colônia pequena de antes, sem
-	 * "colonia_versao"), reconstrói Nosso Lar no novo traçado, no mesmo centro.
+	 * A dimensão acabou de abrir, antes de gerar qualquer chunk: fixa o centro. Mundos com cidade antiga mantêm o centro e a
+	 * altura do chão que tinham.
 	 */
+	static void aoAbrir(ServerLevel level) {
+		if (level.dimension() != Planos.NOSSO_LAR)
+			return;
+		RegistroColonia.EstadoObra estado = level.getData(RegistroColonia.OBRA);
+		BlockPos origem;
+		if (estado.existe())
+			origem = BlockPos.of(estado.origem());
+		else {
+			// Save muito antigo (antes de haver traçado): a praça marca o centro. Mundo novo: (0, 0).
+			Long praca = level.getData(RegistroDimensao.PONTOS).get("praca");
+			BlockPos c = praca == null ? BlockPos.ZERO : BlockPos.of(praca);
+			origem = new BlockPos(c.getX(), PlanoColonia.alturaDaCidade(level, c.getX(), c.getZ()), c.getZ());
+		}
+		if (estado.versao() != LayoutColonia.VERSAO) {
+			ModEspiritismoMinecraftMod.LOGGER.info("[Colonia] Nosso Lar: traçado v{} → v{}, centro {}", estado.versao(), LayoutColonia.VERSAO, origem);
+			level.setData(RegistroColonia.OBRA, new RegistroColonia.EstadoObra(LayoutColonia.VERSAO, origem.asLong(), 0, true));
+		}
+		GeracaoColonia.definirOrigem(level, origem);
+		level.setData(RegistroColonia.CENTRO, origem);
+		OBRAS.put(level.dimension(), new Obra(level, origem));
+		Util.backgroundExecutor().execute(Cidade::aquecer);
+	}
+
+	/** Pontos nomeados de um mundo antigo passam para o traçado novo (os nomes são os mesmos). */
 	static void aoIniciarServidor(net.minecraft.server.MinecraftServer server) {
-		ATIVAS.clear();
 		ServerLevel nl = server.getLevel(Planos.NOSSO_LAR);
-		if (nl == null)
-			return;
-		RegistroColonia.EstadoObra estado = nl.getData(RegistroColonia.OBRA);
+		BlockPos o = nl == null ? null : GeracaoColonia.origem(nl);
+		if (o != null)
+			atualizarPontos(nl, o);
+	}
+
+	static void atualizarPontos(ServerLevel nl, BlockPos origem) {
 		Map<String, Long> pontos = nl.getData(RegistroDimensao.PONTOS);
-		if (estado.existe() && estado.versao() == LayoutColonia.VERSAO) {
-			if (!estado.concluida())
-				iniciarObra(nl, new PlanoColonia(BlockPos.of(estado.origem())), estado.indice());
+		if (!pontos.containsKey("chegada") || pontos.getOrDefault("colonia_versao", 0L) == LayoutColonia.VERSAO)
 			return;
-		}
-		if (estado.existe() && estado.versao() < LayoutColonia.VERSAO) {
-			// Mundo com a cidade de um traçado anterior (v2, raio 156): a colônia é ampliada NO MESMO centro e na mesma
-			// altura de chão. A área de chegada é refeita já; o resto é renovado aos poucos, em ondas a partir dela
-			// (terreno → prédios → jardins de cada região), sem tocar em nada fora de Nosso Lar nem nos dados dos
-			// jogadores. Os nomes de pontos continuam os mesmos (com as novas posições).
-			BlockPos origem = BlockPos.of(estado.origem());
-			ModEspiritismoMinecraftMod.LOGGER.info("[Colonia] Nosso Lar do traçado v{} detectada: ampliando para o traçado v{} no mesmo centro {}", estado.versao(), LayoutColonia.VERSAO, origem);
-			Map<String, Long> m = new HashMap<>(pontos);
-			m.putAll(construirEm(nl, origem));
-			nl.setData(RegistroDimensao.PONTOS, m);
-			return;
-		}
-		if (pontos.containsKey("chegada") && !pontos.containsKey("colonia_versao")) {
-			// Save antigo: a praça antiga ficava em (0, g, 0). Refaz no traçado novo, mantendo o centro.
-			Long praca = pontos.get("praca");
-			BlockPos centro = praca == null ? BlockPos.ZERO : BlockPos.of(praca);
-			ModEspiritismoMinecraftMod.LOGGER.info("[Colonia] Save antigo de Nosso Lar detectado: atualizando para a cidade nova (traçado v{})", LayoutColonia.VERSAO);
-			Map<String, Long> novos = construir(nl, new BlockPos(centro.getX(), 0, centro.getZ()));
-			Map<String, Long> m = new HashMap<>(pontos);
-			m.putAll(novos);
-			nl.setData(RegistroDimensao.PONTOS, m);
-		}
+		Map<String, Long> m = new HashMap<>(pontos);
+		m.putAll(PlanoColonia.pontos(origem));
+		nl.setData(RegistroDimensao.PONTOS, m);
 	}
 
 	static void aoPararServidor() {
-		ATIVAS.values().forEach(Obra::liberar);
-		ATIVAS.clear();
+		OBRAS.clear();
+		GeracaoColonia.esquecer();
+	}
+
+	// ================================================================ Construção
+
+	/**
+	 * Em Nosso Lar: garante a área de chegada pronta e devolve TODOS os pontos nomeados. Fora dela: constrói só as zonas
+	 * essenciais (Câmaras de Retificação, Auxílio e Mirante) em volta de {@code sugestao}; y é recalculado.
+	 */
+	public static Map<String, Long> construir(ServerLevel level, BlockPos sugestao) {
+		long t0 = System.nanoTime();
+		BlockPos origem = level.dimension() == Planos.NOSSO_LAR ? GeracaoColonia.origem(level) : null;
+		if (origem != null)
+			garantirArea(level, origem.offset(LayoutColonia.pontosRelativos().get("chegada")), 1);
+		else {
+			origem = new BlockPos(sugestao.getX(), PlanoColonia.alturaDaCidade(level, sugestao.getX(), sugestao.getZ()), sugestao.getZ());
+			construirEssenciais(level, origem);
+		}
+		ModEspiritismoMinecraftMod.LOGGER.info("[Colonia] Chegada de Nosso Lar pronta em {} ms (origem {}, {})", (System.nanoTime() - t0) / 1_000_000, origem, level.dimension().identifier());
+		return PlanoColonia.pontos(origem);
+	}
+
+	/** Zonas essenciais, na hora, em qualquer dimensão. Refazer é inofensivo. */
+	public static void construirEssenciais(ServerLevel level, BlockPos origem) {
+		for (LayoutColonia.Retangulo r : LayoutColonia.zonasEssenciais())
+			construirRetangulo(level, origem, r);
+	}
+
+	/** Desenha um retângulo (relativo) da cidade em chunks que já existem. */
+	public static void construirRetangulo(ServerLevel level, BlockPos origem, LayoutColonia.Retangulo r) {
+		for (int cx = (origem.getX() + r.x0()) >> 4; cx <= (origem.getX() + r.x1()) >> 4; cx++)
+			for (int cz = (origem.getZ() + r.z0()) >> 4; cz <= (origem.getZ() + r.z1()) >> 4; cz++) {
+				LevelChunk c = level.getChunk(cx, cz);
+				GeracaoColonia.aplicar(c, origem, Cidade.quadra((cx << 4) - origem.getX(), (cz << 4) - origem.getZ()), new GeracaoColonia.Vivo(level, c), r, true);
+				c.markUnsaved();
+				Obra.reenviar(level, c);
+			}
+	}
+
+	/** Deixa prontos, agora, o chunk de {@code pos} e os vizinhos ({@code raio} em chunks). Só age em Nosso Lar. */
+	public static void garantirArea(ServerLevel level, BlockPos pos, int raio) {
+		Obra o = OBRAS.get(level.dimension());
+		if (o == null || o.level() != level)
+			return;
+		for (int dx = -raio; dx <= raio; dx++)
+			for (int dz = -raio; dz <= raio; dz++)
+				o.agora((pos.getX() >> 4) + dx, (pos.getZ() >> 4) + dz);
+	}
+
+	/**
+	 * Começa a gerar em segundo plano a área em volta de {@code pos} ({@code raio} em chunks) e a segura por uns 20 s.
+	 * Para quem vai chegar lá daqui a pouco (aeróbus). Pode ser chamado a cada tick.
+	 */
+	public static void prepararArea(ServerLevel level, BlockPos pos, int raio) {
+		level.getChunkSource().addTicketWithRadius(RegistroColonia.TICKET_PREPARO.get(), ChunkPos.containing(pos), raio);
+	}
+
+	// ================================================================ Mundos antigos
+
+	/** A troca de chunks antigos em andamento nesse Level, ou null se não há nada a trocar. */
+	public static Obra obra(ServerLevel level) {
+		Obra o = OBRAS.get(level.dimension());
+		return o == null || o.level() != level || o.concluida() ? null : o;
+	}
+
+	static void chunkCarregado(ServerLevel level, LevelChunk c) {
+		Obra o = OBRAS.get(level.dimension());
+		if (o != null && o.level() == level)
+			o.anotar(c);
+	}
+
+	static void chunkDescarregado(ServerLevel level, LevelChunk c) {
+		Obra o = OBRAS.get(level.dimension());
+		if (o != null && o.level() == level)
+			o.esquecer(c);
+	}
+
+	/** Há chunks antigos sendo trocados nesse Level? */
+	public static boolean emObras(Level level) {
+		return level instanceof ServerLevel sl && obra(sl) != null;
+	}
+
+	static void tick(net.minecraft.server.MinecraftServer server) {
+		for (Obra o : OBRAS.values())
+			if (server.getLevel(o.level().dimension()) == o.level())
+				o.tick();
 	}
 }

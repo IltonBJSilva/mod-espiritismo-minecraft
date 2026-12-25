@@ -103,6 +103,8 @@ public final class Lugares {
 		l("nl_aerobus", "Estação do aeróbus", Plano.NOSSO_LAR, "estacao_aerobus", "Clique em Seguir. Há estações por toda a colônia: clique no atril para escolher o destino.");
 		l("nl_residencias", "Residências", Plano.NOSSO_LAR, "residencias", nl);
 
+		l("nl_mirante_terra", "Mirante da Terra", Plano.NOSSO_LAR, "mirante_terra", nl + " Desça na estação Mirante da Terra, perto do Portão Sul, e suba até o terraço: a Terra aparece ao sul.");
+
 		l("umb_posto", "Posto de Socorro", Plano.UMBRAL, "posto", "No Umbral, siga o farol ou use a tecla de pedir ajuda.");
 		l("umb_transitoria", "Casa Transitória", Plano.UMBRAL, "transitoria", "Abrigo redondo com faixas de luz no chão. No Umbral, clique em Seguir ou use o quadro de rotas do Posto de Socorro.");
 		l("umb_avancado", "Posto avançado", Plano.UMBRAL, "avancado", "Refúgio pequeno, com farol. No Umbral, clique em Seguir ou siga os postes de lanterna que saem do Posto de Socorro.");

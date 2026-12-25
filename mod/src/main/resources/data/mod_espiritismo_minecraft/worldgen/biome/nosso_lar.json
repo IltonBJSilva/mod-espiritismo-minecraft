@@ -1,6 +1,6 @@
 {
   "attributes": {
-    "minecraft:visual/sky_color": "#8cc6ff",
+    "minecraft:visual/sky_color": "#5c96e4",
     "minecraft:visual/fog_color": "#dcecff",
     "minecraft:visual/water_fog_color": "#4fb8f0",
     "minecraft:visual/ambient_particles": [
@@ -30,17 +30,19 @@
     [],
     [],
     [
-      "minecraft:trees_meadow",
-      "minecraft:trees_plains",
-      "minecraft:flower_meadow",
-      "minecraft:wildflowers_meadow",
-      "minecraft:flower_plains",
-      "minecraft:patch_grass_meadow",
-      "minecraft:patch_sunflower",
-      "minecraft:patch_sugar_cane",
-      "minecraft:patch_waterlily"
+      "mod_espiritismo_minecraft:nosso_lar_trees_meadow",
+      "mod_espiritismo_minecraft:nosso_lar_trees_plains",
+      "mod_espiritismo_minecraft:nosso_lar_flower_meadow",
+      "mod_espiritismo_minecraft:nosso_lar_wildflowers_meadow",
+      "mod_espiritismo_minecraft:nosso_lar_flower_plains",
+      "mod_espiritismo_minecraft:nosso_lar_patch_grass_meadow",
+      "mod_espiritismo_minecraft:nosso_lar_patch_sunflower",
+      "mod_espiritismo_minecraft:nosso_lar_patch_sugar_cane",
+      "mod_espiritismo_minecraft:nosso_lar_patch_waterlily"
     ],
-    []
+    [
+      "mod_espiritismo_minecraft:nosso_lar_cidade"
+    ]
   ],
   "has_precipitation": false,
   "spawn_costs": {},
