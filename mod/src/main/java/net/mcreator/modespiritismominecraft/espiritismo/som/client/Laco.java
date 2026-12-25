@@ -16,7 +16,7 @@ public final class Laco extends AbstractTickableSoundInstance {
 	private final float cheio;
 	private final Entity dono;
 	private Vec3 alvo;
-	private float nivel;
+	private float nivel, andando = 0.15F;
 	private boolean saindo;
 
 	private Laco(SoundEvent som, SoundSource categoria, float volume, Entity dono, Vec3 onde) {
@@ -70,8 +70,9 @@ public final class Laco extends AbstractTickableSoundInstance {
 	@Override
 	public void tick() {
 		if (dono != null) {
-			if (dono.isRemoved())
-				saindo = true;
+			// Parado na estação, o zumbido baixa; em viagem, volta.
+			saindo = dono.isRemoved();
+			andando += ((dono.position().distanceToSqr(x, y, z) > 0.0004 ? 1F : 0.15F) - andando) * 0.05F;
 			x = dono.getX();
 			y = dono.getY();
 			z = dono.getZ();
@@ -81,7 +82,7 @@ public final class Laco extends AbstractTickableSoundInstance {
 			z += (alvo.z - z) * 0.08;
 		}
 		nivel = Math.clamp(nivel + (saindo ? -PASSO : PASSO), 0F, 1F);
-		volume = cheio * nivel;
+		volume = cheio * nivel * (dono == null ? 1F : andando);
 		if (saindo && nivel <= 0F)
 			stop();
 	}

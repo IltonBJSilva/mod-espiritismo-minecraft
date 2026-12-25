@@ -23,6 +23,9 @@ import java.util.HashMap;
  * caminho; Lísias leva André Luiz nele até o Bosque das Águas). No jogo: estações com um atril de embarque; ao clicar,
  * aparecem os destinos (clicáveis), e a viagem leva alguns segundos com a vista velada antes de chegar à estação de
  * destino. Só viaja para estações cuja construção já terminou. Andar a pé continua sendo o jeito de descobrir o resto.
+ * <p>
+ * Há duas viagens: voando, dentro do carro ({@link FrotaAerobus#pedir}), e a rápida, com a vista velada, desta classe
+ * (acessibilidade, ou quem tem pressa).
  */
 public final class Aerobus {
 	/** Tempo de viagem (ticks). */
@@ -39,6 +42,28 @@ public final class Aerobus {
 	/** Lectern de embarque da estação cujo ponto (de pé, à frente do atril) é {@code ponto}. */
 	public static BlockPos atrilDe(BlockPos ponto) {
 		return ponto.north(2);
+	}
+
+	/** Centro da colônia (x, z) e altura do bloco de chão, deduzidos do ponto de uma estação. */
+	public static BlockPos origem(Map<String, Long> pontos, String estacao) {
+		return BlockPos.of(pontos.get(estacao)).subtract(LayoutColonia.pontosRelativos().get(estacao));
+	}
+
+	/**
+	 * Mundos antigos têm um carro de BLOCOS pairando sobre cada estação. Agora o carro voa: apaga só os blocos
+	 * daquele cenário (posição e tipo exatos). Pode ser chamado à vontade.
+	 */
+	public static void removerCenario(ServerLevel level, BlockPos atril) {
+		if (!level.getBlockState(atril.above(5)).is(Blocks.SMOOTH_QUARTZ) || !level.getBlockState(atril.above(7)).is(Blocks.WAXED_OXIDIZED_CUT_COPPER))
+			return;
+		cenarioAntigo(atril.below()).apagarIguais(level);
+	}
+
+	/** O carro de blocos dos mundos antigos, sobre o piso da estação. */
+	public static Lote cenarioAntigo(BlockPos piso) {
+		Lote l = new Lote(piso, null);
+		PecasBairros.aerobus(new Quadro(l, piso, net.minecraft.core.Direction.SOUTH, 4, 4), 6);
+		return l;
 	}
 
 	/** A estação (id) cujo atril está em {@code pos}, ou null. */
@@ -90,7 +115,9 @@ public final class Aerobus {
 				boolean ok = pronta(level, pontos, id);
 				MutableComponent d = Component.literal("[" + LayoutColonia.nomeCurto(id) + "]");
 				if (ok)
-					d = d.withStyle(s -> s.withColor(ChatFormatting.AQUA).withClickEvent(new ClickEvent.RunCommand("/aerobus " + id)).withHoverEvent(new HoverEvent.ShowText(Component.literal("Embarcar para " + nome))));
+					d = d.withStyle(s -> s.withColor(ChatFormatting.AQUA).withClickEvent(new ClickEvent.RunCommand("/aerobus voar " + id)).withHoverEvent(new HoverEvent.ShowText(Component.literal("Embarcar para " + nome))))
+							.append(Component.literal("[»]").withStyle(s -> s.withColor(ChatFormatting.GRAY).withClickEvent(new ClickEvent.RunCommand("/aerobus " + id))
+									.withHoverEvent(new HoverEvent.ShowText(Component.literal("Viagem rápida para " + nome + " (sem o voo)")))));
 				else
 					d = d.withStyle(s -> s.withColor(ChatFormatting.DARK_GRAY).withHoverEvent(new HoverEvent.ShowText(Component.literal(nome + ": estação ainda em construção"))));
 				linha.append(d).append(" ");
@@ -98,15 +125,17 @@ public final class Aerobus {
 			}
 			p.sendSystemMessage(linha);
 		}
-		if (!algum)
+		if (algum)
+			p.sendSystemMessage(Component.literal("Clique no nome para viajar no carro e ver a cidade, ou em [»] para a viagem rápida.").withStyle(ChatFormatting.GRAY));
+		else
 			p.sendSystemMessage(Component.literal("As outras estações ainda estão sendo preparadas. Volte daqui a pouco.").withStyle(ChatFormatting.GRAY));
 	}
 
-	/** Começa uma viagem. Devolve uma mensagem de erro, ou null se embarcou. */
-	public static String embarcar(ServerPlayer p, ServerLevel level, Map<String, Long> pontos, String destino) {
+	/** Pode viajar daqui para lá? Devolve uma mensagem de erro, ou null. Vale para as duas viagens. */
+	static String conferir(ServerPlayer p, ServerLevel level, Map<String, Long> pontos, String destino) {
 		if (!LayoutColonia.destinosAerobus().containsKey(destino))
 			return "Destino desconhecido: " + destino;
-		if (EM_VIAGEM.containsKey(p.getUUID()))
+		if (EM_VIAGEM.containsKey(p.getUUID()) || FrotaAerobus.emVoo(p))
 			return "Você já está a caminho.";
 		String aqui = estacaoProxima(pontos, p.blockPosition(), 8);
 		if (aqui == null)
@@ -115,6 +144,15 @@ public final class Aerobus {
 			return "Você já está nesta estação.";
 		if (!pronta(level, pontos, destino))
 			return "A estação de destino ainda está em construção.";
+		return null;
+	}
+
+	/** Começa uma viagem rápida. Devolve uma mensagem de erro, ou null se embarcou. */
+	public static String embarcar(ServerPlayer p, ServerLevel level, Map<String, Long> pontos, String destino) {
+		String erro = conferir(p, level, pontos, destino);
+		if (erro != null)
+			return erro;
+		FrotaAerobus.cancelarPedido(p);
 		String nome = LayoutColonia.destinosAerobus().get(destino);
 		p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, DURACAO + 20, 0, false, false));
 		p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, DURACAO + 40, 0, false, false));
@@ -150,6 +188,7 @@ public final class Aerobus {
 		p.setYRot(180F);
 		p.fallDistance = 0;
 		p.removeEffect(MobEffects.BLINDNESS);
+		net.mcreator.modespiritismominecraft.espiritismo.narrativa.DadosNarrativa.marcar(p, FrotaAerobus.MARCA_VIAGEM);
 		p.sendOverlayMessage(Component.literal("Chegada: " + nome).withStyle(ChatFormatting.AQUA));
 	}
 

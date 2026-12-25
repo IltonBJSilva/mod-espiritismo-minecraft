@@ -8,6 +8,12 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.bus.api.IEventBus;
 
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+
 import net.mcreator.modespiritismominecraft.ModEspiritismoMinecraftMod;
 
 import java.util.function.Supplier;
@@ -51,11 +57,24 @@ public final class RegistroColonia {
 	public static final Supplier<AttachmentType<EstadoObra>> OBRA = ATTACHMENTS.register("colonia_obra",
 			() -> AttachmentType.builder(() -> EstadoObra.NENHUMA).serialize(EstadoObra.CODEC.fieldOf("valor")).build());
 
+	public static final DeferredRegister<EntityType<?>> ENTIDADES = DeferredRegister.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, ModEspiritismoMinecraftMod.MODID);
+	/** O aeróbus. Não usar noSave(): o Minecraft recusa montar em tipos assim; a entidade já diz que não é salva. */
+	public static final Supplier<EntityType<AerobusEntity>> AEROBUS = entidade("aerobus",
+			EntityType.Builder.<AerobusEntity>of(AerobusEntity::new, MobCategory.MISC).sized(3.5F, 3.1F).fireImmune().setTrackingRange(12).setUpdateInterval(1).setShouldReceiveVelocityUpdates(false));
+	/** Quem espera na estação (só desenho). */
+	public static final Supplier<EntityType<PontoAerobusEntity>> PONTO_AEROBUS = entidade("ponto_aerobus",
+			EntityType.Builder.<PontoAerobusEntity>of(PontoAerobusEntity::new, MobCategory.MISC).sized(0.1F, 0.1F).fireImmune().setTrackingRange(5).setUpdateInterval(40).setShouldReceiveVelocityUpdates(false));
+
+	private static <T extends Entity> Supplier<EntityType<T>> entidade(String id, EntityType.Builder<T> b) {
+		return ENTIDADES.register(id, () -> b.build(ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(ModEspiritismoMinecraftMod.MODID, id))));
+	}
+
 	private RegistroColonia() {
 	}
 
 	public static void registrar(IEventBus modBus) {
 		ATTACHMENTS.register(modBus);
 		TICKETS.register(modBus);
+		ENTIDADES.register(modBus);
 	}
 }

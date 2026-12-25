@@ -358,9 +358,10 @@ public final class TestesColonia {
 		}
 		int total = plantas.size();
 		helper.assertTrue(total > 600, "poucas plantas nos jardins/casas: " + total);
-		// Atril da estação e do posto no lugar; aeróbus pairando sobre a estação.
+		// Atril da estação e do posto no lugar; vão livre para o aeróbus (que é uma entidade).
 		helper.assertTrue(level.getBlockState(lugares.get(1).above()).is(Blocks.LECTERN), "atril da estação");
-		helper.assertTrue(!level.getBlockState(lugares.get(1).above(6)).isAir(), "aeróbus sobre a estação");
+		for (int dy = 5; dy <= 10; dy++)
+			helper.assertTrue(level.getBlockState(lugares.get(1).above(dy)).isAir(), "o vão do aeróbus sobre a estação deve estar livre");
 		// "Reentrada": reconstruir tudo não remove nem duplica plantas.
 		Set<Long> segunda = new HashSet<>();
 		for (int i = 0; i < alvos.size(); i++)

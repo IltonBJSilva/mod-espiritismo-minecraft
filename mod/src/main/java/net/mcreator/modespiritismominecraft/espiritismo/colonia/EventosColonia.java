@@ -50,6 +50,7 @@ public final class EventosColonia {
 	@SubscribeEvent
 	public static void parando(ServerStoppingEvent event) {
 		ConstrucaoColonia.aoPararServidor();
+		FrotaAerobus.limpar();
 	}
 
 	@SubscribeEvent
@@ -57,6 +58,7 @@ public final class EventosColonia {
 		var server = event.getServer();
 		ConstrucaoColonia.tick(server);
 		Aerobus.tick(server);
+		FrotaAerobus.tick(server);
 		ServerLevel nl = server.getLevel(Planos.NOSSO_LAR);
 		if (nl == null || server.getTickCount() % 20 != 0)
 			return;
@@ -100,6 +102,8 @@ public final class EventosColonia {
 
 	@SubscribeEvent
 	public static void entrou(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent event) {
+		if (event.getEntity() instanceof ServerPlayer p)
+			FrotaAerobus.entrou(p);
 		if (event.getEntity() instanceof ServerPlayer p && p.level().dimension() == Planos.NOSSO_LAR) {
 			desencalhar(p);
 			ServerLevel nl = (ServerLevel) p.level();
@@ -109,6 +113,21 @@ public final class EventosColonia {
 	}
 
 	// ================================================================ Aeróbus e bancos
+
+	@SubscribeEvent
+	public static void saiu(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+		if (event.getEntity() instanceof ServerPlayer p)
+			FrotaAerobus.saiu(p);
+	}
+
+	/** Dentro do aeróbus ninguém sufoca nem se machuca por queda ou batida. */
+	@SubscribeEvent
+	public static void dentroDoAerobus(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event) {
+		var s = event.getSource();
+		if (event.getEntity().getVehicle() instanceof AerobusEntity
+				&& (s.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL) || s.is(net.minecraft.world.damagesource.DamageTypes.FALL) || s.is(net.minecraft.world.damagesource.DamageTypes.FLY_INTO_WALL)))
+			event.setCanceled(true);
+	}
 
 	@SubscribeEvent
 	public static void clique(PlayerInteractEvent.RightClickBlock event) {
@@ -167,23 +186,28 @@ public final class EventosColonia {
 
 	// ================================================================ Comandos
 
+	private static com.mojang.brigadier.builder.RequiredArgumentBuilder<net.minecraft.commands.CommandSourceStack, String> destino(boolean voando) {
+		return Commands.argument("destino", StringArgumentType.word()).suggests((ctx, b) -> SharedSuggestionProvider.suggest(LayoutColonia.destinosAerobus().keySet(), b)).executes(ctx -> {
+			ServerPlayer p = ctx.getSource().getPlayerOrException();
+			if (p.level().dimension() != Planos.NOSSO_LAR) {
+				ctx.getSource().sendFailure(Component.literal("O aeróbus só circula em Nosso Lar."));
+				return 0;
+			}
+			ServerLevel level = (ServerLevel) p.level();
+			String para = StringArgumentType.getString(ctx, "destino");
+			String erro = voando ? FrotaAerobus.pedir(p, level, Planos.pontos(level), para) : Aerobus.embarcar(p, level, Planos.pontos(level), para);
+			if (erro != null) {
+				ctx.getSource().sendFailure(Component.literal(erro));
+				return 0;
+			}
+			return 1;
+		});
+	}
+
 	@SubscribeEvent
 	public static void comandos(RegisterCommandsEvent event) {
-		event.getDispatcher().register(Commands.literal("aerobus").then(Commands.argument("destino", StringArgumentType.word())
-				.suggests((ctx, b) -> SharedSuggestionProvider.suggest(LayoutColonia.destinosAerobus().keySet(), b)).executes(ctx -> {
-					ServerPlayer p = ctx.getSource().getPlayerOrException();
-					if (p.level().dimension() != Planos.NOSSO_LAR) {
-						ctx.getSource().sendFailure(Component.literal("O aeróbus só circula em Nosso Lar."));
-						return 0;
-					}
-					ServerLevel level = (ServerLevel) p.level();
-					String erro = Aerobus.embarcar(p, level, Planos.pontos(level), StringArgumentType.getString(ctx, "destino"));
-					if (erro != null) {
-						ctx.getSource().sendFailure(Component.literal(erro));
-						return 0;
-					}
-					return 1;
-				})));
+		// /aerobus <destino>: viagem rápida. /aerobus voar <destino>: dentro do carro.
+		event.getDispatcher().register(Commands.literal("aerobus").then(Commands.literal("voar").then(destino(true))).then(destino(false)));
 		event.getDispatcher().register(Commands.literal("colonia").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).then(Commands.literal("status").executes(ctx -> {
 			ServerLevel nl = ctx.getSource().getServer().getLevel(Planos.NOSSO_LAR);
 			if (nl == null) {

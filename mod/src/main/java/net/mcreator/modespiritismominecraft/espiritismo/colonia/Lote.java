@@ -53,6 +53,11 @@ public final class Lote {
 
 		/** Posição de referência (para carregar o chunk antes), ou Long.MIN_VALUE. */
 		long pos();
+
+		/** O bloco que esta operação escreve em {@link #pos}, ou null se não for uma escrita simples. */
+		default BlockState bloco() {
+			return null;
+		}
 	}
 
 	private final ArrayDeque<Op> ops = new ArrayDeque<>();
@@ -127,6 +132,21 @@ public final class Lote {
 		return level.setBlock(pos, state, FLAGS);
 	}
 
+	/** Todos os blocos que este lote escreveria (posição, bloco), na ordem, sem tocar no mundo. */
+	public void visitar(java.util.function.BiConsumer<BlockPos, BlockState> v) {
+		for (Op op : ops)
+			if (op.bloco() != null)
+				v.accept(BlockPos.of(op.pos()), op.bloco());
+	}
+
+	/** Contrário de executar: troca por ar só os lugares que ainda têm exatamente o bloco (tipo) deste lote. */
+	void apagarIguais(ServerLevel level) {
+		visitar((p, s) -> {
+			if (!s.isAir() && level.getBlockState(p).is(s.getBlock()))
+				escrever(level, p, Blocks.AIR.defaultBlockState());
+		});
+	}
+
 	// ================================================================ Operações
 
 	/** Bloco em coordenadas absolutas. */
@@ -144,6 +164,11 @@ public final class Lote {
 
 			public long pos() {
 				return pos.asLong();
+			}
+
+			@Override
+			public BlockState bloco() {
+				return s;
 			}
 		});
 	}
@@ -168,6 +193,11 @@ public final class Lote {
 
 			public long pos() {
 				return pos.asLong();
+			}
+
+			@Override
+			public BlockState bloco() {
+				return s;
 			}
 		});
 	}
@@ -200,6 +230,11 @@ public final class Lote {
 
 			public long pos() {
 				return pos.asLong();
+			}
+
+			@Override
+			public BlockState bloco() {
+				return s;
 			}
 		});
 	}

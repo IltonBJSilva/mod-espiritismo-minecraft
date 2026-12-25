@@ -187,7 +187,7 @@ final class PecasBairros {
 
 	/**
 	 * Estação (9×9): plataforma, atril de embarque no centro (o embarque é ao sul dele), painel de destinos por linha
-	 * ao norte e o carro aéreo — o aeróbus — pairando a cinco blocos do solo (cenário; Nosso Lar, cap. 10).
+	 * ao norte. O carro aéreo (Nosso Lar, cap. 10) é uma entidade que voa: {@link AerobusEntity}.
 	 */
 	static void estacao(Lote l, Edificio e) {
 		Quadro q = new Quadro(l, l.origem().offset(e.cx(), 0, e.cz()), Direction.SOUTH, 4, 4);
@@ -231,11 +231,10 @@ final class PecasBairros {
 		}
 		for (int s : new int[]{-1, 1})
 			q.banco(s * 3, 1, 2, Direction.SOUTH, 2, s > 0 ? Direction.WEST : Direction.EAST);
-		aerobus(q, 6);
 		l.finalizar();
 	}
 
-	/** O carro aéreo estacionado sobre a estação: casco claro, faixa verde-água, janelas e faróis. */
+	/** O antigo carro de blocos (cenário). Só serve para {@link Aerobus#removerCenario} reconhecê-lo em mundos antigos. */
 	static void aerobus(Quadro q, int y) {
 		for (int x = -5; x <= 5; x++)
 			for (int z = -1; z <= 1; z++) {
