@@ -1,6 +1,7 @@
 package net.mcreator.modespiritismominecraft.espiritismo.populacao;
 
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
@@ -37,8 +38,14 @@ public final class EventosPopulacao {
 	/** Recusa cópias de personagens nomeados (um de cada por nível), inclusive ao carregar chunks do disco. */
 	@SubscribeEvent(priority = EventPriority.HIGH)
 	public static void aoEntrar(EntityJoinLevelEvent event) {
-		if (event.getEntity() instanceof MoradorEntity m && event.getLevel() instanceof ServerLevel sl && Povoamento.duplicata(sl, m))
+		if (event.getEntity() instanceof MoradorEntity m && event.getLevel() instanceof ServerLevel sl && (Povoamento.duplicata(sl, m) || Povoamento.corpoRepetido(sl, m)))
 			event.setCanceled(true);
+	}
+
+	/** Troca de mundo na mesma sessão: nada de corpos do mundo anterior. */
+	@SubscribeEvent
+	public static void aoParar(ServerStoppedEvent event) {
+		Povoamento.limpar();
 	}
 
 	@SubscribeEvent

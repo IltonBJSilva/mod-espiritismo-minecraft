@@ -62,6 +62,10 @@ public final class Dialogos {
 		Perfil p = m.perfil();
 		if (p == null)
 			return;
+		if (m.cidadao() != null) { // morador registrado: conversa com menu, memória própria
+			Conversa.iniciar(player, m, m.cidadao(), p);
+			return;
+		}
 		Perfil.Contexto ctx = contexto(player, p);
 		if (ctx.primeiroEncontro()) {
 			Memoria.marcar(player, "conheceu:" + p.id());
@@ -108,7 +112,7 @@ public final class Dialogos {
 		String nota = switch (p.categoria()) {
 			case LITERARIO -> "Personagem do livro Nosso Lar (André Luiz / Chico Xavier, FEB, 1944).\nFala ADAPTADA para o jogo — não é transcrição.\nFonte: " + p.fonte();
 			case HISTORICO -> "Personagem histórica.\nFala ADAPTADA para o jogo — não é citação.\nFonte: " + p.fonte();
-			case GENERICO -> "Personagem criado para o jogo (" + p.tipo().rotulo + ").";
+			case GENERICO -> "Personagem criado para o jogo (" + rotulo(p) + ").";
 		};
 		ChatFormatting cor = switch (p.categoria()) {
 			case LITERARIO -> ChatFormatting.AQUA;
@@ -117,6 +121,12 @@ public final class Dialogos {
 		};
 		MutableComponent nome = Component.literal("<" + p.nome() + "> ").withStyle(Style.EMPTY.withColor(cor).withHoverEvent(new HoverEvent.ShowText(Component.literal(nota))));
 		return nome.append(Component.literal(texto).withStyle(ChatFormatting.WHITE));
+	}
+
+	/** Função exibida: a tarefa da pessoa, se for morador registrado; senão, o tipo. */
+	public static String rotulo(Perfil p) {
+		Cidadao c = Censo.porPerfil(p.id());
+		return c == null ? p.tipo().rotulo : c.papel();
 	}
 
 	public static void narrar(Player player, String texto) {

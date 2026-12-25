@@ -6,16 +6,19 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.api.distmarker.Dist;
 
 import net.minecraft.resources.Identifier;
-import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
-import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.model.HumanoidModel;
 
 import net.minecraft.network.chat.Component;
 
 import net.mcreator.modespiritismominecraft.espiritismo.populacao.RegistroPopulacao;
 import net.mcreator.modespiritismominecraft.espiritismo.populacao.Perfil;
+import net.mcreator.modespiritismominecraft.espiritismo.populacao.Dialogos;
+import net.mcreator.modespiritismominecraft.espiritismo.populacao.Cidadao;
+import net.mcreator.modespiritismominecraft.espiritismo.populacao.Censo;
+import net.mcreator.modespiritismominecraft.espiritismo.aparencia.client.RenderizadorPessoa;
+import net.mcreator.modespiritismominecraft.espiritismo.aparencia.client.EstadoPessoa;
+import net.mcreator.modespiritismominecraft.espiritismo.aparencia.Postura;
+import net.mcreator.modespiritismominecraft.espiritismo.aparencia.Aparencia;
 import net.mcreator.modespiritismominecraft.espiritismo.npc.client.NomesNpc;
 import net.mcreator.modespiritismominecraft.espiritismo.populacao.MoradorEntity;
 
@@ -32,26 +35,35 @@ public final class RenderizadorPopulacao {
 		event.registerEntityRenderer(RegistroPopulacao.AMELIE.get(), MoradorRenderer::new);
 	}
 
-	public static class Estado extends HumanoidRenderState {
-		public String perfil = "";
-	}
-
-	public static class MoradorRenderer extends HumanoidMobRenderer<MoradorEntity, Estado, HumanoidModel<Estado>> {
+	public static class MoradorRenderer extends RenderizadorPessoa<MoradorEntity, EstadoPessoa> {
 		public MoradorRenderer(EntityRendererProvider.Context context) {
-			super(context, new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER)), 0.5F);
+			super(context);
 		}
 
 		@Override
-		public Estado createRenderState() {
-			return new Estado();
+		public EstadoPessoa createRenderState() {
+			return new EstadoPessoa();
+		}
+
+		/** Moradores registrados têm skin composta; personagens e moradores escritos à mão usam o PNG do perfil. */
+		@Override
+		protected Aparencia aparencia(MoradorEntity entity) {
+			Cidadao c = Censo.porPerfil(entity.perfilId());
+			return c == null ? null : c.aparencia();
 		}
 
 		@Override
-		public void extractRenderState(MoradorEntity entity, Estado state, float partialTicks) {
+		protected Postura postura(MoradorEntity entity) {
+			return entity.postura();
+		}
+
+		@Override
+		public void extractRenderState(MoradorEntity entity, EstadoPessoa state, float partialTicks) {
 			super.extractRenderState(entity, state, partialTicks);
-			state.perfil = entity.perfilId();
 			Perfil p = entity.perfil();
-			NomesNpc.completar(state, p == null ? null : p.tipo().rotulo);
+			if (Censo.porPerfil(entity.perfilId()) == null)
+				state.textura = Identifier.fromNamespaceAndPath(RegistroPopulacao.MODID, "textures/populacao/" + (p == null ? "morador_padrao" : p.id()) + ".png");
+			NomesNpc.completar(state, p == null ? null : Dialogos.rotulo(p));
 		}
 
 		/** Nomes (V3 §18): personagens nomeados são "importantes"; moradores genéricos só com a opção "todos". */
@@ -71,12 +83,6 @@ public final class RenderizadorPopulacao {
 				case GENERICO -> NomesNpc.Categoria.COMUM;
 			};
 			return NomesNpc.nome(p.nome(), cat);
-		}
-
-		@Override
-		public Identifier getTextureLocation(Estado state) {
-			String id = state.perfil == null || state.perfil.isEmpty() ? "morador_padrao" : state.perfil;
-			return Identifier.fromNamespaceAndPath(RegistroPopulacao.MODID, "textures/populacao/" + id + ".png");
 		}
 	}
 }

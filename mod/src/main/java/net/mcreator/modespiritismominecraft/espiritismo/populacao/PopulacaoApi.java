@@ -58,6 +58,65 @@ public final class PopulacaoApi {
 		return Memoria.leu(player, obraId);
 	}
 
+	// ---------------------------------------------------------------- Passageiros (aeróbus) e aparência
+
+	/**
+	 * Um morador real para viajar no veículo. @param aparencia código para {@code Aparencia.ler} (cliente:
+	 * {@code SkinsCompostas.textura}) @param postura sugestão de postura
+	 */
+	public record Passageiro(int indice, String nome, String aparencia, net.mcreator.modespiritismominecraft.espiritismo.aparencia.Postura postura) {
+	}
+
+	/**
+	 * Escolhe um morador para ser passageiro e o tira de cena por {@code ticks} (nunca há dois corpos da mesma pessoa).
+	 * Se houver alguém esperando na estação perto de {@code estacao}, é ele quem embarca (o corpo some). Ao descer,
+	 * chame {@link #desembarcar}. Não carrega chunks nem cria entidades.
+	 */
+	public static Passageiro embarcar(ServerLevel level, BlockPos estacao, int ticks) {
+		int indice = -1;
+		double melhor = 14 * 14;
+		for (MoradorEntity m : Povoamento.corpos()) {
+			double d = m.level() == level && m.temporario() && m.rotina() != null && m.rotina().afazer() == Horario.Afazer.ESPERA ? m.blockPosition().distSqr(estacao) : melhor;
+			if (d < melhor) {
+				melhor = d;
+				indice = m.indice();
+			}
+		}
+		if (indice < 0) {
+			indice = level.getRandom().nextInt(Censo.total());
+			while (!Povoamento.livre(level, indice) || Censo.de(level).get(indice).grau == Grau.RECEM_CHEGADO)
+				indice = (indice + 1) % Censo.total();
+		}
+		Povoamento.reservar(level, indice, ticks);
+		Cidadao c = Censo.de(level).get(indice);
+		return new Passageiro(indice, c.nome(), c.aparencia().codigo(), net.mcreator.modespiritismominecraft.espiritismo.aparencia.Postura.SENTADO);
+	}
+
+	/**
+	 * Aparência (código de {@code Aparencia}) de um morador que não está em cena, reservado por {@code ticks} para que não
+	 * surja andando na rua enquanto viaja. A reserva vence sozinha.
+	 */
+	public static String passageiroLivre(ServerLevel level, net.minecraft.util.RandomSource sorte, int ticks) {
+		int total = Censo.total(), indice = sorte.nextInt(total);
+		for (int i = 0; i < total && (!Povoamento.livre(level, indice) || Censo.de(level).get(indice).grau == Grau.RECEM_CHEGADO); i++)
+			indice = (indice + 1) % total;
+		Povoamento.reservar(level, indice, ticks);
+		return Censo.de(level).get(indice).aparencia().codigo();
+	}
+
+	/** O passageiro desceu: volta a existir em {@code pos} (ou só fica livre, se {@code pos} for null) e segue o seu dia. */
+	@Nullable
+	public static MoradorEntity desembarcar(ServerLevel level, int indice, @Nullable BlockPos pos) {
+		Povoamento.liberar(indice);
+		BlockPos chao = pos == null || !level.isPositionEntityTicking(pos) ? null : Zonas.chao(level, pos, level.getRandom(), 3);
+		return chao == null ? null : Povoamento.corporificar(level, indice, "", chao);
+	}
+
+	/** Código da aparência de um morador registrado (sem tirá-lo de cena). */
+	public static String aparencia(ServerLevel level, int indice) {
+		return Censo.de(level).get(Math.floorMod(indice, Censo.total())).aparencia().codigo();
+	}
+
 	public static boolean ehMorador(Entity e) {
 		return e instanceof MoradorEntity;
 	}

@@ -6,7 +6,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
-import net.mcreator.modespiritismominecraft.espiritismo.dimensao.Planos;
 import net.mcreator.modespiritismominecraft.espiritismo.colonia.ColoniaApi;
 
 import javax.annotation.Nullable;
@@ -29,22 +28,37 @@ public final class Zonas {
 	public static final Map<String, Integer> COTA = new LinkedHashMap<>();
 
 	static {
-		zona("chegada", "Portão de Chegada", 3);
-		zona("auxilio", "Ministério do Auxílio", 5);
-		zona("hospital", "Hospital", 5);
-		zona("regeneracao", "Ministério da Regeneração", 4);
-		zona("camaras_retificacao", "Câmaras de Retificação", 3);
-		zona("comunicacao", "Ministério da Comunicação", 3);
-		zona("esclarecimento", "Ministério do Esclarecimento", 4);
-		zona("escola", "Escola", 3);
-		zona("biblioteca", "Biblioteca", 3);
-		zona("elevacao", "Ministério da Elevação", 3);
-		zona("uniao_divina", "Ministério da União Divina", 2);
-		zona("governadoria", "Governadoria", 3);
-		zona("praca", "Praça", 6);
-		zona("bosque", "Bosque", 4);
-		zona("residencias", "Residências", 5);
-		zona("estacao_aerobus", "Estação", 2);
+		zona("chegada", "Portão de Chegada", 5);
+		zona("auxilio", "Ministério do Auxílio", 8);
+		zona("hospital", "Hospital", 8);
+		zona("regeneracao", "Ministério da Regeneração", 6);
+		zona("camaras_retificacao", "Câmaras de Retificação", 5);
+		zona("comunicacao", "Ministério da Comunicação", 6);
+		zona("esclarecimento", "Ministério do Esclarecimento", 7);
+		zona("escola", "Escola", 6);
+		zona("biblioteca", "Biblioteca", 6);
+		zona("elevacao", "Ministério da Elevação", 7);
+		zona("uniao_divina", "Ministério da União Divina", 5);
+		zona("governadoria", "Governadoria", 8);
+		zona("praca", "Praça", 16);
+		zona("bosque", "Bosque", 9);
+		zona("residencias", "Residências", 6);
+		zona("estacao_aerobus", "Estação", 6);
+		// Demais locais públicos do traçado (só valem quando a colônia define o ponto: ver Locais.todos).
+		zona("governadoria_salao", "Salão da Governadoria", 5);
+		zona("hospital_alas", "Alas do Hospital", 7);
+		zona("biblioteca_atrio", "Átrio da Biblioteca", 6);
+		zona("jardins_de_cura", "Jardins de Cura", 9);
+		zona("auditorio", "Auditório", 8);
+		zona("campo_da_musica", "Campo da Música", 12);
+		zona("torre_comunicacao", "Torre de Comunicação", 5);
+		zona("oficinas", "Oficinas", 7);
+		zona("lago", "Lago do Bosque", 6);
+		zona("ponte_rio_azul", "Ponte do Rio Azul", 3);
+		zona("posto_norte", "Posto do Portão Norte", 3);
+		zona("posto_sul", "Posto do Portão Sul", 3);
+		zona("posto_leste", "Posto do Portão Leste", 3);
+		zona("posto_oeste", "Posto do Portão Oeste", 3);
 	}
 
 	private static void zona(String id, String nome, int cota) {
@@ -61,7 +75,7 @@ public final class Zonas {
 	public static BlockPos real(ServerLevel level, String zona) {
 		if (zona == null || zona.isEmpty())
 			return null;
-		return ColoniaApi.local(level, zona);
+		return Locais.ponto(level, zona);
 	}
 
 	/**
@@ -70,7 +84,7 @@ public final class Zonas {
 	 */
 	@Nullable
 	public static BlockPos posicao(ServerLevel level, String zona) {
-		if (level.dimension() != Planos.NOSSO_LAR || zona == null || zona.isEmpty())
+		if (!Locais.colonia(level) || zona == null || zona.isEmpty())
 			return null;
 		BlockPos p = real(level, zona);
 		if (p != null)

@@ -58,7 +58,13 @@ public final class Perfis {
 
 	@Nullable
 	public static Perfil get(String id) {
-		return id == null ? null : TODOS.get(id);
+		if (id == null)
+			return null;
+		Perfil p = TODOS.get(id);
+		if (p != null)
+			return p;
+		Cidadao c = Censo.porPerfil(id); // morador registrado
+		return c == null ? null : c.perfil();
 	}
 
 	public static List<Perfil> nomeadosNossoLar() {

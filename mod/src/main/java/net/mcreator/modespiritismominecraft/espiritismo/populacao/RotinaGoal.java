@@ -59,7 +59,7 @@ public class RotinaGoal extends Goal {
 
 	@Override
 	public boolean canUse() {
-		if (!(m.level() instanceof ServerLevel sl))
+		if (!(m.level() instanceof ServerLevel sl) || m.cidadao() != null) // moradores registrados: RotinaCidadaoGoal
 			return false;
 		long agora = sl.getGameTime();
 		if (agora < proximaDecisao)

@@ -145,6 +145,14 @@ public final class Diario {
 			if (!perfil.fonte().isEmpty() && perfil.categoria() != Perfil.Categoria.GENERICO)
 				l.add("~Fonte: " + perfil.fonte());
 		}
+		if (p.level() instanceof net.minecraft.server.level.ServerLevel nivel) {
+			List<String> vizinhos = net.mcreator.modespiritismominecraft.espiritismo.populacao.Conversa.linhasDoDiario(nivel, p, 24);
+			if (!vizinhos.isEmpty()) {
+				l.add("#Moradores com quem você conversou");
+				l.addAll(vizinhos);
+				n += vizinhos.size();
+			}
+		}
 		if (n == 0)
 			l.add("~Ninguém ainda. Converse com os moradores de Nosso Lar e com Amélie Boudet, na casa de Kardec.");
 		paginas.add(new Pagina(PERSONAGENS, l));

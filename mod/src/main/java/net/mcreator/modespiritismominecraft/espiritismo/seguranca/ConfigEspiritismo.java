@@ -52,15 +52,17 @@ public final class ConfigEspiritismo {
 	static final ModConfigSpec.IntValue DISTANCIA_ESPECIAIS;
 	static final ModConfigSpec.IntValue VIDA_TEMPORARIOS;
 	static final ModConfigSpec.IntValue DISTANCIA_SIMULACAO;
+	static final ModConfigSpec.IntValue MORADORES_REGISTRADOS;
+	static final ModConfigSpec.IntValue MORADORES_POR_REGIAO;
 	// ---------------------------------------------------------------- Apresentação (lidas pelo servidor; o cliente pode ter as suas)
 	static final ModConfigSpec.DoubleValue PARTICULAS;
 	static final ModConfigSpec.BooleanValue NOMES_VISIVEIS;
 	static final ModConfigSpec.DoubleValue FREQUENCIA_EVENTOS;
 
 	/** Valores padrão (também usados pelos testes e antes do arquivo carregar). */
-	public static final List<String> PADRAO_LIMITE_DIMENSAO = List.of("minecraft:overworld=60", "mod_espiritismo_minecraft:nosso_lar=160", "mod_espiritismo_minecraft:umbral=70");
+	public static final List<String> PADRAO_LIMITE_DIMENSAO = List.of("minecraft:overworld=60", "mod_espiritismo_minecraft:nosso_lar=260", "mod_espiritismo_minecraft:umbral=70");
 	public static final List<String> PADRAO_DENSIDADE = List.of("minecraft:overworld=1.0", "mod_espiritismo_minecraft:nosso_lar=1.0", "mod_espiritismo_minecraft:umbral=1.0");
-	public static final List<String> PADRAO_LIMITE_TIPO = List.of("socorrista=16", "espirito_sofredor=20", "obsessor=8", "zombeteiro=8", "mentor=6", "morador_nosso_lar=90",
+	public static final List<String> PADRAO_LIMITE_TIPO = List.of("socorrista=16", "espirito_sofredor=20", "obsessor=8", "zombeteiro=8", "mentor=6", "morador_nosso_lar=180",
 			"personagem_nosso_lar=30", "dirigente=8", "medium_trabalhador=12", "orador=6", "passista=10", "evangelizadora=8");
 	public static final List<String> PADRAO_DIMENSOES_DO_TIPO = List.of(
 			// Exclusivos do plano espiritual: não aparecem em dimensões indevidas (PROMPT §11.3).
@@ -96,6 +98,10 @@ public final class ConfigEspiritismo {
 				.defineInRange("distanciaMinimaEspeciais", 24, 0, 256);
 		VIDA_TEMPORARIOS = b.comment("Ticks até uma entidade temporária sem dono ser considerada órfã (limpeza).").defineInRange("vidaTemporariosTicks", 6000, 200, 72000);
 		DISTANCIA_SIMULACAO = b.comment("Distância (blocos) além da qual NPCs do mod reduzem a IA.").defineInRange("distanciaSimulacao", 64, 16, 256);
+		MORADORES_REGISTRADOS = b.comment("Moradores registrados em Nosso Lar (cada um único e sempre o mesmo). Só os próximos do jogador ganham corpo. Se a cidade tiver casas para mais gente, vale o maior.")
+				.defineInRange("moradoresRegistrados", 5000, 200, 10000);
+		MORADORES_POR_REGIAO = b.comment("Máximo de moradores com corpo em volta de cada jogador em Nosso Lar (multiplicado pela densidade da dimensão; à noite são menos).")
+				.defineInRange("moradoresPorRegiao", 60, 0, 120);
 		b.pop();
 
 		b.comment("Apresentação e ritmo (o servidor informa; efeitos visuais ficam no cliente).").push("geral");
@@ -213,6 +219,14 @@ public final class ConfigEspiritismo {
 
 	public static int distanciaSimulacao() {
 		return ler(DISTANCIA_SIMULACAO, 64);
+	}
+
+	public static int moradoresRegistrados() {
+		return ler(MORADORES_REGISTRADOS, 5000);
+	}
+
+	public static int moradoresPorRegiao() {
+		return ler(MORADORES_POR_REGIAO, 60);
 	}
 
 	public static double particulas() {

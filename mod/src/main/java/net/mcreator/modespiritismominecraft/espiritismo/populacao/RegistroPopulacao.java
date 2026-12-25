@@ -51,6 +51,10 @@ public final class RegistroPopulacao {
 	public static final Supplier<AttachmentType<Memoria>> MEMORIA = ATTACHMENTS.register("memoria_populacao",
 			() -> AttachmentType.builder(Memoria::new).serialize(Memoria.CODEC.fieldOf("valor")).copyOnDeath().build());
 
+	/** O que os moradores registrados lembram do jogador (encontros), compacto e com teto. */
+	public static final Supplier<AttachmentType<MemoriaMoradores>> MEMORIA_MORADORES = ATTACHMENTS.register("memoria_moradores",
+			() -> AttachmentType.builder(MemoriaMoradores::new).serialize(MemoriaMoradores.CODEC.fieldOf("valor")).copyOnDeath().build());
+
 	/** Por nível: perfil nomeado → UUID da única entidade "oficial" daquele personagem (evita duplicatas). */
 	public static final Supplier<AttachmentType<Map<String, String>>> PERSONAGENS = ATTACHMENTS.register("personagens_nomeados",
 			() -> AttachmentType.<Map<String, String>>builder(() -> new HashMap<>())

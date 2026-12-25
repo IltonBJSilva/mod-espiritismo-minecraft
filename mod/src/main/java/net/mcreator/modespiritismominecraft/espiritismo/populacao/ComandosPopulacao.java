@@ -28,6 +28,7 @@ public final class ComandosPopulacao {
 					ServerLevel l = p.level();
 					ctx.getSource().sendSuccess(() -> Component.literal("Personagens registrados neste nível: " + Povoamento.registro(l).keySet()
 							+ " | genéricos a 96 blocos: " + Povoamento.contarGenericos(l, p.blockPosition(), 96)
+							+ " | corpos: " + Povoamento.corpos().size() + " de " + Censo.total() + " registrados (limite aqui: " + Povoamento.limite(l) + ")"
 							+ " | jornada do recém-chegado: " + JornadaRecemChegado.etapa(p) + "/" + JornadaRecemChegado.CONCLUIDA
 							+ " | Amélie: " + MissoesAmelie.etapa(p) + "/" + MissoesAmelie.CONCLUIDA
 							+ " | memória: " + Memoria.de(p).marcas().size() + " marcas"), false);

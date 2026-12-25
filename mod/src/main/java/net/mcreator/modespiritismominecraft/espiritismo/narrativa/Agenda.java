@@ -175,10 +175,14 @@ public final class Agenda {
 	 */
 	@Nullable
 	public static String zonaParaMorador(Perfil p, int idEntidade, long relogio) {
+		return p.nomeado() ? null : zonaPara(p.tipo(), idEntidade, relogio);
+	}
+
+	/** A mesma regra só com o tipo (moradores registrados do censo). */
+	@Nullable
+	public static String zonaPara(TipoNpc tipo, int id, long relogio) {
 		Evento e = atual(relogio);
-		if (e == null || p.nomeado() || p.tipo() == TipoNpc.PACIENTE || p.tipo() == TipoNpc.RECEM_CHEGADO || Math.floorMod(idEntidade, 3) != 0)
-			return null;
-		return e.zona();
+		return e == null || tipo == TipoNpc.PACIENTE || tipo == TipoNpc.RECEM_CHEGADO || Math.floorMod(id, 3) != 0 ? null : e.zona();
 	}
 
 	// ================================================================ Participação
