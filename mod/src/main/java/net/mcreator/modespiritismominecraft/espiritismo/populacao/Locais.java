@@ -125,7 +125,7 @@ public final class Locais {
 		if (!Horario.CASA.equals(zona))
 			return zona;
 		LayoutColonia.Edificio e = c.casa();
-		return e == null ? "residencias" : "casa:" + Censo.moradias().indexOf(e);
+		return e == null ? "residencias" : "casa:" + Censo.numeroDaCasa(e);
 	}
 
 	/** Ponto (de pé) do lugar para esta pessoa, ou null fora de Nosso Lar. {@code c} pode ser null se não for "casa". */

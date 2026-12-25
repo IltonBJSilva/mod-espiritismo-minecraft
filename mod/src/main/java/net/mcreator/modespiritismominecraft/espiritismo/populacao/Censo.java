@@ -71,6 +71,21 @@ public final class Censo {
 
 	private static List<LayoutColonia.Edificio> moradias;
 
+	private static java.util.IdentityHashMap<LayoutColonia.Edificio, Integer> numeros;
+
+	/** Posição da casa em {@link #moradias()}, em tempo constante; -1 se não for uma delas. */
+	static int numeroDaCasa(LayoutColonia.Edificio casa) {
+		if (numeros == null) {
+			var n = new java.util.IdentityHashMap<LayoutColonia.Edificio, Integer>();
+			List<LayoutColonia.Edificio> l = moradias();
+			for (int i = 0; i < l.size(); i++)
+				n.put(l.get(i), i);
+			numeros = n;
+		}
+		Integer k = numeros.get(casa);
+		return k == null ? moradias().indexOf(casa) : k;
+	}
+
 	/** Casas do traçado atual, na ordem de {@link LayoutColonia#edificios()}. */
 	public static List<LayoutColonia.Edificio> moradias() {
 		if (moradias == null)

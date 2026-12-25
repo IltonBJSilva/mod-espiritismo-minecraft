@@ -213,6 +213,14 @@ public final class Povoamento {
 		int criar = Math.min(vagas, perto < limite / 2 ? 4 : 2), criados = 0;
 		if (criar <= 0)
 			return 0;
+		int passantes = 0;
+		for (MoradorEntity m : corpos())
+			if (m.level() == l && m.rotina() != null && m.rotina().passante() && m.distanceToSqr(p) < RAIO_REGIAO * RAIO_REGIAO)
+				passantes++;
+		for (int k = 0; k < 2 && criados < criar && passantes + k < limite * PASSANTES; k++)
+			criados += passante(l, p);
+		if (criados >= criar)
+			return criados;
 		List<Locais.Local> locais = new ArrayList<>();
 		for (Locais.Local x : Locais.todos(l))
 			if (distH2(p, x.pos()) < RAIO_ZONA * RAIO_ZONA && ocupacao.getOrDefault(x.chave(), 0) < x.cota() && !presentes(l).getOrDefault(x.chave(), List.of()).isEmpty())
@@ -259,6 +267,44 @@ public final class Povoamento {
 		if (d < 24 * 24)
 			return true;
 		return p.getLookAngle().dot(m.getEyePosition().subtract(p.getEyePosition()).normalize()) > 0 && p.hasLineOfSight(m);
+	}
+
+	/** Parte do limite de corpos reservada a quem só está de passagem: numa cidade enorme, são eles que dão vida às ruas. */
+	private static final double PASSANTES = 0.35;
+
+	/** Um morador qualquer que surge fora da vista e atravessa a rua em direção ao outro lado do jogador. */
+	private static int passante(ServerLevel l, Player p) {
+		double a = l.getRandom().nextDouble() * Math.PI * 2;
+		BlockPos de = pontoDeRua(l, p.position(), a, 28, 60);
+		BlockPos para = de == null || aVista(l, p, de) ? null : pontoDeRua(l, p.position(), Math.atan2(p.getZ() - de.getZ(), p.getX() - de.getX()), 24, 60);
+		if (para == null || para.distSqr(de) < 400)
+			return 0;
+		int total = Censo.total(), i = l.getRandom().nextInt(total);
+		for (int k = 0; k < 50 && (!livre(l, i) || Censo.de(l).get(i).grau == Grau.RECEM_CHEGADO); k++)
+			i = (i + 1) % total;
+		MoradorEntity m = corporificar(l, i, "rua", de);
+		if (m == null || m.rotina() == null)
+			return 0;
+		m.rotina().passar(para);
+		return 1;
+	}
+
+	/** Ponto de rua (de pé, em área ativa) a {@code min}–{@code max} blocos de {@code centro}, de preferência para o lado {@code angulo}. */
+	@Nullable
+	static BlockPos pontoDeRua(ServerLevel l, Vec3 centro, double angulo, int min, int max) {
+		if (!Locais.tracadoAtual(l))
+			return null;
+		BlockPos o = Locais.centro(l);
+		for (int k = 0; k < 14; k++) {
+			double a = angulo + (l.getRandom().nextDouble() - 0.5) * Math.min(Math.PI * 2, 1.2 + k * 0.4), r = min + l.getRandom().nextInt(max - min + 1);
+			BlockPos b = BlockPos.containing(centro.x + Math.cos(a) * r, o.getY() + 1, centro.z + Math.sin(a) * r);
+			if (!Ruas.rua(b.getX() - o.getX(), b.getZ() - o.getZ()) || !l.isPositionEntityTicking(b))
+				continue;
+			BlockPos pos = Zonas.chao(l, b, l.getRandom(), 1);
+			if (pos != null)
+				return pos;
+		}
+		return null;
 	}
 
 	private static int equipe(ServerLevel l, MoradorEntity guia, Locais.Local x, Player p, int quantos) {

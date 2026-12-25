@@ -54,6 +54,8 @@ public class RotinaCidadaoGoal extends Goal {
 	@Nullable
 	private BlockPos destino;
 	private boolean passeio;
+	/** Só está de passagem: atravessa as ruas em volta do jogador, sem se prender a um lugar. */
+	private boolean passante;
 	private List<int[]> rota = List.of();
 	private int trecho, falhas, vez;
 	private long ateQuando, proximaAcao;
@@ -109,6 +111,33 @@ public class RotinaCidadaoGoal extends Goal {
 				+ " falhas " + falhas + (guia == null ? "" : " segue " + guia.indice()) + (m.getNavigation().isDone() ? " sem caminho" : "") + (m.longe() ? " longe" : "") + (m.onGround() ? "" : " no ar");
 	}
 
+	public boolean passante() {
+		return passante;
+	}
+
+	/** Vira passante: vai até {@code alvo} e, chegando, segue para outro ponto de rua ou sai de cena. */
+	void passar(BlockPos alvo) {
+		passante = passeio = true;
+		destino = alvo;
+		zonaAtual = "rua";
+		afazer = Horario.Afazer.CAMINHO;
+		fase = Fase.DECIDIR;
+	}
+
+	private void seguirAdiante(ServerLevel l) {
+		Player p = l.getNearestPlayer(m, 96);
+		BlockPos alvo = m.temporario() && !visto(l, 32) ? null : p == null ? null : Povoamento.pontoDeRua(l, p.position(), Math.atan2(p.getZ() - m.getZ(), p.getX() - m.getX()), 24, 60);
+		if (alvo != null)
+			passar(alvo);
+		else if (m.temporario() && !visto(l, 32))
+			m.discard();
+		else {
+			passante = passeio = false; // sem rua por perto: volta à rotina
+			destino = null;
+			fase = Fase.DECIDIR;
+		}
+	}
+
 	public boolean andando() {
 		return fase == Fase.ANDANDO;
 	}
@@ -139,6 +168,11 @@ public class RotinaCidadaoGoal extends Goal {
 		proximaAcao = agora + (m.longe() ? 40 : 10);
 		Horario.Momento mom = Horario.em(c, Locais.relogio(l));
 		String zona = Locais.chave(c, mom.zona());
+		if (passante) {
+			if (fase == Fase.DECIDIR)
+				decidir(l, c, mom);
+			return;
+		}
 		if (!zona.equals(zonaAtual)) { // mudou o horário: novo destino
 			zonaAtual = zona;
 			afazer = mom.afazer();
@@ -298,6 +332,10 @@ public class RotinaCidadaoGoal extends Goal {
 	// ================================================================ Ficar
 
 	private void parar(ServerLevel l, Cidadao c) {
+		if (passante) {
+			seguirAdiante(l);
+			return;
+		}
 		fase = Fase.PARADO;
 		m.getNavigation().stop();
 		// Quem gosta de sossego fica mais; quem anda no serviço, menos.
