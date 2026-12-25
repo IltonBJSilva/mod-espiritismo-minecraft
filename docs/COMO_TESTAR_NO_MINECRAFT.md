@@ -26,6 +26,7 @@
 1. `/moralidade definir 90`, `/espiritismo_plano ir nosso_lar`: **nenhuma flor pode virar item** na chegada (olhe a barra de itens).
 2. Tente quebrar blocos, colocar blocos, usar balde, isqueiro, TNT: tudo bloqueado com mensagem amigável.
 3. Veja a muralha, os portões, a Governadoria com a torre de luz e os Ministérios (`/colonia status` mostra o andamento da obra).
-4. Use uma **estação do aeróbus** (atril da estação ou `/aerobus`).
+4. Vá a uma **estação do aeróbus** e clique no atril: o nome do destino chama o carro e você viaja dentro dele; `[»]` é a
+   viagem rápida. Em voo, Shift pede para descer na próxima estação do caminho.
 5. Saia por um portão para fora da muralha: zona de transição; peça ajuda com **H**.
 6. No Ministério do Auxílio, clique duas vezes no atril para **reencarnar**.

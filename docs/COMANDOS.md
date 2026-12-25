@@ -21,7 +21,9 @@ seguro em …" com o motivo.
 | `/espiritismo_socorro [pedir\|aceitar\|conversar\|tempo\|recusar]` | escolha opcional | Pede ajuda aos socorristas ou responde à oferta (sempre com consentimento). | Socorristas temporários só do jogador. | Sem oferta ativa: mensagem orientando. |
 | `/biblioteca [obra <id>\|trilha [modulo]\|glossario\|progresso]` | id da obra, módulo | Abre a Biblioteca Espírita, as trilhas, o glossário ou o progresso. | Progresso por jogador. | Id desconhecido: mensagem. |
 | `/evangelho_no_lar [iniciar\|participar]` | — | Culto do Evangelho no Lar (leitura e prece em grupo). | Grupo de jogadores próximos. | — |
-| `/aerobus <destino>` | destino com sugestão | Embarca no aeróbus de Nosso Lar. A viagem leva alguns segundos. | Por jogador. | "O aeróbus só circula em Nosso Lar"; destino desconhecido. *Teleporte próprio (área colonia): ver gancho no INTEGRACAO.md.* |
+| `/aerobus <destino>` | destino com sugestão | Viagem rápida do aeróbus de Nosso Lar: alguns segundos, com a vista velada. | Por jogador, perto de uma estação. | "O aeróbus só circula em Nosso Lar"; destino desconhecido. |
+| `/aerobus voar <destino>` | destino com sugestão | Chama o carro, embarca e viaja voando. Shift pede para descer na próxima estação do caminho. | Por jogador, perto de uma estação. | Os mesmos; "Todos os aeróbus estão ocupados agora". |
+| `/ceu_nosso_lar <terra\|feixe>` | qual parte do céu | Liga ou desliga a Terra no céu ou o feixe distante da Governadoria. | Só na sua tela. | |
 | `/espiritismo_efeitos <completo\|reduzido\|desligado>` | modo | **Comando de cliente**: intensidade dos efeitos visuais de perturbação (acessibilidade). | Só no cliente local. | Modo inválido: mensagem. |
 
 ## Comandos de operador (teste e administração)
@@ -60,6 +62,6 @@ seguro em …" com o motivo.
 | Resgate aceito (até o posto mais próximo) | `Resgates.concluir` → `Planos.teleportar` | Sim |
 | Entrada recusada em Nosso Lar | `EventosDimensao.reconduzir` | Sim |
 | `/colonia local` | `EventosColonia` → `Planos.teleportar` | Sim (pelo `Planos`) |
-| Aeróbus | `colonia.Aerobus.chegar` | **Ainda não**: gancho no INTEGRACAO.md |
+| Aeróbus | `colonia.Aerobus.chegar` | Sim (`TeleporteSeguro`) |
 | Retirar jogadores da área de obra do Centro | `CentroEspirita` (núcleo) | **Ainda não**: gancho no INTEGRACAO.md |
 | Queda no void em Nosso Lar/Umbral ou logo após um teleporte | `EventosSeguranca` (vigilância) | Sim: o jogador volta ao ponto da chegada ou ao último ponto seguro |

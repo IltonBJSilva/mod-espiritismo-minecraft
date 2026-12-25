@@ -16,7 +16,7 @@ Um mod espiritual e educativo para **Minecraft Java Edition**, inspirado na **Do
 3. Coloque o arquivo na pasta `mods` do Minecraft (`%appdata%\.minecraft\mods` no Windows).
 4. Abra o jogo pelo perfil do NeoForge e **crie um mundo novo** (as estruturas do mod aparecem em terreno ainda não gerado).
 
-> ⚠️ A versão atual é a **v1.0.0-beta**: todas as áreas integradas e revisadas, 66 testes automáticos passando, ainda em validação visual no jogo. As versões são **pré-lançamentos**: passam nos testes automáticos, mas ainda estão em teste dentro do jogo. Faça backup dos seus mundos.
+> ⚠️ A versão atual é a **v1.0.0-beta**: todas as áreas integradas e revisadas, ainda em validação visual no jogo. Na próxima versão, em desenvolvimento, são **185 testes automáticos**. As versões são **pré-lançamentos**: passam nos testes automáticos, mas ainda estão em teste dentro do jogo. Faça backup dos seus mundos.
 
 ---
 
@@ -24,16 +24,18 @@ Um mod espiritual e educativo para **Minecraft Java Edition**, inspirado na **Do
 
 Ao entrar no mundo você recebe uma **Bússola Espiritual** e uma breve introdução: você é um Espírito que acaba de reencarnar. A seta no canto da tela mostra o caminho até o **Centro Espírita** mais próximo, onde começa a **Jornada Espiritual**:
 
-1. Fale com o **Dirigente** — ele entrega *O Livro dos Espíritos*.
-2. Leia o livro (botão direito).
-3. Receba o **passe** e a **água fluidificada** com o Passista.
-4. Ajude um **aldeão faminto** (procure a coluna de fumaça).
-5. Volte ao Dirigente e escolha seu caminho: **Médium**, **Doutrinador** ou **Trabalhador Espiritual**.
+1. Abra o **Livro de Missões** (tecla **K**): ele mostra o que fazer agora e para onde ir.
+2. Fale com o **Dirigente** — ele entrega *O Livro dos Espíritos*.
+3. Leia o livro (botão direito).
+4. Receba o **passe** e a **água fluidificada** com o Passista.
+5. Ajude um **morador faminto** (procure a coluna de fumaça).
+6. Volte ao Dirigente e escolha seu caminho: **Médium**, **Doutrinador** ou **Trabalhador Espiritual**.
 
 ### Controles
 
 | Tecla | Ação |
 |---|---|
+| **K** | Livro de Missões |
 | **V** | Habilidade da sua classe (Psicografia, Evangelização ou Prece Sincera) |
 | **B** | Prece |
 | **H** | Pedir ajuda (socorristas / mensageiro) |
@@ -47,7 +49,9 @@ Ao entrar no mundo você recebe uma **Bússola Espiritual** e uma breve introdu�
 | `/moralidade` | todos | Mostra sua moralidade |
 | `/centro` | todos | Mostra onde fica o Centro Espírita do tutorial |
 | `/biblioteca` | todos | Abre a Biblioteca Espírita |
+| `/guia` | todos | Abre o Livro de Missões |
 | `/aerobus` | todos (em Nosso Lar) | Destinos do aeróbus a partir de uma estação |
+| `/ceu_nosso_lar <terra\|feixe>` | todos | Liga ou desliga a Terra no céu ou o feixe da Governadoria |
 | `/evangelho_no_lar` | todos | Começa o Evangelho no Lar (convida quem está perto) |
 | `/moralidade definir <0-100>` | operador | Define a moralidade (testes) |
 | `/espiritismo jornada <0-5>` | operador | Pula para uma etapa do tutorial |
@@ -61,23 +65,26 @@ Ao entrar no mundo você recebe uma **Bússola Espiritual** e uma breve introdu�
 - **Barra de Moralidade (0–100)**: ações boas (caridade, cuidar dos animais, plantar, estudar) e más (ferir inocentes) mudam o valor, com **teto diário** para evitar "farm".
 - **Caridade discreta**: ajudar não mostra "+moralidade" na hora — as boas ações são reveladas no plano espiritual (*"que a mão esquerda não saiba o que dá a direita"*, ESE cap. XIII).
 - **Energia Espiritual**, **classes** e **habilidades**; **prece** que esclarece Espíritos perturbadores.
-- **29 conquistas** na árvore *Jornada Espiritual*.
+- **Livro de Missões**: missões, lugares, receitas e sugestões que mudam conforme as suas escolhas.
+- **Mediunidade**: cada jogador percebe os Espíritos de um jeito.
+- **37 conquistas** na árvore *Jornada Espiritual*.
 
 ### 👥 Personagens
 - **Benfeitores** em locais especiais e raros: Allan Kardec, Chico Xavier, Haroldo Dutra e Divaldo Franco (homenagens, sem falas inventadas atribuídas a pessoas reais).
 - **Trabalhadores do Centro**: dirigente, médium, orador, passista e evangelizadora.
-- **Espíritos**: mentor, obsessor (esclarecido pela prece, não pela espada), sofredor, zombeteiro e socorrista.
-- **Nosso Lar habitado**: personagens do livro (Clarêncio, Lísias, Laura, Narcisa, Tobias, Veneranda, o Governador...) e dezenas de moradores com rotinas e memória.
+- **Espíritos**: mentor, obsessor (esclarecido pelo diálogo e pela prece, não pela espada), sofredor, zombeteiro e socorrista.
+- **Nosso Lar habitado**: personagens do livro (Clarêncio, Lísias, Laura, Narcisa, Tobias, Veneranda, o Governador...) e milhares de moradores, cada um com nome, aparência, casa e rotina.
 - **Amélie Boudet**, companheira de trabalho de Kardec, com missões sobre a preservação da obra.
 
 ### 🏛️ Mundo
+- **Cidades** procedurais com praça, escola, posto de saúde e centro espírita de bairro.
 - **Centros Espíritas** pequenos, médios e grandes espalhados pelo mundo, com materiais conforme o bioma.
 - **Locais especiais**: casa de Allan Kardec, casa de Chico Xavier, Mansão do Caminho e auditório.
-- **Vilas maiores** e **aldeões famintos** como provas de caridade.
+- **Vilas maiores** e **moradores famintos** como provas de caridade.
 
 ### 🌅 Plano espiritual
-- **Nosso Lar**: uma **cidade circular e protegida** — muralha com portões, Governadoria com torre de luz, os seis Ministérios, Câmaras de Retificação, Hospital, Biblioteca, Escola, bosque, bairros e **aeróbus** entre as estações. Nada pode ser quebrado ou destruído na colônia.
-- **Umbral**: região de sofrimento com **7 Postos de Socorro**; os socorristas oferecem ajuda e o jogador escolhe aceitar, conversar, pedir tempo ou recusar (livre-arbítrio).
+- **Nosso Lar**: uma **cidade gigante em forma de estrela**, com 1.805 edifícios e a Terra em cubo no céu: muralha com portões, Governadoria com torre de luz, os seis Ministérios, Câmaras de Retificação, Hospital, Biblioteca, Escola, bosque, bairros e **aeróbus 3D** voando entre 36 estações com moradores a bordo. Nada pode ser quebrado ou destruído na colônia.
+- **Umbral**: região de sofrimento com **7 Postos de Socorro** protegidos por escudo e o **Vale dos Suicidas** (opcional, com aviso e CVV 188); os socorristas oferecem ajuda e o jogador escolhe aceitar, conversar, pedir tempo ou recusar (livre-arbítrio).
 - **Estados espirituais** e **perturbação** com opções de acessibilidade; quem está perturbado não ataca nem destrói, e quem precisa de cuidado não assume o socorro de outros.
 - **Desencarne, reencarnação** e **emancipação da alma durante o sono**, conforme a moralidade.
 
@@ -104,6 +111,7 @@ O histórico completo está no **[CHANGELOG](./CHANGELOG.md)**.
 - [x] **Moradores e personagens** do livro *Nosso Lar* e Amélie Boudet *(v0.7.0)*
 - [x] **Biblioteca espírita** com catálogo, trilhas de aprendizagem, quizzes e Evangelho no Lar *(v0.6.0)*
 - [x] Revisão final integrada *(v1.0.0-beta)*
+- [x] Livro de Missões, moradores, modelos 3D, sons, postos do Umbral e **Nosso Lar gigante** *(próxima versão)*
 - [ ] Validação visual completa no jogo e versão 1.0 estável
 - [ ] Próximas ideias: mundos da escala espírita visitáveis, reuniões mediúnicas, psicografia com textos, família espiritual, minimapa
 
@@ -163,6 +171,7 @@ Este projeto é **não oficial** e não possui vínculo com Mojang, Microsoft, n
 
 ## 📚 Links úteis
 
+- 🎮 [Guia do jogador](./docs/GUIA_DO_JOGADOR.md) · [Desenho de Nosso Lar](./docs/NOSSO_LAR_LEVEL_DESIGN.md) · [Fontes do plano espiritual](./docs/FONTES_PLANO_ESPIRITUAL.md)
 - 🔎 [Auditoria do estado atual](./docs/AUDITORIA_ESTADO_ATUAL.md) · [Como testar no Minecraft](./docs/COMO_TESTAR_NO_MINECRAFT.md) · [Testes e validação](./docs/TESTES_E_VALIDACAO.md)
 - 📘 [Documentação inicial do mod (PDF)](./Documenta%C3%A7%C3%A3o%20inicial%20Mod%20Espiritismo%20Minecraft.pdf)
 - 🧰 [Notion com materiais de apoio](https://www.notion.so/Links-de-videos-para-auxiliar-na-constru-o-do-mod-162945cea4d180f5a106d6ca438f0244?pvs=21)

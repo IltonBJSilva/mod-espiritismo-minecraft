@@ -1,6 +1,6 @@
 # Mod Espiritismo — Melhorias Futuras
 
-Atualizado em 22/11/2026. Este documento reúne tudo o que ainda falta no mod: o que deixa o jogo mais fiel à doutrina
+Atualizado em 25/12/2026. Este documento reúne tudo o que ainda falta no mod: o que deixa o jogo mais fiel à doutrina
 e às obras, o que o deixa mais bonito, as pendências para fechar a próxima versão, os problemas técnicos conhecidos e o
 conteúdo planejado. Para cada item há uma estimativa de tempo e o jeito de fazer, no MCreator ou no código.
 
@@ -22,12 +22,12 @@ conteúdo planejado. Para cada item há uma estimativa de tempo e o jeito de faz
 
 Combinado em 22/11/2026 para fazer na próxima sessão. Total de cerca de 2 a 3 horas.
 
-- [ ] **Corrigir a informação sobre a muralha** de Nosso Lar: ela está no livro (caps. 3 e 9), então a placa "adaptação
+- [x] **Corrigir a informação sobre a muralha** de Nosso Lar: ela está no livro (caps. 3 e 9), então a placa "adaptação
       do filme" foi cancelada. Ver `FONTES_PLANO_ESPIRITUAL.md`.
-- [ ] **Revisar citações** LE q. 132 e 642 em `Ensinamentos.java` e `Glossario.java`: tirar as aspas e usar paráfrase
+- [x] **Revisar citações** LE q. 132 e 642 em `Ensinamentos.java` e `Glossario.java`: tirar as aspas e usar paráfrase
       com referência (~1 h).
-- [ ] **Atualizar o README**: 117 testes, 37 conquistas, citar mediunidade, cidades, Mansão e Vale (~30 min).
-- [ ] **Copiar para o repositório, fazer o commit e dar push**: correção da Amélie, `GUIA_DO_JOGADOR`,
+- [x] **Atualizar o README** (feito em 25/12/2026).
+- [x] **Copiar para o repositório, fazer o commit e dar push**: correção da Amélie, `GUIA_DO_JOGADOR`,
       `MELHORIAS_FUTURAS` e os 8 commits parados (~20 min). Rodar os testes automáticos antes. Commit só no nome do
       autor, sem coautor.
 - [ ] **Publicar a release v1.1.0** com o `.jar` (~30 min).
@@ -107,13 +107,14 @@ foram conferidos com os olhos. Telhados, fachadas e proporções quase sempre pr
 
 - **Cidades:** fachadas, telhados das casas giradas, pontes, placas e coreto.
 - **Mansão do Caminho:** placas, livro do atril, orientação das camas, pérgola e quadra.
-- **Nosso Lar:** os 106 edifícios do traçado monumental.
+- **Nosso Lar:** a cidade em estrela, o céu com a Terra, o aeróbus e os moradores (roteiro no item 9 de
+  `NOSSO_LAR_LEVEL_DESIGN.md`).
 - **Umbral:** o Vale dos Suicidas e a Colônia de Recuperação.
 
 ### 2. Skins próprias
 
-Os voluntários da Mansão e os moradores das cidades são aldeões comuns. Kardec, Amélie, Chico Xavier, Divaldo Franco
-e Haroldo Dutra merecem skins feitas à mão; as atuais foram geradas por script.
+Feito em 25/12/2026: moradores, voluntários e personagens têm skins próprias, geradas por script. Falta ver no jogo e, se
+o autor quiser, retocar à mão as de Kardec, Amélie, Chico Xavier, Divaldo Franco e Haroldo Dutra.
 
 ### 3. Texturas feitas à mão
 
@@ -126,8 +127,8 @@ Itens e blocos são pixel-art de 16×16 gerada por Python. Um artista ou um paco
 
 ### 5. Som e música
 
-Música ambiente própria para Nosso Lar (ou peças de domínio público, como já foi feito com a *Ode à Alegria*), sinos,
-vozes distantes e o vento do Umbral.
+Feito em 25/12/2026: música própria para Nosso Lar, sons do Umbral, do aeróbus e das ações. Falta ouvir no jogo e acertar
+os volumes.
 
 ### 6. Telas com identidade visual
 
@@ -137,10 +138,7 @@ O Diário, a Biblioteca e o Mapa usam telas simples. Ficariam melhores com fundo
 
 ## Para fechar a próxima versão
 
-- [ ] Copiar a correção da Amélie (oficial descarregada) do workspace para o repositório e fazer o commit.
-- [ ] Dar push dos 8 commits locais (Fases 5 e 6) e publicar a release com o `.jar` (v1.1.0 e depois v2.0).
-- [ ] Atualizar o README: ele ainda diz 66 testes (hoje são 117) e 29 conquistas (hoje são 37), e não cita a
-      mediunidade, as cidades, a Mansão nem o Vale.
+- [ ] Publicar a release com o `.jar` (v1.1.0 e depois v2.0).
 - [ ] Testar no jogo as áreas novas (lista em "Mais bonito", item 1).
 - [ ] Testar com 2 jogadores: percepção mediúnica individual, campanha de doações, agenda em grupo, mutirão da Mansão e
       sinal de socorro.
@@ -151,11 +149,10 @@ O Diário, a Biblioteca e o Mapa usam telas simples. Ficariam melhores com fundo
 
 | Problema | Efeito para o jogador |
 | --- | --- |
-| O aeróbus e a retirada da área de obra do Centro ainda não usam o teleporte seguro | Risco pequeno de chegar num lugar ruim |
+| A retirada da área de obra do Centro ainda não usa o teleporte seguro | Risco pequeno de chegar num lugar ruim |
 | Cidades só são geradas em terreno pouco acidentado | Mundos montanhosos têm menos cidades |
 | Estruturas de outros mods podem se sobrepor (a única proteção é o espaçamento grande) | Possível conflito em packs de mods |
-| Os voluntários da Mansão são aldeões comuns, sem skin própria | Visual genérico |
-| O servidor de testes automáticos não carrega Nosso Lar e o Umbral | Parte da lógica dessas dimensões só é testada indiretamente |
+| Os testes automáticos rodam sem jogador de verdade nem placa de vídeo | Aparência, sons e desempenho precisam ser vistos no jogo |
 
 ---
 

@@ -20,7 +20,7 @@ Atualizado em 25/12/2026.
 O Mod Espiritismo é um mod educativo para Minecraft Java 26.1.2 (NeoForge 26.1.2, Java 25) inspirado na Doutrina
 Espírita. Ele ensina pela exploração, pelas escolhas e pelas consequências, sem pregar. A última versão publicada é a
 **v1.0.0-beta**. A Fase 5 (mediunidade, conteúdo, Umbral 2.0, Nosso Lar monumental e integração) e a Fase 6 (cidades e
-Mansão do Caminho) já estão no código, mas ainda não saíram em release. Hoje há **117 testes automáticos (GameTests)
+Mansão do Caminho, moradores, aeróbus, sons e a cidade gigante) já estão no código, mas ainda não saíram em release. Hoje há **185 testes automáticos (GameTests)
 passando**.
 
 **Compromissos de conteúdo**
@@ -149,18 +149,26 @@ O mod tem três planos, cada um numa dimensão própria: a **Terra** (o mundo no
 
 ### Nosso Lar
 
-Cidade circular inspirada no livro *Nosso Lar* (André Luiz, psicografia de Chico Xavier, 1944), com traçado
-"monumental" de 106 edifícios. No centro ficam a praça e a **Governadoria** com o farol. Em volta ficam os **seis
-Ministérios** (Regeneração, Auxílio, Comunicação, Esclarecimento, Elevação e União Divina), um em cada setor. A cidade
-tem ainda as Câmaras de Retificação (onde se chega), Hospital Central, Biblioteca, Escola, Auditório, Campo da Música,
-Bosque das Águas, Jardins de Cura, Oficinas, bairros, um canal circular e a muralha com 4 portões e 12 torres. A muralha
-está no livro (caps. 3 e 9); o formato circular, o número de portões e as torres são adaptação.
+Cidade enorme em forma de estrela de seis pontas, com 1.805 edifícios e 1.400 blocos de um portão ao outro (uns cinco
+minutos e meio andando). No centro ficam a praça e a **Governadoria** com o farol. Em volta ficam os **seis Ministérios**
+(Regeneração, Auxílio, Comunicação, Esclarecimento, Elevação e União Divina), um em cada ponta. A cidade tem ainda as
+Câmaras de Retificação (onde se chega), Hospital Central, Biblioteca, Escola, Auditório, Campo da Música, Bosque das
+Águas, Jardins de Cura, Oficinas, bairros com 1.328 casas, um canal circular com pontes e a muralha com 4 portões e 24
+torres. Os Ministérios, a Governadoria e a muralha estão no livro *Nosso Lar* (André Luiz, psicografia de Chico Xavier);
+as medidas, os portões e as torres são adaptação.
 
-- **Aeróbus:** 17 estações em 3 linhas. Use o atril da estação ou `/aerobus`.
+![Nosso Lar vista de cima](previa_nosso_lar.jpg)
+
+- **A Terra no céu:** aparece ao sul, em forma de cubo. A melhor vista é a do **Mirante da Terra**, perto do Portão Sul.
+  `/ceu_nosso_lar terra` liga ou desliga.
+- **Aeróbus:** 36 estações em 6 linhas, com moradores a bordo. Clique no carro ou no atril da estação para viajar voando;
+  `[»]` faz a viagem rápida e Shift pede para descer na próxima estação.
+- **Moradores:** milhares, cada um com nome, aparência, casa, rotina e respostas conforme o seu grau. Só os que estão perto
+  de você ganham corpo, para o jogo não pesar.
 - **Agenda diária:** recepção (6h30), estudo em grupo (9h), mutirão nos jardins (11h30), refeições (14h), palestra
   (16h), prece do crepúsculo (18h) e música (19h48). Ficar perto por cerca de 50 s registra a participação.
-- **Construção aos poucos:** só a área de chegada é feita na hora; o resto sobe em segundo plano (`/colonia status`
-  mostra o andamento).
+- **Mundos antigos:** a cidade anterior é trocada pela nova conforme você anda. **Tudo o que estiver a até 772 blocos do
+  centro de Nosso Lar é substituído.** Faça uma cópia do mundo antes.
 - **Proteção total:** nada se quebra nem se coloca. Sair pela muralha sem acompanhamento leva a uma zona de transição
   onde é possível se perder; um mensageiro reconduz você.
 - **Reencarnação:** atril do Ministério do Auxílio (clique duas vezes).
@@ -223,9 +231,9 @@ Lísias e Henrique de Luna (hospital), Laura (residências), Narcisa e Tobias (C
 
 ### Moradores de Nosso Lar
 
-São 24 moradores fictícios de 11 tipos: recém-chegados, pacientes, enfermeiros, instrutores, mensageiros,
+São milhares de moradores fictícios, todos diferentes: recém-chegados, pacientes, enfermeiros, instrutores, mensageiros,
 bibliotecários, jardineiros e outros. Eles têm rotina (trabalho de manhã, convivência à tarde, descanso à noite), memória
-de cada jogador e falas que mudam com o seu estado, as suas leituras e as suas missões.
+de cada jogador e falas que mudam com o grau deles, o seu estado, as suas leituras e as suas missões.
 
 ### Histórias pessoais
 
@@ -323,7 +331,8 @@ um lugar seguro, ninguém é movido.
 | `/espiritismo_socorro [pedir\|aceitar\|conversar\|tempo\|recusar]` | Pede ajuda ou responde à oferta dos socorristas |
 | `/biblioteca [obra <id>\|trilha\|glossario\|progresso\|tema]` | Abre a Biblioteca Espírita |
 | `/evangelho_no_lar [iniciar\|participar\|sair]` | Evangelho no Lar em grupo |
-| `/aerobus <destino>` | Aeróbus de Nosso Lar |
+| `/aerobus <destino>` · `/aerobus voar <destino>` | Viagem rápida de aeróbus; viagem voando dentro do carro |
+| `/ceu_nosso_lar <terra\|feixe>` | Liga ou desliga a Terra no céu ou o feixe da Governadoria |
 | `/diario` · `/mapa` | Diário de Jornada e Mapa dos Caminhos |
 | `/agenda` · `/agenda avisos` | Programação do dia em Nosso Lar; liga ou desliga os anúncios |
 | `/mentor` · `/mentor silencio` | Pede uma orientação; cala as falas espontâneas |
@@ -353,18 +362,15 @@ um lugar seguro, ninguém é movido.
 
 ## O que falta no mod
 
-O que mais falta agora não é conteúdo novo: é **publicar e testar no jogo** o que já foi feito. Há 8 commits locais
-sem push (Fases 5 e 6), a última release publicada ainda é a v1.0.0-beta (21/11) e quase todas as áreas novas ainda não
-foram conferidas visualmente no jogo.
+O que mais falta agora não é conteúdo novo: é **testar no jogo e publicar** o que já foi feito. O código está no
+GitHub (branch `fase-6-mundo-espiritual`), mas a última release ainda é a v1.0.0-beta (21/11) e quase todas as áreas novas
+ainda não foram conferidas visualmente no jogo.
 
 ### Para fechar a próxima versão
 
-- [ ] Copiar a correção da Amélie (oficial descarregada) do workspace para o repositório e fazer o commit
-- [ ] Dar push dos 8 commits locais e publicar a release com o `.jar` (v1.1.0 e depois v2.0, conforme o plano)
-- [ ] Atualizar o README: ele ainda diz 66 testes (hoje são 117) e 29 conquistas (hoje são 37), e não cita a
-      mediunidade, as cidades, a Mansão nem o Vale
+- [ ] Publicar a release com o `.jar` (v1.1.0 e depois v2.0, conforme o plano)
 - [ ] Testar no jogo: fachadas e telhados das cidades, pontes, placas e coreto; placas, livro do atril, camas, pérgola
-      e quadra da Mansão; Nosso Lar monumental (106 edifícios); o Vale dos Suicidas e a Colônia de Recuperação
+      e quadra da Mansão; Nosso Lar (cidade, céu, aeróbus e moradores); os postos do Umbral; o Vale dos Suicidas e a Colônia de Recuperação
 - [ ] Testar com 2 jogadores: percepção mediúnica individual, campanha de doações, agenda em grupo, mutirão da Mansão e
       sinal de socorro
 
@@ -372,10 +378,10 @@ foram conferidas visualmente no jogo.
 
 | Problema | Efeito para o jogador |
 | --- | --- |
-| O aeróbus e a retirada da área de obra do Centro ainda não usam o teleporte seguro | Risco pequeno de chegar num lugar ruim |
+| A retirada da área de obra do Centro ainda não usa o teleporte seguro | Risco pequeno de chegar num lugar ruim |
 | Cidades só são geradas em terreno pouco acidentado | Mundos montanhosos têm menos cidades |
 | Estruturas de outros mods podem se sobrepor (a única proteção é o espaçamento grande) | Possível conflito em packs de mods |
-| O servidor de GameTest não carrega Nosso Lar e o Umbral | Parte da lógica dessas dimensões só é testada indiretamente |
+| Os testes automáticos rodam sem jogador de verdade nem placa de vídeo | Aparência, sons e desempenho precisam ser vistos no jogo |
 
 ### Conteúdo planejado e ainda não feito
 
