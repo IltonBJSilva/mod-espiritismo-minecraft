@@ -1,0 +1,412 @@
+{
+  "gui_light": "front",
+  "textures": {
+    "manta": "mod_espiritismo_minecraft:block/modelos/manta",
+    "manta_faixa": "mod_espiritismo_minecraft:block/modelos/manta_faixa",
+    "particle": "mod_espiritismo_minecraft:block/modelos/manta"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        3,
+        4
+      ],
+      "to": [
+        14,
+        5.1,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            10.9,
+            14,
+            13.0
+          ],
+          "texture": "#manta"
+        },
+        "south": {
+          "uv": [
+            2,
+            10.9,
+            14,
+            13.0
+          ],
+          "texture": "#manta"
+        },
+        "east": {
+          "uv": [
+            4,
+            10.9,
+            12,
+            13.0
+          ],
+          "texture": "#manta"
+        },
+        "west": {
+          "uv": [
+            4,
+            10.9,
+            12,
+            13.0
+          ],
+          "texture": "#manta"
+        },
+        "up": {
+          "uv": [
+            2,
+            4,
+            14,
+            12
+          ],
+          "texture": "#manta"
+        },
+        "down": {
+          "uv": [
+            2,
+            4,
+            14,
+            12
+          ],
+          "texture": "#manta"
+        }
+      }
+    },
+    {
+      "from": [
+        2.3,
+        5.25,
+        4.3
+      ],
+      "to": [
+        13.7,
+        7.35,
+        11.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.3,
+            8.65,
+            13.7,
+            10.75
+          ],
+          "texture": "#manta"
+        },
+        "south": {
+          "uv": [
+            2.3,
+            8.65,
+            13.7,
+            10.75
+          ],
+          "texture": "#manta"
+        },
+        "east": {
+          "uv": [
+            4.3,
+            8.65,
+            11.7,
+            10.75
+          ],
+          "texture": "#manta"
+        },
+        "west": {
+          "uv": [
+            4.3,
+            8.65,
+            11.7,
+            10.75
+          ],
+          "texture": "#manta"
+        },
+        "up": {
+          "uv": [
+            2.3,
+            4.3,
+            13.7,
+            11.7
+          ],
+          "texture": "#manta"
+        },
+        "down": {
+          "uv": [
+            2.3,
+            4.3,
+            13.7,
+            11.7
+          ],
+          "texture": "#manta"
+        }
+      }
+    },
+    {
+      "from": [
+        2.1,
+        7.5,
+        4.1
+      ],
+      "to": [
+        13.9,
+        9.6,
+        11.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.1,
+            6.4,
+            13.9,
+            8.5
+          ],
+          "texture": "#manta"
+        },
+        "south": {
+          "uv": [
+            2.1,
+            6.4,
+            13.9,
+            8.5
+          ],
+          "texture": "#manta"
+        },
+        "east": {
+          "uv": [
+            4.1,
+            6.4,
+            11.9,
+            8.5
+          ],
+          "texture": "#manta"
+        },
+        "west": {
+          "uv": [
+            4.1,
+            6.4,
+            11.9,
+            8.5
+          ],
+          "texture": "#manta"
+        },
+        "up": {
+          "uv": [
+            2.1,
+            4.1,
+            13.9,
+            11.9
+          ],
+          "texture": "#manta"
+        },
+        "down": {
+          "uv": [
+            2.1,
+            4.1,
+            13.9,
+            11.9
+          ],
+          "texture": "#manta"
+        }
+      }
+    },
+    {
+      "from": [
+        2.4,
+        9.75,
+        4.4
+      ],
+      "to": [
+        13.6,
+        11.85,
+        11.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.4,
+            4.15,
+            13.6,
+            6.25
+          ],
+          "texture": "#manta"
+        },
+        "south": {
+          "uv": [
+            2.4,
+            4.15,
+            13.6,
+            6.25
+          ],
+          "texture": "#manta"
+        },
+        "east": {
+          "uv": [
+            4.4,
+            4.15,
+            11.6,
+            6.25
+          ],
+          "texture": "#manta"
+        },
+        "west": {
+          "uv": [
+            4.4,
+            4.15,
+            11.6,
+            6.25
+          ],
+          "texture": "#manta"
+        },
+        "up": {
+          "uv": [
+            2.4,
+            4.4,
+            13.6,
+            11.6
+          ],
+          "texture": "#manta"
+        },
+        "down": {
+          "uv": [
+            2.4,
+            4.4,
+            13.6,
+            11.6
+          ],
+          "texture": "#manta"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        2.9,
+        3.8
+      ],
+      "to": [
+        9,
+        12,
+        12.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            4,
+            9,
+            13.1
+          ],
+          "texture": "#manta_faixa"
+        },
+        "south": {
+          "uv": [
+            7,
+            4,
+            9,
+            13.1
+          ],
+          "texture": "#manta_faixa"
+        },
+        "east": {
+          "uv": [
+            3.8,
+            4,
+            12.2,
+            13.1
+          ],
+          "texture": "#manta_faixa"
+        },
+        "west": {
+          "uv": [
+            3.8,
+            4,
+            12.2,
+            13.1
+          ],
+          "texture": "#manta_faixa"
+        },
+        "up": {
+          "uv": [
+            7,
+            3.8,
+            9,
+            12.2
+          ],
+          "texture": "#manta_faixa"
+        },
+        "down": {
+          "uv": [
+            7,
+            3.8,
+            9,
+            12.2
+          ],
+          "texture": "#manta_faixa"
+        }
+      }
+    }
+  ],
+  "display": {
+    "ground": {
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        13,
+        7
+      ]
+    },
+    "thirdperson_righthand": {
+      "translation": [
+        0,
+        3,
+        1
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        25
+      ],
+      "translation": [
+        1.13,
+        3.2,
+        1.13
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ]
+    }
+  }
+}

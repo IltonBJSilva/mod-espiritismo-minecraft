@@ -1,6 +1,22 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "mod_espiritismo_minecraft:item/narrativa_manta_repouso"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "on_shelf"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "mod_espiritismo_minecraft:item/narrativa_manta_repouso"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "mod_espiritismo_minecraft:item/modelo3d_manta_repouso"
+    }
   }
 }

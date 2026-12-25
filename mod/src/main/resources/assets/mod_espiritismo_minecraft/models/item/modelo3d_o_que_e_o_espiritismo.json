@@ -1,0 +1,436 @@
+{
+  "gui_light": "front",
+  "textures": {
+    "capa_o_que_e_o_espiritismo": "mod_espiritismo_minecraft:block/modelos/capa_o_que_e_o_espiritismo",
+    "ouro": "mod_espiritismo_minecraft:block/modelos/ouro",
+    "papel": "mod_espiritismo_minecraft:block/modelos/papel",
+    "particle": "mod_espiritismo_minecraft:block/modelos/capa_o_que_e_o_espiritismo"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        1,
+        9.25
+      ],
+      "to": [
+        13,
+        15,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.1,
+            1.1,
+            2.9,
+            1.9
+          ],
+          "texture": "#capa_o_que_e_o_espiritismo"
+        },
+        "south": {
+          "uv": [
+            2,
+            1,
+            14,
+            15
+          ],
+          "texture": "#capa_o_que_e_o_espiritismo"
+        },
+        "east": {
+          "uv": [
+            2.1,
+            1.1,
+            2.9,
+            1.9
+          ],
+          "texture": "#capa_o_que_e_o_espiritismo"
+        },
+        "west": {
+          "uv": [
+            2.1,
+            1.1,
+            2.9,
+            1.9
+          ],
+          "texture": "#capa_o_que_e_o_espiritismo"
+        },
+        "up": {
+          "uv": [
+            2.1,
+            1.1,
+            2.9,
+            1.9
+          ],
+          "texture": "#capa_o_que_e_o_espiritismo"
+        },
+        "down": {
+          "uv": [
+            2.1,
+            1.1,
+            2.9,
+            1.9
+          ],
+          "texture": "#capa_o_que_e_o_espiritismo"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        1,
+        6
+      ],
+      "to": [
+        13,
+        15,
+        6.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.1,
+            1.1,
+            2.9,
+            1.9
+          ],
+          "texture": "#capa_o_que_e_o_espiritismo"
+        },
+        "south": {
+          "uv": [
+            2.1,
+            1.1,
+            2.9,
+            1.9
+          ],
+          "texture": "#capa_o_que_e_o_espiritismo"
+        },
+        "east": {
+          "uv": [
+            2.1,
+            1.1,
+            2.9,
+            1.9
+          ],
+          "texture": "#capa_o_que_e_o_espiritismo"
+        },
+        "west": {
+          "uv": [
+            2.1,
+            1.1,
+            2.9,
+            1.9
+          ],
+          "texture": "#capa_o_que_e_o_espiritismo"
+        },
+        "up": {
+          "uv": [
+            2.1,
+            1.1,
+            2.9,
+            1.9
+          ],
+          "texture": "#capa_o_que_e_o_espiritismo"
+        },
+        "down": {
+          "uv": [
+            2.1,
+            1.1,
+            2.9,
+            1.9
+          ],
+          "texture": "#capa_o_que_e_o_espiritismo"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        1,
+        6.75
+      ],
+      "to": [
+        3.75,
+        15,
+        9.25
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            2.1,
+            1.1,
+            2.9,
+            1.9
+          ],
+          "texture": "#capa_o_que_e_o_espiritismo"
+        },
+        "up": {
+          "uv": [
+            2.1,
+            1.1,
+            2.9,
+            1.9
+          ],
+          "texture": "#capa_o_que_e_o_espiritismo"
+        },
+        "down": {
+          "uv": [
+            2.1,
+            1.1,
+            2.9,
+            1.9
+          ],
+          "texture": "#capa_o_que_e_o_espiritismo"
+        },
+        "east": {
+          "uv": [
+            2.1,
+            1.1,
+            2.9,
+            1.9
+          ],
+          "texture": "#capa_o_que_e_o_espiritismo"
+        }
+      }
+    },
+    {
+      "from": [
+        2.75,
+        11,
+        6.4
+      ],
+      "to": [
+        3,
+        12,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.75,
+            4,
+            3.0,
+            5
+          ],
+          "texture": "#ouro"
+        },
+        "south": {
+          "uv": [
+            2.75,
+            4,
+            3.0,
+            5
+          ],
+          "texture": "#ouro"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            4,
+            9.6,
+            5
+          ],
+          "texture": "#ouro"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            4,
+            9.6,
+            5
+          ],
+          "texture": "#ouro"
+        },
+        "up": {
+          "uv": [
+            2.75,
+            6.4,
+            3.0,
+            9.6
+          ],
+          "texture": "#ouro"
+        },
+        "down": {
+          "uv": [
+            2.75,
+            6.4,
+            3.0,
+            9.6
+          ],
+          "texture": "#ouro"
+        }
+      }
+    },
+    {
+      "from": [
+        2.75,
+        4,
+        6.4
+      ],
+      "to": [
+        3,
+        5,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.75,
+            11,
+            3.0,
+            12
+          ],
+          "texture": "#ouro"
+        },
+        "south": {
+          "uv": [
+            2.75,
+            11,
+            3.0,
+            12
+          ],
+          "texture": "#ouro"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            11,
+            9.6,
+            12
+          ],
+          "texture": "#ouro"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            11,
+            9.6,
+            12
+          ],
+          "texture": "#ouro"
+        },
+        "up": {
+          "uv": [
+            2.75,
+            6.4,
+            3.0,
+            9.6
+          ],
+          "texture": "#ouro"
+        },
+        "down": {
+          "uv": [
+            2.75,
+            6.4,
+            3.0,
+            9.6
+          ],
+          "texture": "#ouro"
+        }
+      }
+    },
+    {
+      "from": [
+        3.75,
+        1.5,
+        6.75
+      ],
+      "to": [
+        12.5,
+        14.5,
+        9.25
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            6.75,
+            1.5,
+            9.25,
+            14.5
+          ],
+          "texture": "#papel"
+        },
+        "up": {
+          "uv": [
+            3.75,
+            6.75,
+            12.5,
+            9.25
+          ],
+          "texture": "#papel"
+        },
+        "down": {
+          "uv": [
+            3.75,
+            6.75,
+            12.5,
+            9.25
+          ],
+          "texture": "#papel"
+        }
+      }
+    }
+  ],
+  "display": {
+    "ground": {
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        13,
+        7
+      ]
+    },
+    "thirdperson_righthand": {
+      "translation": [
+        0,
+        3,
+        1
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        25
+      ],
+      "translation": [
+        1.13,
+        3.2,
+        1.13
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ]
+    }
+  }
+}
