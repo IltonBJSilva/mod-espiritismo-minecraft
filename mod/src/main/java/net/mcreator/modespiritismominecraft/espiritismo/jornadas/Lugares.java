@@ -74,10 +74,15 @@ public final class Lugares {
 	static {
 		String siga = "Clique em Seguir: a seta no canto da tela mostra a direção e a distância.";
 		l("centro", "Centro Espírita", Plano.TERRA, "#centros_espiritas", siga + " A Bússola Espiritual também aponta o mais próximo.");
-		l("casa_kardec", "Casa de Allan Kardec", Plano.TERRA, "casa_kardec", siga + " O gabinete fica no andar de cima.");
+		l("casa_kardec", "Casa de Allan Kardec", Plano.TERRA, "casa_kardec", siga + " É uma casa imaginada, inspirada na Paris da época. O gabinete fica no andar de cima.");
 		l("casa_chico", "Casa de Chico Xavier", Plano.TERRA, "casa_chico", siga);
 		l("mansao", "Mansão do Caminho", Plano.TERRA, "mansao_do_caminho", siga);
 		l("auditorio", "Auditório de palestras", Plano.TERRA, "auditorio_haroldo", siga);
+		l("colegio", "Colégio Allan Kardec, de Sacramento", Plano.TERRA, "colegio_allan_kardec", siga + " Fica em campos e bosques.");
+		l("pedro_leopoldo", "Casa simples de Pedro Leopoldo", Plano.TERRA, "casa_pedro_leopoldo", siga + " Fica em campos e savanas.");
+		l("consultorio", "Consultório dos pobres", Plano.TERRA, "consultorio_dos_pobres", siga + " Fica em campos e bosques.");
+		l("horta", "Horta comunitária", Plano.TERRA, "horta_comunitaria", siga + " Fica em campos abertos.");
+		l("gruta", "Gruta da Prece", Plano.TERRA, "gruta_da_prece", siga + " Fica em bosques e campos.");
 		l("cidade", "Cidade", Plano.TERRA, "#cidades", siga + " Terrenos planos têm mais cidades.");
 		l("vila", "Vila grande", Plano.TERRA, "#vilas_grandes", siga);
 
@@ -95,9 +100,10 @@ public final class Lugares {
 		l("nl_musica", "Campo da Música", Plano.NOSSO_LAR, "campo_da_musica", nl);
 		l("nl_bosque", "Bosque das Águas", Plano.NOSSO_LAR, "bosque", nl);
 		l("nl_oficinas", "Oficinas", Plano.NOSSO_LAR, "oficinas", nl);
+		l("nl_aerobus", "Estação do aeróbus", Plano.NOSSO_LAR, "estacao_aerobus", "Clique em Seguir. Há estações por toda a colônia: clique no atril para escolher o destino.");
 		l("nl_residencias", "Residências", Plano.NOSSO_LAR, "residencias", nl);
 
-		l("umb_posto", "Posto de Socorro", Plano.UMBRAL, "posto", "No Umbral, siga o farol ou aperte H para pedir ajuda.");
+		l("umb_posto", "Posto de Socorro", Plano.UMBRAL, "posto", "No Umbral, siga o farol ou use a tecla de pedir ajuda.");
 		l("umb_transitoria", "Casa Transitória", Plano.UMBRAL, "transitoria", "Abrigo redondo com faixas de luz no chão. No Umbral, clique em Seguir ou use o quadro de rotas do Posto de Socorro.");
 		l("umb_avancado", "Posto avançado", Plano.UMBRAL, "avancado", "Refúgio pequeno, com farol. No Umbral, clique em Seguir ou siga os postes de lanterna que saem do Posto de Socorro.");
 		l("umb_vale", "Trilha do Desfiladeiro", Plano.UMBRAL, "DESFILADEIRO", "No Umbral, siga a Trilha das Lanternas Azuis. O tema é sensível: ir é opcional.");

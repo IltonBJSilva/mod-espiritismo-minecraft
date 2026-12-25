@@ -125,8 +125,8 @@ public final class PlantasCidade {
 		p.b(x0, 1, z0 + 1, Blocks.CRAFTING_TABLE);
 		p.b(x0, 1, z0 + 2, Blocks.BARREL);
 		p.b(x0 + 3, 1, z0 + 1, PecaEspirita.lajeCima(e.laje));
-		p.b(x0 + 3, 1, z0, PecaEspirita.escada(e.banco, N));
-		p.b(x0 + 3, 1, z0 + 2, PecaEspirita.escada(e.banco, S));
+		p.b(x0 + 3, 1, z0, p.assento("cadeira_estudo", N));
+		p.b(x0 + 3, 1, z0 + 2, p.assento("cadeira_estudo", S));
 	}
 
 	// ================================================================== casas
@@ -187,8 +187,8 @@ public final class PlantasCidade {
 		p.caixa(4, 5, 4, 11, 5, 6, e.telhadoBloco);
 		p.cercaX(5, 6, 1, 4);
 		p.cercaX(9, 10, 1, 4);
-		p.b(5, 1, 6, PecaEspirita.escada(e.banco, N));
-		p.b(6, 1, 6, PecaEspirita.escada(e.banco, N));
+		p.b(5, 1, 6, p.assento("cadeira_estudo", N));
+		p.b(6, 1, 6, p.assento("cadeira_estudo", N));
 		p.vaso(10, 1, 6);
 		p.lanterna(7, 4, 5, true);
 		p.porta(7, 7, S);
@@ -311,7 +311,7 @@ public final class PlantasCidade {
 		p.b(6, 1, 10, PecaEspirita.lajeCima(e.laje));
 		p.b(8, 1, 10, PecaEspirita.lajeCima(e.laje));
 		p.livroNaMesa(7, 1, 10, S);
-		p.b(7, 1, 11, PecaEspirita.escada(e.banco, N));
+		p.b(7, 1, 11, p.assento("cadeira_estudo", N));
 		p.jarraAgua(11, 1, 11);
 		Plantas.estante(p, 4, 1, 11, 4, 2, 11);
 		p.vaso(11, 1, 6);
@@ -392,7 +392,7 @@ public final class PlantasCidade {
 		Plantas.caminho(p, 7, 3, 7, 4);
 		p.caixa(4, 1, 6, 11, 1, 11, Blocks.WHITE_CARPET);
 		Plantas.mesa(p, 4, 5, 8);
-		p.b(4, 1, 7, PecaEspirita.escada(e.banco, S));
+		p.b(4, 1, 7, p.assento("cadeira_estudo", S));
 		Plantas.cadeiras(p, 8, 11, 1, 6, S); // espera
 		p.cama(9, 1, 9, Blocks.WHITE_BED, N);
 		p.cama(11, 1, 9, Blocks.WHITE_BED, N);
@@ -415,7 +415,7 @@ public final class PlantasCidade {
 		Plantas.caminho(p, 7, 3, 8, 4);
 		// Recepção.
 		Plantas.mesa(p, 4, 6, 9);
-		p.b(5, 1, 10, PecaEspirita.escada(e.banco, N));
+		p.b(5, 1, 10, p.assento("cadeira_estudo", N));
 		Plantas.cadeiras(p, 4, 6, 1, 6, S);
 		p.vaso(10, 1, 6);
 		// Enfermaria.
@@ -494,7 +494,7 @@ public final class PlantasCidade {
 		p.b(11, 4, 11, PecaEspirita.virado(Blocks.LADDER, S));
 		p.b(11, 5, 11, Blocks.AIR);
 		Plantas.mesa(p, 4, 6, 8);
-		p.b(5, 1, 9, PecaEspirita.escada(e.banco, N));
+		p.b(5, 1, 9, p.assento("cadeira_estudo", N));
 		p.b(4, 1, 11, Blocks.BARREL);
 		Plantas.mesa(p, 8, 9, 9);
 		Plantas.cadeiras(p, 8, 9, 1, 10, N);

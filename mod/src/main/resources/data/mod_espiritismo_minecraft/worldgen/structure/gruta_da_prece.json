@@ -1,0 +1,8 @@
+{
+  "type": "mod_espiritismo_minecraft:construcao_espirita",
+  "biomes": "#mod_espiritismo_minecraft:has_structure/gruta_da_prece",
+  "modelo": "gruta_da_prece",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_box"
+}

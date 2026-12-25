@@ -44,6 +44,7 @@ public final class Plantas {
 			case CASA_CHICO -> casaChico(p);
 			case MANSAO_DO_CAMINHO -> mansaoDoCaminho(p);
 			case AUDITORIO_HAROLDO -> auditorioHaroldo(p);
+			case COLEGIO_ALLAN_KARDEC, CASA_PEDRO_LEOPOLDO, CONSULTORIO_DOS_POBRES, HORTA_COMUNITARIA, GRUTA_DA_PRECE -> PlantasLocais.construir(p);
 			default -> PlantasCidade.construir(p);
 		}
 		p.deslocar(0, 0);
@@ -109,7 +110,7 @@ public final class Plantas {
 
 	static void cadeiras(PecaEspirita p, int x0, int x1, int y, int z, Direction encosto) {
 		for (int x = x0; x <= x1; x++)
-			p.b(x, y, z, PecaEspirita.escada(p.estilo().banco, encosto));
+			p.b(x, y, z, p.assento("cadeira_estudo", encosto));
 	}
 
 	static void estante(PecaEspirita p, int x0, int y0, int z0, int x1, int y1, int z1) {
@@ -149,11 +150,14 @@ public final class Plantas {
 		p.b(6, 1, 8, PecaEspirita.lajeCima(e.laje));
 		p.b(8, 1, 8, PecaEspirita.lajeCima(e.laje));
 		p.livroNaMesa(7, 1, 8, S);
-		p.b(7, 1, 9, PecaEspirita.escada(e.banco, N)); // cadeira do dirigente, de frente para o público
+		p.b(7, 1, 9, p.assento("cadeira_estudo", N)); // cadeira do dirigente, de frente para o público
 		estante(p, 2, 1, 10, 3, 2, 10);
 		estante(p, 11, 1, 10, 12, 2, 10);
 		p.vaso(2, 1, 3);
 		p.vaso(12, 1, 3);
+		p.movel("vaso_flores", 6, 2, 8, S);
+		p.movel("luminaria_mesa", 8, 2, 8, S);
+		p.movel("mural_evangelho", 5, 2, 10, S);
 		p.jarraAgua(12, 1, 8);
 		p.lanterna(4, 4, 5, true);
 		p.lanterna(10, 4, 5, true);
@@ -163,8 +167,8 @@ public final class Plantas {
 		p.paredeInterna(2, 11, 12, 11, 4);
 		p.abrirPorta(10, 11, S);
 		p.caixa(2, 1, 12, 12, 1, 14, e.tapete);
-		p.b(4, 1, 13, PecaEspirita.escada(e.banco, S));
-		p.b(6, 1, 13, PecaEspirita.escada(e.banco, S));
+		p.b(4, 1, 13, p.assento("maca_passe", S));
+		p.b(6, 1, 13, p.assento("maca_passe", S));
 		p.jarraAgua(11, 1, 14);
 		estante(p, 2, 1, 14, 2, 2, 14);
 		p.lanterna(6, 4, 13, true);
@@ -199,9 +203,10 @@ public final class Plantas {
 		// Salão de palestras (x 2..14, z 3..14) com tablado e tribuna.
 		p.caixa(5, 1, 12, 11, 1, 14, e.piso);
 		for (int x = 5; x <= 11; x++)
-			p.b(x, 1, 11, PecaEspirita.escada(e.banco, N));
+			p.b(x, 1, 11, p.assento("cadeira_estudo", N));
 		p.tribuna(8, 2, 13, S);
 		p.vaso(5, 2, 14);
+		p.movel("mural_evangelho", 6, 3, 14, S);
 		p.vaso(11, 2, 14);
 		p.caixa(8, 1, 3, 8, 1, 10, e.tapete);
 		for (int z : new int[]{4, 6, 8}) {
@@ -221,15 +226,17 @@ public final class Plantas {
 		p.b(19, 1, 5, PecaEspirita.lajeCima(e.laje));
 		p.b(21, 1, 5, PecaEspirita.lajeCima(e.laje));
 		p.livroNaMesa(20, 1, 5, S);
-		p.b(19, 1, 4, PecaEspirita.escada(e.banco, S));
-		p.b(21, 1, 4, PecaEspirita.escada(e.banco, S));
+		p.b(19, 1, 4, p.assento("cadeira_estudo", S));
+		p.b(21, 1, 4, p.assento("cadeira_estudo", S));
 		p.vaso(16, 1, 3);
+		p.movel("luminaria_mesa", 19, 2, 5, S);
+		p.movel("globo_estudo", 21, 2, 5, S);
 		p.lanterna(20, 5, 5, true);
 
 		// Sala de passes (x 16..24, z 9..13).
 		p.caixa(17, 1, 9, 24, 1, 13, Blocks.LIGHT_BLUE_CARPET);
 		for (int x : new int[]{18, 20, 22})
-			p.b(x, 1, 11, PecaEspirita.escada(e.banco, S));
+			p.b(x, 1, 11, p.assento("maca_passe", S));
 		p.jarraAgua(23, 1, 13);
 		p.vaso(24, 1, 9);
 		p.lanterna(20, 5, 11, true);
@@ -250,7 +257,9 @@ public final class Plantas {
 		p.b(2, 1, 21, PecaEspirita.virado(Blocks.SMOKER, E));
 		p.b(2, 1, 22, Blocks.BARREL);
 		p.b(3, 1, 22, Blocks.BARREL);
+		p.movel("filtro_barro", 3, 2, 22, N);
 		mesa(p, 7, 12, 18);
+		p.movel("vaso_flores", 9, 2, 18, S);
 		cadeiras(p, 7, 12, 1, 17, S);
 		cadeiras(p, 7, 12, 1, 19, N);
 		mesa(p, 7, 12, 21);
@@ -381,7 +390,9 @@ public final class Plantas {
 		p.b(6, 6, 10, PecaEspirita.lajeCima(e.laje));
 		p.b(8, 6, 10, PecaEspirita.lajeCima(e.laje));
 		p.livroNaMesa(7, 6, 10, S);
-		p.b(7, 6, 9, PecaEspirita.escada(e.banco, S));
+		p.movel("luminaria_mesa", 6, 7, 10, N);
+		p.movel("globo_estudo", 8, 7, 10, N);
+		p.b(7, 6, 9, p.assento("cadeira_estudo", S));
 		p.b(10, 6, 13, PecaEspirita.virado(Blocks.LECTERN, W));
 		p.b(4, 6, 13, Blocks.CHISELED_BOOKSHELF);
 		p.vaso(11, 6, 6);
@@ -414,11 +425,13 @@ public final class Plantas {
 		p.vaso(7, 2, 2);
 		p.cama(3, 1, 9, Blocks.WHITE_BED, N);
 		p.livroNaMesa(8, 1, 9, S); // escrivaninha simples
-		p.b(8, 1, 8, PecaEspirita.escada(e.banco, S));
+		p.b(8, 1, 8, p.assento("cadeira_estudo", S));
 		mesa(p, 4, 5, 5);
-		p.b(4, 1, 4, PecaEspirita.escada(e.banco, S));
-		p.b(5, 1, 6, PecaEspirita.escada(e.banco, N));
-		p.jarraAgua(9, 1, 4); // filtro de água
+		p.b(4, 1, 4, p.assento("cadeira_estudo", S));
+		p.b(5, 1, 6, p.assento("cadeira_estudo", N));
+		p.b(9, 1, 4, Blocks.BARREL);
+		p.movel("filtro_barro", 9, 2, 4, W);
+		p.movel("vaso_flores", 4, 2, 5, S);
 		estante(p, 9, 1, 10, 9, 2, 10);
 		p.lanterna(6, 4, 7, true);
 
@@ -434,7 +447,7 @@ public final class Plantas {
 		p.b(17, 1, 11, PecaEspirita.lajeCima(e.laje));
 		p.b(19, 1, 11, PecaEspirita.lajeCima(e.laje));
 		p.livroNaMesa(18, 1, 11, S);
-		p.b(18, 1, 12, PecaEspirita.escada(e.banco, N));
+		p.b(18, 1, 12, p.assento("cadeira_estudo", N));
 		p.jarraAgua(23, 1, 12);
 		estante(p, 14, 1, 12, 14, 2, 12);
 		p.vaso(23, 1, 4);
@@ -526,8 +539,8 @@ public final class Plantas {
 		p.vaso(2, 1, 4);
 		// Sala de atendimento fraterno (conversa reservada, gratuita).
 		p.b(6, 1, 11, PecaEspirita.lajeCima(e.laje));
-		p.b(5, 1, 11, PecaEspirita.escada(e.banco, E));
-		p.b(7, 1, 11, PecaEspirita.escada(e.banco, W));
+		p.b(5, 1, 11, p.assento("cadeira_estudo", E));
+		p.b(7, 1, 11, p.assento("cadeira_estudo", W));
 		p.jarraAgua(11, 1, 12);
 		p.vaso(2, 1, 12);
 		p.lanterna(6, 4, 6, true);
@@ -614,8 +627,8 @@ public final class Plantas {
 		p.porta(75, 40, W);
 		mesa(p, 79, 80, 38);
 		mesa(p, 83, 84, 38);
-		p.b(79, 1, 37, PecaEspirita.escada(e.banco, S));
-		p.b(83, 1, 37, PecaEspirita.escada(e.banco, S));
+		p.b(79, 1, 37, p.assento("cadeira_estudo", S));
+		p.b(83, 1, 37, p.assento("cadeira_estudo", S));
 		for (int z = 41; z <= 44; z++)
 			p.b(86, 1, z, Blocks.BARREL); // arquivo
 		p.b(80, 1, 44, Blocks.CARTOGRAPHY_TABLE);
@@ -633,7 +646,7 @@ public final class Plantas {
 		p.caixa(14, 3, 57, 18, 3, 57, e.cerca);
 		p.caixa(14, 3, 74, 18, 3, 74, e.cerca);
 		for (int z = 58; z <= 73; z++)
-			p.b(1, 1, z, PecaEspirita.escada(e.banco, W));
+			p.b(1, 1, z, p.assento("cadeira_estudo", W));
 		p.placa(31, 1, 53, S, false, "Quadra", "Esporte e", "convivência", "");
 
 		p.edificio(34, 55, 54, 66, 4, Telhado.PLANO);
@@ -727,13 +740,13 @@ public final class Plantas {
 		p.porta(22, 11, E);
 		p.caixa(3, 1, 6, 5, 1, 16, e.piso);
 		for (int z = 6; z <= 16; z++)
-			p.b(6, 1, z, PecaEspirita.escada(e.banco, W));
+			p.b(6, 1, z, p.assento("cadeira_estudo", W));
 		p.tribuna(5, 2, 11, E);
 		for (int x = 9; x <= 19; x += 2) {
 			for (int z = 4; z <= 9; z++)
-				p.b(x, 1, z, PecaEspirita.escada(e.banco, E));
+				p.b(x, 1, z, p.assento("cadeira_estudo", E));
 			for (int z = 13; z <= 19; z++)
-				p.b(x, 1, z, PecaEspirita.escada(e.banco, E));
+				p.b(x, 1, z, p.assento("cadeira_estudo", E));
 		}
 		p.caixa(8, 1, 10, 21, 1, 12, e.tapete);
 		p.vaso(3, 2, 6);
@@ -808,8 +821,8 @@ public final class Plantas {
 			p.cama(xa + 1, 1, 47, Blocks.RED_BED, N);
 			p.cama(xa + 3, 1, 47, Blocks.BLUE_BED, N);
 			mesa(p, xa + 5, xa + 6, 46);
-			p.b(xa + 5, 1, 45, PecaEspirita.escada(e.banco, S));
-			p.b(xa + 6, 1, 47, PecaEspirita.escada(e.banco, N));
+			p.b(xa + 5, 1, 45, p.assento("cadeira_estudo", S));
+			p.b(xa + 6, 1, 47, p.assento("cadeira_estudo", N));
 			estante(p, xa + 7, 1, 48, xa + 7, 2, 48);
 			p.vaso(xa + 1, 1, 44);
 			p.lanterna(xa + 4, 4, 46, true);
@@ -844,7 +857,7 @@ public final class Plantas {
 		// Palco com tribuna.
 		p.caixa(4, 1, 27, 28, 1, 32, e.estrutura);
 		for (int x = 13; x <= 19; x++)
-			p.b(x, 1, 26, PecaEspirita.escada(e.banco, N));
+			p.b(x, 1, 26, p.assento("cadeira_estudo", N));
 		p.tribuna(16, 2, 29, S);
 		estante(p, 4, 2, 32, 7, 4, 32);
 		estante(p, 25, 2, 32, 28, 4, 32);

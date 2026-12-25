@@ -11,6 +11,7 @@ import net.mcreator.modespiritismominecraft.espiritismo.ClasseEspiritual;
 import net.mcreator.modespiritismominecraft.espiritismo.Jornada;
 import net.mcreator.modespiritismominecraft.espiritismo.Moralidade;
 import net.mcreator.modespiritismominecraft.espiritismo.biblioteca.BibliotecaApi;
+import net.mcreator.modespiritismominecraft.espiritismo.mundo.EventosLocais;
 import net.mcreator.modespiritismominecraft.espiritismo.narrativa.Agenda;
 import net.mcreator.modespiritismominecraft.espiritismo.narrativa.DadosNarrativa;
 import net.mcreator.modespiritismominecraft.espiritismo.narrativa.Historias;
@@ -65,6 +66,11 @@ public final class Missoes {
 		return p -> Lugares.descoberto(p, lugar);
 	}
 
+	/** Fato já guardado em DadosNarrativa (ver {@link EventosLocais}). */
+	private static Predicate<Player> marca(String marca) {
+		return p -> DadosNarrativa.tem(p, marca);
+	}
+
 	private static Predicate<Player> tutorial(int etapa) {
 		return p -> Jornada.etapa(p) > etapa;
 	}
@@ -117,6 +123,25 @@ public final class Missoes {
 				"O Livro dos Espíritos, q. 886", "caridade", "", conquista("mansao"));
 		m("ter_palestra", TERRA, "Uma palestra inteira", "auditorio", "Ouça uma palestra até o fim, no auditório.", "As leis morais explicadas no dia a dia.", "O Livro dos Espíritos, 3ª parte",
 				"leis morais", "", conquista("palestra"));
+		m("ter_colegio", TERRA, "Uma escola sem castigo", "colegio", "Encontre o colégio e leia o livro do saguão, logo na entrada.",
+				"Quem foi o professor Eurípedes Barsanulfo e como era a escola gratuita de Sacramento, aberta em 1907.",
+				"J. P. V. da Silva, dissertação, UFU, 2017; O Livro dos Espíritos, q. 917", "progresso", "", marca(EventosLocais.LEU + "colegio"));
+		m("ter_colegio_ceu", TERRA, "Aula de astronomia", "colegio", "No colégio, suba a escada e leia o livro do atril do salão.", "A ordem dos planetas e o ensino sobre a pluralidade dos mundos.",
+				"O Livro dos Espíritos, q. 55; O Evangelho segundo o Espiritismo, cap. III", "mundos habitados", "ter_colegio", marca(EventosLocais.LEU + "colegio_astronomia"));
+		m("ter_pedro_leopoldo", TERRA, "Mesa, livros e poucas cadeiras", "pedro_leopoldo", "Encontre a casa e leia o livro da sala. Depois, conheça o barracão e a horta.",
+				"A juventude de Chico Xavier: trabalho comum, estudo e constância. Mediunidade não é profissão.", "O Evangelho segundo o Espiritismo, cap. XXVI; B. Lewgoy, USP, 2001", "mediunidade", "",
+				marca(EventosLocais.LEU + "pedro_leopoldo"));
+		m("ter_consultorio", TERRA, "O médico dos pobres", "consultorio", "Encontre o consultório e leia o livro da sala de espera.",
+				"Quem foi Bezerra de Menezes e por que prece e passe não substituem o médico.", "O Livro dos Espíritos, q. 886; biografias citadas no livro do lugar", "caridade", "",
+				marca(EventosLocais.LEU + "consultorio"));
+		m("ter_horta", TERRA, "A horta de todos", "horta", "Encontre a horta comunitária e leia o livro do galpão.", "Como a comunidade planta, reparte e devolve à terra.", "O Livro dos Espíritos, q. 705 e 766 a 768",
+				"caridade", "", marca(EventosLocais.LEU + "horta"));
+		m("ter_horta_plantar", TERRA, "Plantar para doar", "horta", "Pegue sementes no barril do galpão e plante no canteiro vazio da horta.", "O bem também se faz com paciência: planta-se hoje, reparte-se depois.",
+				"O Livro dos Espíritos, q. 674 e 886", "trabalho", "ter_horta", marca(EventosLocais.PLANTOU));
+		m("ter_gruta", TERRA, "Um lugar de silêncio", "gruta", "Encontre a Gruta da Prece e entre devagar.", "Recolher-se um pouco ajuda a pensar melhor. O lugar não é sagrado: a prece vale em toda parte.",
+				"O Evangelho segundo o Espiritismo, cap. XXVII", "prece", "", visitou("gruta"));
+		m("ter_gruta_prece", TERRA, "Com simplicidade", "gruta", "Dentro da gruta, faça uma prece (tecla B).", "Não há fórmula: vale a intenção, não o tamanho.", "O Livro dos Espíritos, q. 658 a 663", "prece", "ter_gruta",
+				marca(EventosLocais.OROU));
 		m("ter_cidade", TERRA, "Ruas e praças", "cidade", "Encontre uma cidade e passeie por ela.", "O bem acontece em toda parte: na escola, no posto de saúde, na horta.",
 				"O Livro dos Espíritos, q. 766", "caridade", "", visitou("cidade"));
 		m("ter_vila", TERRA, "Quem precisa de ajuda", "vila", "Encontre uma vila grande e veja se alguém passa necessidade.", "A sociedade é uma escola: precisamos uns dos outros.",
@@ -169,6 +194,9 @@ public final class Missoes {
 		visita("nl_uniao", "União Divina", "Cuida das águas e da ligação com planos mais altos.", "Nosso Lar, cap. 10", "prece");
 		visita("nl_bosque", "Bosque das Águas", "A água como veículo de fluidos, alimento e remédio na colônia.", "Nosso Lar, cap. 10", "fluido");
 		visita("nl_musica", "Campo da Música", "Alegria simples e convivência.", "Nosso Lar, cap. 45", "progresso");
+		m("nl_viagem", COLONIA, "Viajar de aeróbus", "nl_aerobus", "Clique no atril de uma estação, escolha um destino e viaje no carro aéreo.",
+				"O carro corre a uns cinco metros do solo, cheio de passageiros, com paradas pelo caminho.", "Nosso Lar, cap. 10", "mundo espiritual", "nl_despertar",
+				p -> DadosNarrativa.tem(p, net.mcreator.modespiritismominecraft.espiritismo.colonia.FrotaAerobus.MARCA_VIAGEM));
 		visita("nl_oficinas", "Oficinas", "O trabalho é medido em horas de serviço: o bônus-hora.", "Nosso Lar, caps. 11 e 22", "trabalho");
 
 		for (Historias.Historia h : Historias.TODAS.values()) {

@@ -78,5 +78,6 @@ public final class RegistroMundo {
 		TIPOS_ESTRUTURA.register(modBus);
 		TIPOS_PECA.register(modBus);
 		ATTACHMENTS.register(modBus);
+		EventosLocais.registrar();
 	}
 }

@@ -51,7 +51,22 @@ public enum Estilo {
 			Blocks.BIRCH_STAIRS, Blocks.GLASS_PANE, Blocks.STONE_BRICKS, Blocks.DIRT_PATH, Blocks.BLUE_CARPET),
 	/** Auditório moderno. */
 	AUDITORIO(Blocks.POLISHED_ANDESITE, Blocks.SMOOTH_QUARTZ, Blocks.POLISHED_DEEPSLATE, Blocks.SMOOTH_QUARTZ_STAIRS, Blocks.SMOOTH_QUARTZ, Blocks.SMOOTH_QUARTZ_SLAB,
-			Blocks.DARK_OAK_DOOR, Blocks.DARK_OAK_FENCE, Blocks.DARK_OAK_STAIRS, Blocks.GLASS_PANE, Blocks.STONE_BRICKS, Blocks.SMOOTH_STONE, Blocks.RED_CARPET);
+			Blocks.DARK_OAK_DOOR, Blocks.DARK_OAK_FENCE, Blocks.DARK_OAK_STAIRS, Blocks.GLASS_PANE, Blocks.STONE_BRICKS, Blocks.SMOOTH_STONE, Blocks.RED_CARPET),
+	/** Colégio mineiro do começo do século XX: paredes creme, pilastras claras, telha de barro, madeira escura. */
+	COLEGIO(Blocks.OAK_PLANKS, Blocks.SMOOTH_SANDSTONE, Blocks.QUARTZ_PILLAR, Blocks.BRICK_STAIRS, Blocks.BRICKS, Blocks.DARK_OAK_SLAB, Blocks.DARK_OAK_DOOR, Blocks.DARK_OAK_FENCE,
+			Blocks.SPRUCE_STAIRS, Blocks.GLASS_PANE, Blocks.STONE_BRICKS, Blocks.STONE_BRICKS, Blocks.GREEN_CARPET),
+	/** Casa caiada de cidade pequena: branco com barrado azul, chão de barro cozido. */
+	CAIADO(Blocks.TERRACOTTA, Blocks.WHITE_CONCRETE, Blocks.STRIPPED_SPRUCE_LOG, Blocks.BRICK_STAIRS, Blocks.BRICKS, Blocks.OAK_SLAB, Blocks.OAK_DOOR, Blocks.OAK_FENCE, Blocks.OAK_STAIRS,
+			Blocks.GLASS_PANE, Blocks.COBBLESTONE, Blocks.COARSE_DIRT, Blocks.WHITE_CARPET),
+	/** Sobrado do Rio de Janeiro do século XIX: parede clara, portais de pedra, tábua corrida. */
+	CARIOCA(Blocks.SPRUCE_PLANKS, Blocks.CALCITE, Blocks.POLISHED_GRANITE, Blocks.BRICK_STAIRS, Blocks.BRICKS, Blocks.SPRUCE_SLAB, Blocks.DARK_OAK_DOOR, Blocks.DARK_OAK_FENCE,
+			Blocks.SPRUCE_STAIRS, Blocks.GLASS_PANE, Blocks.STONE_BRICKS, Blocks.ANDESITE, Blocks.GREEN_CARPET),
+	/** Galpão de madeira da horta. */
+	RURAL(Blocks.PACKED_MUD, Blocks.OAK_PLANKS, Blocks.SPRUCE_LOG, Blocks.BRICK_STAIRS, Blocks.BRICKS, Blocks.SPRUCE_SLAB, Blocks.SPRUCE_DOOR, Blocks.SPRUCE_FENCE, Blocks.SPRUCE_STAIRS,
+			Blocks.GLASS_PANE, Blocks.COBBLESTONE, Blocks.DIRT_PATH, Blocks.YELLOW_CARPET),
+	/** Recanto de pedra e musgo. */
+	NATURAL(Blocks.STONE, Blocks.STONE, Blocks.MOSSY_COBBLESTONE, Blocks.STONE_STAIRS, Blocks.STONE, Blocks.OAK_SLAB, Blocks.OAK_DOOR, Blocks.OAK_FENCE, Blocks.OAK_STAIRS, Blocks.GLASS_PANE,
+			Blocks.STONE, Blocks.DIRT_PATH, Blocks.MOSS_CARPET);
 
 	public final Block piso, parede, estrutura, telhadoEscada, telhadoBloco, laje, porta, cerca, banco, vidro, fundacao, caminho, tapete;
 

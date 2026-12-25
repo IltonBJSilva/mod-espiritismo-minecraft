@@ -45,6 +45,12 @@ public class EstruturaEspirita extends Structure {
 			return Optional.empty();
 		if (modelo != Modelo.MANSAO_DO_CAMINHO && Vizinhanca.candidatoPerto(ctx.registryAccess(), ctx.seed(), Vizinhanca.MANSAO, chunk, 7))
 			return Optional.empty();
+		// Os locais novos cedem o lugar a qualquer construção isolada que venha antes deles na lista.
+		if (modelo.novoLocal())
+			for (Modelo outro : Modelo.values())
+				if (!outro.lote && outro.ordinal() < modelo.ordinal() && outro != Modelo.MANSAO_DO_CAMINHO
+						&& Vizinhanca.candidatoPerto(ctx.registryAccess(), ctx.seed(), Vizinhanca.conjunto(outro), chunk, 3))
+					return Optional.empty();
 		int x0 = chunk.getMinBlockX(), z0 = chunk.getMinBlockZ();
 		boolean girado = direcao.getAxis() == Direction.Axis.X;
 		int sx = girado ? modelo.profundidade : modelo.largura;
@@ -64,7 +70,7 @@ public class EstruturaEspirita extends Structure {
 				min = Math.min(min, h);
 				max = Math.max(max, h);
 			}
-		int limite = Math.max(8, Math.max(sx, sz) / 4);
+		int limite = Math.max(modelo.novoLocal() ? 10 : 8, Math.max(sx, sz) / 4);
 		if (max - min > limite)
 			return Optional.empty();
 		int y = Math.round(soma / (float) n);

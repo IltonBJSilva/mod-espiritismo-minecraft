@@ -40,6 +40,9 @@ import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.WallSignBlock;
+import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.Container;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.item.component.WrittenBookContent;
@@ -281,6 +284,16 @@ public class PecaEspirita extends ScatteredFeaturePiece {
 
 	// ------------------------------------------------------------------ elementos
 
+	/** Assento do mod ("banco_centro", "cadeira_estudo", "maca_passe"), com o encosto para {@code encosto}; substituto: escada do estilo. */
+	public BlockState assento(String id, Direction encosto) {
+		return modOu(id, escada(estilo.banco, encosto), encosto.getOpposite());
+	}
+
+	/** Móvel do mod com a frente para {@code lado}; sem ele, não põe nada. */
+	public void movel(String id, int x, int y, int z, Direction lado) {
+		blocoMod(id).ifPresent(bl -> b(x, y, z, virado(bl, lado)));
+	}
+
 	public void porta(int x, int z, Direction lado) {
 		BlockState base = estilo.porta.defaultBlockState().setValue(DoorBlock.FACING, lado);
 		b(x, 1, z, base.setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER));
@@ -418,6 +431,35 @@ public class PecaEspirita extends ScatteredFeaturePiece {
 			atril.setBook(livro.copy());
 	}
 
+	/** Barril com alguns itens dentro. */
+	public void barril(int x, int y, int z, ItemStack... itens) {
+		b(x, y, z, Blocks.BARREL.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP));
+		BlockPos pos = mundo(x, y, z);
+		if (caixaChunk.isInside(pos) && level.getBlockEntity(pos) instanceof Container c)
+			for (int i = 0; i < itens.length; i++)
+				c.setItem(i, itens[i].copy());
+	}
+
+	/**
+	 * Acerta as formas que dependem dos vizinhos (cercas, muros, vidraças e cantos de escada/telhado). Num mundo já
+	 * carregado, faz na hora; na geração, pede ao Minecraft que o faça quando os chunks vizinhos estiverem prontos.
+	 */
+	public void ajustarFormas() {
+		BoundingBox lote = boundingBox.inflatedBy(1);
+		for (int x = Math.max(lote.minX(), caixaChunk.minX()); x <= Math.min(lote.maxX(), caixaChunk.maxX()); x++)
+			for (int z = Math.max(lote.minZ(), caixaChunk.minZ()); z <= Math.min(lote.maxZ(), caixaChunk.maxZ()); z++)
+				for (int y = boundingBox.minY(); y <= boundingBox.maxY(); y++) {
+					BlockPos pos = new BlockPos(x, y, z);
+					BlockState s = level.getBlockState(pos);
+					if (!(s.getBlock() instanceof CrossCollisionBlock || s.getBlock() instanceof WallBlock || s.getBlock() instanceof StairBlock))
+						continue;
+					if (level instanceof ServerLevel)
+						level.setBlock(pos, Block.updateFromNeighbourShapes(s, level, pos), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+					else
+						level.getChunk(pos).markPosForPostprocessing(pos);
+				}
+	}
+
 	// ------------------------------------------------------------------ moradores com papel
 
 	/**
@@ -457,15 +499,17 @@ public class PecaEspirita extends ScatteredFeaturePiece {
 
 	/** Coloca um NPC (por ID, ignorado se não existir) se a posição cair neste chunk. */
 	public void npc(String id, int x, int y, int z, int raio) {
+		BuiltInRegistries.ENTITY_TYPE.getOptional(RegistroMundo.id(id)).ifPresent(tipo -> criatura(tipo, x, y, z, raio));
+	}
+
+	/** Coloca uma criatura (NPC ou bicho de quintal) que fica por perto, se a posição cair neste chunk. */
+	public void criatura(EntityType<?> tipo, int x, int y, int z, int raio) {
 		if (!comNpcs)
 			return;
 		BlockPos pos = mundo(x, y, z);
 		if (!caixaChunk.isInside(pos))
 			return;
-		Optional<EntityType<?>> tipo = BuiltInRegistries.ENTITY_TYPE.getOptional(RegistroMundo.id(id));
-		if (tipo.isEmpty())
-			return;
-		Entity e = tipo.get().create(level.getLevel(), EntitySpawnReason.STRUCTURE);
+		Entity e = tipo.create(level.getLevel(), EntitySpawnReason.STRUCTURE);
 		if (e == null)
 			return;
 		e.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, aleatorio.nextFloat() * 360F, 0F);
@@ -587,7 +631,7 @@ public class PecaEspirita extends ScatteredFeaturePiece {
 	/** Fileira de bancos (escadas) de x0 a x1 em z, olhando para +z (a frente local onde fica a mesa/tribuna). */
 	public void fileiraBancos(int x0, int x1, int y, int z) {
 		for (int x = x0; x <= x1; x++)
-			b(x, y, z, escada(estilo.banco, Direction.SOUTH));
+			b(x, y, z, assento("banco_centro", Direction.SOUTH));
 	}
 
 	/** Linha de cerca conectada. */

@@ -25,6 +25,11 @@ public final class Vizinhanca {
 	private Vizinhanca() {
 	}
 
+	/** O structure_set de uma construção isolada (tem o mesmo id do modelo). */
+	public static ResourceKey<StructureSet> conjunto(Modelo modelo) {
+		return ResourceKey.create(Registries.STRUCTURE_SET, RegistroMundo.id(modelo.id));
+	}
+
 	/**
 	 * Se algum candidato do conjunto {@code conjunto} fica a até {@code raioChunks} (distância de Chebyshev) de
 	 * {@code chunk}. Conjuntos ausentes ou de outro tipo de distribuição são ignorados (false).

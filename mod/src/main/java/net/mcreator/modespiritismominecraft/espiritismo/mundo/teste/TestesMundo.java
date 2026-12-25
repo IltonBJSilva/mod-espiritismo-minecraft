@@ -111,9 +111,10 @@ public final class TestesMundo {
 	}
 
 	private static final String[] ESTRUTURAS = {"centro_pequeno", "centro_medio", "centro_grande", "casa_kardec", "casa_chico", "mansao_do_caminho", "auditorio_haroldo",
+			"colegio_allan_kardec", "casa_pedro_leopoldo", "consultorio_dos_pobres", "horta_comunitaria", "gruta_da_prece",
 			"vila_grande", "vila_grande_deserto", "vila_grande_savana", "vila_grande_taiga", "vila_grande_neve", "povoado", "cidade_pequena", "cidade_media"};
 	private static final String[] CONJUNTOS = {"centro_pequeno", "centro_medio", "centro_grande", "casa_kardec", "casa_chico", "mansao_do_caminho", "auditorio_haroldo",
-			"vila_grande"};
+			"colegio_allan_kardec", "casa_pedro_leopoldo", "consultorio_dos_pobres", "horta_comunitaria", "gruta_da_prece", "vila_grande"};
 
 	private TestesMundo() {
 	}
@@ -227,7 +228,7 @@ public final class TestesMundo {
 		for (String c : new String[]{"povoado", "cidade_pequena", "cidade_media", "vila_grande"})
 			helper.assertTrue(doConjunto.contains(estruturas.getValue(id(c))), c + " fora do conjunto vila_grande");
 		helper.assertValueEqual(estruturas.get(RegistroMundo.CENTROS_ESPIRITAS).map(h -> h.size()).orElse(0), 3, "tag centros_espiritas");
-		helper.assertValueEqual(estruturas.get(RegistroMundo.LOCAIS_ESPECIAIS).map(h -> h.size()).orElse(0), 4, "tag locais_especiais");
+		helper.assertValueEqual(estruturas.get(RegistroMundo.LOCAIS_ESPECIAIS).map(h -> h.size()).orElse(0), 9, "tag locais_especiais");
 		helper.assertValueEqual(estruturas.get(RegistroMundo.VILAS_GRANDES).map(h -> h.size()).orElse(0), 5, "tag vilas_grandes");
 		helper.assertValueEqual(estruturas.get(RegistroMundo.CIDADES).map(h -> h.size()).orElse(0), 3, "tag cidades");
 		helper.succeed();
@@ -439,6 +440,10 @@ public final class TestesMundo {
 			corpo.run();
 			return;
 		}
+		// O servidor de testes não dorme entre os ticks: 100 ticks passavam em milissegundos, antes de os chunks serem gerados em
+		// segundo plano, e os voluntários dos chunks atrasados não eram encontrados. Aqui se dá tempo real à geração.
+		if (tentativa >= 5)
+			java.util.concurrent.locks.LockSupport.parkNanos(50_000_000L);
 		helper.runAfterDelay(1, () -> quandoAtivos(helper, level, chunks, corpo, tentativa + 1));
 	}
 
@@ -455,6 +460,14 @@ public final class TestesMundo {
 		});
 	}
 
+	/** Assento do mod em {@code pos}, com a frente voltada para o bloco {@code frente}. */
+	private static void assento(GameTestHelper helper, ServerLevel level, BlockPos pos, BlockPos frente, String id, String oQue) {
+		var s = level.getBlockState(pos);
+		helper.assertTrue(s.is(PecaEspirita.blocoMod(id).orElseThrow()), oQue + ": " + s);
+		var lado = s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING);
+		helper.assertValueEqual(pos.relative(lado), frente, oQue);
+	}
+
 	private static void centroPequeno(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
 		BlockPos origem = origem(helper, ALTURA);
@@ -469,13 +482,13 @@ public final class TestesMundo {
 			helper.assertValueEqual(porta[0], local(origem, m, 7, 1, 2), "posição da porta");
 			helper.assertTrue(level.getBlockState(local(origem, m, 3, 0, 5)).is(Blocks.OAK_PLANKS), "piso do salão");
 			helper.assertTrue(level.getBlockState(local(origem, m, 3, 2, 5)).isAir(), "interior não foi limpo");
-			helper.assertTrue(level.getBlockState(local(origem, m, 2, 1, 4)).is(Blocks.OAK_STAIRS), "bancos do salão");
+			assento(helper, level, local(origem, m, 2, 1, 4), local(origem, m, 2, 1, 5), "banco_centro", "bancos do salão, virados para a mesa");
 			var livro = PecaEspirita.blocoMod("livro_1857");
 			if (livro.isPresent())
 				helper.assertTrue(level.getBlockState(local(origem, m, 7, 2, 8)).is(livro.get()), "livro_1857 na mesa");
 			else
 				helper.assertTrue(level.getBlockState(local(origem, m, 7, 1, 8)).is(Blocks.LECTERN), "atril (substituto do livro) ausente");
-			helper.assertTrue(level.getBlockState(local(origem, m, 7, 1, 9)).is(Blocks.OAK_STAIRS), "cadeira do dirigente");
+			assento(helper, level, local(origem, m, 7, 1, 9), local(origem, m, 7, 1, 8), "cadeira_estudo", "cadeira do dirigente, de frente para o público");
 			helper.assertFalse(level.getBlockState(local(origem, m, 1, -1, 2)).isAir(), "fundação ausente");
 			AABB caixa = new AABB(origem).expandTowards(m.largura, 8, m.profundidade).inflate(4);
 			for (String npc : new String[]{"dirigente", "passista"}) {
@@ -498,8 +511,8 @@ public final class TestesMundo {
 		List<ChunkPos> chunks = forcar(level, origem.getX() - 4, origem.getZ() - 4, origem.getX() + 48, origem.getZ() + 48);
 		List<Etapa> etapas = new ArrayList<>();
 		for (Modelo m : Modelo.values()) {
-			if (m.lote || m == Modelo.MANSAO_DO_CAMINHO)
-				continue; // lotes e Mansão têm testes próprios
+			if (m.lote || m.novoLocal() || m == Modelo.MANSAO_DO_CAMINHO)
+				continue; // lotes, Mansão e locais novos (TestesLocais) têm testes próprios
 			etapas.add(new Etapa(() -> {
 				plataforma(level, origem, m.largura, m.profundidade);
 				Estilo estilo = m.estiloFixo != null ? m.estiloFixo : Estilo.values()[m.ordinal() % 4];

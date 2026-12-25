@@ -18,6 +18,12 @@ public enum Modelo implements StringRepresentable {
 	CASA_CHICO("casa_chico", 27, 22, 13, Estilo.MINEIRO),
 	MANSAO_DO_CAMINHO("mansao_do_caminho", 89, 79, 12, Estilo.BAIANO),
 	AUDITORIO_HAROLDO("auditorio_haroldo", 33, 36, 14, Estilo.AUDITORIO),
+	// ---- locais dos trabalhadores e da comunidade (plantas em PlantasLocais)
+	COLEGIO_ALLAN_KARDEC("colegio_allan_kardec", 37, 42, 19, Estilo.COLEGIO),
+	CASA_PEDRO_LEOPOLDO("casa_pedro_leopoldo", 29, 34, 13, Estilo.CAIADO),
+	CONSULTORIO_DOS_POBRES("consultorio_dos_pobres", 21, 28, 17, Estilo.CARIOCA),
+	HORTA_COMUNITARIA("horta_comunitaria", 35, 31, 12, Estilo.RURAL),
+	GRUTA_DA_PRECE("gruta_da_prece", 25, 28, 12, Estilo.NATURAL),
 	// ---- lotes das cidades procedurais (múltiplos de 16; ruas nas bordas x = 0..2 e z = 0..2 do lote)
 	CASA_TERREA("casa_terrea", 16, 16, 12, null, true),
 	CASA_SOBRADO("casa_sobrado", 16, 16, 12, null, true),
@@ -58,6 +64,11 @@ public enum Modelo implements StringRepresentable {
 		this.profundidade = profundidade;
 		this.altura = altura;
 		this.estiloFixo = estiloFixo;
+	}
+
+	/** Um dos cinco locais desenhados em {@link PlantasLocais}. */
+	public boolean novoLocal() {
+		return !lote && ordinal() >= COLEGIO_ALLAN_KARDEC.ordinal();
 	}
 
 	@Override
