@@ -14,8 +14,8 @@ import java.util.ArrayList;
  * Inspiração: <i>Nosso Lar</i> (André Luiz / Chico Xavier, FEB, 1944), cap. 8 — a Governadoria fica no centro de uma
  * praça e é o "ponto de convergência dos seis ministérios", que dela partem em forma triangular; cap. 10 — o aeróbus,
  * carro aéreo suspenso a uns cinco metros do solo, com paradas pelo caminho, leva ao Bosque das Águas (Rio Azul),
- * cuja distribuição de águas cabe ao Ministério da União Divina. A muralha, os portões e a torre de luz central vêm da
- * representação do filme (2010); o livro não descreve muralhas. Canal, pontes, postos de orientação, oficinas e torre
+ * cuja distribuição de águas cabe ao Ministério da União Divina. A muralha e o portão estão no
+ * livro (caps. 3 e 9); o desenho deles e a torre de luz central seguem o filme (2010). Canal, pontes, postos de orientação, oficinas e torre
  * de comunicação são adaptação do jogo.
  * <p>
  * Traçado v3 ("monumental"): praça central de raio 44, três anéis viários (62, 142 e 226), um anel de bairro (184) nos

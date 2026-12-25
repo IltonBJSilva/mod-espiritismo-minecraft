@@ -13,7 +13,7 @@ import static net.mcreator.modespiritismominecraft.espiritismo.colonia.Pecas.*;
 /**
  * Muralha (5 de espessura, adarve a 11 blocos, frestas de luz verde-água), doze torres com agulha de cobre e os quatro
  * portões monumentais (arco de 9 × 9, casa do portão, duas torres altas, estandartes e sinalização de saída).
- * A muralha vem do filme de 2010; o livro não a descreve.
+ * A muralha está no livro (Nosso Lar, caps. 3 e 9); as formas são inspiradas no filme de 2010.
  */
 final class PecasMuralha {
 	private PecasMuralha() {

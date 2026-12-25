@@ -495,7 +495,7 @@ public final class Plantas {
 
 	/** Voluntário de um setor da Mansão (aldeão que volta ao seu posto e não negocia: conversa e recebe ajuda). */
 	private static void voluntario(PecaEspirita p, Mansao.Setor s, int x, int z) {
-		p.aldeao("mansao:" + s.id, s.profissao, s.nomeNpc, x, 1, z, true);
+		p.morador("mansao:" + s.id, s.profissao, s.nomeNpc, x, 1, z, true);
 	}
 
 	private static void mansaoDoCaminho(PecaEspirita p) {

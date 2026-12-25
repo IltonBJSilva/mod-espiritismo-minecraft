@@ -146,7 +146,7 @@ public final class PlantasCidade {
 		p.lanterna(8, 4, 8, true);
 		quintal(p);
 		if (morador(p))
-			p.aldeao("cidade:morador", null, null, 8, 1, 7, false);
+			p.morador("cidade:morador", null, null, 8, 1, 7, false);
 	}
 
 	private static void casaSobrado(PecaEspirita p) {
@@ -173,7 +173,7 @@ public final class PlantasCidade {
 		p.lanterna(7, 8, 7, true);
 		quintal(p);
 		if (morador(p))
-			p.aldeao("cidade:morador", null, null, 7, 1, 8, false);
+			p.morador("cidade:morador", null, null, 7, 1, 8, false);
 	}
 
 	private static void casaVaranda(PecaEspirita p) {
@@ -201,7 +201,7 @@ public final class PlantasCidade {
 		p.lanterna(7, 4, 9, true);
 		quintal(p);
 		if (morador(p))
-			p.aldeao("cidade:morador", null, null, 8, 1, 9, false);
+			p.morador("cidade:morador", null, null, 8, 1, 9, false);
 	}
 
 	private static void horta(PecaEspirita p) {
@@ -233,7 +233,7 @@ public final class PlantasCidade {
 		p.b(4, 1, 11, Blocks.HAY_BLOCK);
 		p.b(4, 0, 8, e.caminho);
 		if (morador(p))
-			p.aldeao("cidade:agricultor", VillagerProfession.FARMER, null, 4, 1, 8, false);
+			p.morador("cidade:agricultor", VillagerProfession.FARMER, null, 4, 1, 8, false);
 	}
 
 	// ================================================================== praças
@@ -251,7 +251,7 @@ public final class PlantasCidade {
 		Plantas.cadeiras(p, 6, 9, 1, 4, S);
 		Plantas.poste(p, 12, 12);
 		if (morador(p) && sub(p) % 2 == 0)
-			p.aldeao("cidade:morador", null, null, 5, 1, 8, false);
+			p.morador("cidade:morador", null, null, 5, 1, 8, false);
 	}
 
 	private static void praca(PecaEspirita p) {
@@ -289,9 +289,9 @@ public final class PlantasCidade {
 		p.placa(14, 1, 12, S, false, "Praça de", nome, "Lugar de", "convivência");
 		p.placa(17, 1, 20, N, false, "Agenda da", "comunidade:", "feira, aulas", "e estudos");
 		if (morador(p)) {
-			p.aldeao("cidade:morador", null, null, 12, 1, 14, false);
+			p.morador("cidade:morador", null, null, 12, 1, 14, false);
 			if (sub(p) % 2 == 0)
-				p.aldeao("cidade:morador", null, null, 20, 1, 18, false);
+				p.morador("cidade:morador", null, null, 20, 1, 18, false);
 		}
 	}
 
@@ -320,7 +320,7 @@ public final class PlantasCidade {
 		p.placa(9, 1, 4, S, false, "Centro Espírita", "Estudo e passe", "gratuitos.", "Todos bem-vindos");
 		p.npc("dirigente", 9, 1, 11, 4);
 		if (morador(p))
-			p.aldeao("cidade:visitante", null, "Visitante", 5, 1, 8, false);
+			p.morador("cidade:visitante", null, "Visitante", 5, 1, 8, false);
 	}
 
 	private static void centroCidade(PecaEspirita p) {
@@ -329,7 +329,7 @@ public final class PlantasCidade {
 		p.deslocar(0, 0);
 		p.placa(16, 1, 3, S, false, "Centro Espírita", "Palestras,", "estudo e passe", "gratuitos");
 		if (morador(p))
-			p.aldeao("cidade:visitante", null, "Visitante", 8, 1, 9, false);
+			p.morador("cidade:visitante", null, "Visitante", 8, 1, 9, false);
 	}
 
 	// ================================================================== educação, saúde, cultura
@@ -353,7 +353,7 @@ public final class PlantasCidade {
 		p.vaso(4, 1, 6);
 		p.placa(9, 1, 4, S, false, "Escola", "Aprender e", "conviver", nomeCurto(p));
 		if (morador(p))
-			p.aldeao("cidade:professora", VillagerProfession.LIBRARIAN, "Professora", 6, 1, 9, false);
+			p.morador("cidade:professora", VillagerProfession.LIBRARIAN, "Professora", 6, 1, 9, false);
 		if (Plantas.temGrama(p.estilo()))
 			Plantas.canteiro(p, 4, 4, 6, 4);
 	}
@@ -378,8 +378,8 @@ public final class PlantasCidade {
 			Plantas.cadeiras(p, 6, 9, 1, 14, N);
 		}
 		if (morador(p)) {
-			p.aldeao("cidade:professora", VillagerProfession.LIBRARIAN, "Professora", 6, 1, 9, false);
-			p.aldeao("cidade:professora", VillagerProfession.LIBRARIAN, "Professor", 20, 1, 9, false);
+			p.morador("cidade:professora", VillagerProfession.LIBRARIAN, "Professora", 6, 1, 9, false);
+			p.morador("cidade:professora", VillagerProfession.LIBRARIAN, "Professor", 20, 1, 9, false);
 		}
 		p.npc("evangelizadora", 25, 1, 8, 3);
 		p.b(27, 1, 11, e.banco);
@@ -402,7 +402,7 @@ public final class PlantasCidade {
 		p.lanterna(7, 4, 8, true);
 		p.placa(9, 1, 4, S, false, "Posto de Saúde", "Cuidar da", "saúde é cuidar", "da vida");
 		if (morador(p))
-			p.aldeao("cidade:agente_saude", VillagerProfession.NITWIT, "Agente de saúde", 6, 1, 9, false);
+			p.morador("cidade:agente_saude", VillagerProfession.NITWIT, "Agente de saúde", 6, 1, 9, false);
 	}
 
 	private static void hospital(PecaEspirita p) {
@@ -429,8 +429,8 @@ public final class PlantasCidade {
 		p.lanterna(7, 5, 8, true);
 		p.placa(10, 1, 4, S, false, "Hospital", nomeCurto(p), "Atendimento", "à comunidade");
 		if (morador(p)) {
-			p.aldeao("cidade:agente_saude", VillagerProfession.NITWIT, "Enfermeira", 18, 1, 7, false);
-			p.aldeao("cidade:agente_saude", VillagerProfession.NITWIT, "Médico", 6, 1, 8, false);
+			p.morador("cidade:agente_saude", VillagerProfession.NITWIT, "Enfermeira", 18, 1, 7, false);
+			p.morador("cidade:agente_saude", VillagerProfession.NITWIT, "Médico", 6, 1, 8, false);
 		}
 	}
 
@@ -451,7 +451,7 @@ public final class PlantasCidade {
 		p.lanterna(7, 5, 9, true);
 		p.placa(9, 1, 4, S, false, "Biblioteca", "Livros para", "todos", "");
 		if (morador(p))
-			p.aldeao("cidade:bibliotecaria", VillagerProfession.LIBRARIAN, "Bibliotecária", 9, 1, 10, false);
+			p.morador("cidade:bibliotecaria", VillagerProfession.LIBRARIAN, "Bibliotecária", 9, 1, 10, false);
 	}
 
 	// ================================================================== comércio e trabalho
@@ -477,9 +477,9 @@ public final class PlantasCidade {
 		Plantas.poste(p, 12, 5);
 		p.placa(7, 1, 4, S, false, "Mercado", "Feira de", nomeCurto(p), "");
 		if (morador(p)) {
-			p.aldeao("cidade:comerciante", VillagerProfession.FARMER, "Feirante", 4, 1, 7, false);
+			p.morador("cidade:comerciante", VillagerProfession.FARMER, "Feirante", 4, 1, 7, false);
 			if (sub(p) % 2 == 0)
-				p.aldeao("cidade:comerciante", VillagerProfession.BUTCHER, "Comerciante", 9, 1, 8, false);
+				p.morador("cidade:comerciante", VillagerProfession.BUTCHER, "Comerciante", 9, 1, 8, false);
 		}
 	}
 
@@ -509,7 +509,7 @@ public final class PlantasCidade {
 		p.placa(9, 1, 4, S, false, "Hospedaria", "Acolher bem", "o viajante", "");
 		quintal(p);
 		if (morador(p))
-			p.aldeao("cidade:hospedeiro", VillagerProfession.NITWIT, "Hospedeira", 5, 1, 7, false);
+			p.morador("cidade:hospedeiro", VillagerProfession.NITWIT, "Hospedeira", 5, 1, 7, false);
 	}
 
 	private static void oficina(PecaEspirita p) {
@@ -532,7 +532,7 @@ public final class PlantasCidade {
 		p.lanterna(7, 4, 8, true);
 		p.placa(12, 1, 4, S, false, "Oficina", "O trabalho é", "lei natural", "(LE, q. 674)");
 		if (morador(p))
-			p.aldeao("cidade:artesao", sub(p) % 2 == 0 ? VillagerProfession.MASON : VillagerProfession.TOOLSMITH, "Artesão", 7, 1, 9, false);
+			p.morador("cidade:artesao", sub(p) % 2 == 0 ? VillagerProfession.MASON : VillagerProfession.TOOLSMITH, "Artesão", 7, 1, 9, false);
 	}
 
 	private static void centroComunitario(PecaEspirita p) {
@@ -551,6 +551,6 @@ public final class PlantasCidade {
 		p.lanterna(7, 4, 9, true);
 		p.placa(9, 1, 4, S, false, "Centro", "Comunitário", "Juntos somos", "mais fortes");
 		if (morador(p))
-			p.aldeao("cidade:voluntaria", VillagerProfession.NITWIT, "Voluntária", 8, 1, 7, false);
+			p.morador("cidade:voluntaria", VillagerProfession.NITWIT, "Voluntária", 8, 1, 7, false);
 	}
 }

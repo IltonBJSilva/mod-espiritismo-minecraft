@@ -93,7 +93,7 @@ public final class EventosEspirituais {
 		if (ehBenfeitor(vitima))
 			Moralidade.alterar(player, -20, "Tirou a vida de um benfeitor");
 		else if (vitima instanceof AbstractVillager)
-			Moralidade.alterar(player, -10, "Tirou a vida de um aldeão");
+			Moralidade.alterar(player, -10, "Tirou a vida de uma pessoa");
 		else if (vitima instanceof TamableAnimal pet && pet.isTame())
 			Moralidade.alterar(player, -8, "Tirou a vida de um animal domesticado");
 		else if (vitima instanceof IronGolem)
@@ -437,17 +437,17 @@ public final class EventosEspirituais {
 			comida.shrink(1);
 		if (player.level() instanceof ServerLevel sl) {
 			sl.sendParticles(ParticleTypes.HEART, aldeao.getX(), aldeao.getY() + 2, aldeao.getZ(), faminto ? 6 : 2, 0.3, 0.2, 0.3, 0);
-			sl.playSound(null, aldeao.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 1.0F, 1.0F);
+			sl.playSound(null, aldeao.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.NEUTRAL, 1.0F, 1.0F);
 		}
 		if (faminto) {
 			Jornada.saciar(aldeao);
-			if (aldeao.hasCustomName() && "Irmão faminto".equals(aldeao.getCustomName().getString()))
-				aldeao.setCustomName(Component.literal("Irmão amparado"));
+			if (aldeao.hasCustomName() && aldeao.getCustomName().getString().contains(" famint"))
+				aldeao.setCustomName(Component.literal(aldeao.getCustomName().getString().startsWith("Irmã ") ? "Irmã amparada" : "Irmão amparado"));
 			aldeao.heal(4);
 			// Caridade sem recompensa à vista: a moralidade sobe em silêncio (ESE, cap. XIII).
 			// Prova de caridade: vale mais uma vez por dia de jogo, sempre dentro do teto diário.
 			Moralidade.caridadeOculta(player, pronto(player, "recompensa_faminto", 24000) ? 4 : 1);
-			player.sendSystemMessage(Component.literal("O aldeão sorri, agradecido. “Que Deus lhe pague, irmão.”").withStyle(ChatFormatting.GREEN, ChatFormatting.ITALIC));
+			player.sendSystemMessage(Component.literal("A pessoa sorri, agradecida. “Que Deus lhe pague, irmão.”").withStyle(ChatFormatting.GREEN, ChatFormatting.ITALIC));
 			Jornada.conquista(player, "caridade");
 			if (Jornada.avancar(player, Jornada.CARIDADE))
 				player.sendSystemMessage(Component.literal("Volte ao Dirigente do Centro: ele gostaria de falar com você.").withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC));

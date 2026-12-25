@@ -418,20 +418,20 @@ public class PecaEspirita extends ScatteredFeaturePiece {
 			atril.setBook(livro.copy());
 	}
 
-	// ------------------------------------------------------------------ aldeões com papel
+	// ------------------------------------------------------------------ moradores com papel
 
 	/**
-	 * Coloca um aldeão (vanilla) com papel, profissão e nome, se a posição cair neste chunk. {@code posto}: guarda a
+	 * Coloca um morador ({@link net.mcreator.modespiritismominecraft.espiritismo.pessoas.CidadaoEntity}) com papel, profissão e nome, se a posição cair neste chunk. {@code posto}: guarda a
 	 * posição para que ele volte ao seu setor (voluntários da Mansão).
 	 */
 	@Nullable
-	public Villager aldeao(String papel, @Nullable ResourceKey<VillagerProfession> profissao, @Nullable String nome, int x, int y, int z, boolean posto) {
+	public Villager morador(String papel, @Nullable ResourceKey<VillagerProfession> profissao, @Nullable String nome, int x, int y, int z, boolean posto) {
 		if (!comNpcs || !ConfigMundo.npcsNasEstruturas())
 			return null;
 		BlockPos pos = mundo(x, y, z);
 		if (!caixaChunk.isInside(pos))
 			return null;
-		Villager v = EntityType.VILLAGER.create(level.getLevel(), EntitySpawnReason.STRUCTURE);
+		Villager v = net.mcreator.modespiritismominecraft.espiritismo.pessoas.RegistroPessoas.CIDADAO.get().create(level.getLevel(), EntitySpawnReason.STRUCTURE);
 		if (v == null)
 			return null;
 		v.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, aleatorio.nextFloat() * 360F, 0F);

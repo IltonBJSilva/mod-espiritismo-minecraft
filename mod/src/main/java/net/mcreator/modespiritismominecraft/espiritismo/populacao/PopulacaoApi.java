@@ -22,19 +22,16 @@ public final class PopulacaoApi {
 
 	/**
 	 * Coloca Amélie Gabrielle Boudet em {@code pos} (ex.: dentro da estrutura {@code casa_kardec}). Idempotente: se ela já
-	 * existe e está carregada neste nível, devolve a existente (sem duplicar); se o registro aponta para uma Amélie
-	 * descarregada noutro lugar, nada é criado (a oficial continua sendo aquela). Se a oficial for removida
-	 * (/kill), o registro é liberado e uma nova chamada a recoloca.
+	 * existe e está carregada neste nível, devolve a existente (sem duplicar); se a oficial registrada está descarregada
+	 * noutro lugar, a nova passa a ser a oficial (a antiga é recusada quando o chunk dela carregar).
 	 *
-	 * @return a Amélie oficial carregada, ou null se ela existe mas está num chunk descarregado
+	 * @return a Amélie oficial carregada (ou null se não foi possível criá-la)
 	 */
 	@Nullable
 	public static MoradorEntity colocarAmelie(ServerLevel level, BlockPos pos) {
 		MoradorEntity existente = Povoamento.nomeado(level, Perfis.AMELIE);
 		if (existente != null)
 			return existente;
-		if (Povoamento.registro(level).containsKey(Perfis.AMELIE))
-			return null; // já existe uma oficial (descarregada noutro lugar): um de cada
 		Perfil p = Perfis.get(Perfis.AMELIE);
 		MoradorEntity m = Povoamento.garantir(level, p, pos, RegistroPopulacao.AMELIE.get());
 		if (m != null)

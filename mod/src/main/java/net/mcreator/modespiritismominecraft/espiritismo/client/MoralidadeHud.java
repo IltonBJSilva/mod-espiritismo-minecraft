@@ -64,6 +64,12 @@ public final class MoralidadeHud {
 			g.text(mc.font, "✦ " + Jornada.objetivo(etapa), x, y, 0xFFFFF27A, true);
 			y += 10;
 		}
+		// Missão escolhida na Central de Jornadas (tecla K)
+		String seguindo = net.mcreator.modespiritismominecraft.espiritismo.jornadas.client.ClienteJornadas.seguindo;
+		if (!seguindo.isEmpty() && etapa >= Jornada.CONCLUIDA) {
+			g.text(mc.font, "✦ " + seguindo, x, y, 0xFFFFF27A, true);
+			y += 10;
+		}
 		// "GPS": seta e distância até o objetivo (tutorial ou Bússola Espiritual)
 		BlockPos alvo = Objetivo.get(player);
 		if (alvo != null)

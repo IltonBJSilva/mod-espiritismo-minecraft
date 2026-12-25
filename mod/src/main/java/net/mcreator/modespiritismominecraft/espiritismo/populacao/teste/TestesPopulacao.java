@@ -195,8 +195,23 @@ public final class TestesPopulacao {
 		MoradorEntity ovo = helper.spawn(RegistroPopulacao.AMELIE.get(), new Vec3(4.5, 1, 4.5)); // como um ovo gerador
 		helper.assertTrue(l.getEntity(ovo.getUUID()) == null, "segunda Amélie não deveria entrar no nível");
 		helper.assertValueEqual(contar(l, casa, Perfis.AMELIE), 1, "Amélies no mundo");
+		// Oficial registrada mas descarregada (casa de Kardec distante): a Amélie de outra casa assume.
+		registroAntigo(l, Perfis.AMELIE);
+		MoradorEntity daCasa = helper.spawn(RegistroPopulacao.AMELIE.get(), new Vec3(4.5, 1, 4.5)); // como a da estrutura
+		helper.assertTrue(l.getEntity(daCasa.getUUID()) == daCasa, "Amélie da casa deveria entrar se a oficial está descarregada");
+		helper.assertValueEqual(Povoamento.registro(l).get(Perfis.AMELIE), daCasa.getUUID().toString(), "nova oficial registrada");
+		registroAntigo(l, Perfis.AMELIE);
+		helper.assertTrue(PopulacaoApi.colocarAmelie(l, casa) != null, "comando/API deveria colocar a Amélie mesmo com registro antigo");
 		limparRegistro(l, Perfis.AMELIE);
 		helper.succeed();
+	}
+
+	/** Limpa e aponta o registro para um UUID que não está carregado (oficial "noutro lugar"). */
+	private static void registroAntigo(ServerLevel l, String perfil) {
+		limparRegistro(l, perfil);
+		Map<String, String> m = new HashMap<>(Povoamento.registro(l));
+		m.put(perfil, java.util.UUID.randomUUID().toString());
+		l.setData(RegistroPopulacao.PERSONAGENS, m);
 	}
 
 	private static void dialogoMudaComEstado(GameTestHelper helper) {

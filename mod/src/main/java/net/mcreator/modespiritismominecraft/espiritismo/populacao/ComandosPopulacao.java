@@ -40,14 +40,14 @@ public final class ComandosPopulacao {
 							String id = StringArgumentType.getString(ctx, "perfil");
 							MoradorEntity m = Perfis.AMELIE.equals(id) ? PopulacaoApi.colocarAmelie(p.level(), p.blockPosition())
 									: PopulacaoApi.garantirPersonagem(p.level(), id, p.blockPosition());
-							ctx.getSource().sendSuccess(() -> Component.literal(m == null ? "Não colocado (perfil desconhecido, ou o oficial existe noutro lugar descarregado)."
+							ctx.getSource().sendSuccess(() -> Component.literal(m == null ? "Não colocado (perfil desconhecido)."
 									: "Personagem " + m.getName().getString() + " em " + m.blockPosition().toShortString()), false);
 							return m == null ? 0 : 1;
 						})))
 				.then(Commands.literal("amelie").executes(ctx -> {
 					ServerPlayer p = ctx.getSource().getPlayerOrException();
 					MoradorEntity m = PopulacaoApi.colocarAmelie(p.level(), p.blockPosition());
-					ctx.getSource().sendSuccess(() -> Component.literal(m == null ? "Amélie já existe noutro lugar (descarregado)." : "Amélie em " + m.blockPosition().toShortString()), false);
+					ctx.getSource().sendSuccess(() -> Component.literal(m == null ? "Não foi possível colocar a Amélie aqui." : "Amélie em " + m.blockPosition().toShortString()), false);
 					return m == null ? 0 : 1;
 				}))
 				.then(Commands.literal("jornada_resetar").executes(ctx -> {

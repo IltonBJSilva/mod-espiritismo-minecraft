@@ -19,7 +19,8 @@ public final class Ensinamentos {
 			new Questao(132, "Qual o objetivo da encarnação dos Espíritos?", "Deus lhes impõe a encarnação com o fim de fazê-los chegar à perfeição."),
 			new Questao(621, "Onde está escrita a lei de Deus?", "Na consciência."),
 			new Questao(625, "Qual o tipo mais perfeito que Deus tem oferecido ao homem, para lhe servir de guia e modelo?", "Jesus."),
-			new Questao(642, "Bastará não fazer o mal para agradar a Deus?", "Não; é preciso fazer o bem no limite das próprias forças."),
+			new Questao(642, "Para agradar a Deus, basta não praticar o mal?",
+					"Não. É preciso fazer o bem no limite das próprias forças, pois cada um responde também pelo mal que resulte do bem que deixou de fazer."),
 			new Questao(886, "Qual o verdadeiro sentido da palavra caridade, como a entendia Jesus?", "Benevolência para com todos, indulgência para as imperfeições dos outros, perdão das ofensas."),
 			new Questao(919, "Qual o meio prático mais eficaz para se melhorar nesta vida e resistir à atração do mal?", "Um sábio da Antiguidade vos disse: conhece-te a ti mesmo."));
 

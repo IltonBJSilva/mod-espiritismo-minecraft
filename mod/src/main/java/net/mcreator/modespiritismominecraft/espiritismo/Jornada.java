@@ -171,11 +171,11 @@ public final class Jornada {
 		for (Villager v : perto)
 			if (famintoPara(v, player))
 				return v;
-		Villager alvo = perto.stream().filter(v -> !faminto(v) && v.distanceToSqr(player) < 48 * 48).min(Comparator.comparingDouble(v -> v.distanceToSqr(player))).orElse(null);
+		Villager alvo = perto.stream().filter(v -> !faminto(v) && v.distanceToSqr(player) < 48 * 48).min(Comparator.<Villager>comparingInt(v -> v instanceof net.mcreator.modespiritismominecraft.espiritismo.pessoas.CidadaoEntity ? 0 : 1).thenComparingDouble(v -> v.distanceToSqr(player))).orElse(null);
 		if (alvo == null) {
 			if (!permitirChegada || level != level.getServer().overworld() || !Moralidade.pronto(player, "chegada_faminto", 6000))
 				return null;
-			alvo = EntityType.VILLAGER.create(level, EntitySpawnReason.EVENT);
+			alvo = net.mcreator.modespiritismominecraft.espiritismo.pessoas.RegistroPessoas.CIDADAO.get().create(level, EntitySpawnReason.EVENT);
 			if (alvo == null)
 				return null;
 			double ang = player.getRandom().nextDouble() * Math.PI * 2;
@@ -184,13 +184,13 @@ public final class Jornada {
 			if (Math.abs(y - player.getY()) > 6)
 				y = player.getBlockY();
 			alvo.snapTo(x + 0.5, y, z + 0.5);
-			alvo.setCustomName(Component.literal("Irmão faminto"));
+			alvo.setCustomName(Component.literal(player.getRandom().nextBoolean() ? "Irmão faminto" : "Irmã faminta"));
 			level.addFreshEntity(alvo);
 			level.sendParticles(ParticleTypes.POOF, alvo.getX(), alvo.getY() + 1, alvo.getZ(), 10, 0.3, 0.5, 0.3, 0.02);
 		}
 		marcarFaminto(alvo, player);
 		Objetivo.definir(player, alvo.blockPosition());
-		player.sendSystemMessage(Component.literal("Você sente que alguém por perto passa fome. Procure a fumaça acima de um aldeão" + direcao(player, alvo.position()) + ".")
+		player.sendSystemMessage(Component.literal("Você sente que alguém por perto passa fome. Procure a fumaça acima da cabeça de uma pessoa" + direcao(player, alvo.position()) + ".")
 				.withStyle(ChatFormatting.YELLOW, ChatFormatting.ITALIC));
 		return alvo;
 	}

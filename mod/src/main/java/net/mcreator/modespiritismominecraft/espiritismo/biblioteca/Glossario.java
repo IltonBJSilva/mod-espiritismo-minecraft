@@ -35,7 +35,7 @@ public final class Glossario {
 
 	static {
 		Origem K = Origem.OBRAS_BASICAS;
-		t("espirito", "Espírito", K, "LE, q. 23 e 76",
+		t("espirito", "Espírito", K, "LE, q. 76 e 134",
 				"O ser inteligente da criação. Quando está ligado a um corpo, chama-se alma (encarnado); fora do corpo, Espírito desencarnado.");
 		t("perispirito", "Perispírito", K, "LE, q. 93 a 95 e 135; Gênese, cap. XIV",
 				"Envoltório semimaterial do Espírito, que o liga ao corpo físico durante a encarnação e o acompanha depois da morte.");

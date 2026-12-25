@@ -66,6 +66,10 @@ public final class RegistroNpc {
 		modBus.addListener(RegistroNpc::pacotes);
 		// Área "populacao" (moradores de Nosso Lar, Amélie Boudet): registrada junto, sem linha nova no mod init.
 		net.mcreator.modespiritismominecraft.espiritismo.populacao.RegistroPopulacao.registrar(modBus);
+		// Área "pessoas" (moradores humanos da Terra, no lugar dos aldeões): idem.
+		net.mcreator.modespiritismominecraft.espiritismo.pessoas.RegistroPessoas.registrar(modBus);
+		// Área "jornadas" (Livro de Missões): idem.
+		net.mcreator.modespiritismominecraft.espiritismo.jornadas.RegistroJornadas.registrar(modBus);
 		// Área "mediunidade" (faculdades, perfil de nascimento, aparência espiritual): idem.
 		net.mcreator.modespiritismominecraft.espiritismo.mediunidade.RegistroMediunidade.registrar(modBus);
 	}

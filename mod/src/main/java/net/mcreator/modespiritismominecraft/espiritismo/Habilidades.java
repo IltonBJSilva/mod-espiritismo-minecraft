@@ -85,7 +85,7 @@ public final class Habilidades {
 			return;
 		ClasseEspiritual classe = Moralidade.classe(player);
 		if (classe == ClasseEspiritual.NENHUMA) {
-			player.sendOverlayMessage(Component.literal("Você ainda não tem uma classe. Converse com Allan Kardec.").withStyle(ChatFormatting.GRAY));
+			player.sendOverlayMessage(Component.literal("Você ainda não tem uma classe. Converse com o Dirigente do Centro.").withStyle(ChatFormatting.GRAY));
 			return;
 		}
 		long falta = Moralidade.restante(player, RECARGA);
@@ -99,6 +99,7 @@ public final class Habilidades {
 		}
 		Moralidade.alterarEnergia(player, -classe.custo);
 		Jornada.conquista(player, "habilidade");
+		net.mcreator.modespiritismominecraft.espiritismo.narrativa.DadosNarrativa.somar(player, "habilidade:" + classe.name(), 1);
 		Moralidade.pronto(player, RECARGA, classe.recarga);
 
 		switch (classe) {

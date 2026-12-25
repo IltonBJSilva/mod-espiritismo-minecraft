@@ -201,8 +201,10 @@ public final class Povoamento {
 	}
 
 	/**
-	 * Ao entrar no nível (criação ou carregamento do disco): se for personagem nomeado e já existir outro "oficial",
-	 * esta cópia é recusada. Se não houver registro, esta passa a ser a oficial.
+	 * Ao entrar no nível (criação ou carregamento do disco): se for personagem nomeado e o "oficial" registrado estiver
+	 * CARREGADO, esta cópia é recusada. Se não houver registro, ou se o oficial estiver descarregado (ex.: Amélie numa
+	 * casa de Kardec distante), esta passa a ser a oficial — assim o personagem aparece onde o jogador está, e nunca há
+	 * dois carregados ao mesmo tempo (o antigo é recusado quando o seu chunk voltar a carregar).
 	 *
 	 * @return true se a entidade é duplicata e não deve entrar
 	 */
@@ -210,11 +212,12 @@ public final class Povoamento {
 		if (!m.nomeado())
 			return false;
 		String u = registro(l).get(m.perfilId());
-		if (u == null) {
-			registrar(l, m.perfilId(), m.getUUID());
+		if (u != null && u.equals(m.getUUID().toString()))
 			return false;
-		}
-		return !u.equals(m.getUUID().toString());
+		if (u != null && nomeado(l, m.perfilId()) != null)
+			return true;
+		registrar(l, m.perfilId(), m.getUUID());
+		return false;
 	}
 
 	/** Ao sair do nível: se o oficial foi morto/removido (não apenas descarregado), libera o registro. */

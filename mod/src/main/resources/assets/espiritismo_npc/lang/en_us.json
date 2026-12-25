@@ -21,5 +21,8 @@
   "item.mod_espiritismo_minecraft.zombeteiro_spawn_egg": "Mocking Spirit Spawn Egg",
   "entity.mod_espiritismo_minecraft.socorrista": "Spirit Rescuer",
   "item.mod_espiritismo_minecraft.socorrista_spawn_egg": "Spirit Rescuer Spawn Egg",
-  "key.mod_espiritismo_minecraft.prece": "Pray"
+  "key.mod_espiritismo_minecraft.prece": "Pray",
+  "entity.mod_espiritismo_minecraft.cidadao": "Resident",
+  "item.mod_espiritismo_minecraft.livro_missoes": "Quest Book",
+  "key.mod_espiritismo_minecraft.jornadas": "Quests and places"
 }
