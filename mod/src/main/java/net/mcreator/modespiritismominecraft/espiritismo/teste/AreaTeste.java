@@ -58,4 +58,20 @@ public final class AreaTeste {
 				level.getChunkSource().removeTicketWithRadius(RegistroColonia.TICKET_TESTE.get(), c, RAIO);
 		}
 	}
+
+	/** Divide a bateria em servidores paralelos: -Despiritismo.testes.parte=1, 2 ou 3 (sem a opção, registra tudo). */
+	public static void registrar(net.neoforged.neoforge.event.RegisterGameTestsEvent event, net.minecraft.resources.Identifier nome, net.minecraft.gametest.framework.GameTestInstance teste) {
+		int parte = Integer.getInteger("espiritismo.testes.parte", 0);
+		if (parte == 0 || parte == parteDe(nome.getPath()))
+			event.registerTest(nome, teste);
+	}
+
+	/** Partes com duração parecida; todo teste cai em exatamente uma. */
+	private static int parteDe(String nome) {
+		return switch (nome.split("_")[0]) {
+			case "col", "seg" -> 1;
+			case "povo", "aero" -> 2;
+			default -> 3;
+		};
+	}
 }

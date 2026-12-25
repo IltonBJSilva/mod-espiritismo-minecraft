@@ -102,7 +102,7 @@ public final class TestesLocais {
 		Holder<TestEnvironmentDefinition<?>> comum = event.registerEnvironment(id("mundo_locais_padrao"));
 		TESTES.forEach((n, t) -> {
 			Holder<TestEnvironmentDefinition<?>> amb = t.separado() ? event.registerEnvironment(id("amb_" + n)) : comum;
-			event.registerTest(id(n), new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, id(n)),
+			net.mcreator.modespiritismominecraft.espiritismo.teste.AreaTeste.registrar(event, id(n), new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, id(n)),
 					new TestData<>(amb, Identifier.withDefaultNamespace("empty"), t.maxTicks(), 0, true)));
 		});
 	}

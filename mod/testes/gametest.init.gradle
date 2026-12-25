@@ -1,13 +1,19 @@
 // Configuração dos GameTests do Mod Espiritismo.
 // Fica fora do mcreator.gradle porque o MCreator apaga aquele arquivo.
-// Uso:  ./gradlew -I testes/gametest.init.gradle runGameTestServer --offline
+// Uso:  ./gradlew -I testes/gametest.init.gradle runGameTestServer --offline --no-configuration-cache
+// Opcionais (variáveis de ambiente): PLANOS=1 põe Nosso Lar e Umbral de verdade no mundo de teste (testes/packs);
+// FILTRO='mod_espiritismo_minecraft:col_*' roda só parte; PREVIA=<pasta> grava as imagens da cidade.
 allprojects {
     pluginManager.withPlugin('net.neoforged.moddev') {
         neoForge.runs.create('gameTestServer') { r ->
             r.type = 'gameTestServer'
             r.gameDirectory = project.file('run-gametest')
             r.systemProperty 'neoforge.enabledGameTestNamespaces', 'mod_espiritismo_minecraft'
-            r.programArguments.addAll('--tests', 'mod_espiritismo_minecraft:*', '--report', 'gametest-report.xml')
+            r.programArguments.addAll('--tests', System.getenv('FILTRO') ?: 'mod_espiritismo_minecraft:*', '--report', 'gametest-report.xml')
+            if (System.getenv('PLANOS'))
+                r.programArguments.addAll('--packs', project.file('testes/packs').absolutePath)
+            if (System.getenv('PREVIA'))
+                r.systemProperty 'espiritismo.colonia.previa', System.getenv('PREVIA')
         }
     }
 }

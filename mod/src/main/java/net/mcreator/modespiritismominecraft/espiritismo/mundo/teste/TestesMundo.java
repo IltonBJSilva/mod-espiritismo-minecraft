@@ -135,7 +135,7 @@ public final class TestesMundo {
 		Holder<TestEnvironmentDefinition<?>> comum = event.registerEnvironment(id("mundo_padrao"));
 		TESTES.forEach((nome, t) -> {
 			Holder<TestEnvironmentDefinition<?>> amb = t.separado() ? event.registerEnvironment(id("amb_" + nome)) : comum;
-			event.registerTest(id(nome), new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, id(nome)),
+			net.mcreator.modespiritismominecraft.espiritismo.teste.AreaTeste.registrar(event, id(nome), new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, id(nome)),
 					new TestData<>(amb, ESTRUTURA_VAZIA, t.maxTicks(), 0, true)));
 		});
 	}

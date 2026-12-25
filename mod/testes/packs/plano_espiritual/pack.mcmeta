@@ -1,0 +1,12 @@
+{
+  "pack": {
+    "description": "Só para os GameTests: Nosso Lar e Umbral no mundo de teste",
+    "pack_format": 81,
+    "supported_formats": [
+      1,
+      9999
+    ],
+    "min_format": 1,
+    "max_format": 9999
+  }
+}

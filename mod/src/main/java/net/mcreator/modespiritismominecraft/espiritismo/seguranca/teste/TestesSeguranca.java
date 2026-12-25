@@ -82,7 +82,7 @@ public final class TestesSeguranca {
 	@SubscribeEvent
 	public static void registrarTestes(RegisterGameTestsEvent event) {
 		Holder<TestEnvironmentDefinition<?>> ambiente = event.registerEnvironment(id("seg_padrao"));
-		TESTES.forEach((nome, t) -> event.registerTest(id(nome), new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, id(nome)),
+		TESTES.forEach((nome, t) -> net.mcreator.modespiritismominecraft.espiritismo.teste.AreaTeste.registrar(event, id(nome), new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, id(nome)),
 				new TestData<>(ambiente, ESTRUTURA_VAZIA, t.maxTicks(), 0, true))));
 	}
 

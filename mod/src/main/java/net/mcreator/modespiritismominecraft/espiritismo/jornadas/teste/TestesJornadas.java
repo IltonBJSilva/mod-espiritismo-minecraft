@@ -76,7 +76,7 @@ public final class TestesJornadas {
 	@SubscribeEvent
 	public static void testes(RegisterGameTestsEvent event) {
 		Holder<TestEnvironmentDefinition<?>> amb = event.registerEnvironment(id("jornadas_padrao"));
-		TESTES.forEach((n, t) -> event.registerTest(id(n), new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, id(n)),
+		TESTES.forEach((n, t) -> net.mcreator.modespiritismominecraft.espiritismo.teste.AreaTeste.registrar(event, id(n), new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, id(n)),
 				new TestData<>(amb, Identifier.withDefaultNamespace("empty"), 20, 0, true))));
 	}
 
