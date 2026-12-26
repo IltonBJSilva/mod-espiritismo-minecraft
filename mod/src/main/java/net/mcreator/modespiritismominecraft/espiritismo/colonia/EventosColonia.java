@@ -164,6 +164,11 @@ public final class EventosColonia {
 				event.setCanceled(true);
 				event.setCancellationResult(InteractionResult.SUCCESS);
 				Aerobus.mostrarDestinos(p, level, pontos, estacao);
+			} else if (MensagensTerra.mesa(level, pos)) {
+				event.setCanceled(true);
+				event.setCancellationResult(InteractionResult.SUCCESS);
+				if (net.mcreator.modespiritismominecraft.espiritismo.Moralidade.pronto(p, "mesa_terra", 20))
+					MensagensTerra.abrir(p);
 			}
 			return;
 		}

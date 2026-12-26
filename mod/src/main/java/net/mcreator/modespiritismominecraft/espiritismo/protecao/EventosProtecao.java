@@ -131,7 +131,7 @@ public final class EventosProtecao {
 	static boolean atrilFuncional(Level level, BlockPos pos, BlockState s) {
 		if (!(level instanceof ServerLevel sl) || sl.dimension() != Planos.NOSSO_LAR || !s.is(Blocks.LECTERN))
 			return false;
-		if (pos.equals(Planos.ponto(sl, "auxilio")) || pos.equals(Planos.ponto(sl, "mirante")))
+		if (pos.equals(Planos.ponto(sl, "auxilio")) || pos.equals(Planos.ponto(sl, "mirante")) || net.mcreator.modespiritismominecraft.espiritismo.colonia.MensagensTerra.mesa(sl, pos))
 			return true;
 		return Aerobus.estacaoDoAtril(Planos.pontos(sl), pos) != null;
 	}
