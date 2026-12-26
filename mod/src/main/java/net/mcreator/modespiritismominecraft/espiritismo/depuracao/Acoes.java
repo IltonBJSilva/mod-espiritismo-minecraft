@@ -489,6 +489,35 @@ public final class Acoes {
 			d.chamada = true;
 			net.mcreator.modespiritismominecraft.espiritismo.transito.Policia.chamar(p, d);
 		});
+		// Profissões, celular e bairro
+		for (var t : net.mcreator.modespiritismominecraft.espiritismo.oficios.Tarefa.values())
+			a("oficio:" + t.name().toLowerCase(java.util.Locale.ROOT), MISSOES, (t.profissao == null ? "Voluntariado" : t.profissao.nome) + ": " + t.nome, "Numa cidade grande: começa esta tarefa agora, com a ferramenta.", p -> {
+				String e = net.mcreator.modespiritismominecraft.espiritismo.oficios.AcoesOficios.tarefa(p, t);
+				if (!e.isEmpty())
+					erro(p, e);
+			});
+		a("oficio:ponto", MISSOES, "Ir até o ponto da tarefa", "Pula o caminho até quem espera, ou até o destino.", p -> {
+			String e = net.mcreator.modespiritismominecraft.espiritismo.oficios.AcoesOficios.irAoPonto(p);
+			if (!e.isEmpty())
+				erro(p, e);
+		});
+		a("oficio:taxi_aqui", MISSOES, "Trazer o táxi do turno", "Só durante um turno de taxista.", net.mcreator.modespiritismominecraft.espiritismo.oficios.AcoesOficios::taxi);
+		for (String app : new String[]{"inicio", "contatos", "taxi", "carteira", "noticias", "emprego", "bairro", "identidade", "emergencia"})
+			a("celular:" + app, TELAS, "Celular: " + app, "Entrega o aparelho, se faltar, e abre.", p -> net.mcreator.modespiritismominecraft.espiritismo.oficios.AcoesOficios.celular(p, app));
+		a("oficio:agencia", TELAS, "Agência de empregos", "A página do balcão, sem ir até lá (para escolher a profissão é preciso estar no balcão).", net.mcreator.modespiritismominecraft.espiritismo.oficios.AcoesOficios::agencia);
+		a("oficio:jornal", TELAS, "Jornal do dia", "", net.mcreator.modespiritismominecraft.espiritismo.oficios.AcoesOficios::jornal);
+		for (var t : net.mcreator.modespiritismominecraft.espiritismo.oficios.Posto.values())
+			a("oficio:posto_" + t.name().toLowerCase(java.util.Locale.ROOT), IR, "Balcão: " + t.name().toLowerCase(java.util.Locale.ROOT), "Na cidade grande em que você está.", p -> {
+				String e = net.mcreator.modespiritismominecraft.espiritismo.oficios.AcoesOficios.posto(p, t);
+				if (!e.isEmpty())
+					erro(p, e);
+			});
+		for (int v : new int[]{0, 30, 100})
+			a("oficio:obra_" + v, EVENTOS, v == 0 ? "Ir ao terreno do bairro" : "Obra do bairro: +" + v + "%", "Leva até o terreno e faz a obra andar.", p -> {
+				String e = net.mcreator.modespiritismominecraft.espiritismo.oficios.AcoesOficios.obra(p, v);
+				if (!e.isEmpty())
+					erro(p, e);
+			});
 		a("dinheiro:mais", JOGADOR, "Ganhar 500 vinténs", "Para testar as lojas.", p -> net.mcreator.modespiritismominecraft.espiritismo.comercio.Carteira.guardar(p, 500));
 		a("dinheiro:zerar", JOGADOR, "Esvaziar a carteira", "", p -> net.mcreator.modespiritismominecraft.espiritismo.comercio.Carteira.pagar(p, net.mcreator.modespiritismominecraft.espiritismo.comercio.Carteira.saldo(p)));
 		for (var loja : net.mcreator.modespiritismominecraft.espiritismo.comercio.Loja.values())
