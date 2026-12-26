@@ -44,6 +44,14 @@ public final class Aerobus {
 		return ponto.north(2);
 	}
 
+	/** Segundo atril, na plataforma elevada ao norte. */
+	public static BlockPos atrilDaPlataforma(BlockPos ponto) {
+		return atrilDe(ponto).offset(0, 2, -6);
+	}
+
+	/** Até onde vai a estação, a partir do ponto de embarque: cobre a plataforma e as escadas. */
+	static final double RAIO = 14;
+
 	/** Centro da colônia (x, z) e altura do bloco de chão, deduzidos do ponto de uma estação. */
 	public static BlockPos origem(Map<String, Long> pontos, String estacao) {
 		return BlockPos.of(pontos.get(estacao)).subtract(LayoutColonia.pontosRelativos().get(estacao));
@@ -70,7 +78,7 @@ public final class Aerobus {
 	public static String estacaoDoAtril(Map<String, Long> pontos, BlockPos pos) {
 		for (String id : LayoutColonia.destinosAerobus().keySet()) {
 			Long p = pontos.get(id);
-			if (p != null && atrilDe(BlockPos.of(p)).equals(pos))
+			if (p != null && (atrilDe(BlockPos.of(p)).equals(pos) || atrilDaPlataforma(BlockPos.of(p)).equals(pos)))
 				return id;
 		}
 		return null;
@@ -141,7 +149,7 @@ public final class Aerobus {
 			return "Destino desconhecido: " + destino;
 		if (EM_VIAGEM.containsKey(p.getUUID()) || FrotaAerobus.emVoo(p))
 			return "Você já está a caminho.";
-		String aqui = estacaoProxima(pontos, p.blockPosition(), 8);
+		String aqui = estacaoProxima(pontos, p.blockPosition(), RAIO);
 		if (aqui == null)
 			return "Para embarcar, vá até uma estação do aeróbus.";
 		if (aqui.equals(destino))

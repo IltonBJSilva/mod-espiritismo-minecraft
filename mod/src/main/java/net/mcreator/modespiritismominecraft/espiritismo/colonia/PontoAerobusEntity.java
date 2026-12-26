@@ -19,8 +19,9 @@ import java.util.Arrays;
  */
 public class PontoAerobusEntity extends Entity {
 	private static final EntityDataAccessor<String> ESPERA = SynchedEntityData.defineId(PontoAerobusEntity.class, EntityDataSerializers.STRING);
-	/** Onde cada um espera (x, z), relativo ao atril, no piso da estação. */
-	public static final double[][] VAGAS = {{-1.7, 3.3}, {1.8, 3.4}, {-1.9, 1.1}, {2.0, 1.2}};
+	/** Onde cada um espera: x, y, z relativos ao atril, giro e 1 se sentado. Quatro na plataforma, dois nos bancos dela e dois no círculo. */
+	public static final double[][] VAGAS = {{-1.9, 2, -3.6, 0, 0}, {2.2, 2, -3.7, 15, 0}, {-3.4, 2, -4.4, -25, 0}, {3.6, 2, -4.6, 30, 0}, {-3, 1.88, -7, 0, 1}, {3, 1.88, -7, 0, 1},
+			{-2.6, 0, 3.6, 150, 0}, {2.8, 0, 3.4, 215, 0}};
 	public static final int LUGARES = VAGAS.length;
 
 	private String estacao;
@@ -40,7 +41,7 @@ public class PontoAerobusEntity extends Entity {
 
 	void iniciar(ServerLevel level, String estacao) {
 		this.estacao = estacao;
-		int n = 1 + random.nextInt(3);
+		int n = 3 + random.nextInt(3);
 		for (int i = 0; i < n; i++)
 			chegar(level);
 	}

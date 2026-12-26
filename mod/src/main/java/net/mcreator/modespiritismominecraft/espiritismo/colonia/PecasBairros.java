@@ -1,6 +1,7 @@
 package net.mcreator.modespiritismominecraft.espiritismo.colonia;
 
 import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Block;
@@ -438,45 +439,150 @@ final class PecasBairros {
 
 	// ================================================================ Estações do aeróbus
 
+	/** Cor da linha circular da estação: o vidro da cobertura diz de longe onde se está. */
+	private static BlockState corDaLinha(String linha) {
+		return (switch (linha) {
+			case LayoutColonia.LINHA_PARQUES -> Blocks.LIME_STAINED_GLASS;
+			case LayoutColonia.LINHA_BAIRROS -> Blocks.PINK_STAINED_GLASS;
+			case LayoutColonia.LINHA_PORTOES -> Blocks.YELLOW_STAINED_GLASS;
+			default -> Blocks.LIGHT_BLUE_STAINED_GLASS;
+		}).defaultBlockState();
+	}
+
 	/**
-	 * Estação (9×9): plataforma, atril de embarque no centro (o embarque é ao sul dele), painel ao norte — à esquerda a
-	 * linha circular desta estação, à direita a linha radial que passa aqui ou as outras linhas. O carro aéreo (Nosso Lar,
-	 * cap. 10) é uma entidade que voa: {@link AerobusEntity}.
+	 * Estação de pouso ({@link LayoutColonia#ESTACAO_LARG} × {@link LayoutColonia#ESTACAO_PROF}). O carro aéreo (Nosso Lar,
+	 * cap. 10) é uma entidade que voa ({@link AerobusEntity}) e pousa no sentido leste-oeste sobre o círculo iluminado, com
+	 * o fundo a três blocos do nível da rua. Ao norte, a plataforma coberta fica na altura da porta, com escadas dos dois lados, bancos e
+	 * um segundo atril; ao sul, o pórtico de entrada, dois abrigos e canteiros. O atril do centro marca a estação e o
+	 * embarque a pé é ao sul dele. Nada pode ocupar o vão do carro (|x| ≤ 7, |z| ≤ 2, acima do atril).
 	 */
 	static void estacao(Lote l, Edificio e) {
-		Quadro q = new Quadro(l, l.origem().offset(e.cx(), 0, e.cz()), Direction.SOUTH, 4, 4);
-		for (int x = -4; x <= 4; x++)
-			for (int z = -4; z <= 4; z++) {
-				boolean borda = Math.abs(x) == 4 || Math.abs(z) == 4;
-				q.s(x, 0, z, borda ? CINZELADO : (Math.abs(x) == 2 && Math.abs(z) <= 2) || (Math.abs(z) == 2 && Math.abs(x) <= 2) ? PRISMARINE : QUARTZO_LISO);
-			}
-		q.atril(0, 1, 0, Direction.SOUTH);
-		for (int x = -3; x <= 3; x++)
-			for (int y = 1; y <= 4; y++)
-				q.s(x, y, -4, Math.abs(x) == 3 ? (y == 4 ? LUZ : PILAR) : y == 4 ? PRISMARINE : TIJOLO_QUARTZO);
-		q.placa(0, 3, -3, Direction.SOUTH, ChatFormatting.DARK_AQUA, "Estação do", "Aeróbus", LayoutColonia.nomeCurto(e.id()), "clique no atril");
-		q.placa(0, 2, -3, Direction.SOUTH, ChatFormatting.BLACK, "Carro aéreo a", "cinco metros", "do solo", "(Nosso Lar, 10)");
+		final int hw = LayoutColonia.ESTACAO_LARG / 2, hd = LayoutColonia.ESTACAO_PROF / 2;
+		Quadro q = new Quadro(l, l.origem().offset(e.cx(), 0, e.cz()), Direction.SOUTH, hw, hd);
 		String minha = LayoutColonia.linhaDe(e.id()), radial = null;
 		Map<String, List<String>> linhas = LayoutColonia.linhasAerobus();
 		for (Map.Entry<String, List<String>> linha : linhas.entrySet())
 			if (!linha.getKey().equals(minha) && linha.getValue().contains(e.id()))
 				radial = linha.getKey();
-		painel(q, -2, -1, minha, linhas.get(minha), ChatFormatting.DARK_GREEN);
+		BlockState cor = corDaLinha(minha);
+		// Piso e círculo de pouso.
+		for (int x = -hw; x <= hw; x++)
+			for (int z = -hd; z <= hd; z++) {
+				double r = Math.hypot(x, z);
+				boolean borda = Math.abs(x) == hw || Math.abs(z) == hd;
+				q.s(x, 0, z, borda ? CINZELADO : r <= 7.4 && r > 6.4 ? PRISMARINE_ESCURO : r <= 6.4 && r > 5.4 ? PRISMARINE : r <= 3.4 && r > 2.4 ? PRISMARINE : r <= 5.4 ? QUARTZO_LISO : CALCITA);
+			}
+		for (int[] p : LUZES_POUSO)
+			q.s(p[0], 0, p[1], LANTERNA_MAR);
+		for (int s : new int[]{-1, 1}) // eixo do pouso
+			q.s(s * 4, 0, 0, LUZ);
+		q.atril(0, 1, 0, Direction.SOUTH);
+		plataforma(q, cor);
+		// Placas na frente da plataforma, à altura dos olhos de quem está no círculo.
+		q.placa(0, 2, -2, Direction.SOUTH, ChatFormatting.DARK_AQUA, "Estação do", "Aeróbus", LayoutColonia.nomeCurto(e.id()), "clique no atril");
+		q.placa(0, 1, -2, Direction.SOUTH, ChatFormatting.BLACK, "Carro aéreo a", "cinco metros", "do solo", "(Nosso Lar, 10)");
+		painel(q, -5, minha, linhas.get(minha), ChatFormatting.DARK_GREEN);
 		if (radial != null)
-			painel(q, 1, 2, radial, linhas.get(radial), ChatFormatting.DARK_BLUE);
+			painel(q, 2, radial, linhas.get(radial), ChatFormatting.DARK_BLUE);
 		else {
-			q.placa(1, 3, -3, Direction.SOUTH, ChatFormatting.DARK_BLUE, "Outras linhas:", "baldeação nas", "estações dos", "quatro eixos");
-			int k = 0;
+			q.placa(2, 2, -2, Direction.SOUTH, ChatFormatting.DARK_BLUE, "Outras linhas:", "baldeação nas", "estações dos", "quatro eixos");
+			int k = 1;
 			for (String nome : linhas.keySet())
 				if (!nome.equals(minha)) {
 					String[] t = titulo(nome);
-					q.placa(k < 2 ? 1 + k : k == 2 ? 2 : k - 2, k < 2 ? 2 : k == 2 ? 3 : 1, -3, Direction.SOUTH, ChatFormatting.BLACK, t[0], t[1], linhas.get(nome).size() + " paradas", "");
+					q.placa(2 + k % 4, 2 - k / 4, -2, Direction.SOUTH, ChatFormatting.BLACK, t[0], t[1], linhas.get(nome).size() + " paradas", "");
 					k++;
 				}
 		}
 		for (int s : new int[]{-1, 1})
-			q.banco(s * 3, 1, 2, Direction.SOUTH, 2, s > 0 ? Direction.WEST : Direction.EAST);
+			abrigo(q, s, cor);
+		// Pórtico de entrada, com o nome da estação para quem chega e para quem sai.
+		for (int s : new int[]{-1, 1}) {
+			q.caixa(s * 2, 1, hd, s * 2, 3, hd, PILAR);
+			q.s(s * 2, 4, hd, LUZ);
+		}
+		q.caixa(-1, 4, hd, 1, 4, hd, TIJOLO_QUARTZO);
+		for (int x = -2; x <= 2; x++)
+			q.s(x, 5, hd, x == 0 ? cor : laje(Blocks.WAXED_OXIDIZED_CUT_COPPER_SLAB, SlabType.BOTTOM));
+		q.s(0, 6, hd, Blocks.END_ROD.defaultBlockState());
+		q.placa(0, 4, hd + 1, Direction.SOUTH, ChatFormatting.DARK_AQUA, "Estação do", "Aeróbus", LayoutColonia.nomeCurto(e.id()), "");
+		q.placa(0, 4, hd - 1, Direction.NORTH, ChatFormatting.DARK_AQUA, "Vá em paz", "", LayoutColonia.nomeCurto(e.id()), "");
+		// Balizas nos cantos da frente: orientam o pouso de longe.
+		for (int s : new int[]{-1, 1}) {
+			q.s(s * hw, 1, hd, CINZELADO);
+			q.caixa(s * hw, 2, hd, s * hw, 5, hd, PILAR);
+			q.s(s * hw, 6, hd, cor);
+			q.s(s * hw, 7, hd, LUZ);
+			q.s(s * hw, 8, hd, Blocks.END_ROD.defaultBlockState());
+		}
+		// Canteiros ao lado do círculo, na cor da estação.
+		int flor = Math.floorMod(e.id().hashCode(), 7);
+		for (int s : new int[]{-1, 1})
+			for (int z = -1; z <= 4; z++) {
+				q.s(s * 8, 0, z, GRAMA);
+				q.planta(s * 8, 1, z, florDeCor(z % 2 == 0 ? flor : BRANCO, z));
+			}
 		l.finalizar();
+	}
+
+	/** Luzes no anel de pouso (x, z), relativas ao atril. */
+	static final int[][] LUZES_POUSO = {{7, 0}, {-7, 0}, {0, 7}, {5, 5}, {-5, 5}, {7, 2}, {-7, 2}, {7, -2}, {-7, -2}, {3, 6}, {-3, 6}};
+
+	/** Plataforma de embarque: piso na altura da porta do carro, parede de vidro ao norte e cobertura em arco. */
+	private static void plataforma(Quadro q, BlockState cor) {
+		q.caixa(-6, 1, -8, 6, 1, -3, TIJOLO_QUARTZO);
+		q.caixa(-6, 2, -8, 6, 2, -3, QUARTZO_LISO);
+		for (int x = -6; x <= 6; x++)
+			q.s(x, 2, -3, x % 3 == 0 ? LANTERNA_MAR : PRISMARINE_ESCURO); // faixa de segurança iluminada
+		BlockState degrau = Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState();
+		for (int s : new int[]{-1, 1}) {
+			BlockState d = degrau.setValue(StairBlock.FACING, s > 0 ? Direction.WEST : Direction.EAST);
+			for (int z = -7; z <= -4; z++) {
+				q.s(s * 8, 1, z, d);
+				q.s(s * 7, 1, z, QUARTZO_LISO);
+				q.s(s * 7, 2, z, d);
+			}
+			q.caixa(s * 7, 1, -3, s * 8, 1, -3, TIJOLO_QUARTZO);
+			q.s(s * 7, 2, -3, TIJOLO_QUARTZO);
+			q.caixa(s * 7, 1, -8, s * 8, 1, -8, TIJOLO_QUARTZO);
+			q.s(s * 7, 2, -8, TIJOLO_QUARTZO);
+			// Colunas da cobertura e guarda-corpo nas pontas; o meio fica aberto para o embarque.
+			q.caixa(s * 6, 3, -3, s * 6, 6, -3, PILAR);
+			q.s(s * 5, 3, -3, laje(Blocks.SMOOTH_QUARTZ_SLAB, SlabType.BOTTOM));
+			q.s(s * 4, 3, -3, laje(Blocks.SMOOTH_QUARTZ_SLAB, SlabType.BOTTOM));
+			q.banco(s > 0 ? 2 : -4, 3, -7, Direction.EAST, 3, Direction.SOUTH);
+		}
+		for (int x = -6; x <= 6; x++) {
+			boolean coluna = Math.abs(x) % 3 == 0;
+			for (int y = 3; y <= 6; y++)
+				q.s(x, y, -8, coluna ? PILAR : y == 6 ? PRISMARINE : VIDRO);
+		}
+		for (int x = -7; x <= 7; x++) {
+			boolean nervura = Math.abs(x) % 3 == 0 || Math.abs(x) == 7;
+			q.s(x, 7, -8, COBRE_CORTADO);
+			q.s(x, 8, -7, nervura ? COBRE_CORTADO : cor);
+			for (int z = -6; z <= -5; z++)
+				q.s(x, 9, z, nervura ? COBRE_CORTADO : cor);
+			q.s(x, 8, -4, nervura ? COBRE_CORTADO : cor);
+			q.s(x, 7, -3, COBRE_CORTADO);
+		}
+		for (int x : new int[]{-3, 0, 3})
+			q.s(x, 8, -5, LUZ);
+		q.atril(0, 3, -6, Direction.SOUTH);
+	}
+
+	/** Abrigo baixo ao sul, de cada lado da entrada: banco voltado para o círculo e cobertura leve. */
+	private static void abrigo(Quadro q, int s, BlockState cor) {
+		for (int x = 4; x <= 7; x++) {
+			boolean ponta = x == 4 || x == 7;
+			for (int y = 1; y <= 3; y++)
+				q.s(s * x, y, 7, ponta ? PILAR : y == 1 ? TIJOLO_QUARTZO : VIDRO);
+			for (int z = 5; z <= 7; z++)
+				q.s(s * x, 4, z, z == 5 ? laje(Blocks.WAXED_OXIDIZED_CUT_COPPER_SLAB, SlabType.BOTTOM) : ponta ? COBRE_CORTADO : cor);
+		}
+		q.s(s * 5, 1, 6, Blocks.BIRCH_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.SOUTH));
+		q.s(s * 6, 1, 6, Blocks.BIRCH_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.SOUTH));
+		q.s(s * 4, 3, 6, LUZ);
 	}
 
 	private static String[] titulo(String linha) {
@@ -484,16 +590,15 @@ final class PecasBairros {
 		return new String[]{linha.substring(0, i), linha.substring(i + 1)};
 	}
 
-	/** Título da linha e as paradas, quatro por placa, em duas colunas. */
-	private static void painel(Quadro q, int x0, int x1, String linha, List<String> paradas, ChatFormatting cor) {
+	/** Título da linha e as paradas, quatro por placa, lado a lado a partir de {@code x0}. */
+	private static void painel(Quadro q, int x0, String linha, List<String> paradas, ChatFormatting cor) {
 		String[] t = titulo(linha);
-		q.placa(x0, 3, -3, Direction.SOUTH, cor, t[0], t[1], paradas.size() + " paradas", "(passa aqui)");
-		int[][] lugares = {{x1, 3}, {x0, 2}, {x1, 2}};
+		q.placa(x0, 2, -2, Direction.SOUTH, cor, t[0], t[1], paradas.size() + " paradas", "(passa aqui)");
 		for (int k = 0; k * 4 < paradas.size(); k++) {
 			String[] n = new String[4];
 			for (int i = 0; i < 4; i++)
 				n[i] = k * 4 + i < paradas.size() ? LayoutColonia.nomeCurto(paradas.get(k * 4 + i)) : "";
-			q.placa(lugares[k][0], lugares[k][1], -3, Direction.SOUTH, ChatFormatting.BLACK, n);
+			q.placa(x0 + 1 + k, 2, -2, Direction.SOUTH, ChatFormatting.BLACK, n);
 		}
 	}
 

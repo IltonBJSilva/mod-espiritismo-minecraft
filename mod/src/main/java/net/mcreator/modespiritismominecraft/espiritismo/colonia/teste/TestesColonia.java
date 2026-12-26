@@ -163,7 +163,8 @@ public final class TestesColonia {
 					String outro = dono.put(BlockPos.asLong(x, 0, z), a.id());
 					helper.assertTrue(outro == null, "edifícios sobrepostos: " + a.id() + " e " + outro);
 					if (a.tipo() != LayoutColonia.Tipo.GOVERNADORIA && x <= a.x1() && z <= a.z1())
-						helper.assertTrue(LayoutColonia.chao(x, z) == LayoutColonia.Chao.GRAMA && LayoutColonia.relevo(x, z) == 0, "edifício sobre " + LayoutColonia.chao(x, z) + ": " + a.id());
+						// a estação central é a única peça que fica, de propósito, na praça
+						helper.assertTrue(LayoutColonia.chao(x, z) == (a.id().equals("estacao_aerobus") ? LayoutColonia.Chao.PRACA : LayoutColonia.Chao.GRAMA) && LayoutColonia.relevo(x, z) == 0, "edifício sobre " + LayoutColonia.chao(x, z) + ": " + a.id());
 				}
 		}
 		helper.assertValueEqual(setores.size(), 6, "seis Ministérios");
@@ -351,6 +352,9 @@ public final class TestesColonia {
 		helper.assertTrue(level.getBlockState(lugares.get(1).above()).is(Blocks.LECTERN), "atril da estação");
 		for (int dy = 5; dy <= 10; dy++)
 			helper.assertTrue(level.getBlockState(lugares.get(1).above(dy)).isAir(), "o vão do aeróbus sobre a estação deve estar livre");
+		helper.assertTrue(level.getBlockState(lugares.get(1).offset(0, 3, -6)).is(Blocks.LECTERN), "atril da plataforma");
+		for (BlockPos p : BlockPos.betweenClosed(lugares.get(1).offset(-7, 3, -2), lugares.get(1).offset(7, 10, 2)))
+			helper.assertTrue(level.getBlockState(p).isAir(), "algo ocupa o vão de pouso: " + p.subtract(lugares.get(1)).toShortString());
 		// "Reentrada": reconstruir tudo não remove nem duplica plantas.
 		Set<Long> segunda = new HashSet<>();
 		for (int i = 0; i < alvos.size(); i++)

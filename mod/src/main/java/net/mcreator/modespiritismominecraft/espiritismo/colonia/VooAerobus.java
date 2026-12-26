@@ -213,9 +213,14 @@ public final class VooAerobus {
 		} else {
 			// Tudo o que fica debaixo do casco inteiro, na direção que ele tem ali (nas curvas, proa e popa varrem os lados).
 			double r = Math.toRadians(rumo[j]), fx = -Math.sin(r), fz = Math.cos(r);
-			for (double c = -8; c <= 8; c++)
-				for (double q = -3.2; q <= 3.21; q += 0.8) {
-					int h = a.em(Mth.floor(ox + px[j] + fx * c + fz * q), Mth.floor(oz + pz[j] + fz * c - fx * q));
+			double cx = ox + px[j], cz = oz + pz[j];
+			for (int x = Mth.floor(cx) - 9; x <= Mth.floor(cx) + 9; x++)
+				for (int z = Mth.floor(cz) - 9; z <= Mth.floor(cz) + 9; z++) {
+					// Toda coluna que toca o casco com folga (0,7 = meia diagonal do bloco), sem pular postes finos.
+					double dx = x + 0.5 - cx, dz = z + 0.5 - cz;
+					if (Math.abs(dx * fx + dz * fz) > 8.7 || Math.abs(dx * fz - dz * fx) > 3.2 + 0.7)
+						continue;
+					int h = a.em(x, z);
 					if (h == DESCONHECIDA)
 						return DESCONHECIDA;
 					m = Math.max(m, h);

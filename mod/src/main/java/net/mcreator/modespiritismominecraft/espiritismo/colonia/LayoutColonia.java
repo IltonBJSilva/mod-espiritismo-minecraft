@@ -34,7 +34,9 @@ public final class LayoutColonia {
 	}
 
 	/** Versão do traçado (gravada nos pontos, no estado da cidade e em cada chunk). */
-	public static final int VERSAO = 4;
+	public static final int VERSAO = 5;
+	/** Tamanho da estação de pouso do aeróbus (leste-oeste × norte-sul). */
+	public static final int ESTACAO_LARG = 19, ESTACAO_PROF = 17;
 
 	public static final int R_PRACA = 110;
 	/** Anel dos Ministérios. */
@@ -539,9 +541,15 @@ public final class LayoutColonia {
 				Direction porta = portaParaCentro(c[0], c[1]);
 				por(ed(s.id, s == Setor.REGENERACAO ? Tipo.CAMARAS : Tipo.MINISTERIO, c[0], c[1], 91, 45, porta, s == Setor.REGENERACAO || s == Setor.AUXILIO, s, 0));
 			}
-			// Estações do aeróbus (9x9, sempre com o atril no centro e o embarque ao sul dele).
-			for (String[] e : ESTACOES)
-				perto(e[0], Tipo.ESTACAO, polar(Double.parseDouble(e[3]), Double.parseDouble(e[4])), 9, 9, Direction.SOUTH, false, 0, 1, 12);
+			// Estações do aeróbus (sempre com o atril no centro e o embarque ao sul dele).
+			// A central fica na própria praça da Governadoria, com a entrada para a avenida leste.
+			for (String[] e : ESTACOES) {
+				int[] c = polar(Double.parseDouble(e[3]), Double.parseDouble(e[4]));
+				if (e[0].equals("estacao_aerobus"))
+					por(ed(e[0], Tipo.ESTACAO, c[0], c[1], ESTACAO_LARG, ESTACAO_PROF, Direction.SOUTH, false, Setor.de(angulo(c[0], c[1])), 0));
+				else
+					perto(e[0], Tipo.ESTACAO, c, ESTACAO_LARG, ESTACAO_PROF, Direction.SOUTH, false, 0, 1, 34);
+			}
 			// Grandes equipamentos: um parque temático em cada vão da estrela.
 			// 30° Parque do Saber
 			grande("biblioteca", Tipo.BIBLIOTECA, 30, 455, -52, 41, 33);
@@ -920,7 +928,7 @@ public final class LayoutColonia {
 	/** {id, nome exibido, nome curto (até 15 letras), ângulo, raio, linha circular}. A ordem é a do percurso. */
 	private static final String[][] ESTACOES = {
 			// Linha dos Ministérios (anel 1)
-			{"estacao_aerobus", "Governadoria (estação central)", "Governadoria", "8.5", "118", LINHA_MINISTERIOS},
+			{"estacao_aerobus", "Governadoria (estação central)", "Governadoria", "351.5", "81", LINHA_MINISTERIOS},
 			{"estacao_esclarecimento", "Ministério do Esclarecimento", "Esclarecimento", "15", "141", LINHA_MINISTERIOS},
 			{"estacao_uniao_divina", "Ministério da União Divina", "União Divina", "75", "142", LINHA_MINISTERIOS},
 			{"estacao_elevacao", "Ministério da Elevação", "Elevação", "135", "142", LINHA_MINISTERIOS},

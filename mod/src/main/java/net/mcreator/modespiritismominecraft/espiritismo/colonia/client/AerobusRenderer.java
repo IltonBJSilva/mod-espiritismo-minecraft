@@ -87,8 +87,8 @@ public final class AerobusRenderer extends EntityRenderer<AerobusEntity, Aerobus
 		e.inclinacao = Mth.lerp(parcial, bus.inclinacaoAnterior, bus.inclinacao);
 		e.pessoas.clear();
 		int dentro = LightCoordsUtil.pack(Math.max(12, LightCoordsUtil.block(e.lightCoords)), LightCoordsUtil.sky(e.lightCoords));
-		// A porta usada é a do lado sul, onde fica quem espera.
-		double lado = Mth.wrapDegrees(e.yaw) > 0 ? -1 : 1;
+		// A porta usada é a do lado norte, junto da plataforma de embarque.
+		double lado = Mth.wrapDegrees(e.yaw) > 0 ? 1 : -1;
 		for (int i = 0; i < AerobusEntity.LUGARES; i++) {
 			float t = (bus.tickCount - bus.troca[i] + parcial) / TROCA;
 			if (!bus.agora[i].isEmpty())
@@ -98,7 +98,7 @@ public final class AerobusRenderer extends EntityRenderer<AerobusEntity, Aerobus
 		}
 	}
 
-	/** {@code t}: 1 = sentada; 0 = no piso da estação; no meio, passa pela porta e é levada como num elevador. */
+	/** {@code t}: 1 = sentada; 0 = na plataforma; no meio, passa pela porta e é levada como num elevador. */
 	private static PessoasAerobus.Pessoa pessoa(String quem, int i, float t, double lado, Estado e, int luz) {
 		float idade = e.ageInTicks + i * 97;
 		float r = (180F - e.yaw) * Mth.DEG_TO_RAD;
@@ -106,7 +106,7 @@ public final class AerobusRenderer extends EntityRenderer<AerobusEntity, Aerobus
 		if (t >= 1F)
 			return new PessoasAerobus.Pessoa(quem, assento.x, assento.y, assento.z, AerobusEntity.olhaParaTras(i) ? e.yaw + 180F : e.yaw, true, 1F, idade, luz);
 		t = Math.max(0F, t);
-		Vec3 porta = new Vec3(lado * 1.2, 0.62, 0).yRot(r), chao = new Vec3(lado * 3.1, 1 - VooAerobus.ALTURA_PARADO, 0).yRot(r);
+		Vec3 porta = new Vec3(lado * 1.2, 0.62, 0).yRot(r), chao = new Vec3(lado * 3.1, 3 - VooAerobus.ALTURA_PARADO, 0).yRot(r);
 		Vec3 p = t < 0.55F ? chao.lerp(porta, Mth.smoothstep(t / 0.55F)) : porta.lerp(assento.add(0, 0.1, 0), Mth.smoothstep((t - 0.55F) / 0.45F));
 		return new PessoasAerobus.Pessoa(quem, p.x, p.y, p.z, e.yaw, false, Math.min(1F, t * 5F), idade, luz);
 	}

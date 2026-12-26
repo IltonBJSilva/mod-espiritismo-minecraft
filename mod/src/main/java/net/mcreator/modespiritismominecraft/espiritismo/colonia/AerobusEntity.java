@@ -165,6 +165,7 @@ public class AerobusEntity extends Entity {
 			voo.segurar(voo.falta() < 160 && FrotaAerobus.ocupada(this, level, destino));
 		voo.passo(alturas(level));
 		aplicar(voo);
+		balizar(level);
 		if (voo.fase() == VooAerobus.Fase.PARADO)
 			chegou(level);
 	}
@@ -174,6 +175,16 @@ public class AerobusEntity extends Entity {
 			var c = level.getChunkSource().getChunkNow(x >> 4, z >> 4);
 			return c == null ? VooAerobus.DESCONHECIDA : c.getHeight(Heightmap.Types.WORLD_SURFACE, x & 15, z & 15) + 1;
 		};
+	}
+
+	/** Enquanto o carro desce ou sobe, as luzes do círculo de pouso soltam fagulhas claras. */
+	private void balizar(ServerLevel level) {
+		boolean desce = voo.fase() == VooAerobus.Fase.DESCENDO || voo.fase() == VooAerobus.Fase.ALINHANDO;
+		if (tickCount % 4 != 0 || !desce && voo.fase() != VooAerobus.Fase.SUBINDO)
+			return;
+		double y = Aerobus.origem(pontos, desce ? destino : origem).getY() + 1.1;
+		int[] p = PecasBairros.LUZES_POUSO[tickCount / 4 % PecasBairros.LUZES_POUSO.length];
+		level.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, voo.x() + p[0], y, voo.z() + p[1], 3, 0.1, 0.1, 0.1, 0.02);
 	}
 
 	private void chegou(ServerLevel level) {

@@ -308,7 +308,7 @@ public final class FrotaAerobus {
 		String erro = Aerobus.conferir(p, level, pontos, destino);
 		if (erro != null)
 			return erro;
-		String aqui = Aerobus.estacaoProxima(pontos, p.blockPosition(), 8);
+		String aqui = Aerobus.estacaoProxima(pontos, p.blockPosition(), Aerobus.RAIO);
 		Aerobus.removerCenario(level, atril(pontos, aqui));
 		Aerobus.removerCenario(level, atril(pontos, destino));
 		AerobusEntity v = daEstacao(level, aqui);
@@ -383,7 +383,7 @@ public final class FrotaAerobus {
 			var e = it.next();
 			Pedido t = e.getValue();
 			ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
-			if (p == null || !p.isAlive() || p.level() != t.level() || !t.origem().equals(Aerobus.estacaoProxima(t.pontos(), p.blockPosition(), 12))) {
+			if (p == null || !p.isAlive() || p.level() != t.level() || !t.origem().equals(Aerobus.estacaoProxima(t.pontos(), p.blockPosition(), Aerobus.RAIO + 4))) {
 				it.remove();
 				if (p != null)
 					p.sendOverlayMessage(Component.literal("Você se afastou da estação: o embarque foi cancelado.").withStyle(ChatFormatting.GRAY));
@@ -458,7 +458,7 @@ public final class FrotaAerobus {
 	}
 
 	private static void dica(ServerPlayer p, ServerLevel level, Map<String, Long> pontos) {
-		String perto = Aerobus.estacaoProxima(pontos, p.blockPosition(), 9);
+		String perto = Aerobus.estacaoProxima(pontos, p.blockPosition(), Aerobus.RAIO);
 		if (java.util.Objects.equals(perto, PERTO.get(p.getUUID())))
 			return;
 		if (perto == null) {

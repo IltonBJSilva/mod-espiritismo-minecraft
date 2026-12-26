@@ -38,12 +38,13 @@ public final class PontoAerobusRenderer extends EntityRenderer<PontoAerobusEntit
 		e.pessoas.clear();
 		for (int i = 0; i < PontoAerobusEntity.LUGARES; i++) {
 			float t = (ponto.tickCount - ponto.troca[i] + parcial) / 14F, idade = e.ageInTicks + i * 131;
-			double x = PontoAerobusEntity.VAGAS[i][0], z = PontoAerobusEntity.VAGAS[i][1];
-			float giro = 150F + i * 25F; // viradas para o carro (norte), cada uma do seu jeito
+			double x = PontoAerobusEntity.VAGAS[i][0], y = PontoAerobusEntity.VAGAS[i][1], z = PontoAerobusEntity.VAGAS[i][2];
+			float giro = (float) PontoAerobusEntity.VAGAS[i][3]; // viradas para o carro, cada uma do seu jeito
+			boolean sentada = PontoAerobusEntity.VAGAS[i][4] > 0;
 			if (!ponto.agora[i].isEmpty())
-				e.pessoas.add(new PessoasAerobus.Pessoa(ponto.agora[i], x, 0, z, giro, false, Math.min(1F, t), idade, e.lightCoords));
+				e.pessoas.add(new PessoasAerobus.Pessoa(ponto.agora[i], x, y, z, giro, sentada, Math.min(1F, t), idade, e.lightCoords));
 			else if (!ponto.antes[i].isEmpty() && t < 1F)
-				e.pessoas.add(new PessoasAerobus.Pessoa(ponto.antes[i], x, 0, z, giro, false, 1F - t, idade, e.lightCoords));
+				e.pessoas.add(new PessoasAerobus.Pessoa(ponto.antes[i], x, y, z, giro, sentada, 1F - t, idade, e.lightCoords));
 		}
 	}
 
@@ -55,6 +56,6 @@ public final class PontoAerobusRenderer extends EntityRenderer<PontoAerobusEntit
 
 	@Override
 	protected AABB getBoundingBoxForCulling(PontoAerobusEntity ponto) {
-		return ponto.getBoundingBox().inflate(4, 2.5, 4);
+		return ponto.getBoundingBox().inflate(9, 4, 9);
 	}
 }
