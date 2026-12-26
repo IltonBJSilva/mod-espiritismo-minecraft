@@ -988,6 +988,38 @@ def carro_partida():
     return acabar(x, .6, .15, .2)
 
 
+def sirene():
+    """Sirene de ambulância: sobe e desce devagar, sem estridência; dura três segundos e emenda na próxima."""
+    n = int(3 * SR)
+    t = np.arange(n) / SR
+    f = 620 + 230 * np.sin(TAU * t / 1.5 - np.pi / 2)
+    fase = TAU * np.cumsum(f) / SR
+    x = sum(g * np.sin(k * fase + k) for k, g in ((1, 1), (2, .38), (3, .22), (4, .08)))
+    x = x * np.minimum(1, t / .02) * np.minimum(1, (3 - t) / .03)
+    return filtro(np.stack([x, x], 1), "low", 2400) * .4
+
+
+def batida():
+    """Batida leve: pneu que freia, lata amassando e um tilintar de plástico."""
+    r = rng_de("batida")
+    n = int(1.5 * SR)
+    t = np.arange(n) / SR
+    x = np.zeros((n, 2))
+    freio = np.sin(TAU * (820 * t + 60 * np.sin(TAU * 7 * t))) * .22 + r.normal(0, .16, n)
+    x += (filtro(np.stack([freio, freio], 1), "band", (500, 2200)).T * np.clip(t / .05, 0, 1) * np.clip((.42 - t) / .06, 0, 1)).T
+    a = np.maximum(0, t - .42)
+    vivo = t >= .42
+    baque = np.sin(TAU * 62 * a) * np.exp(-a * 16) * 1.1 + r.normal(0, 1, n) * np.exp(-a * 26) * .8
+    lata = sum(np.sin(TAU * f * a + f) * np.exp(-a * d) * g for f, d, g in ((311, 14, .3), (457, 18, .24), (733, 22, .16), (1190, 30, .1)))
+    x += filtro(np.stack([(baque + lata) * vivo] * 2, 1), "low", 3400)
+    for _ in range(9):
+        q = .5 + r.random() * .5
+        b = np.maximum(0, t - q)
+        s = np.sin(TAU * r.uniform(1500, 3200) * b) * np.exp(-b * 55) * (t >= q) * r.uniform(.04, .12)
+        x += s[:, None]
+    return acabar(x * .5, .6, .16, .2)
+
+
 # ==================================================================== Catálogo
 
 ORIGINAL = "composição original do projeto"
@@ -1032,6 +1064,8 @@ EFEITOS = {
     "motor_carro": ([motor_carro], "Carro passa", "Car passes", 20),
     "buzina": ([buzina], "Buzina", "Car horn", 32),
     "carro_partida": ([carro_partida], "Carro dá partida", "Car starts", 16),
+    "sirene": ([sirene], "Sirene de ambulância", "Ambulance siren", 64),
+    "batida": ([batida], "Carros batem de leve", "Cars bump", 40),
 }
 CIRCULARES = set(LACOS) | {"aerobus_cruzeiro", "motor_carro"}
 LUFS = {"musica": -20.0, "ambiente": -27.0, "efeito": -21.0}

@@ -275,5 +275,23 @@
         "name": "espiritismo_som:efeito/carro_partida"
       }
     ]
+  },
+  "efeito.sirene": {
+    "subtitle": "subtitles.espiritismo_som.efeito.sirene",
+    "sounds": [
+      {
+        "name": "espiritismo_som:efeito/sirene",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "efeito.batida": {
+    "subtitle": "subtitles.espiritismo_som.efeito.batida",
+    "sounds": [
+      {
+        "name": "espiritismo_som:efeito/batida",
+        "attenuation_distance": 40
+      }
+    ]
   }
 }
