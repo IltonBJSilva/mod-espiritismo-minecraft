@@ -3,6 +3,10 @@
   "values": [
     "mod_espiritismo_minecraft:filtro_barro",
     "mod_espiritismo_minecraft:luminaria_mesa",
-    "mod_espiritismo_minecraft:maquina_escrever"
+    "mod_espiritismo_minecraft:maquina_escrever",
+    "mod_espiritismo_minecraft:asfalto",
+    "mod_espiritismo_minecraft:asfalto_faixa_amarela",
+    "mod_espiritismo_minecraft:asfalto_faixa_branca",
+    "mod_espiritismo_minecraft:laje_asfalto"
   ]
 }

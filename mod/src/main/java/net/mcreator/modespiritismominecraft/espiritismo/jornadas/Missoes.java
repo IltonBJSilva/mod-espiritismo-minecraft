@@ -45,7 +45,7 @@ public final class Missoes {
 	public static final Map<String, Missao> TODAS = new LinkedHashMap<>();
 	public static final String INICIO = "Primeiros passos", TERRA = "Explorar a Terra", AMELIE = "Com Amélie Boudet", ESTUDO = "Estudar", BEM = "Fazer o bem",
 			CHEGADA = "Chegar a Nosso Lar", COLONIA = "Conhecer Nosso Lar", HISTORIAS = "Ouvir histórias", COMUNIDADE = "Viver em comunidade", UMBRAL = "Socorro no Umbral", CAMINHO = "Seu caminho",
-			LIVROS = "Pelos livros";
+			LIVROS = "Pelos livros", CIDADES = "Cidades grandes";
 
 	private static void m(String id, String cap, String titulo, String lugar, String objetivo, String aprende, String ref, String tema, String requer, Predicate<Player> feita) {
 		if (TODAS.put(id, new Missao(id, cap, titulo, lugar, objetivo, aprende, ref, tema, requer, feita)) != null)
@@ -161,6 +161,29 @@ public final class Missoes {
 				p -> !BibliotecaApi.progresso(p).modulos().isEmpty());
 		m("est_trilha", ESTUDO, "Estudante dedicado", "", "Complete todos os módulos de uma trilha.", "Os fundamentos se ligam uns aos outros.", "Trilhas da Biblioteca", "estudo", "est_modulo",
 				conquista("biblioteca_trilha_completa"));
+		m("met_chegar", CIDADES, "Prédios no horizonte", "metropole", "Encontre uma cidade grande (o comando /cidades lista as mais próximas).", "A vida em sociedade é o campo de prova e de aprendizado de todos nós.",
+				"O Livro dos Espíritos, q. 766 a 768", "progresso", "", visitou("metropole"));
+		m("met_centro", CIDADES, "O centro da avenida", "met_centro", "Encontre um Centro Espírita dentro da cidade grande.", "Pequeno no campo ou grande na cidade, o centro é o mesmo: estudo, prece e caridade.",
+				"O Evangelho segundo o Espiritismo, cap. XV", "caridade", "met_chegar", visitou("met_centro"));
+		m("met_livraria", CIDADES, "Cinco livros na vitrine", "met_livraria", "Visite a livraria espírita da cidade.", "As cinco obras básicas de Allan Kardec e a ordem em que surgiram, de 1857 a 1868.",
+				"O que é o Espiritismo, cap. I", "mediunidade", "met_chegar", visitou("met_livraria"));
+		m("met_sopa", CIDADES, "Prato quente", "met_sopa", "Visite a Casa da Sopa e converse com quem serve.", "Dar sem humilhar: a forma de ajudar conta tanto quanto a ajuda.", "O Evangelho segundo o Espiritismo, cap. XIII", "caridade",
+				"met_chegar", visitou("met_sopa"));
+		m("met_idosos", CIDADES, "Uma tarde de conversa", "met_idosos", "Visite o Lar de Idosos.", "Visitar e ouvir também é caridade. O respeito aos mais velhos nasce da gratidão.", "O Evangelho segundo o Espiritismo, cap. XIV", "caridade",
+				"met_chegar", visitou("met_idosos"));
+		m("met_creche", CIDADES, "Os que estão chegando", "met_creche", "Visite a creche da cidade.", "A infância é o tempo em que o Espírito está mais acessível à boa educação.", "O Livro dos Espíritos, q. 383", "progresso", "met_chegar",
+				visitou("met_creche"));
+		m("met_hospital", CIDADES, "Médico e prece, cada um no seu lugar", "met_hospital", "Visite o hospital geral.", "Fé e tratamento caminham juntos: a prece ampara, a medicina cuida.", "O Evangelho segundo o Espiritismo, cap. XXVIII", "passe",
+				"met_chegar", visitou("met_hospital"));
+		m("met_biblioteca", CIDADES, "Estantes abertas a todos", "met_biblioteca", "Visite a biblioteca central.", "O progresso moral nem sempre segue de imediato o da inteligência, mas o conhecimento ajuda a escolher melhor.",
+				"O Livro dos Espíritos, q. 780", "progresso", "met_chegar", visitou("met_biblioteca"));
+		m("met_rodoviaria", CIDADES, "Quem parte e quem chega", "met_rodoviaria", "Visite a rodoviária, perto do portão leste.", "Ninguém se basta sozinho: o contato com os outros faz crescer.", "O Livro dos Espíritos, q. 767 e 768", "progresso",
+				"met_chegar", visitou("met_rodoviaria"));
+		m("met_federacao", CIDADES, "Trabalho em conjunto", "met_federacao", "Encontre a sede da federação espírita, numa metrópole.", "Os centros são independentes e se unem para estudar e servir melhor.", "Obras Póstumas, Projeto 1868", "caridade",
+				"met_centro", visitou("met_federacao"));
+		m("met_estrada", CIDADES, "Do outro lado da estrada", "", "Conheça duas cidades grandes. Siga as estradas asfaltadas e as placas.", "Viajar é conhecer outros jeitos de viver, sem se julgar melhor que ninguém.",
+				"O Livro dos Espíritos, q. 789", "progresso", "met_chegar", p -> DadosNarrativa.valor(p, "metro_cidades", 0) >= 2);
+
 		m("est_evangelho", ESTUDO, "Evangelho no Lar", "", "Participe até o fim de um Evangelho no Lar (/evangelho_no_lar).", "Prece, leitura e conversa em família, com simplicidade.",
 				"O Evangelho segundo o Espiritismo, cap. XXVIII", "prece", "", p -> BibliotecaApi.progresso(p).evangelhos() > 0);
 

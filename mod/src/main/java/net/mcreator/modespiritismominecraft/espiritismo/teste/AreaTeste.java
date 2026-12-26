@@ -69,8 +69,8 @@ public final class AreaTeste {
 	/** Partes com duração parecida; todo teste cai em exatamente uma. */
 	private static int parteDe(String nome) {
 		return switch (nome.split("_")[0]) {
-			case "col", "seg" -> 1;
-			case "povo", "aero" -> 2;
+			case "col", "seg", "transito" -> 1;
+			case "povo", "aero", "metro" -> 2;
 			default -> 3;
 		};
 	}

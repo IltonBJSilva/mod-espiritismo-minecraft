@@ -22,6 +22,9 @@ import net.mcreator.modespiritismominecraft.espiritismo.colonia.ColoniaApi;
 import net.mcreator.modespiritismominecraft.espiritismo.dimensao.ConstrucoesUmbral;
 import net.mcreator.modespiritismominecraft.espiritismo.dimensao.Escudos;
 import net.mcreator.modespiritismominecraft.espiritismo.dimensao.Planos;
+import net.mcreator.modespiritismominecraft.espiritismo.metropole.Metropoles;
+import net.mcreator.modespiritismominecraft.espiritismo.metropole.Urbanismo;
+import net.mcreator.modespiritismominecraft.espiritismo.mundo.Modelo;
 import net.mcreator.modespiritismominecraft.espiritismo.narrativa.DadosNarrativa;
 import net.mcreator.modespiritismominecraft.espiritismo.umbral2.ConfigUmbral2;
 import net.mcreator.modespiritismominecraft.espiritismo.umbral2.Regiao;
@@ -85,6 +88,18 @@ public final class Lugares {
 		l("gruta", "Gruta da Prece", Plano.TERRA, "gruta_da_prece", siga + " Fica em bosques e campos.");
 		l("cidade", "Cidade", Plano.TERRA, "#cidades", siga + " Terrenos planos têm mais cidades.");
 		l("vila", "Vila grande", Plano.TERRA, "#vilas_grandes", siga);
+		String met = siga + " Fica nas cidades grandes; as estradas asfaltadas ligam umas às outras.";
+		// Primeiro os prédios, depois a cidade: quem está na porta de um deles está também na cidade.
+		l("met_centro", "Centro Espírita da cidade grande", Plano.TERRA, "metro:CENTRO_URBANO", met);
+		l("met_federacao", "Sede da federação espírita", Plano.TERRA, "metro:FEDERACAO", siga + " Só existe nas metrópoles, as maiores cidades.");
+		l("met_livraria", "Livraria espírita", Plano.TERRA, "metro:LIVRARIA_ESPIRITA", met);
+		l("met_sopa", "Casa da Sopa", Plano.TERRA, "metro:CASA_DA_SOPA", met);
+		l("met_idosos", "Lar de Idosos", Plano.TERRA, "metro:LAR_DE_IDOSOS", met);
+		l("met_creche", "Creche", Plano.TERRA, "metro:CRECHE", met);
+		l("met_biblioteca", "Biblioteca central", Plano.TERRA, "metro:BIBLIOTECA_CENTRAL", met);
+		l("met_hospital", "Hospital geral", Plano.TERRA, "metro:HOSPITAL_GERAL", met);
+		l("met_rodoviaria", "Rodoviária", Plano.TERRA, "metro:RODOVIARIA", met);
+		l("metropole", "Cidade grande", Plano.TERRA, "metro:", siga + " O comando /cidades lista as mais próximas.");
 
 		String nl = "Em Nosso Lar, clique em Seguir ou vá de aeróbus (atril das estações).";
 		l("nl_chegada", "Câmaras de Retificação", Plano.NOSSO_LAR, "camaras_retificacao", "É onde você desperta ao chegar a Nosso Lar.");
@@ -140,8 +155,13 @@ public final class Lugares {
 			BlockPos tutorial = Jornada.centro(level);
 			if (tutorial != null && perto(p, tutorial, 12))
 				return get("centro");
+			var metro = Metropoles.em(level, p.blockPosition());
+			var lote = metro == null ? null : Urbanismo.de(metro).lotePerto(p.getBlockX(), p.getBlockZ());
 			for (Lugar l : TODOS.values())
-				if (l.plano() == plano && level.structureManager().getStructureWithPieceAt(p.blockPosition(), h -> corresponde(h, l.alvo())).isValid())
+				if (l.alvo().startsWith("metro:")) {
+					if (metro != null && (l.alvo().equals("metro:") || lote != null && lote.modelo().name().equals(l.alvo().substring(6))))
+						return l;
+				} else if (l.plano() == plano && level.structureManager().getStructureWithPieceAt(p.blockPosition(), h -> corresponde(h, l.alvo())).isValid())
 					return l;
 			return null;
 		}
@@ -227,6 +247,12 @@ public final class Lugares {
 			return null;
 		if (l.id().equals("centro") && Jornada.centro(level) != null)
 			return Jornada.centro(level);
+		if (l.alvo().equals("metro:")) {
+			var c = Metropoles.perto(level, p.blockPosition());
+			return c.isEmpty() ? null : Metropoles.entrada(level, c.get(0), p.blockPosition());
+		}
+		if (l.alvo().startsWith("metro:"))
+			return Metropoles.predio(level, Modelo.valueOf(l.alvo().substring(6)), p.blockPosition());
 		long guardado = DadosNarrativa.valor(p, "lugarpos:" + l.id(), Long.MIN_VALUE);
 		if (guardado != Long.MIN_VALUE)
 			return BlockPos.of(guardado);

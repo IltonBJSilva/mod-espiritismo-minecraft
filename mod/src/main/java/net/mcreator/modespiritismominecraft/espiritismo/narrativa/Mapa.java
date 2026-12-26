@@ -12,6 +12,7 @@ import net.minecraft.world.entity.player.Player;
 import net.mcreator.modespiritismominecraft.espiritismo.dimensao.ConstrucoesUmbral;
 import net.mcreator.modespiritismominecraft.espiritismo.BussolaEspiritual;
 import net.mcreator.modespiritismominecraft.espiritismo.Jornada;
+import net.mcreator.modespiritismominecraft.espiritismo.metropole.Metropoles;
 import net.mcreator.modespiritismominecraft.espiritismo.Moralidade;
 import net.mcreator.modespiritismominecraft.espiritismo.Objetivo;
 import net.mcreator.modespiritismominecraft.espiritismo.colonia.ColoniaApi;
@@ -111,6 +112,8 @@ public final class Mapa {
 				guardarLugar(p, "centro", l.findNearestMapStructure(BussolaEspiritual.CENTROS, p.blockPosition(), 48, false));
 				guardarLugar(p, "especial", l.findNearestMapStructure(BussolaEspiritual.ESPECIAIS, p.blockPosition(), 64, false));
 			}
+			for (var c : Metropoles.perto(l, p.blockPosition()).stream().limit(4).toList())
+				r.add(new Ponto(c.nome() + (c.metropole() ? " (metrópole)" : " (cidade)"), Metropoles.entrada(l, c, p.blockPosition()).asLong(), CONVIVENCIA));
 			String dim = l.dimension().identifier().toString();
 			for (Map.Entry<String, Long> e : DadosNarrativa.de(p).valores("mapa:" + dim + ":").entrySet()) {
 				boolean especial = e.getKey().startsWith("especial");

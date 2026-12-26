@@ -103,7 +103,10 @@ public final class TestesJornadas {
 		h.assertTrue(semTema.isEmpty(), "temas que não acham nada na Biblioteca: " + semTema);
 		for (Lugares.Lugar l : Lugares.TODOS.values()) {
 			h.assertTrue(usados.contains(l.id()), l.id() + ": lugar sem nenhuma missão");
-			if (l.plano() == Lugares.Plano.TERRA)
+			if (l.alvo().startsWith("metro:")) {
+				String predio = l.alvo().substring(6);
+				h.assertTrue(predio.isEmpty() || net.mcreator.modespiritismominecraft.espiritismo.mundo.Modelo.valueOf(predio).metropole(), l.id() + ": prédio não existe");
+			} else if (l.plano() == Lugares.Plano.TERRA)
 				h.assertTrue(l.alvo().startsWith("#") ? estruturas.get(TagKey.create(Registries.STRUCTURE, id(l.alvo().substring(1)))).isPresent()
 						: estruturas.get(ResourceKey.create(Registries.STRUCTURE, id(l.alvo()))).isPresent(), l.id() + ": estrutura não existe");
 			else if (l.plano() == Lugares.Plano.UMBRAL && !Lugares.doPosto(l))

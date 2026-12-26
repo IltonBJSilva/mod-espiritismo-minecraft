@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "mod_espiritismo_minecraft:block/asfalto",
+    "up": "mod_espiritismo_minecraft:block/asfalto_faixa_amarela",
+    "north": "mod_espiritismo_minecraft:block/asfalto",
+    "south": "mod_espiritismo_minecraft:block/asfalto",
+    "east": "mod_espiritismo_minecraft:block/asfalto",
+    "west": "mod_espiritismo_minecraft:block/asfalto",
+    "particle": "mod_espiritismo_minecraft:block/asfalto"
+  }
+}

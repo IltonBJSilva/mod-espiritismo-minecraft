@@ -1,6 +1,6 @@
 {
   "placement": {
-    "type": "minecraft:random_spread",
+    "type": "mod_espiritismo_minecraft:fora_das_cidades",
     "exclusion_zone": {
       "chunk_count": 4,
       "other_set": "minecraft:villages"

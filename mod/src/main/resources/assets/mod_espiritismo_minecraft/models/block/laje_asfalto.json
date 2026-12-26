@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "mod_espiritismo_minecraft:block/asfalto",
+    "top": "mod_espiritismo_minecraft:block/asfalto",
+    "side": "mod_espiritismo_minecraft:block/asfalto"
+  }
+}

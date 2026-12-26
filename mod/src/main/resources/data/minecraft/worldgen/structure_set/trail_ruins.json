@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "mod_espiritismo_minecraft:fora_das_cidades",
+    "salt": 83469867,
+    "separation": 8,
+    "spacing": 34
+  },
+  "structures": [
+    {
+      "structure": "minecraft:trail_ruins",
+      "weight": 1
+    }
+  ]
+}

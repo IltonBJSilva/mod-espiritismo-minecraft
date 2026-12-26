@@ -28,7 +28,7 @@ public final class Guia {
 	}
 
 	/** Suba a cada versão com conteúdo novo: quem já jogava recebe o aviso e a página "Novidades" uma vez. */
-	public static final int EDICAO = 4;
+	public static final int EDICAO = 5;
 	private static final String DADO = "guia:recebido", EDICAO_VISTA = "guia:edicao";
 
 	/** Tipos de linha. PASSO e FEITO mostram a caixa de progresso; com {@code missao}, a linha é clicável e passa a seguir. */
@@ -241,7 +241,7 @@ public final class Guia {
 	}
 
 	private static List<Linha> novidades() {
-		return new Escritor().t("Lugares").p("Na Terra: Colégio Allan Kardec, casa de Pedro Leopoldo, consultório dos pobres, horta comunitária e Gruta da Prece.")
+		return new Escritor().t("Lugares").p("Cidades grandes, com prédios, torres, hospital, livraria, creche e centros espíritas, ligadas por estradas asfaltadas com pontes, túneis e placas. O comando /cidades mostra as mais próximas.").p("Na Terra: Colégio Allan Kardec, casa de Pedro Leopoldo, consultório dos pobres, horta comunitária e Gruta da Prece.")
 				.p("No Umbral: Posto Central com muralhas e enfermarias, Casa Transitória e postos avançados, protegidos por escudo e ronda.").p("Nosso Lar agora é uma cidade enorme, em forma de estrela, com 36 estações de aeróbus. Do Mirante da Terra, ao sul, vê-se a Terra no céu.").t("Pessoas").p("Moradores com aparência humana nas cidades, nas vilas do mod e na Mansão do Caminho.")
 				.p("Milhares de moradores em Nosso Lar, cada um com nome, história e rotina.").p("Personagens das obras e a Galeria dos Pioneiros.").p("Espírito em sofrimento agora se ajuda com escuta e paciência, e não só com prece.")
 				.p("A cidade é grande demais para ir a pé a todo lugar: clique no aeróbus ou no atril da estação para embarcar com os moradores.").t("Objetos e sons").p("Livro de Missões, itens em 3D e nove móveis para o seu Centro ou a sua casa.").p("Músicas, sons de ambiente e efeitos. O volume está em Opções, Sons; {k:musica_do_mod} liga e desliga.")

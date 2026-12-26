@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "mod_espiritismo_minecraft:block/laje_asfalto"
+    },
+    "type=top": {
+      "model": "mod_espiritismo_minecraft:block/laje_asfalto_cima"
+    },
+    "type=double": {
+      "model": "mod_espiritismo_minecraft:block/asfalto"
+    }
+  }
+}
