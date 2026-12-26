@@ -68,6 +68,7 @@ public final class Acoes {
 	public static final String ETIQUETA = "espiritismo_dev";
 	/** Técnicas ou que só existem com dados próprios (rota, assento, linha do aeróbus, perfil). */
 	private static final Set<String> SEM_OVO = Set.of("assento", "aerobus", "ponto_aerobus", "carro_transito", "pedestre", "figura", "personagem_nosso_lar", "personagem_literario", "ator_de_cena");
+	private static final Set<String> SEM_OVO = Set.of("assento", "aerobus", "ponto_aerobus", "carro_transito", "pedestre", "figura", "personagem_nosso_lar", "personagem_literario", "lazer_adereco", "lazer_figura", "lazer_assento", "bola", "bicho");
 	private static final int PRAZO_CONFIRMAR = 100, PASSO_PASSEIO = 160;
 
 	/** {@code comando}: linha de comando que a ação roda, ou null se é código. */
@@ -101,6 +102,7 @@ public final class Acoes {
 			jogador();
 			missoes();
 			npcs();
+			lazer();
 			itens();
 			for (Modelo m : Modelo.values())
 				a("construir:" + m.id, CONSTRUIR, titulo(m.id), m.largura + " × " + m.profundidade + " × " + m.altura + " blocos. Nasce ao norte, com a entrada virada para você.", p -> construir(p, m));
@@ -367,6 +369,29 @@ public final class Acoes {
 				if (l == null || levar(p, l))
 					Central.seguir(p, m.id());
 			});
+	}
+
+	// ================================================================ Lazer, bichos e festas
+
+	private static void lazer() {
+		record Cena(String id, String nome, String dica) {
+		}
+		for (Cena x : List.of(new Cena("FUTEBOL", "Futebol na quadra", "Começa uma pelada no parque mais próximo."), new Cena("RODA", "Roda de violão", "Começa a cantoria no parque mais próximo."),
+				new Cena("CINEMA", "Cinema ao ar livre", "Monta o telão na quadra. O filme começa dez segundos depois."), new Cena("FEIRA", "Feira livre", "Monta as barracas na entrada do parque."), new Cena("MURAL", "Mural do parque", "Põe o mural na entrada do parque.")))
+			a("lazer:" + x.id.toLowerCase(java.util.Locale.ROOT), EVENTOS, x.nome, x.dica, p -> {
+				if (!net.mcreator.modespiritismominecraft.espiritismo.lazer.Programa.agora(p, x.id, null))
+					erro(p, "Não há parque com espaço por perto. Vá a uma cidade grande.");
+			});
+		for (var f : net.mcreator.modespiritismominecraft.espiritismo.lazer.Calendario.Festa.values())
+			a("festa:" + f.name().toLowerCase(java.util.Locale.ROOT), EVENTOS, "Festa: " + f.nome, "Monta a decoração e a festa no parque mais próximo.", p -> {
+				if (!net.mcreator.modespiritismominecraft.espiritismo.lazer.Programa.agora(p, "FESTA", f))
+					erro(p, "Não há parque com espaço por perto. Vá a uma cidade grande.");
+			});
+		a("lazer:bicho", EVENTOS, "Bicho perdido por perto", "Um cachorro ou gato perdido aparece na calçada.", p -> {
+			if (net.mcreator.modespiritismominecraft.espiritismo.lazer.Programa.perderAgora(p) == null)
+				erro(p, "Não há calçada livre por perto. Vá a uma rua de cidade grande.");
+		});
+		a("lazer:programa", TELAS, "Programa do parque e festas do ano", "O mesmo que o mural ou /lazer.", net.mcreator.modespiritismominecraft.espiritismo.lazer.Programa::abrir);
 	}
 
 	// ================================================================ NPCs
