@@ -34,7 +34,7 @@ public final class LayoutColonia {
 	}
 
 	/** Versão do traçado (gravada nos pontos, no estado da cidade e em cada chunk). */
-	public static final int VERSAO = 6;
+	public static final int VERSAO = 7;
 	/** Tamanho da estação de pouso do aeróbus (leste-oeste × norte-sul). */
 	public static final int ESTACAO_LARG = 19, ESTACAO_PROF = 17;
 

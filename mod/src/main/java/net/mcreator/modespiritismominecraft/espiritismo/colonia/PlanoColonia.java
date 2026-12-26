@@ -84,5 +84,6 @@ public final class PlanoColonia {
 			case CASCATA -> PecasParques.cascata(l, e);
 			case MIRANTE_TERRA -> PecasParques.miranteDaTerra(l, e);
 		}
+		AparelhosColonia.desenhar(l, e);
 	}
 }
