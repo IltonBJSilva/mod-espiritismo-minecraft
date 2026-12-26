@@ -86,6 +86,22 @@ public class BichoEntity extends TamableAnimal {
 		return l.addFreshEntity(b) ? b : null;
 	}
 
+	/** Já adotado por {@code p}, ao lado dele. */
+	@Nullable
+	public static BichoEntity adotado(ServerPlayer p, int tipo) {
+		BichoEntity b = perdido(p.level(), p.position().add(p.getForward().multiply(1.5, 0, 1.5)), tipo, null);
+		if (b != null)
+			b.adotar(p);
+		return b;
+	}
+
+	private void adotar(ServerPlayer p) {
+		tame(p);
+		setPersistenceRequired();
+		nomear(NOMES[random.nextInt(NOMES.length)]);
+		abrir(p);
+	}
+
 	@Override
 	protected void registerGoals() {
 		goalSelector.addGoal(0, new FloatGoal(this));
@@ -183,10 +199,7 @@ public class BichoEntity extends TamableAnimal {
 			return;
 		}
 		if (familia == null) {
-			tame(p);
-			setPersistenceRequired();
-			nomear(NOMES[random.nextInt(NOMES.length)]);
-			abrir(p);
+			adotar(p);
 		} else {
 			amigo = p;
 			Gps.ir(p, Mth.floor(casa.x), Mth.floor(casa.z));
@@ -201,6 +214,7 @@ public class BichoEntity extends TamableAnimal {
 	void abrir(ServerPlayer p) {
 		CompoundTag t = new CompoundTag();
 		t.putInt("id", getId());
+		t.putString("nome", nome()); // recém-adotado, o nome chegaria depois da tela
 		PacotesLazer.mandar(p, "bicho", t);
 	}
 

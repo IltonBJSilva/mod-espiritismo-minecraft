@@ -90,10 +90,12 @@ public final class ClienteLazer {
 			case "festa" -> mc.setScreen(new TelaFesta(Calendario.Festa.values()[Math.floorMod(d.getIntOr("festa", 0), Calendario.Festa.values().length)], d.getStringOr("de", ""), d.getBooleanOr("comida", false), null));
 			case "bicho" -> {
 				if (mc.level.getEntity(d.getIntOr("id", -1)) instanceof BichoEntity b)
-					mc.setScreen(new TelaBicho(b));
+					mc.setScreen(new TelaBicho(b, d.getStringOr("nome", b.getName().getString())));
 			}
 			case "coleira" -> mc.setScreen(new TelaColeira(d));
 			case "foto" -> TelaRevelar.contexto(d);
+			case "modo_foto" -> TelaFoto.abrir();
+			case "album" -> mc.setScreen(new TelaAlbum());
 			default -> {
 			}
 		}

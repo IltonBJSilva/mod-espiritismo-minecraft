@@ -11,11 +11,13 @@ import net.mcreator.modespiritismominecraft.espiritismo.lazer.RegistroLazer;
 /** Cuidar do bicho adotado: nome, carinho, ração e ficar ou seguir. */
 public class TelaBicho extends TelaBase {
 	private final BichoEntity b;
+	private final String original;
 	private EditBox nome;
 
-	TelaBicho(BichoEntity b) {
+	TelaBicho(BichoEntity b, String original) {
 		super("Seu bicho", 300, 164);
 		this.b = b;
+		this.original = original;
 	}
 
 	@Override
@@ -23,12 +25,12 @@ public class TelaBicho extends TelaBase {
 		super.init();
 		nome = new EditBox(font, px + 104, py + 34, pw - 114, 16, Component.literal("Nome"));
 		nome.setMaxLength(20);
-		nome.setValue(b.getName().getString());
+		nome.setValue(original);
 		addRenderableWidget(nome);
 	}
 
 	private void salvar() {
-		if (nome != null && !nome.getValue().isBlank() && !nome.getValue().equals(b.getName().getString()))
+		if (nome != null && !nome.getValue().isBlank() && !nome.getValue().equals(original))
 			pedir("bicho_nome", b.getId(), nome.getValue());
 	}
 
