@@ -34,7 +34,7 @@ public final class LayoutColonia {
 	}
 
 	/** Versão do traçado (gravada nos pontos, no estado da cidade e em cada chunk). */
-	public static final int VERSAO = 5;
+	public static final int VERSAO = 6;
 	/** Tamanho da estação de pouso do aeróbus (leste-oeste × norte-sul). */
 	public static final int ESTACAO_LARG = 19, ESTACAO_PROF = 17;
 
@@ -837,6 +837,7 @@ public final class LayoutColonia {
 		p.put("centro", new BlockPos(0, 0, 0));
 		p.put("governadoria", new BlockPos(0, 1, 53));
 		p.put("governadoria_salao", new BlockPos(0, 3, 11));
+		p.put("governadoria_gabinete", new BlockPos(0, 28, -6));
 		p.put("praca", new BlockPos(0, 1, 62));
 		for (Edificio e : edificios()) {
 			if (e.tipo() == Tipo.CASA || e.tipo() == Tipo.PREDIO || e.tipo() == Tipo.PRACINHA)

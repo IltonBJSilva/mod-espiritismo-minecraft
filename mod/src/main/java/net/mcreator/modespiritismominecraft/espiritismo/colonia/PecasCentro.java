@@ -181,6 +181,7 @@ final class PecasCentro {
 		q.disco(0, 87, 0, 7, QUARTZO_LISO);
 		q.anel(0, 87, 0, 7, PRISMARINE);
 		q.cupula(0, 88, 0, 6, COBRE, COBRE_CORTADO);
+		palacio(q);
 		// Lanternim e farol: o feixe azul-claro é visto de toda a colônia.
 		q.tamborJanelas(0, 94, 101, 0, 2, PILAR, VIDRO, 4, 95, 100);
 		q.disco(0, 102, 0, 3, QUARTZO_LISO);
@@ -220,6 +221,101 @@ final class PecasCentro {
 				lustre(q, s * 11, 14, z, 4);
 		}
 		l.finalizar();
+	}
+
+	/** Piso do gabinete do Governador e patamar da escadaria (o salão de entrada tem o piso em 2). */
+	private static final int Y_PATAMAR = 16, Y_GABINETE = 26;
+	/** Onde os lances em curva começam e terminam, em graus a partir do norte. */
+	private static final double CURVA_DE = 38, CURVA_ATE = 160;
+
+	/**
+	 * Dentro da torre central: a escadaria larga que se vê ao entrar, dois lances em curva abraçados à parede e, no alto, o
+	 * gabinete envidraçado do Governador, com a Terra luminosa no centro (ambiente do jogo, no espírito de Nosso Lar, cap. 8).
+	 */
+	private static void palacio(Quadro q) {
+		BlockState meia = laje(Blocks.SMOOTH_QUARTZ_SLAB, SlabType.BOTTOM);
+		// Paredes de vidro do gabinete: doze nervuras brancas e o céu inteiro em volta.
+		for (int x = -10; x <= 10; x++)
+			for (int z = -10; z <= 10; z++)
+				if (Quadro.contorno(x, z, 10))
+					for (int y = Y_GABINETE + 1; y <= 56; y++) {
+						double a = Math.floorMod(Math.round(LayoutColonia.angulo(x, z)) + 4, 30L);
+						q.s(x, y, z, a < 8 ? PILAR : y == 36 || y == 46 ? PRISMARINE : VIDRO);
+					}
+		// Lance reto: 14 degraus de 7 blocos de largura, da porta sul para o fundo.
+		for (int i = 0; i < 14; i++) {
+			int y = 3 + i, z = 8 - i;
+			for (int x = -4; x <= 4; x++) {
+				boolean lado = Math.abs(x) == 4;
+				q.s(x, y, z, lado ? TIJOLO_QUARTZO : escada(Blocks.SMOOTH_QUARTZ_STAIRS, Direction.NORTH));
+				if (i > 0)
+					q.s(x, y - 1, z, x == 0 || lado ? PRISMARINE : QUARTZO_LISO);
+				if (lado)
+					q.s(x, y + 1, z, i % 4 == 0 ? LUZ : meia);
+			}
+		}
+		for (int x = -9; x <= 9; x++)
+			for (int z = -9; z <= 9; z++) {
+				double r = Math.sqrt(x * x + z * z), a = Math.toDegrees(Math.atan2(Math.abs(x), -z));
+				if (!Quadro.dentro(x, z, 9))
+					continue;
+				boolean anel = r >= 5.8, curva = anel && a > CURVA_DE && a < CURVA_ATE;
+				// Patamar do lance reto, colado à parede norte.
+				if (z <= -6 && a <= CURVA_DE + 8)
+					q.s(x, Y_PATAMAR, z, x == 0 ? PRISMARINE : QUARTZO_LISO);
+				double h = Y_PATAMAR + 1 + Math.round((a - CURVA_DE) / (CURVA_ATE - CURVA_DE) * (Y_GABINETE - Y_PATAMAR) * 2) / 2.0; // altura em que se pisa
+				if (curva) {
+					int b = (int) Math.floor(h);
+					q.s(x, b - 1, z, QUARTZO_LISO);
+					q.s(x, b - 2, z, r < 6.8 ? PRISMARINE : QUARTZO_LISO);
+					if (h > b)
+						q.s(x, b, z, meia);
+					if (r < 6.6) { // guarda-corpo do lado do vão
+						q.s(x, b, z, QUARTZO_LISO);
+						q.s(x, b + 1, z, VIDRO_BRANCO);
+					}
+				}
+				// Piso do gabinete, aberto onde os lances precisam de altura para a cabeça.
+				if (curva && h > Y_GABINETE - 3.6) {
+					if (r < 6.6)
+						q.s(x, Y_GABINETE + 1, z, VIDRO_BRANCO);
+					continue;
+				}
+				int ri = (int) Math.round(r);
+				q.s(x, Y_GABINETE, z, ri == 3 ? corSetor(Setor.de(LayoutColonia.angulo(x, z))) : ri == 0 || ri == 6 && Math.floorMod(x + z, 3) == 0 ? LANTERNA_MAR : ri == 9 ? PRISMARINE : QUARTZO_LISO);
+				// A Terra: vidro colorido em volta de um miolo de luz, como um globo aceso.
+				for (int y = -3; y <= 3; y++) {
+					double d = Math.sqrt(x * x + z * z + y * y);
+					if (d <= 3.3)
+						q.s(x, Y_GABINETE + 10 + y, z, d <= 2.2 ? LANTERNA_MAR : terra(x, y, z));
+				}
+			}
+		// Estrado do Governador e as seis cadeiras dos Ministérios, voltadas para a escada.
+		for (int x = -5; x <= 5; x++)
+			for (int z = -9; z <= -5; z++)
+				if (Quadro.dentro(x, z, 9) && (z < -5 || Math.abs(x) <= 4))
+					q.s(x, Y_GABINETE + 1, z, z == -5 ? escada(Blocks.SMOOTH_QUARTZ_STAIRS, Direction.NORTH) : QUARTZO_LISO);
+		Setor[] ministerios = Setor.values();
+		int[] onde = {-5, -3, -1, 1, 3, 5};
+		for (int i = 0; i < onde.length; i++) {
+			int z = Math.abs(onde[i]) == 5 ? -7 : -8;
+			q.s(onde[i], Y_GABINETE + 2, z, escada(Blocks.QUARTZ_STAIRS, Direction.NORTH));
+			q.s(onde[i], Y_GABINETE + 1, z, corSetor(ministerios[i]));
+		}
+		// Mesas de comunicação com a Terra, uma de cada lado.
+		for (int s : new int[]{-1, 1}) {
+			q.atril(s * 5, Y_GABINETE + 1, -2, s > 0 ? Direction.WEST : Direction.EAST);
+			q.s(s * 5, Y_GABINETE + 1, -3, LANTERNA_MAR);
+			q.s(s * 5, Y_GABINETE + 2, -3, VIDRO);
+		}
+	}
+
+	/** Mares, continentes e polos do globo do gabinete. */
+	private static BlockState terra(int x, int y, int z) {
+		if (Math.abs(y) == 3)
+			return VIDRO_BRANCO;
+		double n = Math.sin(x * 1.3 + y * 0.7) + Math.cos(z * 1.1 - y * 0.9) + Math.sin((x - z) * 0.8);
+		return (n > 0.75 ? Blocks.LIME_STAINED_GLASS : n > 0.45 ? Blocks.GREEN_STAINED_GLASS : Blocks.BLUE_STAINED_GLASS).defaultBlockState();
 	}
 
 	/** Canteiro redondo desenhado: borda cinzelada, anéis de flores por cor e uma azaleia florida no centro. */

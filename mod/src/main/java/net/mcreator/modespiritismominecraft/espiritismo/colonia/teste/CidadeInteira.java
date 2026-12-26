@@ -83,6 +83,7 @@ final class CidadeInteira {
 		helper.assertTrue(total == 0, total + " erros no desenho: " + erros.stream().limit(12).toList());
 		helper.assertTrue(plantas.get() > 200_000, "poucas plantas: " + plantas);
 		aPe(helper, pe);
+		subida(helper);
 		// Mesmo chunk, mesmo desenho (é o que torna a geração idempotente).
 		for (int[] o : new int[][]{{-8, -8}, {200, -40}, {-300, 401}, {560, 37}, {30, 470}, {690, 10}}) {
 			Cidade.Quadra a = Cidade.quadra(o[0], o[1]), b = Cidade.quadra(o[0] - 8, o[1]);
@@ -174,9 +175,9 @@ final class CidadeInteira {
 						alt = (byte) (topo > 0.6 ? y + 1 : y + 1);
 				}
 				pe[k] = alt;
-				String[] nomes = {pontos.get(BlockPos.asLong(x, 1, z)), pontos.get(BlockPos.asLong(x, 3, z)), pontos.get(BlockPos.asLong(x, 6, z)), pontos.get(BlockPos.asLong(x, LayoutColonia.Y_MIRANTE_TERRA, z))};
-				int[] ys = {1, 3, 6, LayoutColonia.Y_MIRANTE_TERRA};
-				for (int i = 0; i < 4; i++)
+				String[] nomes = {pontos.get(BlockPos.asLong(x, 1, z)), pontos.get(BlockPos.asLong(x, 3, z)), pontos.get(BlockPos.asLong(x, 6, z)), pontos.get(BlockPos.asLong(x, LayoutColonia.Y_MIRANTE_TERRA, z)), pontos.get(BlockPos.asLong(x, 28, z))};
+				int[] ys = {1, 3, 6, LayoutColonia.Y_MIRANTE_TERRA, 28};
+				for (int i = 0; i < 5; i++)
 					if (nomes[i] != null) {
 						BlockState s = q.ler(lx, ys[i], lz);
 						if (nomes[i].equals("auxilio") || nomes[i].equals("mirante")) {
@@ -186,6 +187,36 @@ final class CidadeInteira {
 							erros.add("ponto obstruído ou sem chão: " + nomes[i] + " " + s + " / " + q.ler(lx, ys[i] - 1, lz));
 					}
 			}
+	}
+
+	/** Da porta da Governadoria ao gabinete do Governador andando: cada passo sobe no máximo um bloco e há altura para a cabeça. */
+	private static void subida(GameTestHelper helper) {
+		BlockPos ini = LayoutColonia.pontosRelativos().get("governadoria_salao"), fim = LayoutColonia.pontosRelativos().get("governadoria_gabinete");
+		Map<Long, Cidade.Quadra> quadras = new java.util.HashMap<>();
+		java.util.function.Function<BlockPos, BlockState> ler = p -> quadras.computeIfAbsent(((long) (p.getX() >> 4) << 32) ^ (p.getZ() >> 4) & 0xFFFFFFFFL, k -> Cidade.quadra(p.getX() >> 4 << 4, p.getZ() >> 4 << 4))
+				.ler(p.getX() & 15, p.getY(), p.getZ() & 15);
+		java.util.function.Predicate<BlockPos> cabe = p -> {
+			for (int h = 0; h < 2; h++) {
+				BlockState s = ler.apply(p.above(h));
+				if (!s.isAir() && !(h == 0 && s.getBlock() instanceof net.minecraft.world.level.block.SlabBlock && s.getValue(net.minecraft.world.level.block.SlabBlock.TYPE) == net.minecraft.world.level.block.state.properties.SlabType.BOTTOM))
+					return false;
+			}
+			return !ler.apply(p.below()).isAir();
+		};
+		java.util.Set<BlockPos> visto = new java.util.HashSet<>(List.of(ini));
+		ArrayDeque<BlockPos> fila = new ArrayDeque<>(visto);
+		int alto = 0;
+		while (!fila.isEmpty() && !visto.contains(fim)) {
+			BlockPos a = fila.poll();
+			alto = Math.max(alto, a.getY());
+			for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL)
+				for (int dy = -1; dy <= 1; dy++) {
+					BlockPos n = a.relative(d).above(dy);
+					if (Math.abs(n.getX()) < 15 && Math.abs(n.getZ()) < 15 && cabe.test(n) && (dy < 1 || ler.apply(a.above(2)).isAir()) && (dy > -1 || ler.apply(n.above(2)).isAir()) && visto.add(n))
+						fila.add(n);
+				}
+		}
+		helper.assertTrue(visto.contains(fim), "não se chega a pé ao gabinete do Governador (parou na altura " + alto + ")");
 	}
 
 	private static boolean portao(int x, int z) {

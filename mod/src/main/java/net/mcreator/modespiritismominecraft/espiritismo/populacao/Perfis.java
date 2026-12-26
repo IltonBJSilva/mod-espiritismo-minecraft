@@ -95,7 +95,7 @@ public final class Perfis {
 	static {
 		add(Perfil.de("clarencio", "Ministro Clarêncio", TipoNpc.MINISTRO).literario("Nosso Lar, caps. 2, 8, 13 e 14 — Ministro do Auxílio")
 				.local("auxilio").rotina("auxilio", "chegada", "governadoria").descanso("residencias")
-				.ola("Seja bem-vindo, meu irmão. Pode descansar: ninguém chega a esta casa sem amparo.")
+				.ola("Boas-vindas. Pode descansar: ninguém chega a esta casa sem amparo.")
 				.explica("acolhimento", "Muitos chegam cansados e confusos, às vezes depois de longo tempo em regiões sombrias. O primeiro passo é aceitar o tratamento com paciência e humildade.")
 				.explica("ministerios", "A colônia se organiza em seis Ministérios: Regeneração, Auxílio, Comunicação, Esclarecimento, Elevação e União Divina. Os quatro primeiros ficam mais próximos das tarefas ligadas à Terra; os dois últimos, dos planos mais altos (Nosso Lar, cap. 8).")
 				.explica("trabalho", c -> c.etapaRecemChegado() >= JornadaRecemChegado.MINISTERIOS,
@@ -160,7 +160,7 @@ public final class Perfis {
 
 		add(Perfil.de("veneranda", "Ministra Veneranda", TipoNpc.MINISTRO).literario("Nosso Lar, caps. 32 e 37 — Ministra da Regeneração")
 				.local("regeneracao").rotina("regeneracao", "bosque").descanso("residencias")
-				.ola("Seja bem-vindo à Regeneração. Aqui, recomeçar é a palavra de cada dia.")
+				.ola("Boas-vindas à Regeneração. Aqui, recomeçar é a palavra de cada dia.")
 				.explica("salao", "Gosto de ensinar ao ar livre: os salões naturais do grande parque foram pensados para que estudo e beleza andassem juntos (inspirado em Nosso Lar, cap. 32).")
 				.explica("conferencia", Perfil.Contexto::leuAlguma,
 						"Às vezes falo para centenas de ouvintes, servidores e acolhidos da Regeneração e do Auxílio. Aproveita quem vem sinceramente interessado (inspirado em Nosso Lar, cap. 37).")
@@ -171,7 +171,7 @@ public final class Perfis {
 		add(Perfil.de("genesio", "Ministro Genésio", TipoNpc.MINISTRO).literario("Nosso Lar, caps. 26 e 47 — Ministro da Regeneração")
 				.local("regeneracao").rotina("regeneracao", "camaras_retificacao").descanso("residencias")
 				.ola("Sou Genésio, da Regeneração. Em que posso ajudar?")
-				.explica("observacao", "Quem vem de outro Ministério para aprender aqui é bem-vindo. Peça a Tobias que o acompanhe às Câmaras (inspirado em Nosso Lar, cap. 26).")
+				.explica("observacao", "Quem vem de outro Ministério para aprender aqui tem lugar. Peça a Tobias que acompanhe você às Câmaras (inspirado em Nosso Lar, cap. 26).")
 				.diz("Confie na Providência e também em si mesmo: assim se enfrenta qualquer recomeço (inspirado em Nosso Lar, cap. 47).",
 						"Há trabalho para todas as mãos de boa vontade.")
 				.criar());
@@ -185,8 +185,8 @@ public final class Perfis {
 				.criar());
 
 		add(Perfil.de("governador", "Governador", TipoNpc.GOVERNADOR).literario("Nosso Lar, caps. 3, 8, 9, 11 e 42 — o livro não dá nome ao Governador")
-				.local("governadoria").rotina("governadoria", "regeneracao").descanso("governadoria")
-				.ola("Paz a você, irmão. Que bom vê-lo de pé.")
+				.local("governadoria_gabinete").rotina("governadoria_gabinete").descanso("governadoria_gabinete")
+				.ola("Paz a você. A escada é longa, eu sei: ela existe para a gente chegar aqui com calma.")
 				.explica("ministros", "Setenta e dois Ministros, doze em cada Ministério, ajudam a cuidar da cidade. Sozinho, ninguém governa nada (inspirado em Nosso Lar, caps. 3 e 8).")
 				.explica("calma", "Diante do medo, a calma. Diante da discórdia, o diálogo paciente: quem discorda de uma medida não precisa ser castigado para compreender (inspirado em Nosso Lar, caps. 9 e 42).")
 				.explica("descanso", "Descanse quando for preciso. Quem cuida dos outros também precisa ser cuidado.")

@@ -46,6 +46,7 @@ public final class Zonas {
 		zona("estacao_aerobus", "Estação", 6);
 		// Demais locais públicos do traçado (só valem quando a colônia define o ponto: ver Locais.todos).
 		zona("governadoria_salao", "Salão da Governadoria", 5);
+		zona("governadoria_gabinete", "Gabinete do Governador", 2);
 		zona("hospital_alas", "Alas do Hospital", 7);
 		zona("biblioteca_atrio", "Átrio da Biblioteca", 6);
 		zona("jardins_de_cura", "Jardins de Cura", 9);

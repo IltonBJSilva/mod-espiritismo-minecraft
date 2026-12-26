@@ -113,6 +113,8 @@ public final class Aerobus {
 
 	/** Mostra o painel de destinos (componentes clicáveis que rodam /aerobus &lt;destino&gt;). */
 	public static void mostrarDestinos(ServerPlayer p, ServerLevel level, Map<String, Long> pontos, String origem) {
+		if (!net.mcreator.modespiritismominecraft.espiritismo.Moralidade.pronto(p, "aerobus_painel", 40)) // segurar o botão não repete o quadro
+			return;
 		p.sendSystemMessage(Component.literal("— Estação do Aeróbus: " + LayoutColonia.destinosAerobus().get(origem) + " —").withStyle(ChatFormatting.DARK_AQUA));
 		p.sendSystemMessage(Component.literal("O aeróbus é um carro aéreo que corre suspenso a uns cinco metros do solo, com paradas pelo caminho (Nosso Lar, cap. 10).")
 				.withStyle(ChatFormatting.GRAY));
