@@ -2,6 +2,18 @@
 
 Todas as versões são *pré-lançamentos*: testadas por GameTests automáticos, ainda em fase de testes dentro do jogo.
 
+## v1.4.0 — Vida completa: família, casa, trabalho, lazer e cutscenes
+Primeira versão destas novidades, ainda simples: cada parte vai crescer nas próximas.
+- **Cutscenes**: dez cenas curtas nos momentos fortes (nova vida, despertar, Nosso Lar, reencontro, aeróbus, gabinete, Umbral, socorro, renascimento e primeira cidade). Pule segurando Espaço ou com Esc; reveja com `/cenas`
+- **Oito tecnologias em Nosso Lar**, em 3D e usadas também pelos moradores: globo de cristal, receptor de imagens, painel das horas, leito de luz, magnetizador de águas, aparelho de música, arquivo das memórias e treino de volitação. **Chegam sozinhas às colônias já existentes**
+- **Moradores com família**, humor do dia, segredos, promessas e planos. **Diário de pessoas** (tecla **Z**), conversa a três, namoro, casamento e filhos por adoção. Médiuns e Espíritos veem a cor do ambiente das casas
+- **Casa própria**: comprar ou alugar casas, apartamentos e salas nas cidades grandes, também nas que já existem, com chave, convidados e aluguel sem despejo. **17 móveis em 3D** com uso, visitas que comentam a decoração e bolo do vizinho
+- **Ônibus com horário**, pontos com abrigo, oito veículos novos (moto, compacto antigo, perua, conversível, van, caminhão, coleta de lixo e ônibus escolar) e **Oficina** com volta de teste, lavagem, conserto e pintura. Carros com porta-malas, farol, seta, rádio e buzina (tecla **R**)
+- **Sete profissões** com turno, salário e níveis, **celular** (tecla **U**), jornal do dia com fatos do seu mundo, voluntariado e **projeto do bairro** erguido aos poucos
+- **Futebol** no parque, **cachorro e gato** para adotar, **modo foto** (tecla **Y**) com álbum, cinema ao ar livre, roda de violão, som de cidade e **nove festas do ano** de várias religiões e culturas
+- Ferramenta do Desenvolvedor com atalhos para todas as novidades
+- 284 testes automáticos
+
 ## v1.3.0 — Dinheiro, lojas, polícia e bombeiros
 - **Dinheiro próprio, o vintém**: carteira na tela, moeda e cédulas em 3D, saque, troca por esmeraldas e `/carteira`. **O dinheiro nunca compra evolução espiritual, passe, prece ou atendimento** (O Evangelho segundo o Espiritismo, cap. XXVI)
 - **Doze tipos de loja** com tela própria, estoque e preços que mudam a cada dia e uma oferta diária. Abrem pela placa, pela caixa registradora ou falando com quem atende; agachar e clicar continua abrindo a conversa. Funcionam também nas cidades que já existem

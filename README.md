@@ -16,7 +16,7 @@ Um mod espiritual e educativo para **Minecraft Java Edition**, inspirado na **Do
 3. Coloque o arquivo na pasta `mods` do Minecraft (`%appdata%\.minecraft\mods` no Windows).
 4. Abra o jogo pelo perfil do NeoForge e **crie um mundo novo** (as estruturas do mod aparecem em terreno ainda não gerado).
 
-> ⚠️ A versão atual é a **v1.1.0**, com **236 testes automáticos**. As versões são **pré-lançamentos**: passam nos testes automáticos, mas ainda estão em teste dentro do jogo. Faça backup dos seus mundos.
+> ⚠️ A versão atual é a **v1.4.0**, com **284 testes automáticos**. As versões são **pré-lançamentos**: passam nos testes automáticos, mas ainda estão em teste dentro do jogo. Faça backup dos seus mundos.
 
 ---
 
@@ -90,6 +90,11 @@ Ao entrar no mundo você recebe uma **Bússola Espiritual** e uma breve introdu�
 - **Cidade em movimento**: [semáforos](docs/imagens/54_semaforos.jpg), [batidas com socorro](docs/imagens/55_batida_com_socorro.jpg), [visita no hospital](docs/imagens/56_visita_no_hospital.jpg), festa no parque e [SUV, picape, bicicleta e patinete](docs/imagens/59_veiculos_novos.jpg).
 - **Lojas e dinheiro próprio**: [doze tipos de loja](docs/imagens/66_lojas.jpg), [compra de veículos](docs/imagens/67_compra_de_veiculos.jpg), entregas com rota no GPS e carteira em vinténs, que nunca compra evolução espiritual.
 - **Polícia e bombeiros**: casas protegidas contra quebra-quebra, com [visita e conserto](docs/imagens/68_visita_da_policia.jpg), e [incêndios sem feridos](docs/imagens/69_bombeiros.jpg).
+- **Vida na cidade**: moradores com [família](docs/imagens/70_familia.jpg), [diário de pessoas](docs/imagens/71_diario_de_pessoas.jpg), casa própria com móveis, sete profissões, celular e jornal do dia.
+- **Ruas**: ônibus com horário, oito veículos novos e Oficina com pintura e conserto.
+- **Lazer**: [futebol no parque](docs/imagens/72_futebol.jpg), [cachorro e gato](docs/imagens/73_bichos.jpg), modo foto, cinema ao ar livre e nove [festas](docs/imagens/74_festa_junina.jpg) de várias religiões e culturas.
+- **Cutscenes** curtas e puláveis nos momentos fortes, como a [chegada a Nosso Lar](docs/imagens/75_cutscene_nosso_lar.jpg).
+- **Oito tecnologias em Nosso Lar**: [globo de cristal](docs/imagens/76_globo_de_cristal.jpg), leito de luz, [treino de volitação](docs/imagens/77_volitacao.jpg) e outras.
 - **Palácio da Governadoria** com [escadaria](docs/imagens/62_escadaria_da_governadoria.jpg), [gabinete](docs/imagens/61_gabinete_do_governador.jpg) e [mensagens à Terra](docs/imagens/63_mensagens_a_terra.jpg).
 - **Cidades grandes na Terra**: metrópoles com prédios, hospital, escolas, livraria e centros espíritas, ligadas por estradas com pontes, túneis, carros e ônibus. Ver [fotos](docs/imagens) e a [lista do que entrou e do que falta](docs/O_QUE_ENTROU_E_O_QUE_FALTA.md).
 - **Nosso Lar**: uma **cidade gigante em forma de estrela**, com 1.805 edifícios e a Terra em cubo no céu: muralha com portões, Governadoria com torre de luz, os seis Ministérios, Câmaras de Retificação, Hospital, Biblioteca, Escola, bosque, bairros e **aeróbus 3D** voando entre 36 estações com moradores a bordo. Nada pode ser quebrado ou destruído na colônia.
@@ -122,6 +127,7 @@ O histórico completo está no **[CHANGELOG](./CHANGELOG.md)**.
 - [x] Revisão final integrada *(v1.0.0-beta)*
 - [x] Livro de Missões, moradores, modelos 3D, sons, postos do Umbral e **Nosso Lar gigante** *(próxima versão)*
 - [x] Cidades vivas: conversas, GPS, trânsito, dinheiro, lojas, polícia e bombeiros *(v1.1.0 a v1.3.0)*
+- [x] Família, casa própria, profissões, celular, ônibus, lazer, cutscenes e tecnologias em Nosso Lar *(v1.4.0)*
 - [ ] Validação visual completa no jogo e versão 1.0 estável
 - [ ] Próximas ideias: mundos da escala espírita visitáveis, reuniões mediúnicas, psicografia com textos, família espiritual, minimapa
 
