@@ -171,7 +171,7 @@ public final class CentroEspirita {
 		if (level.getBlockEntity(placa) instanceof SignBlockEntity sign) {
 			SignText texto = new SignText().setMessage(0, Component.literal("Centro Espírita").withStyle(ChatFormatting.DARK_BLUE))
 					.setMessage(1, Component.literal("Allan Kardec").withStyle(ChatFormatting.DARK_BLUE)).setMessage(2, Component.literal("~"))
-					.setMessage(3, Component.literal("Entre, irmão"));
+					.setMessage(3, Component.literal("A casa é sua"));
 			sign.setText(texto, true);
 			sign.setChanged();
 			level.sendBlockUpdated(placa, sign.getBlockState(), sign.getBlockState(), FLAGS);

@@ -110,7 +110,7 @@ public final class EventosEspirituais {
 			event.setCanceled(true);
 			if (event.getSource().getEntity() instanceof Player player && pronto(player, "agredir", 40)) {
 				Moralidade.alterar(player, -5, "Agrediu um benfeitor");
-				falar(player, nomeBenfeitor(alvo), "Que a paz esteja com você, meu irmão.");
+				falar(player, nomeBenfeitor(alvo), "Que a paz esteja com você.");
 			}
 			return;
 		}
@@ -253,7 +253,7 @@ public final class EventosEspirituais {
 			case PASSISTA -> {
 				if (etapa != Jornada.FALAR_CHICO)
 					return false;
-				falar(player, "Passista", "Seja bem-vindo. O passe é uma transmissão de fluidos pela prece e pela boa vontade; é sempre gratuito.");
+				falar(player, "Passista", "Boas-vindas. O passe é uma transmissão de fluidos pela prece e pela boa vontade; é sempre gratuito.");
 				net.mcreator.modespiritismominecraft.espiritismo.npc.Atendimentos.passe(player, t);
 				falar(player, "Passista", "Leve também esta água fluidificada. E lembre-se: quem recebe também é chamado a dar.");
 				dar(player, new ItemStack(ModEspiritismoMinecraftModItems.AGUA_FLUIDIFICADA.get()));
@@ -271,7 +271,7 @@ public final class EventosEspirituais {
 			default -> {
 				if (etapa >= Jornada.CONCLUIDA)
 					return false;
-				falar(player, t.getName().getString(), "Seja bem-vindo! Converse com o nosso Dirigente: ele vai orientar seus primeiros passos.");
+				falar(player, t.getName().getString(), "Boas-vindas! Converse com o nosso Dirigente: ele vai orientar seus primeiros passos.");
 				return true;
 			}
 		}
@@ -282,7 +282,7 @@ public final class EventosEspirituais {
 		int etapa = Jornada.etapa(player);
 		Jornada.conquista(player, "raiz");
 		if (etapa == Jornada.FALAR_KARDEC) {
-			falar(player, guia, "Seja bem-vindo ao Centro, amigo. Tome este livro: nele estão as respostas dos Espíritos às grandes questões da vida, reunidas por Allan Kardec.");
+			falar(player, guia, "Boas-vindas ao Centro. Tome este livro: nele estão as respostas dos Espíritos às grandes questões da vida, reunidas por Allan Kardec.");
 			falar(player, guia, "Clique com o botão direito para lê-lo.");
 			if (!player.getData(Moralidade.RECEBEU_LIVRO)) {
 				player.setData(Moralidade.RECEBEU_LIVRO, true);
@@ -314,7 +314,7 @@ public final class EventosEspirituais {
 		// Primeiro encontro com o Codificador (casa de Allan Kardec, um local raro do mundo).
 		if (!player.getData(Moralidade.RECARGAS).containsKey("encontrou_kardec")) {
 			player.getData(Moralidade.RECARGAS).put("encontrou_kardec", 1L);
-			falar(player, KARDEC, "Você me encontrou, amigo. Não sou eu quem ensina: os Espíritos ensinaram, e eu apenas organizei, comparei e publiquei o que receberam muitos médiuns.");
+			falar(player, KARDEC, "Você me encontrou. Não sou eu quem ensina: os Espíritos ensinaram, e eu apenas organizei, comparei e publiquei o que receberam muitos médiuns.");
 			falar(player, KARDEC, "Leve estas obras. Estude-as com a razão: a fé verdadeira é a que pode encarar a razão face a face.");
 			dar(player, net.mcreator.modespiritismominecraft.espiritismo.itens.Obras.criar("o_livro_dos_mediuns"));
 			dar(player, net.mcreator.modespiritismominecraft.espiritismo.itens.Obras.criar("o_evangelho_segundo_o_espiritismo"));
@@ -327,7 +327,7 @@ public final class EventosEspirituais {
 		}
 		Jornada.conquista(player, "raiz");
 		if (etapa == Jornada.FALAR_KARDEC) {
-			falar(player, KARDEC, "Seja bem-vindo ao Centro, amigo. Tome este livro: nele estão as respostas dos Espíritos às grandes questões da vida.");
+			falar(player, KARDEC, "Boas-vindas ao Centro. Tome este livro: nele estão as respostas dos Espíritos às grandes questões da vida.");
 			falar(player, KARDEC, "Clique com o botão direito para lê-lo.");
 			if (!player.getData(Moralidade.RECEBEU_LIVRO)) {
 				player.setData(Moralidade.RECEBEU_LIVRO, true);
@@ -360,7 +360,7 @@ public final class EventosEspirituais {
 		int etapa = Jornada.etapa(player);
 		if (!player.getData(Moralidade.RECARGAS).containsKey("encontrou_chico")) {
 			player.getData(Moralidade.RECARGAS).put("encontrou_chico", 1L);
-			falar(player, CHICO, "Seja bem-vindo à nossa casa simples, meu irmão. Aqui o trabalho é de todos: a sopa, a prece e o estudo.");
+			falar(player, CHICO, "Boas-vindas à nossa casa simples. Aqui o trabalho é de todos: a sopa, a prece e o estudo.");
 			falar(player, CHICO, "Leve este livro que os amigos espirituais nos confiaram: ele conta a vida em Nosso Lar, uma colônia espiritual.");
 			dar(player, net.mcreator.modespiritismominecraft.espiritismo.itens.Obras.criar("nosso_lar"));
 			dar(player, new ItemStack(ModEspiritismoMinecraftModItems.AGUA_FLUIDIFICADA.get()));
@@ -368,7 +368,7 @@ public final class EventosEspirituais {
 			return;
 		}
 		if (etapa == Jornada.FALAR_CHICO) {
-			falar(player, CHICO, "Que bom que veio, meu filho. Os amigos espirituais pediram que eu lhe entregasse esta água fluidificada.");
+			falar(player, CHICO, "Que bom que você veio. Os amigos espirituais pediram que eu lhe entregasse esta água fluidificada.");
 			falar(player, CHICO, "Beba quando sentir o peso das influências negativas. E lembre-se: quem recebe também é chamado a dar.");
 			dar(player, new ItemStack(ModEspiritismoMinecraftModItems.AGUA_FLUIDIFICADA.get()));
 			pronto(player, "presente_chico", 12000);
@@ -377,7 +377,7 @@ public final class EventosEspirituais {
 			return;
 		}
 		if (etapa < Jornada.FALAR_CHICO) {
-			falar(player, CHICO, "Seja bem-vindo. Converse primeiro com o nosso irmão Allan Kardec, e estude o livro que ele lhe der.");
+			falar(player, CHICO, "Boas-vindas. Converse primeiro com o nosso irmão Allan Kardec, e estude o livro que ele lhe der.");
 			return;
 		}
 		if (etapa == Jornada.CARIDADE) {
@@ -449,7 +449,7 @@ public final class EventosEspirituais {
 			// Caridade sem recompensa à vista: a moralidade sobe em silêncio (ESE, cap. XIII).
 			// Prova de caridade: vale mais uma vez por dia de jogo, sempre dentro do teto diário.
 			Moralidade.caridadeOculta(player, pronto(player, "recompensa_faminto", 24000) ? 4 : 1);
-			player.sendSystemMessage(Component.literal("A pessoa sorri, agradecida. “Que Deus lhe pague, irmão.”").withStyle(ChatFormatting.GREEN, ChatFormatting.ITALIC));
+			player.sendSystemMessage(Component.literal("A pessoa sorri, agradecida. “Que Deus lhe pague.”").withStyle(ChatFormatting.GREEN, ChatFormatting.ITALIC));
 			Jornada.conquista(player, "caridade");
 			if (Jornada.avancar(player, Jornada.CARIDADE))
 				player.sendSystemMessage(Component.literal("Volte ao Dirigente do Centro: ele gostaria de falar com você.").withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC));

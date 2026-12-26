@@ -61,7 +61,7 @@ public final class SaidaAcompanhada {
 			return true;
 		}
 		OFERTAS.put(player.getUUID(), agora);
-		Dialogos.falar(player, p, "Vejo que você está sereno e disposto a servir. Há trabalho no Posto de Socorro do Umbral, mas ninguém sai daqui sozinho: posso acompanhá-lo.");
+		Dialogos.falar(player, p, "Vejo em você serenidade e vontade de servir. Há trabalho no Posto de Socorro do Umbral, mas ninguém sai daqui sozinho: posso acompanhar você.");
 		Dialogos.narrar(player, "Para aceitar a saída acompanhada, fale de novo agachado nos próximos 30 segundos. Depois terá 1 minuto para atravessar a muralha.");
 		return true;
 	}

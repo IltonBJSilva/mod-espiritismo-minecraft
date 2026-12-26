@@ -167,7 +167,7 @@ public final class JornadaRecemChegado {
 				Memoria.marcar(p, "escolha:" + escolha);
 				Dialogos.falar(p, perfil, escolha.equals("estudo")
 						? "Que bom! Venha às aulas e às leituras quando quiser. Estudar com calma também é parte da recuperação."
-						: "Seja bem-vindo ao serviço. Comece devagar, observando; o trabalho aqui é oportunidade, não peso.");
+						: "Boas-vindas ao serviço. Comece devagar, observando; o trabalho aqui é oportunidade, não peso.");
 				return avancar(p, ESCOLHA);
 			}
 			case RECUPERACAO -> {
@@ -177,7 +177,7 @@ public final class JornadaRecemChegado {
 						Dialogos.falar(p, perfil, "Ainda é cedo. A recuperação não é instantânea: descanse, continue sua atividade e volte a conversar comigo mais tarde.");
 						return true;
 					}
-					Dialogos.falar(p, perfil, "Você já não é o mesmo que chegou aqui. Ainda há muito a aprender, mas agora caminha com as próprias pernas. Seja bem-vindo, de verdade, a Nosso Lar.");
+					Dialogos.falar(p, perfil, "Você mudou muito desde que chegou aqui. Ainda há muito a aprender, mas agora caminha com as próprias pernas. Boas-vindas, de verdade, a Nosso Lar.");
 					darObraNossoLar(p);
 					return avancar(p, RECUPERACAO);
 				}

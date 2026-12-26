@@ -37,7 +37,7 @@ public final class Mansao {
 
 	public enum Setor {
 		ACOLHIMENTO("acolhimento", "Portaria e acolhimento", VillagerProfession.CARTOGRAPHER, "Atendente da portaria", null,
-				"Seja bem-vindo(a)! Aqui a obra atende crianças, jovens, famílias e idosos. Leia o livro no atril para conhecer a história.",
+				"Boas-vindas! Aqui a obra atende crianças, jovens, famílias e idosos. Leia o livro no atril para conhecer a história.",
 				"Quem procura a casa é recebido com respeito, sem perguntas sobre crença e sem cobrança.",
 				"Quer ajudar? A cozinha recebe alimentos, a escola material escolar, a creche cobertas de lã, as oficinas materiais, o zelador materiais de conserto."),
 		REFEITORIO("refeitorio", "Refeitório", VillagerProfession.BUTCHER, "Voluntária da cozinha", s -> s.has(DataComponents.FOOD),

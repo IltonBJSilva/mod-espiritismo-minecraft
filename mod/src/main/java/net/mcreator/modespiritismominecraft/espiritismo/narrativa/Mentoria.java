@@ -83,7 +83,7 @@ public final class Mentoria {
 				"A prece: ESE, cap. XXVII");
 		o("recem_desencarnado", p -> em(p, EstadoEspiritual.RECEM_DESENCARNADO, EstadoEspiritual.EM_ACOLHIMENTO),
 				"Repare: você continua sendo você. O que mudou, de fato?",
-				"A confusão do começo passa, mais depressa para uns, mais devagar para outros. Aqui ninguém vai apressá-lo; deixe-se acolher.",
+				"A confusão do começo passa, mais depressa para uns, mais devagar para outros. Aqui ninguém vai apressar você; deixe-se acolher.",
 				"A perturbação depois da morte: LE, q. 163 a 165");
 		o("tratamento", p -> em(p, EstadoEspiritual.EM_TRATAMENTO), "Você consegue receber cuidado sem se sentir em dívida?",
 				"Por enquanto, a sua tarefa é se refazer. Ajudar os outros vem depois, e virá melhor.", "Nosso Lar, caps. 4 a 6 (obra mediúnica)");

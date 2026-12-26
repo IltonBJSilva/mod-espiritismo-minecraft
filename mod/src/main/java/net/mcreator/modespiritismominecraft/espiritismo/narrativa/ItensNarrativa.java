@@ -166,7 +166,7 @@ public final class ItensNarrativa {
 		return switch (e) {
 			case RECEM_DESENCARNADO, EM_ACOLHIMENTO -> new String[]{"Recepção", "chegada", "Você acabou de chegar: procure os orientadores da recepção. Primeiro o acolhimento, depois as explicações."};
 			case EM_TRATAMENTO, EM_RESGATE, NO_UMBRAL_PERTURBADO, ENCARNADO_PERTURBADO ->
-				new String[]{"Repouso e atendimento", "hospital", "Agora é tempo de receber cuidado. No hospital há enfermeiros e leitos; ninguém vai apressá-lo."};
+				new String[]{"Repouso e atendimento", "hospital", "Agora é tempo de receber cuidado. No hospital há enfermeiros e leitos; ninguém vai apressar você."};
 			case PRONTO_PARA_REENCARNAR, REENCARNANDO -> new String[]{"Orientação", "auxilio_entrada", "Antes de uma nova existência, converse com os orientadores do Ministério do Auxílio."};
 			default -> podeSocorrer
 					? new String[]{"Trabalho voluntário", "regeneracao", "Você está firme: há serviço no Ministério da Regeneração para quem quer ajudar. Estudo também é bem-vindo, na Biblioteca."}

@@ -156,7 +156,7 @@ public final class Atendimentos {
 		Moralidade.alterarEnergia(p, 30);
 		Falas.falar(p, Papel.PASSISTA.nome, "Sente-se um instante e eleve o pensamento. Vamos orar juntos...");
 		Falas.narrar(p, "O passista ora em silêncio e, sem tocá-lo, estende as mãos. Você sente uma serenidade suave.");
-		Falas.falar(p, Papel.PASSISTA.nome, "Pronto, irmão. Que Jesus o ampare. O passe é sempre gratuito.");
+		Falas.falar(p, Papel.PASSISTA.nome, "Pronto. Que Jesus ampare você. O passe é sempre gratuito.");
 		if (p.level() instanceof ServerLevel sl) {
 			sl.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1.5, p.getZ(), 15, 0.3, 0.5, 0.3, 0.01);
 			net.mcreator.modespiritismominecraft.espiritismo.som.Sons.passe(p);

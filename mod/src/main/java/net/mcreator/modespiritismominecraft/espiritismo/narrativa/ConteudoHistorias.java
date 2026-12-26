@@ -62,7 +62,7 @@ final class ConteudoHistorias {
 						"Eu morri, não foi? Pode dizer: eu mesmo já disse. E, veja só, continuo aqui, teimoso como sempre. Pedi para ajudar na oficina quando tiver alta. Obrigado por me deixar chegar a isso com as minhas pernas.",
 						"Seu Horácio disse por conta própria que desencarnou. Você não o empurrou: fez perguntas e esperou.",
 						"O relógio continua parado, e já não brigo com ele. Guardo de lembrança.",
-						"Hoje falei com um senhor recém-chegado. Disse a ele o que me disseram: aqui ninguém vai apressá-lo."),
+						"Hoje falei com um senhor recém-chegado. Disse a ele o que me disseram: aqui ninguém vai apressar você."),
 						fim("aos_poucos", 0,
 								"Ainda não entendo tudo, e não vou fingir que entendo. Mas parei de mandar recados para a loja. Um passo de cada vez, como ponteiro de segundos.",
 								"Seu Horácio ainda tem dúvidas, mas deixou de brigar com os enfermeiros. A aceitação segue no tempo dele.",

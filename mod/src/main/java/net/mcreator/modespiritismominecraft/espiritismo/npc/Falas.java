@@ -65,7 +65,7 @@ public final class Falas {
 	// ---------------------------------------------------------------- Dirigente
 
 	public static final List<String> DIRIGENTE = List.of(
-			"Seja bem-vindo, irmão! Esta casa é de todos, e aqui nada se cobra: de graça recebemos, de graça damos (ESE, cap. XXVI).",
+			"Boas-vindas! Esta casa é de todos, e aqui nada se cobra: de graça recebemos, de graça damos (ESE, cap. XXVI).",
 			"Temos o estudo das obras de Allan Kardec, começando por O Livro dos Espíritos. O estudo é a base de tudo.",
 			"Nas palestras públicas, os oradores comentam O Evangelho segundo o Espiritismo. Qualquer pessoa pode assistir.",
 			"O passe é uma transmissão de fluidos, feita com prece e boa vontade. Procure o nosso passista quando precisar.",
@@ -203,7 +203,7 @@ public final class Falas {
 	public static final String DICA_SOFREDOR = "Uma prece sincera (tecla B) pode consolar este Espírito e atrair o socorro dos bons Espíritos (ESE, cap. XXVII).";
 
 	public static final List<String> SOCORRISTA_RESGATE = List.of(
-			"Viemos buscá-lo, irmão. Agora você será tratado com carinho.",
+			"Viemos por você. Agora não falta cuidado nem carinho.",
 			"Obrigado pela sua prece: ela é um auxílio real para os que sofrem (ESE, cap. XXVII).");
 
 	public static final List<String> SOCORRISTA = List.of(

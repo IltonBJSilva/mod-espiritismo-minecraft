@@ -122,7 +122,7 @@ public final class Personagens {
 
 		// ============================================================ Os Mensageiros
 		p("aniceto", "Aniceto", "os_mensageiros", "caps. 2 a 51").nl("comunicacao", "Ministério da Comunicação").papel("Instrutor de mensageiros")
-				.falas("Seja bem-vindo. Aqui se preparam servidores para tarefas na Terra. Preparar-se, veja, é metade do serviço.",
+				.falas("Boas-vindas. Aqui se preparam servidores para tarefas na Terra. Preparar-se, veja, é metade do serviço.",
 						"Peço pouco aos aprendizes: que não se queixem à toa, que observem antes de opinar e que terminem o que começam.",
 						"Viaje com pouca bagagem. Quem leva muita opinião pronta não encontra espaço para aprender.",
 						"Já vi gente pedir a missão mais bonita e abandonar a mais simples. Eu começaria pela simples.",
@@ -395,7 +395,7 @@ public final class Personagens {
 
 		p("orzil", "Orzil", "acao_e_reacao", "cap. 5").posto(0, "Posto de Socorro do Umbral").papel("Guarda de abrigo")
 				.jogo("No livro ele guarda uma choupana perto da Mansão Paz; aqui ajuda num posto do jogo.")
-				.falas("Quem vem lá? Ah, amigo. Pode baixar a lanterna. Entre.",
+				.falas("Quem vem lá? Ah, é você. Pode baixar a lanterna. Entre.",
 						"Sou grande e falo grosso. Não é braveza, é o tamanho.",
 						"Já errei muito. Aqui eu cuido de três ou quatro que erraram como eu. Cuidando deles, vou me ajeitando.",
 						"Os cachorros sentem quem está com medo. Vão lá e deitam do lado. Ensinam a gente.",

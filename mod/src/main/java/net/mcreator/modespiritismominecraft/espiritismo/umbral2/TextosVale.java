@@ -71,7 +71,7 @@ public final class TextosVale {
 	public static final String CARAVANA_PARTIU = "A caravana partiu. Ela volta em alguns minutos — e o Mirante, com sua luz azul, está sempre aberto.";
 	public static final String CARAVANA_BUSCA = "Um maqueiro desce até você, sem pressa: — Viemos buscá-lo. Segure meu braço.";
 
-	public static final String HOSP_BOAS_VINDAS = "Enfermeiro: — Seja bem-vindo. Aqui você pode descansar. Tem caldo quente e a lareira está acesa. Ninguém vai deixá-lo sozinho: as portas são de vidro justamente para isso.";
+	public static final String HOSP_BOAS_VINDAS = "Enfermeiro: — Boas-vindas. Aqui você pode descansar. Tem caldo quente e a lareira está acesa. Ninguém vai deixá-lo sozinho: as portas são de vidro justamente para isso.";
 	public static final String HOSP_RECEPCAO = "Recepção: — Só precisamos do seu nome. E uma pergunta, sem pressa: como você se sente agora?";
 	public static final String HOSP_BANHO = "Um banho morno. Roupas limpas, brancas. O corpo espiritual também sente o cuidado.";
 	public static final String HOSP_CALDO = "Um caldo morno. Cada um sente nele o sabor de que gosta — lembrou a mesa de casa.";

@@ -6,7 +6,7 @@ package net.mcreator.modespiritismominecraft.espiritismo.estado;
  */
 public enum FaixaCondicao {
 	AUTONOMIA("Autonomia", "Você tem clareza para circular e ajudar. Siga com atenção e humildade."),
-	AUTONOMIA_COM_CAUTELA("Autonomia com cautela", "Você pode circular, mas convém não se afastar sozinho das áreas seguras. Um mentor ou mensageiro pode acompanhá-lo."),
+	AUTONOMIA_COM_CAUTELA("Autonomia com cautela", "Você pode circular, mas convém não se afastar das áreas seguras sem companhia. Um mentor ou mensageiro pode acompanhar você."),
 	PERTURBACAO_PASSAGEIRA("Perturbação passageira", "Sua mente está agitada agora. Isso passa: respire, ore (tecla B) ou converse com alguém."),
 	DEMANDA_ACOLHIMENTO("Precisa de acolhimento", "Este é um momento de receber cuidado. Aceitar ajuda não é fraqueza: é o primeiro passo da recuperação."),
 	FORTE_DESORIENTACAO("Forte desorientação", "Tudo parece confuso. Você não está sozinho: peça socorro (tecla H) ou faça uma prece simples (tecla B).");

@@ -469,7 +469,7 @@ public final class EventosDimensao {
 				if (Estados.transicionar(p, EstadoEspiritual.EM_ACOLHIMENTO, "triagem no posto")) {
 					Resgates.cancelar(p, 0);
 					Perturbacao.aliviar(p, 15);
-					Planos.msg(p, ChatFormatting.GREEN, "Socorrista: — Seja bem-vindo. Descanse aqui; ninguém vai apressá-lo.");
+					Planos.msg(p, ChatFormatting.GREEN, "Socorrista: — Boas-vindas. Descanse aqui; ninguém vai apressar você.");
 				}
 			}
 		}

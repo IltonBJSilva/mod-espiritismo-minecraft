@@ -93,7 +93,7 @@ public final class Mediunidade {
 
 	/** Se a entidade é um Espírito desencarnado sujeito às regras de percepção. */
 	public static boolean ehEspirito(@Nullable Entity e) {
-		return e instanceof EspiritoEntity;
+		return e instanceof EspiritoEntity || e instanceof net.mcreator.modespiritismominecraft.espiritismo.cidade.FiguraEntity f && f.espirito();
 	}
 
 	/** Regra pura de percepção (testável sem mundo). */

@@ -32,7 +32,7 @@ public final class EventosNpc {
 		event.setCanceled(true);
 		if (event.getSource().getEntity() instanceof Player player && Moralidade.pronto(player, "npc_agredir", 40)) {
 			Moralidade.alterar(player, -5, "Agrediu um trabalhador do bem");
-			Falas.falar(player, t.papel().nome, "Que a paz esteja com você, meu irmão. Se precisar conversar, estou aqui.");
+			Falas.falar(player, t.papel().nome, "Que a paz esteja com você. Se precisar conversar, estou aqui.");
 		}
 	}
 

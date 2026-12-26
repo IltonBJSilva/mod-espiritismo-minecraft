@@ -133,7 +133,7 @@ public final class Resgates {
 		if (fase(p) != APROXIMANDO)
 			return;
 		fase(p, OFERTA, TEMPO_OFERTA);
-		abrirEscolhas(p, "— Irmão, viemos em paz. Podemos levá-lo a um Posto de Socorro, onde há repouso, conversa e cuidado. Você decide: ninguém será levado à força.");
+		abrirEscolhas(p, "— Viemos em paz. Podemos levar você a um Posto de Socorro, onde há repouso, conversa e cuidado. Você decide: ninguém será levado à força.");
 	}
 
 	private static void abrirEscolhas(ServerPlayer p, String fala) {

@@ -319,7 +319,7 @@ public final class Planos {
 				resgatar(p);
 				return;
 			}
-			msg(p, ChatFormatting.GREEN, "Socorrista: — Você está sereno. Se desejar, podemos acompanhá-lo até Nosso Lar.");
+			msg(p, ChatFormatting.GREEN, "Socorrista: — Você encontrou serenidade. Se desejar, podemos acompanhar você até Nosso Lar.");
 			msg(p, ChatFormatting.YELLOW, "Clique de novo no atril em até 10 segundos para a saída assistida. Ou fique, se preferir.");
 			return;
 		}
