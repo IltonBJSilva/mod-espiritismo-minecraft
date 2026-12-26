@@ -202,6 +202,12 @@ public final class Comercio {
 		mandar(p);
 	}
 
+	/** {@code p} está sendo atendido agora em {@code l}? */
+	public static boolean naLoja(ServerPlayer p, Loja l) {
+		Aberta a = ABERTAS.get(p.getUUID());
+		return a != null && a.loja == l && p.position().distanceTo(a.pos.getCenter()) <= ALCANCE;
+	}
+
 	private static long semente(Aberta a) {
 		return a.pos.asLong() * 31 + a.loja.ordinal();
 	}

@@ -32,7 +32,8 @@ public enum Loja {
 	/** O prédio da Oficina: conserto e venda de veículos. */
 	AUTOMOVEIS("Oficina", "e Automóveis", 0x7FC0E8,
 			"~carro_patinete_amarelo*1=90 ~carro_patinete_turquesa*1=90 ~carro_bicicleta_vermelha*1=130 ~carro_bicicleta_verde*1=130 ~carro_bicicleta_azul*1=130 ~carro_hatch_vermelho*1=900 ~carro_hatch_azul*1=900 ~carro_hatch_branco*1=900 ~carro_hatch_verde*1=900 "
-					+ "~carro_seda_prata*1=1150 ~carro_seda_preto*1=1150 ~carro_seda_vinho*1=1150 ~carro_taxi*1=1050 ~carro_picape_vermelha*1=1400 ~carro_picape_azul*1=1400 ~carro_suv_grafite*1=1600 ~carro_suv_areia*1=1600",
+					+ "~carro_seda_prata*1=1150 ~carro_seda_preto*1=1150 ~carro_seda_vinho*1=1150 ~carro_taxi*1=1050 ~carro_picape_vermelha*1=1400 ~carro_picape_azul*1=1400 ~carro_suv_grafite*1=1600 ~carro_suv_areia*1=1600 ~carro_moto_vermelha*1=520 ~carro_moto_azul*1=520 ~carro_antigo_creme*1=800 ~carro_antigo_celeste*1=800 ~carro_perua_verde*1=1200 ~carro_perua_prata*1=1200 "
+					+ "~carro_van_branca*1=1700 ~carro_van_azul*1=1700 ~carro_caminhao_azul*1=2100 ~carro_caminhao_laranja*1=2100 ~carro_conversivel_vermelho*1=2300 ~carro_conversivel_amarelo*1=2300",
 			"redstone*8=8 slime_ball*4=8 quartz*8=9"),
 	/** Barraca sem placa: o que a feira tem. */
 	FEIRA("Banca", "da Feira", 0xA8D98A, "apple*4=7 glow_berries*6=6 cocoa_beans*4=8 melon_seeds*4=5 pumpkin_seeds*4=5 ~pao_caseiro*1=5 ~flor_gratidao*1=6", "wheat*6=5 carrot*8=6 potato*8=6 beetroot*8=6 egg*6=5 pumpkin*2=5"),

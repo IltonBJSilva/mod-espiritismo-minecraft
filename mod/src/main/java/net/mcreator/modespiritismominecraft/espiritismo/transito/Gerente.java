@@ -59,7 +59,10 @@ final class Gerente {
 
 	/** @param caminho quem escolhe as ruas (uma ambulância tem destino certo) */
 	CarroTransitoEntity criarCarro(ServerLevel level, Trecho t, int aparencia, Vias caminho) {
-		CarroTransitoEntity c = new CarroTransitoEntity(RegistroTransito.CARRO_TRANSITO.get(), level);
+		return criarCarro(level, new CarroTransitoEntity(RegistroTransito.CARRO_TRANSITO.get(), level), t, aparencia, caminho);
+	}
+
+	CarroTransitoEntity criarCarro(ServerLevel level, CarroTransitoEntity c, Trecho t, int aparencia, Vias caminho) {
 		c.iniciar(this, t, aparencia, caminho);
 		if (!level.isPositionEntityTicking(c.blockPosition()))
 			return null;
@@ -116,6 +119,8 @@ final class Gerente {
 			if (e.isRemoved())
 				return true;
 			if (e.level() != level)
+				return false;
+			if (e.isVehicle())
 				return false;
 			for (Vec3 j : jogadores)
 				if (Pessoas.plano(e.position(), j) < raio)

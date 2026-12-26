@@ -37,8 +37,8 @@ public final class ClienteTransito {
 	@SubscribeEvent
 	public static void camera(CalculateDetachedCameraDistanceEvent event) {
 		LocalPlayer p = Minecraft.getInstance().player;
-		if (p != null && p.getVehicle() instanceof CarroEntity)
-			event.setDistance(Math.max(event.getDistance(), 6.5F));
+		if (p != null && p.getVehicle() instanceof Veiculo v)
+			event.setDistance(Math.max(event.getDistance(), v.modelo().coletivo() || v.modelo() == ModeloCarro.CAMINHAO ? 10F : 6.5F));
 	}
 
 	@SubscribeEvent
@@ -81,7 +81,7 @@ public final class ClienteTransito {
 			float vel = Math.min(1F, v.rodagem().velocidade());
 			boolean ligado = !v.modelo().leve() && (!(carro instanceof CarroEntity) || carro.isVehicle());
 			volume += ((ligado ? 0.13F + 0.22F * vel : 0F) - volume) * 0.1F;
-			pitch = (v.modelo() == ModeloCarro.ONIBUS ? 0.6F : 0.75F) + 0.85F * vel;
+			pitch = (v.modelo().coletivo() || v.modelo() == ModeloCarro.CAMINHAO || v.modelo() == ModeloCarro.LIXO ? 0.6F : v.modelo() == ModeloCarro.MOTO ? 1.05F : v.modelo() == ModeloCarro.ANTIGO ? 0.9F : 0.75F) + 0.85F * vel;
 		}
 	}
 }

@@ -37,7 +37,7 @@ public class TelaLoja extends Screen {
 	private final List<Area> areas = new ArrayList<>();
 	private int px, py, pw, ph, mx, my;
 
-	private TelaLoja(Comercio.Vitrine v) {
+	public TelaLoja(Comercio.Vitrine v) {
 		super(Component.literal(Loja.values()[v.loja()].nome()));
 		por(v);
 		aba = loja == Loja.BANCO ? 2 : 0;
@@ -50,6 +50,8 @@ public class TelaLoja extends Screen {
 
 	public static void receber(Comercio.Vitrine v) {
 		Minecraft mc = Minecraft.getInstance();
+		if (net.mcreator.modespiritismominecraft.espiritismo.transito.client.TelaOficina.receber(v))
+			return;
 		if (mc.screen instanceof TelaLoja t && t.v.loja() == v.loja())
 			t.por(v);
 		else if (mc.player != null)

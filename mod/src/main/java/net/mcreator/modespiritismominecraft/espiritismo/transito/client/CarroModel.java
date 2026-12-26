@@ -16,6 +16,9 @@ public final class CarroModel extends EntityModel<CarroRenderer.Estado> {
 	private final ModelPart[] rodas = new ModelPart[4];
 	private final ModelPart luminoso;
 	private final ModelPart[] piscas = new ModelPart[4], giros = new ModelPart[2];
+	private final ModelPart capacete;
+	/** Folhas das portas do metrô: lado (d, e), porta e folha. */
+	private final ModelPart[] portas = new ModelPart[8];
 
 	public CarroModel(ModelPart raiz) {
 		super(raiz);
@@ -26,6 +29,11 @@ public final class CarroModel extends EntityModel<CarroRenderer.Estado> {
 			piscas[i] = raiz.hasChild("pisca" + i) ? raiz.getChild("pisca" + i) : null;
 		for (int i = 0; i < 2; i++)
 			giros[i] = raiz.hasChild(i == 0 ? "giroe" : "girod") ? raiz.getChild(i == 0 ? "giroe" : "girod") : null;
+		capacete = raiz.hasChild("capacete") ? raiz.getChild("capacete") : null;
+		for (int i = 0; i < 8; i++) {
+			String n = "porta" + (i < 4 ? "d" : "e") + i / 2 % 2 + i % 2;
+			portas[i] = raiz.hasChild(n) ? raiz.getChild(n) : null;
+		}
 	}
 
 	@Override
@@ -41,20 +49,25 @@ public final class CarroModel extends EntityModel<CarroRenderer.Estado> {
 		if (luminoso != null)
 			luminoso.visible = e.taxi;
 		int t = (int) e.ageInTicks;
-		for (ModelPart p : piscas)
-			if (p != null)
-				p.visible = e.pisca && t % 14 < 8;
+		for (int i = 0; i < 4; i++)
+			if (piscas[i] != null)
+				piscas[i].visible = (e.pisca || (e.setas & (i % 2 == 0 ? 1 : 2)) != 0) && t % 14 < 8;
+		if (capacete != null) // quem mora na cidade só anda de moto com capacete
+			capacete.visible = e.ocupantes.length > 0 && !e.ocupantes[0].isEmpty();
+		for (int i = 0; i < 8; i++)
+			if (portas[i] != null)
+				portas[i].z = (i % 2 == 0 ? -9F : 9F) * (i < 4 ? e.portaDireita : e.portaEsquerda);
 		// Dois lampejos de um lado, dois do outro.
 		for (int i = 0; i < 2; i++)
 			if (giros[i] != null)
 				giros[i].visible = e.sirene && t / 8 % 2 == i && t % 4 < 3;
 	}
 
-	private static PartDefinition roda(PartDefinition r, int i, float x, float y, float z) {
+	static PartDefinition roda(PartDefinition r, int i, float x, float y, float z) {
 		return r.addOrReplaceChild("roda" + i, CubeListBuilder.create(), PartPose.offset(x, y, z));
 	}
 
-	private static void p(PartDefinition r, String nome, int u, int v, boolean espelho, float x, float y, float z, float w, float h, float d, float px, float py, float pz, float rx,
+	static void p(PartDefinition r, String nome, int u, int v, boolean espelho, float x, float y, float z, float w, float h, float d, float px, float py, float pz, float rx,
 			float ry, float rz) {
 		r.addOrReplaceChild(nome, CubeListBuilder.create().texOffs(u, v).mirror(espelho).addBox(x, y, z, w, h, d), PartPose.offsetAndRotation(px, py, pz, rx, ry, rz));
 	}

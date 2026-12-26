@@ -64,7 +64,7 @@ public final class Trafego implements Vias {
 		};
 	}
 
-	private static Trecho trechoDeRua(Urbanismo u, double y, int i, int j, Direction d) {
+	static Trecho trechoDeRua(Urbanismo u, double y, int i, int j, Direction d) {
 		boolean avenida = d.getAxis() == Direction.Axis.X ? j == u.n / 2 : i == u.n / 2;
 		return new Trecho("c:" + u.cidade.rx() + ":" + u.cidade.rz() + ":" + i + ":" + j + ":" + d.get2DDataValue(), reta(faixa(u, i, j, d, M, y), faixa(u, i, j, d, Q - M, y)), avenida ? NA_CIDADE * 1.2 : NA_CIDADE, false);
 	}
@@ -128,7 +128,7 @@ public final class Trafego implements Vias {
 			Malha.Cidade c = sentido > 0 ? o.b : o.a;
 			Direction d = o.leste ? sentido > 0 ? Direction.EAST : Direction.WEST : sentido > 0 ? Direction.SOUTH : Direction.NORTH;
 			int n = c.quadras();
-			return cruzar(l, m, Urbanismo.de(c), d.getAxis() == Direction.Axis.X ? d == Direction.EAST ? 0 : n : n / 2, d.getAxis() == Direction.Axis.Z ? d == Direction.SOUTH ? 0 : n : n / 2, d, fim, r);
+			return cruzar(l, m, Urbanismo.de(c), d.getAxis() == Direction.Axis.X ? d == Direction.EAST ? 0 : n : n / 2, d.getAxis() == Direction.Axis.Z ? d == Direction.SOUTH ? 0 : n : n / 2, d, fim, r, null);
 		}
 		Malha.Cidade c = m.cidade(rx, rz);
 		if (c == null)
@@ -137,7 +137,7 @@ public final class Trafego implements Vias {
 		int i = Integer.parseInt(s[3]), j = Integer.parseInt(s[4]);
 		if (s[0].equals("c")) {
 			Direction d = Direction.from2DDataValue(Integer.parseInt(s[5]));
-			return cruzar(l, m, u, i + d.getStepX(), j + d.getStepZ(), d, fim, r);
+			return cruzar(l, m, u, i + d.getStepX(), j + d.getStepZ(), d, fim, r, null);
 		}
 		int lado = Integer.parseInt(s[5]), sentido = Integer.parseInt(s[6]);
 		// Atravessa a rua na faixa, em frente, ou dobra a esquina.
@@ -149,11 +149,13 @@ public final class Trafego implements Vias {
 		return calcada(u, fim.y, i, j, lado + sentido & 3, sentido);
 	}
 
-	/** Do fim de uma via até a entrada da próxima, pelo cruzamento (i, j), chegando na direção {@code d}. */
-	private static Trecho cruzar(ServerLevel l, Malha m, Urbanismo u, int i, int j, Direction d, Vec3 fim, RandomSource r) {
+	/** Do fim de uma via até a entrada da próxima, pelo cruzamento (i, j), chegando na direção {@code d}; {@code so}: a única saída que serve, ou null. */
+	static Trecho cruzar(ServerLevel l, Malha m, Urbanismo u, int i, int j, Direction d, Vec3 fim, RandomSource r, Direction so) {
 		List<Trecho> opcoes = new ArrayList<>(4);
 		for (Direction o : new Direction[]{d, d.getClockWise(), d.getCounterClockWise()}) {
 			Trecho t = null;
+			if (so != null && o != so)
+				continue;
 			if (rua(u, i, j, o))
 				t = trechoDeRua(u, fim.y, i, j, o);
 			else if (portao(u, i, j, o)) {
@@ -204,7 +206,7 @@ public final class Trafego implements Vias {
 		};
 	}
 
-	private static Trecho doId(ServerLevel l, Malha m, String id) {
+	static Trecho doId(ServerLevel l, Malha m, String id) {
 		String[] s = id.split(":");
 		int rx = Integer.parseInt(s[1]), rz = Integer.parseInt(s[2]);
 		if (s[0].equals("e")) {

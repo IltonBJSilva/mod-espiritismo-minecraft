@@ -147,7 +147,7 @@ public final class Batidas {
 	}
 
 	private static boolean serve(ServerLevel l, CarroTransitoEntity c) {
-		if (c.isRemoved() || c.level() != l || c.modelo() == ModeloCarro.ONIBUS || c.modelo().servico() || c.modelo().leve() || !c.trecho().id().startsWith("c:"))
+		if (c.isRemoved() || c.level() != l || c.getClass() != CarroTransitoEntity.class || c.modelo().coletivo() || c.modelo() == ModeloCarro.LIXO || c.modelo().servico() || c.modelo().estreito() || !c.trecho().id().startsWith("c:"))
 			return false;
 		Vec3[] p = c.trecho().pontos(); // no meio do quarteirão, longe dos cruzamentos
 		return Pessoas.plano(c.position(), p[p.length - 1]) > 11;

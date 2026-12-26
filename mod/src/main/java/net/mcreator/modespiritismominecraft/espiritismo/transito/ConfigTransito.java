@@ -56,8 +56,9 @@ public final class ConfigTransito {
 		p.setProperty("carros_por_jogador", "10");
 		p.setProperty("pedestres_por_jogador", "14");
 		p.setProperty("conversas_por_jogador", "3");
-		for (String k : new String[]{"semaforos", "batidas", "iniciativa", "incendios", "protecao"})
+		for (String k : new String[]{"semaforos", "batidas", "iniciativa", "incendios", "protecao", "onibus"})
 			p.setProperty(k, "1");
+		p.setProperty("combustivel", "0");
 		return p;
 	}
 
@@ -95,6 +96,16 @@ public final class ConfigTransito {
 	/** Incêndios de vez em quando, com bombeiros (ninguém se fere). */
 	public static boolean incendios() {
 		return inteiro("incendios", 1) > 0;
+	}
+
+	/** Os veículos gastam combustível ou bateria? Vem desligado: o tanque está sempre cheio. Quem liga abastece na Oficina. */
+	public static boolean combustivel() {
+		return inteiro("combustivel", 1) > 0;
+	}
+
+	/** Linhas de ônibus com ponto e horário. */
+	public static boolean onibus() {
+		return inteiro("onibus", 1) > 0;
 	}
 
 	/** Casas e ruas difíceis de quebrar; quem insiste recebe a visita da polícia. */

@@ -30,6 +30,10 @@ public class CarroItem extends Item {
 		this.variante = variante;
 	}
 
+	public VarianteCarro variante() {
+		return variante;
+	}
+
 	@Override
 	public InteractionResult use(Level level, Player player, InteractionHand hand) {
 		BlockHitResult alvo = getPlayerPOVHitResult(level, player, ClipContext.Fluid.ANY);
@@ -49,10 +53,11 @@ public class CarroItem extends Item {
 
 	/** Põe o carro no lugar; null se não couber. */
 	@Nullable
-	CarroEntity colocar(ServerLevel level, Vec3 onde, float yaw, @Nullable Player dono, ItemStack pilha) {
+	public CarroEntity colocar(ServerLevel level, Vec3 onde, float yaw, @Nullable Player dono, ItemStack pilha) {
 		CarroEntity c = new CarroEntity(RegistroTransito.CARRO.get(), level);
 		c.preparar(variante, dono == null ? null : dono.getUUID());
 		c.setCustomName(pilha.get(DataComponents.CUSTOM_NAME));
+		c.recuperar(pilha);
 		c.snapTo(onde.x, onde.y + 0.01, onde.z, yaw, 0F);
 		if (!level.noCollision(c, c.getBoundingBox()) || !level.addFreshEntity(c))
 			return null;

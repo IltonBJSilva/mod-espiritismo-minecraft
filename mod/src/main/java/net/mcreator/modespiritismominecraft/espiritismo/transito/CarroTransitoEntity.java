@@ -119,6 +119,11 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 		return melhor < 6;
 	}
 
+	/** Outras pessoas nos bancos. */
+	void trocarGente() {
+		entityData.set(GENTE, random.nextInt());
+	}
+
 	boolean chegou() {
 		return parada >= 0 && velocidade == 0 && s >= parada - 0.6;
 	}
@@ -193,7 +198,7 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 				return ocupantes;
 			}
 			for (int i = 0; i < ocupantes.length; i++)
-				ocupantes[i] = i == 0 || r.nextInt(100) < (modelo() == ModeloCarro.ONIBUS ? 50 : i == 1 ? 35 : 15) ? pessoa(r) : "";
+				ocupantes[i] = i == 0 || r.nextInt(100) < (modelo() == ModeloCarro.LIXO && i > 1 ? 100 : modelo() == ModeloCarro.CONVERSIVEL && i == 1 ? 60 : modelo().coletivo() ? 50 : i == 1 ? 35 : 15) ? pessoa(r) : "";
 		}
 		return ocupantes;
 	}
@@ -213,8 +218,7 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 	public void tick() {
 		if (level().isClientSide()) {
 			interpolacao.interpolate();
-			boolean onibus = modelo() == ModeloCarro.ONIBUS;
-			rodagem.atualizar(this, onibus ? 5.2 : modelo().leve() ? 1.2 : 2.6, (onibus || modelo() == ModeloCarro.SUV || modelo() == ModeloCarro.PICAPE ? 7.4 : modelo() == ModeloCarro.PATINETE ? 2.5 : 5.5) / 16);
+			rodagem.atualizar(this, modelo().entreEixos(), modelo().raioRoda());
 			return;
 		}
 		ServerLevel level = (ServerLevel) level();
@@ -268,7 +272,7 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 				playSound(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BELL.value(), 0.5F, 1.6F);
 			else
 				Sons.junto(this, Sons.BUZINA, SoundSource.NEUTRAL, 0.3F, 0.95F + random.nextFloat() * 0.1F);
-		if (parado > (bloco ? DESISTE_BLOCO : DESISTE))
+		if (parado > (bloco ? DESISTE_BLOCO : DESISTE) && !isVehicle())
 			discard();
 	}
 
@@ -382,7 +386,7 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 	@Override
 	public InteractionResult interact(Player player, InteractionHand hand, Vec3 onde) {
 		if (!level().isClientSide() && hand == InteractionHand.MAIN_HAND)
-			player.sendOverlayMessage(Component.literal(modelo() == ModeloCarro.AMBULANCIA ? "A equipe acena: abrir caminho para a ambulância salva vidas." : modelo() == ModeloCarro.ONIBUS ? "O motorista cumprimenta e segue a linha." : modelo().leve() ? "Quem passa toca a campainha e sorri." : modelo().servico() ? "A equipe está em serviço." : "O motorista acena e segue viagem.").withStyle(ChatFormatting.GRAY));
+			player.sendOverlayMessage(Component.literal(modelo() == ModeloCarro.AMBULANCIA ? "A equipe acena: abrir caminho para a ambulância salva vidas." : modelo() == ModeloCarro.LIXO ? "A equipe da limpeza acena. Obrigado a quem cuida da cidade!" : modelo().coletivo() ? "O motorista cumprimenta e segue a linha." : modelo().leve() ? "Quem passa toca a campainha e sorri." : modelo().servico() ? "A equipe está em serviço." : "O motorista acena e segue viagem.").withStyle(ChatFormatting.GRAY));
 		return InteractionResult.SUCCESS;
 	}
 

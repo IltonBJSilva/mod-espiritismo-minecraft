@@ -69,6 +69,7 @@ public final class Acoes {
 	/** Técnicas ou que só existem com dados próprios (rota, assento, linha do aeróbus, perfil). */
 	private static final Set<String> SEM_OVO = Set.of("assento", "aerobus", "ponto_aerobus", "carro_transito", "pedestre", "figura", "personagem_nosso_lar", "personagem_literario", "ator_de_cena");
 	private static final Set<String> SEM_OVO = Set.of("assento", "aerobus", "ponto_aerobus", "carro_transito", "pedestre", "figura", "personagem_nosso_lar", "personagem_literario", "lazer_adereco", "lazer_figura", "lazer_assento", "bola", "bicho");
+	private static final Set<String> SEM_OVO = Set.of("assento", "aerobus", "ponto_aerobus", "carro_transito", "onibus_linha", "pedestre", "figura", "personagem_nosso_lar", "personagem_literario");
 	private static final int PRAZO_CONFIRMAR = 100, PASSO_PASSEIO = 160;
 
 	/** {@code comando}: linha de comando que a ação roda, ou null se é código. */
@@ -463,6 +464,25 @@ public final class Acoes {
 		a("cidade:incendio", NPCS, "Incêndio com bombeiros", "Na cidade: fogo num prédio perto, família na calçada e o caminhão chegando.", p -> {
 			if (!net.mcreator.modespiritismominecraft.espiritismo.transito.Bombeiros.provocar(p))
 				erro(p, "Já há um incêndio em andamento, ou não há casa de cidade grande entre 12 e 48 blocos.");
+		});
+		// ---- Ruas (ônibus e veículos)
+		a("rua:ponto", NPCS, "Ir ao ponto de ônibus", "Na cidade: o mais próximo. Clique na placa para ver os horários.", p -> {
+			if (!net.mcreator.modespiritismominecraft.espiritismo.transito.Onibus.irAoPonto(p))
+				erro(p, "Aqui não há linha de ônibus. Vá a uma cidade grande.");
+		});
+		a("rua:onibus", NPCS, "Chamar o ônibus agora", "Vem para o ponto mais próximo sem esperar o horário.", p -> {
+			if (net.mcreator.modespiritismominecraft.espiritismo.transito.Onibus.chamar(p) == null)
+				erro(p, "A rua está ocupada ou aqui não há linha. Tente de novo perto de um ponto.");
+		});
+		a("rua:gastar", NPCS, "Sujar e amassar o veículo perto", "Para testar a lavagem e o conserto da Oficina.", p -> {
+			var c = net.mcreator.modespiritismominecraft.espiritismo.transito.Oficina.perto(p, p.position(), 24);
+			if (c == null)
+				erro(p, "Não há veículo seu por perto.");
+			else {
+				c.sujar(90);
+				c.amassar(80);
+				c.abastecer(20);
+			}
 		});
 		a("cidade:policia", NPCS, "Visita da polícia", "Como se você tivesse quebrado algo: a viatura vem e alguém conversa com você.", p -> {
 			var d = new net.mcreator.modespiritismominecraft.espiritismo.cidade.ProtecaoCidade.Dano(p.level(), p.getUUID());
