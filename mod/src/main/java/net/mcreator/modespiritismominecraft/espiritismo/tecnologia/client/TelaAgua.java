@@ -11,7 +11,7 @@ import net.mcreator.modespiritismominecraft.espiritismo.tecnologia.Tecnologia;
 
 /** O magnetizador de águas: aproxima-se a onda do pensamento da onda da água, em três intenções. */
 public class TelaAgua extends TelaAparelho {
-	private static final String[] INTENCAO = {"Agradecer", "Confiar", "Oferecer"}, FRASE = {"Lembre algo bom de hoje.", "Solte o que preocupa.", "Pense em quem vai beber."};
+	private static final String[] INTENCAO = {"Agradecer", "Confiar", "Oferecer"}, FRASE = {"Lembre algo bom.", "Solte o que preocupa.", "Pense em alguém."};
 	private static final int[] CORES = {0x9BE8B4, 0x9FE6FF, 0xFFE08A};
 	/** Altura e ritmo da onda da água em cada intenção. */
 	private static final float[][] AGUA = {{.35F, 1.6F}, {.75F, .9F}, {.55F, 2.2F}};

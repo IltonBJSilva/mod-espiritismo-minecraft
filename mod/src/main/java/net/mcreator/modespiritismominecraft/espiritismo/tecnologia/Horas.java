@@ -12,7 +12,7 @@ import net.mcreator.modespiritismominecraft.espiritismo.narrativa.DadosNarrativa
 public final class Horas {
 	/** De onde vêm as horas; a agenda da colônia já guarda a própria conta. */
 	public enum Servico {
-		AGENDA("Atividades da agenda", "Praça, Escola, Bosque, Ministérios", 0, 0), LEITO("Cuidado nos leitos de luz", "Câmaras de Retificação e Hospital", 2, 2), AGUA("Preparo das águas", "Reservatório do Rio Azul e União Divina", 1, 1),
+		AGENDA("Atividades da agenda", "Praça, Escola, Bosque, Ministérios", 0, 0), LEITO("Cuidado nos leitos de luz", "Câmaras de Retificação e Hospital", 2, 2), AGUA("Preparo das águas", "Reservatório, União Divina", 1, 1),
 		APELO("Prece por quem pediu ajuda", "Receptores de imagens", 1, 1);
 
 		public final String nome, onde;
