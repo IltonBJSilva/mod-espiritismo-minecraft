@@ -1,0 +1,239 @@
+{
+  "gui_light": "front",
+  "textures": {
+    "cinza": "mod_espiritismo_minecraft:block/lazer/cinza",
+    "cinza_claro": "mod_espiritismo_minecraft:block/lazer/cinza_claro",
+    "particle": "mod_espiritismo_minecraft:block/lazer/cinza"
+  },
+  "elements": [
+    {
+      "from": [
+        7.1,
+        7.6,
+        7.1
+      ],
+      "to": [
+        8.9,
+        13.6,
+        8.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.1,
+            2.4,
+            8.9,
+            8.4
+          ],
+          "texture": "#cinza"
+        },
+        "south": {
+          "uv": [
+            7.1,
+            2.4,
+            8.9,
+            8.4
+          ],
+          "texture": "#cinza"
+        },
+        "east": {
+          "uv": [
+            7.1,
+            2.4,
+            8.9,
+            8.4
+          ],
+          "texture": "#cinza"
+        },
+        "west": {
+          "uv": [
+            7.1,
+            2.4,
+            8.9,
+            8.4
+          ],
+          "texture": "#cinza"
+        },
+        "up": {
+          "uv": [
+            7.1,
+            7.1,
+            8.9,
+            8.9
+          ],
+          "texture": "#cinza"
+        },
+        "down": {
+          "uv": [
+            7.1,
+            7.1,
+            8.9,
+            8.9
+          ],
+          "texture": "#cinza"
+        }
+      },
+      "rotation": {
+        "axis": "x",
+        "angle": -22.5,
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "from": [
+        7.2,
+        12.6,
+        4.4
+      ],
+      "to": [
+        8.8,
+        15,
+        6.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.2,
+            1,
+            8.8,
+            3.4
+          ],
+          "texture": "#cinza_claro"
+        },
+        "south": {
+          "uv": [
+            7.2,
+            1,
+            8.8,
+            3.4
+          ],
+          "texture": "#cinza_claro"
+        },
+        "east": {
+          "uv": [
+            4.4,
+            1,
+            6.4,
+            3.4
+          ],
+          "texture": "#cinza_claro"
+        },
+        "west": {
+          "uv": [
+            4.4,
+            1,
+            6.4,
+            3.4
+          ],
+          "texture": "#cinza_claro"
+        },
+        "up": {
+          "uv": [
+            7.2,
+            4.4,
+            8.8,
+            6.4
+          ],
+          "texture": "#cinza_claro"
+        },
+        "down": {
+          "uv": [
+            7.2,
+            4.4,
+            8.8,
+            6.4
+          ],
+          "texture": "#cinza_claro"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        35,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        135,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  }
+}

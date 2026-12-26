@@ -1,0 +1,470 @@
+{
+  "gui_light": "front",
+  "textures": {
+    "madeira": "mod_espiritismo_minecraft:block/lazer/madeira",
+    "chifre": "mod_espiritismo_minecraft:block/lazer/chifre",
+    "particle": "mod_espiritismo_minecraft:block/lazer/madeira"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        5
+      ],
+      "to": [
+        14,
+        1,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            15,
+            14,
+            16
+          ],
+          "texture": "#madeira"
+        },
+        "south": {
+          "uv": [
+            2,
+            15,
+            14,
+            16
+          ],
+          "texture": "#madeira"
+        },
+        "east": {
+          "uv": [
+            5,
+            15,
+            11,
+            16
+          ],
+          "texture": "#madeira"
+        },
+        "west": {
+          "uv": [
+            5,
+            15,
+            11,
+            16
+          ],
+          "texture": "#madeira"
+        },
+        "up": {
+          "uv": [
+            2,
+            5,
+            14,
+            11
+          ],
+          "texture": "#madeira"
+        },
+        "down": {
+          "uv": [
+            2,
+            5,
+            14,
+            11
+          ],
+          "texture": "#madeira"
+        }
+      }
+    },
+    {
+      "from": [
+        1.6,
+        2,
+        7.2
+      ],
+      "to": [
+        6,
+        3.6,
+        8.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.6,
+            12.4,
+            6.0,
+            14.0
+          ],
+          "texture": "#chifre"
+        },
+        "south": {
+          "uv": [
+            1.6,
+            12.4,
+            6.0,
+            14.0
+          ],
+          "texture": "#chifre"
+        },
+        "east": {
+          "uv": [
+            7.2,
+            12.4,
+            8.8,
+            14.0
+          ],
+          "texture": "#chifre"
+        },
+        "west": {
+          "uv": [
+            7.2,
+            12.4,
+            8.8,
+            14.0
+          ],
+          "texture": "#chifre"
+        },
+        "up": {
+          "uv": [
+            1.6,
+            7.2,
+            6.0,
+            8.8
+          ],
+          "texture": "#chifre"
+        },
+        "down": {
+          "uv": [
+            1.6,
+            7.2,
+            6.0,
+            8.8
+          ],
+          "texture": "#chifre"
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 0,
+        "origin": [
+          8,
+          3,
+          8
+        ]
+      }
+    },
+    {
+      "from": [
+        5,
+        1.9,
+        7
+      ],
+      "to": [
+        10,
+        4.2,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            11.8,
+            10,
+            14.1
+          ],
+          "texture": "#chifre"
+        },
+        "south": {
+          "uv": [
+            5,
+            11.8,
+            10,
+            14.1
+          ],
+          "texture": "#chifre"
+        },
+        "east": {
+          "uv": [
+            7,
+            11.8,
+            9,
+            14.1
+          ],
+          "texture": "#chifre"
+        },
+        "west": {
+          "uv": [
+            7,
+            11.8,
+            9,
+            14.1
+          ],
+          "texture": "#chifre"
+        },
+        "up": {
+          "uv": [
+            5,
+            7,
+            10,
+            9
+          ],
+          "texture": "#chifre"
+        },
+        "down": {
+          "uv": [
+            5,
+            7,
+            10,
+            9
+          ],
+          "texture": "#chifre"
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 12,
+        "origin": [
+          8,
+          3,
+          8
+        ]
+      }
+    },
+    {
+      "from": [
+        9,
+        1.4,
+        6.7
+      ],
+      "to": [
+        13.4,
+        4.4,
+        9.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            11.6,
+            13.4,
+            14.6
+          ],
+          "texture": "#chifre"
+        },
+        "south": {
+          "uv": [
+            9,
+            11.6,
+            13.4,
+            14.6
+          ],
+          "texture": "#chifre"
+        },
+        "east": {
+          "uv": [
+            6.7,
+            11.6,
+            9.3,
+            14.6
+          ],
+          "texture": "#chifre"
+        },
+        "west": {
+          "uv": [
+            6.7,
+            11.6,
+            9.3,
+            14.6
+          ],
+          "texture": "#chifre"
+        },
+        "up": {
+          "uv": [
+            9,
+            6.7,
+            13.4,
+            9.3
+          ],
+          "texture": "#chifre"
+        },
+        "down": {
+          "uv": [
+            9,
+            6.7,
+            13.4,
+            9.3
+          ],
+          "texture": "#chifre"
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 26,
+        "origin": [
+          8,
+          3,
+          8
+        ]
+      }
+    },
+    {
+      "from": [
+        12,
+        0.2,
+        6.2
+      ],
+      "to": [
+        14.6,
+        4.6,
+        9.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            11.4,
+            14.6,
+            15.8
+          ],
+          "texture": "#chifre"
+        },
+        "south": {
+          "uv": [
+            12,
+            11.4,
+            14.6,
+            15.8
+          ],
+          "texture": "#chifre"
+        },
+        "east": {
+          "uv": [
+            6.2,
+            11.4,
+            9.8,
+            15.8
+          ],
+          "texture": "#chifre"
+        },
+        "west": {
+          "uv": [
+            6.2,
+            11.4,
+            9.8,
+            15.8
+          ],
+          "texture": "#chifre"
+        },
+        "up": {
+          "uv": [
+            12,
+            6.2,
+            14.6,
+            9.8
+          ],
+          "texture": "#chifre"
+        },
+        "down": {
+          "uv": [
+            12,
+            6.2,
+            14.6,
+            9.8
+          ],
+          "texture": "#chifre"
+        }
+      },
+      "rotation": {
+        "axis": "z",
+        "angle": 34,
+        "origin": [
+          8,
+          3,
+          8
+        ]
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        35,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        135,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  }
+}

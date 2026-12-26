@@ -1,0 +1,230 @@
+{
+  "gui_light": "front",
+  "textures": {
+    "madeira_escura": "mod_espiritismo_minecraft:block/lazer/madeira_escura",
+    "madeira": "mod_espiritismo_minecraft:block/lazer/madeira",
+    "particle": "mod_espiritismo_minecraft:block/lazer/madeira_escura"
+  },
+  "elements": [
+    {
+      "from": [
+        7.4,
+        0,
+        7.4
+      ],
+      "to": [
+        8.6,
+        32,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.4,
+            0,
+            8.6,
+            16
+          ],
+          "texture": "#madeira_escura"
+        },
+        "south": {
+          "uv": [
+            7.4,
+            0,
+            8.6,
+            16
+          ],
+          "texture": "#madeira_escura"
+        },
+        "east": {
+          "uv": [
+            7.4,
+            0,
+            8.6,
+            16
+          ],
+          "texture": "#madeira_escura"
+        },
+        "west": {
+          "uv": [
+            7.4,
+            0,
+            8.6,
+            16
+          ],
+          "texture": "#madeira_escura"
+        },
+        "up": {
+          "uv": [
+            7.4,
+            7.4,
+            8.6,
+            8.6
+          ],
+          "texture": "#madeira_escura"
+        },
+        "down": {
+          "uv": [
+            7.4,
+            7.4,
+            8.6,
+            8.6
+          ],
+          "texture": "#madeira_escura"
+        }
+      }
+    },
+    {
+      "from": [
+        5.4,
+        0,
+        5.4
+      ],
+      "to": [
+        10.6,
+        1,
+        10.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.4,
+            15,
+            10.6,
+            16
+          ],
+          "texture": "#madeira"
+        },
+        "south": {
+          "uv": [
+            5.4,
+            15,
+            10.6,
+            16
+          ],
+          "texture": "#madeira"
+        },
+        "east": {
+          "uv": [
+            5.4,
+            15,
+            10.6,
+            16
+          ],
+          "texture": "#madeira"
+        },
+        "west": {
+          "uv": [
+            5.4,
+            15,
+            10.6,
+            16
+          ],
+          "texture": "#madeira"
+        },
+        "up": {
+          "uv": [
+            5.4,
+            5.4,
+            10.6,
+            10.6
+          ],
+          "texture": "#madeira"
+        },
+        "down": {
+          "uv": [
+            5.4,
+            5.4,
+            10.6,
+            10.6
+          ],
+          "texture": "#madeira"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        35,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        135,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  }
+}

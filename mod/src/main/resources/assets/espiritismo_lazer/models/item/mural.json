@@ -1,0 +1,458 @@
+{
+  "gui_light": "front",
+  "textures": {
+    "madeira_escura": "mod_espiritismo_minecraft:block/lazer/madeira_escura",
+    "madeira": "mod_espiritismo_minecraft:block/lazer/madeira",
+    "bilhetes": "mod_espiritismo_minecraft:block/lazer/bilhetes",
+    "particle": "mod_espiritismo_minecraft:block/lazer/madeira_escura"
+  },
+  "elements": [
+    {
+      "from": [
+        -6,
+        0,
+        7
+      ],
+      "to": [
+        -4.6,
+        26,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            0,
+            11.4,
+            16
+          ],
+          "texture": "#madeira_escura"
+        },
+        "south": {
+          "uv": [
+            10,
+            0,
+            11.4,
+            16
+          ],
+          "texture": "#madeira_escura"
+        },
+        "east": {
+          "uv": [
+            7,
+            0,
+            8.4,
+            16
+          ],
+          "texture": "#madeira_escura"
+        },
+        "west": {
+          "uv": [
+            7,
+            0,
+            8.4,
+            16
+          ],
+          "texture": "#madeira_escura"
+        },
+        "up": {
+          "uv": [
+            10,
+            7,
+            11.4,
+            8.4
+          ],
+          "texture": "#madeira_escura"
+        },
+        "down": {
+          "uv": [
+            10,
+            7,
+            11.4,
+            8.4
+          ],
+          "texture": "#madeira_escura"
+        }
+      }
+    },
+    {
+      "from": [
+        20.6,
+        0,
+        7
+      ],
+      "to": [
+        22,
+        26,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.6,
+            0,
+            6.0,
+            16
+          ],
+          "texture": "#madeira_escura"
+        },
+        "south": {
+          "uv": [
+            4.6,
+            0,
+            6.0,
+            16
+          ],
+          "texture": "#madeira_escura"
+        },
+        "east": {
+          "uv": [
+            7,
+            0,
+            8.4,
+            16
+          ],
+          "texture": "#madeira_escura"
+        },
+        "west": {
+          "uv": [
+            7,
+            0,
+            8.4,
+            16
+          ],
+          "texture": "#madeira_escura"
+        },
+        "up": {
+          "uv": [
+            4.6,
+            7,
+            6.0,
+            8.4
+          ],
+          "texture": "#madeira_escura"
+        },
+        "down": {
+          "uv": [
+            4.6,
+            7,
+            6.0,
+            8.4
+          ],
+          "texture": "#madeira_escura"
+        }
+      }
+    },
+    {
+      "from": [
+        -6,
+        9,
+        7.2
+      ],
+      "to": [
+        22,
+        25,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#madeira"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#madeira"
+        },
+        "east": {
+          "uv": [
+            7.2,
+            0,
+            8.6,
+            16
+          ],
+          "texture": "#madeira"
+        },
+        "west": {
+          "uv": [
+            7.2,
+            0,
+            8.6,
+            16
+          ],
+          "texture": "#madeira"
+        },
+        "up": {
+          "uv": [
+            0,
+            7.2,
+            16,
+            8.6
+          ],
+          "texture": "#madeira"
+        },
+        "down": {
+          "uv": [
+            0,
+            7.2,
+            16,
+            8.6
+          ],
+          "texture": "#madeira"
+        }
+      }
+    },
+    {
+      "from": [
+        -5,
+        10,
+        8.6
+      ],
+      "to": [
+        21,
+        24,
+        8.8
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bilhetes"
+        }
+      }
+    },
+    {
+      "from": [
+        -8,
+        25.6,
+        5
+      ],
+      "to": [
+        24,
+        26.8,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            5.2,
+            16,
+            6.4
+          ],
+          "texture": "#madeira_escura"
+        },
+        "south": {
+          "uv": [
+            0,
+            5.2,
+            16,
+            6.4
+          ],
+          "texture": "#madeira_escura"
+        },
+        "east": {
+          "uv": [
+            5,
+            5.2,
+            11,
+            6.4
+          ],
+          "texture": "#madeira_escura"
+        },
+        "west": {
+          "uv": [
+            5,
+            5.2,
+            11,
+            6.4
+          ],
+          "texture": "#madeira_escura"
+        },
+        "up": {
+          "uv": [
+            0,
+            5,
+            16,
+            11
+          ],
+          "texture": "#madeira_escura"
+        },
+        "down": {
+          "uv": [
+            0,
+            5,
+            16,
+            11
+          ],
+          "texture": "#madeira_escura"
+        }
+      }
+    },
+    {
+      "from": [
+        -7,
+        26.8,
+        6
+      ],
+      "to": [
+        23,
+        27.8,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4.2,
+            16,
+            5.2
+          ],
+          "texture": "#madeira_escura"
+        },
+        "south": {
+          "uv": [
+            0,
+            4.2,
+            16,
+            5.2
+          ],
+          "texture": "#madeira_escura"
+        },
+        "east": {
+          "uv": [
+            6,
+            4.2,
+            10,
+            5.2
+          ],
+          "texture": "#madeira_escura"
+        },
+        "west": {
+          "uv": [
+            6,
+            4.2,
+            10,
+            5.2
+          ],
+          "texture": "#madeira_escura"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#madeira_escura"
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "texture": "#madeira_escura"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        35,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        135,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  }
+}

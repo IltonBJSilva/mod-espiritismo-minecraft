@@ -1,0 +1,230 @@
+{
+  "gui_light": "front",
+  "textures": {
+    "coleira": "mod_espiritismo_minecraft:block/lazer/coleira",
+    "ouro": "mod_espiritismo_minecraft:block/lazer/ouro",
+    "particle": "mod_espiritismo_minecraft:block/lazer/coleira"
+  },
+  "elements": [
+    {
+      "from": [
+        5.2,
+        7,
+        7
+      ],
+      "to": [
+        10.8,
+        8,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.2,
+            8,
+            10.8,
+            9
+          ],
+          "texture": "#coleira"
+        },
+        "south": {
+          "uv": [
+            5.2,
+            8,
+            10.8,
+            9
+          ],
+          "texture": "#coleira"
+        },
+        "east": {
+          "uv": [
+            7,
+            8,
+            11,
+            9
+          ],
+          "texture": "#coleira"
+        },
+        "west": {
+          "uv": [
+            7,
+            8,
+            11,
+            9
+          ],
+          "texture": "#coleira"
+        },
+        "up": {
+          "uv": [
+            5.2,
+            7,
+            10.8,
+            11
+          ],
+          "texture": "#coleira"
+        },
+        "down": {
+          "uv": [
+            5.2,
+            7,
+            10.8,
+            11
+          ],
+          "texture": "#coleira"
+        }
+      }
+    },
+    {
+      "from": [
+        7.4,
+        6,
+        11
+      ],
+      "to": [
+        8.6,
+        7.2,
+        11.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.4,
+            8.8,
+            8.6,
+            10.0
+          ],
+          "texture": "#ouro"
+        },
+        "south": {
+          "uv": [
+            7.4,
+            8.8,
+            8.6,
+            10.0
+          ],
+          "texture": "#ouro"
+        },
+        "east": {
+          "uv": [
+            11,
+            8.8,
+            11.4,
+            10.0
+          ],
+          "texture": "#ouro"
+        },
+        "west": {
+          "uv": [
+            11,
+            8.8,
+            11.4,
+            10.0
+          ],
+          "texture": "#ouro"
+        },
+        "up": {
+          "uv": [
+            7.4,
+            11,
+            8.6,
+            11.4
+          ],
+          "texture": "#ouro"
+        },
+        "down": {
+          "uv": [
+            7.4,
+            11,
+            8.6,
+            11.4
+          ],
+          "texture": "#ouro"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        35,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        135,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  }
+}

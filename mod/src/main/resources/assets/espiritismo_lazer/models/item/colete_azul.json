@@ -1,0 +1,208 @@
+{
+  "gui_light": "front",
+  "textures": {
+    "colete_azul": "mod_espiritismo_minecraft:block/lazer/colete_azul",
+    "branco": "mod_espiritismo_minecraft:block/lazer/branco",
+    "particle": "mod_espiritismo_minecraft:block/lazer/colete_azul"
+  },
+  "elements": [
+    {
+      "from": [
+        3.7,
+        5.2,
+        5.7
+      ],
+      "to": [
+        12.3,
+        16.2,
+        10.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.7,
+            5.0,
+            12.3,
+            16
+          ],
+          "texture": "#colete_azul"
+        },
+        "south": {
+          "uv": [
+            3.7,
+            5.0,
+            12.3,
+            16
+          ],
+          "texture": "#colete_azul"
+        },
+        "east": {
+          "uv": [
+            5.7,
+            5.0,
+            10.3,
+            16
+          ],
+          "texture": "#colete_azul"
+        },
+        "west": {
+          "uv": [
+            5.7,
+            5.0,
+            10.3,
+            16
+          ],
+          "texture": "#colete_azul"
+        },
+        "up": {
+          "uv": [
+            3.7,
+            5.7,
+            12.3,
+            10.3
+          ],
+          "texture": "#colete_azul"
+        },
+        "down": {
+          "uv": [
+            3.7,
+            5.7,
+            12.3,
+            10.3
+          ],
+          "texture": "#colete_azul"
+        }
+      }
+    },
+    {
+      "from": [
+        6.6,
+        9,
+        10.3
+      ],
+      "to": [
+        9.4,
+        13,
+        10.36
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            6.6,
+            3,
+            9.4,
+            7
+          ],
+          "texture": "#branco"
+        }
+      }
+    },
+    {
+      "from": [
+        6.6,
+        9,
+        5.64
+      ],
+      "to": [
+        9.4,
+        13,
+        5.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.6,
+            3,
+            9.4,
+            7
+          ],
+          "texture": "#branco"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        35,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        135,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  }
+}

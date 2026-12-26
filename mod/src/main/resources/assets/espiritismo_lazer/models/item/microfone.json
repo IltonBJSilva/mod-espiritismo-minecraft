@@ -1,0 +1,308 @@
+{
+  "gui_light": "front",
+  "textures": {
+    "metal_escuro": "mod_espiritismo_minecraft:block/lazer/metal_escuro",
+    "metal": "mod_espiritismo_minecraft:block/lazer/metal",
+    "preto": "mod_espiritismo_minecraft:block/lazer/preto",
+    "particle": "mod_espiritismo_minecraft:block/lazer/metal_escuro"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        0.8,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            15.2,
+            11,
+            16
+          ],
+          "texture": "#metal_escuro"
+        },
+        "south": {
+          "uv": [
+            5,
+            15.2,
+            11,
+            16
+          ],
+          "texture": "#metal_escuro"
+        },
+        "east": {
+          "uv": [
+            5,
+            15.2,
+            11,
+            16
+          ],
+          "texture": "#metal_escuro"
+        },
+        "west": {
+          "uv": [
+            5,
+            15.2,
+            11,
+            16
+          ],
+          "texture": "#metal_escuro"
+        },
+        "up": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#metal_escuro"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#metal_escuro"
+        }
+      }
+    },
+    {
+      "from": [
+        7.7,
+        0.8,
+        7.7
+      ],
+      "to": [
+        8.3,
+        21,
+        8.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.7,
+            0,
+            8.3,
+            16
+          ],
+          "texture": "#metal"
+        },
+        "south": {
+          "uv": [
+            7.7,
+            0,
+            8.3,
+            16
+          ],
+          "texture": "#metal"
+        },
+        "east": {
+          "uv": [
+            7.7,
+            0,
+            8.3,
+            16
+          ],
+          "texture": "#metal"
+        },
+        "west": {
+          "uv": [
+            7.7,
+            0,
+            8.3,
+            16
+          ],
+          "texture": "#metal"
+        },
+        "up": {
+          "uv": [
+            7.7,
+            7.7,
+            8.3,
+            8.3
+          ],
+          "texture": "#metal"
+        },
+        "down": {
+          "uv": [
+            7.7,
+            7.7,
+            8.3,
+            8.3
+          ],
+          "texture": "#metal"
+        }
+      }
+    },
+    {
+      "from": [
+        7.3,
+        20.6,
+        7.6
+      ],
+      "to": [
+        8.7,
+        24,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.3,
+            8,
+            8.7,
+            11.4
+          ],
+          "texture": "#preto"
+        },
+        "south": {
+          "uv": [
+            7.3,
+            8,
+            8.7,
+            11.4
+          ],
+          "texture": "#preto"
+        },
+        "east": {
+          "uv": [
+            7.6,
+            8,
+            9.4,
+            11.4
+          ],
+          "texture": "#preto"
+        },
+        "west": {
+          "uv": [
+            7.6,
+            8,
+            9.4,
+            11.4
+          ],
+          "texture": "#preto"
+        },
+        "up": {
+          "uv": [
+            7.3,
+            7.6,
+            8.7,
+            9.4
+          ],
+          "texture": "#preto"
+        },
+        "down": {
+          "uv": [
+            7.3,
+            7.6,
+            8.7,
+            9.4
+          ],
+          "texture": "#preto"
+        }
+      },
+      "rotation": {
+        "axis": "x",
+        "angle": 22.5,
+        "origin": [
+          8,
+          21,
+          8
+        ]
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        35,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        135,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  }
+}

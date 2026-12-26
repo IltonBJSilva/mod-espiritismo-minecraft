@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "CWC",
+    "WSW",
+    "CWC"
+  ],
+  "key": {
+    "C": "minecraft:leather",
+    "W": "#minecraft:wool",
+    "S": "minecraft:slime_ball"
+  },
+  "result": {
+    "id": "mod_espiritismo_minecraft:bola",
+    "count": 1
+  }
+}

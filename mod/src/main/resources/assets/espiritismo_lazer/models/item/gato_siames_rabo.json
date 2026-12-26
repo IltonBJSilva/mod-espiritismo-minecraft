@@ -1,0 +1,298 @@
+{
+  "gui_light": "front",
+  "textures": {
+    "siames": "mod_espiritismo_minecraft:block/lazer/siames",
+    "siames_escuro": "mod_espiritismo_minecraft:block/lazer/siames_escuro",
+    "particle": "mod_espiritismo_minecraft:block/lazer/siames"
+  },
+  "elements": [
+    {
+      "from": [
+        7.4,
+        7.6,
+        7.4
+      ],
+      "to": [
+        8.6,
+        13,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.4,
+            3,
+            8.6,
+            8.4
+          ],
+          "texture": "#siames"
+        },
+        "south": {
+          "uv": [
+            7.4,
+            3,
+            8.6,
+            8.4
+          ],
+          "texture": "#siames"
+        },
+        "east": {
+          "uv": [
+            7.4,
+            3,
+            8.6,
+            8.4
+          ],
+          "texture": "#siames"
+        },
+        "west": {
+          "uv": [
+            7.4,
+            3,
+            8.6,
+            8.4
+          ],
+          "texture": "#siames"
+        },
+        "up": {
+          "uv": [
+            7.4,
+            7.4,
+            8.6,
+            8.6
+          ],
+          "texture": "#siames"
+        },
+        "down": {
+          "uv": [
+            7.4,
+            7.4,
+            8.6,
+            8.6
+          ],
+          "texture": "#siames"
+        }
+      }
+    },
+    {
+      "from": [
+        7.4,
+        13,
+        6.4
+      ],
+      "to": [
+        8.6,
+        17,
+        7.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.4,
+            12,
+            8.6,
+            16
+          ],
+          "texture": "#siames"
+        },
+        "south": {
+          "uv": [
+            7.4,
+            12,
+            8.6,
+            16
+          ],
+          "texture": "#siames"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            12,
+            7.6,
+            16
+          ],
+          "texture": "#siames"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            12,
+            7.6,
+            16
+          ],
+          "texture": "#siames"
+        },
+        "up": {
+          "uv": [
+            7.4,
+            6.4,
+            8.6,
+            7.6
+          ],
+          "texture": "#siames"
+        },
+        "down": {
+          "uv": [
+            7.4,
+            6.4,
+            8.6,
+            7.6
+          ],
+          "texture": "#siames"
+        }
+      }
+    },
+    {
+      "from": [
+        7.35,
+        16.6,
+        6.9
+      ],
+      "to": [
+        8.65,
+        18.4,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.35,
+            13.6,
+            8.65,
+            15.4
+          ],
+          "texture": "#siames_escuro"
+        },
+        "south": {
+          "uv": [
+            7.35,
+            13.6,
+            8.65,
+            15.4
+          ],
+          "texture": "#siames_escuro"
+        },
+        "east": {
+          "uv": [
+            6.9,
+            13.6,
+            8.2,
+            15.4
+          ],
+          "texture": "#siames_escuro"
+        },
+        "west": {
+          "uv": [
+            6.9,
+            13.6,
+            8.2,
+            15.4
+          ],
+          "texture": "#siames_escuro"
+        },
+        "up": {
+          "uv": [
+            7.35,
+            6.9,
+            8.65,
+            8.2
+          ],
+          "texture": "#siames_escuro"
+        },
+        "down": {
+          "uv": [
+            7.35,
+            6.9,
+            8.65,
+            8.2
+          ],
+          "texture": "#siames_escuro"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        35,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        135,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  }
+}

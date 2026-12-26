@@ -1,0 +1,298 @@
+{
+  "gui_light": "front",
+  "textures": {
+    "capa_livro": "mod_espiritismo_minecraft:block/lazer/capa_livro",
+    "pagina": "mod_espiritismo_minecraft:block/lazer/pagina",
+    "particle": "mod_espiritismo_minecraft:block/lazer/capa_livro"
+  },
+  "elements": [
+    {
+      "from": [
+        3.6,
+        7,
+        6
+      ],
+      "to": [
+        12.4,
+        7.6,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.6,
+            8.4,
+            12.4,
+            9.0
+          ],
+          "texture": "#capa_livro"
+        },
+        "south": {
+          "uv": [
+            3.6,
+            8.4,
+            12.4,
+            9.0
+          ],
+          "texture": "#capa_livro"
+        },
+        "east": {
+          "uv": [
+            6,
+            8.4,
+            12,
+            9.0
+          ],
+          "texture": "#capa_livro"
+        },
+        "west": {
+          "uv": [
+            6,
+            8.4,
+            12,
+            9.0
+          ],
+          "texture": "#capa_livro"
+        },
+        "up": {
+          "uv": [
+            3.6,
+            6,
+            12.4,
+            12
+          ],
+          "texture": "#capa_livro"
+        },
+        "down": {
+          "uv": [
+            3.6,
+            6,
+            12.4,
+            12
+          ],
+          "texture": "#capa_livro"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        7.6,
+        6.3
+      ],
+      "to": [
+        7.9,
+        8.2,
+        11.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            7.8,
+            7.9,
+            8.4
+          ],
+          "texture": "#pagina"
+        },
+        "south": {
+          "uv": [
+            4,
+            7.8,
+            7.9,
+            8.4
+          ],
+          "texture": "#pagina"
+        },
+        "east": {
+          "uv": [
+            6.3,
+            7.8,
+            11.7,
+            8.4
+          ],
+          "texture": "#pagina"
+        },
+        "west": {
+          "uv": [
+            6.3,
+            7.8,
+            11.7,
+            8.4
+          ],
+          "texture": "#pagina"
+        },
+        "up": {
+          "uv": [
+            4,
+            6.3,
+            7.9,
+            11.7
+          ],
+          "texture": "#pagina"
+        },
+        "down": {
+          "uv": [
+            4,
+            6.3,
+            7.9,
+            11.7
+          ],
+          "texture": "#pagina"
+        }
+      }
+    },
+    {
+      "from": [
+        8.1,
+        7.6,
+        6.3
+      ],
+      "to": [
+        12,
+        8.2,
+        11.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.1,
+            7.8,
+            12.0,
+            8.4
+          ],
+          "texture": "#pagina"
+        },
+        "south": {
+          "uv": [
+            8.1,
+            7.8,
+            12.0,
+            8.4
+          ],
+          "texture": "#pagina"
+        },
+        "east": {
+          "uv": [
+            6.3,
+            7.8,
+            11.7,
+            8.4
+          ],
+          "texture": "#pagina"
+        },
+        "west": {
+          "uv": [
+            6.3,
+            7.8,
+            11.7,
+            8.4
+          ],
+          "texture": "#pagina"
+        },
+        "up": {
+          "uv": [
+            8.1,
+            6.3,
+            12.0,
+            11.7
+          ],
+          "texture": "#pagina"
+        },
+        "down": {
+          "uv": [
+            8.1,
+            6.3,
+            12.0,
+            11.7
+          ],
+          "texture": "#pagina"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        35,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        135,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  }
+}
