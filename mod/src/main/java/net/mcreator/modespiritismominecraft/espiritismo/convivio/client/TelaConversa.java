@@ -113,6 +113,15 @@ public class TelaConversa extends Screen {
 		g.text(font, m.nome(), tx, y + 8, OURO);
 		g.text(font, m.papel(), tx + font.width(m.nome()) + 6, y + 8, SUAVE);
 		confianca(g, x + w - 70, y + 9);
+		if (!m.humor().isEmpty()) {
+			int hw = font.width(m.humor()), hx = x + w - 78 - hw;
+			if (hx > tx + font.width(m.nome()) + font.width(m.papel()) + 14) {
+				g.fill(hx - 9, y + 9, hx - 4, y + 14, 0xFF000000 | m.cor());
+				g.text(font, m.humor(), hx, y + 8, 0xFF000000 | m.cor());
+			}
+		}
+		if (m.outro() >= 0 && minecraft.level != null) // conversa a três: quem ouve aparece em cima, menor
+			rosto(g, minecraft.level.getEntity(m.outro()), x + 6, y - 40, 36, 38, mx, false);
 		int faltam = letras(), k = y + 23;
 		for (FormattedCharSequence l : fala) {
 			int n = tamanho(l);

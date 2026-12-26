@@ -46,8 +46,62 @@ public record Pessoa(long id, boolean mulher, String nome, String sobrenome, Ofi
 		return l[sorte(id, k, l.length)];
 	}
 
+	// ---------------------------------------------------------------- Parentes: o próprio id diz o papel, o sexo e o sobrenome
+
+	private static final long PARENTE = 0x5FA3C7L << 40;
+	static final int ADULTO = 0, CRIANCA = 1, IDOSO = 2;
+	private static final String[] MENINAS = "Lia Nina Clara Sofia Malu Bia Alice Luna Cora Iara Dora Isa Flora Júlia Maya Lara".split(" "), MENINOS = "Téo Caio Bento Davi Miguel Noé Ravi Tom Ian Léo João Otto Zeca Joca Kauê Rui".split(" ");
+
+	/** Id de alguém que só existe por causa da família de {@code base} (filho, avó, cônjuge); {@link #de(long)} o entende sozinho. */
+	static long parente(long base, int k, int papel, boolean mulher, String sobrenome) {
+		int s = 0;
+		while (s < FAMILIAS.length - 1 && !FAMILIAS[s].equals(sobrenome))
+			s++;
+		return PARENTE | (long) papel << 38 | (mulher ? 1L << 37 : 0) | (long) s << 31 | mistura(base, 900 + k) & 0x7FFFFFFFL;
+	}
+
+	private static boolean ehParente(long id) {
+		return id >>> 40 == PARENTE >>> 40;
+	}
+
+	private static Pessoa parente(long id) {
+		int papel = (int) (id >>> 38 & 3);
+		boolean m = (id >>> 37 & 1) != 0;
+		String s = FAMILIAS[(int) (id >>> 31 & 63) % FAMILIAS.length], sexo = m ? "_f_" : "_m_";
+		if (papel == CRIANCA) {
+			Pessoa p = completar(id, Oficio.ESTUDANTE, "crianca" + sexo + sorte(id, 2, Visuais.VARIANTES.get("crianca")) + ":00");
+			return new Pessoa(id, m, de(m ? MENINAS : MENINOS, id, 4), s, p.oficio, p.visual, p.jeito, p.gosto, p.sonho, p.fe, p.mania, "").comIdade(4 + sorte(id, 13, 9));
+		}
+		List<Oficio> l = Oficio.COMUNS;
+		Pessoa p = completar(id, papel == IDOSO ? Oficio.APOSENTADO : l.get(sorte(id, 1, l.size())), "morador" + sexo + (papel == IDOSO ? 3 + 4 * sorte(id, 2, 2) : new int[]{0, 1, 2, 4, 5, 6, 8, 9}[sorte(id, 2, 8)]));
+		return new Pessoa(id, m, p.nome, s, p.oficio, p.visual, p.jeito, p.gosto, p.sonho, p.fe, p.mania, "");
+	}
+
+	/** Criança com esta idade: a altura vai junto na aparência ("crianca_f_2:56" = 56% de um adulto). */
+	Pessoa comIdade(int anos) {
+		int a = Mth.clamp(anos, 2, 13), corte = visual.indexOf(':');
+		return corte < 0 ? this : new Pessoa(id, mulher, nome, sobrenome, oficio, visual.substring(0, corte) + ":" + (44 + a * 3), jeito, gosto, sonho, fe, mania, funcao);
+	}
+
+	/** A mesma pessoa com outro nome (filho a quem o jogador deu nome). */
+	Pessoa chamada(String n, String s) {
+		return new Pessoa(id, mulher, n, s, oficio, visual, jeito, gosto, sonho, fe, mania, funcao);
+	}
+
+	public boolean crianca() {
+		return visual.startsWith("crianca");
+	}
+
+	public int idade() {
+		if (crianca())
+			return (Integer.parseInt(visual.substring(visual.indexOf(':') + 1)) - 44) / 3;
+		return idoso() ? 64 + sorte(id, 13, 22) : oficio == Oficio.ESTUDANTE ? 18 + sorte(id, 13, 8) : 24 + sorte(id, 13, 34);
+	}
+
 	/** Pessoa das calçadas: a aparência também sai do id. */
 	public static Pessoa de(long id) {
+		if (ehParente(id))
+			return parente(id);
 		Oficio[] o = Oficio.values();
 		Oficio of = o[sorte(id, 1, o.length)];
 		String f = of.familia.isEmpty() ? "morador" : of.familia;

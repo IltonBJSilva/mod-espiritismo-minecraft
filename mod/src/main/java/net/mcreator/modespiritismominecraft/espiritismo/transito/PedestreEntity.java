@@ -64,6 +64,8 @@ public class PedestreEntity extends Entity implements Falante {
 		entityData.set(VISUAL, quem.visual());
 		caminho = new Percurso(g.vias, t, true);
 		passo = 0.85 + random.nextDouble() * 0.3;
+		if (level() instanceof ServerLevel l) // com pressa, com sono, nas nuvens: o humor muda o passo
+			passo *= net.mcreator.modespiritismominecraft.espiritismo.convivio.Humor.de(l, t.pontos()[0], quem).humor().passo;
 		lado = ladoAlvo = random.nextDouble() * 1.8 - 0.9;
 		aplicar(true);
 		setOldPosAndRot();

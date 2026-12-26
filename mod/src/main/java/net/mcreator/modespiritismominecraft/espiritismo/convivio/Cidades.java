@@ -34,7 +34,11 @@ public final class Cidades {
 	}
 
 	private static long id(ServerLevel l, Vec3 onde, int n) {
-		return Pessoa.mistura(l.getSeed() ^ (long) Mth.floor(onde.x / REGIAO) << 32 ^ Mth.floor(onde.z / REGIAO) & 0xFFFFFFFFL, n);
+		return id(l, Mth.floor(onde.x / REGIAO), Mth.floor(onde.z / REGIAO), n);
+	}
+
+	static long id(ServerLevel l, int rx, int rz, int n) {
+		return Pessoa.mistura(l.getSeed() ^ (long) rx << 32 ^ rz & 0xFFFFFFFFL, n);
 	}
 
 	/** Um morador qualquer da região; tenta não repetir quem {@code ocupado} já diz que está na rua. */
@@ -42,7 +46,7 @@ public final class Cidades {
 		long id = 0;
 		for (int i = 0; i < 12; i++) {
 			id = id(l, onde, r.nextInt(MORADORES));
-			if (!ocupado.test(id))
+			if (!ocupado.test(id) && !Vida.fora(l, id))
 				break;
 		}
 		return Pessoa.de(id);
@@ -59,8 +63,12 @@ public final class Cidades {
 	/** Alguém que {@code p} conhece por ali (sempre a mesma pessoa, na mesma região). */
 	public static Pessoa conhecido(ServerLevel l, Vec3 onde, Pessoa p) {
 		int n = Pessoa.sorte(p.id(), 20, MORADORES);
-		Pessoa o = Pessoa.de(id(l, onde, n));
-		return o.id() == p.id() ? Pessoa.de(id(l, onde, (n + 1) % MORADORES)) : o;
+		for (int k = 0; k < MORADORES; k++) {
+			long o = id(l, onde, (n + k) % MORADORES);
+			if (o != p.id() && !Vida.fora(l, o))
+				return Pessoa.de(o);
+		}
+		return Pessoa.de(id(l, onde, n));
 	}
 
 	public static void noticiar(ServerLevel l, Vec3 onde, String texto) {

@@ -185,7 +185,7 @@ public final class Festas {
 		return meio.add(Math.cos(a) * 3.4, 0, Math.sin(a) * 3.4);
 	}
 
-	static boolean livre(ServerLevel l, Vec3 p) {
+	public static boolean livre(ServerLevel l, Vec3 p) {
 		BlockPos b = BlockPos.containing(p);
 		return l.isLoaded(b) && l.getBlockState(b).getCollisionShape(l, b).isEmpty() && l.getBlockState(b.above()).getCollisionShape(l, b.above()).isEmpty() && l.getBlockState(b.below()).isFaceSturdy(l, b.below(), net.minecraft.core.Direction.UP);
 	}

@@ -46,12 +46,27 @@ public final class PacotesConvivio {
 				(a, t, c) -> new Escolha(a, t, c - 1));
 	}
 
-	/** Servidor → cliente: mostra (ou atualiza) a conversa. Sem escolhas, a tela se despede e fecha. */
-	public record Mostrar(int entidade, int passo, String nome, String papel, int confianca, String fala, String motivo, List<Escolha> escolhas) implements CustomPacketPayload {
+	/**
+	 * Servidor → cliente: mostra (ou atualiza) a conversa. Sem escolhas, a tela se despede e fecha. {@code outro}: numa conversa a três, quem
+	 * está ouvindo (-1 = ninguém); {@code humor}: como a pessoa está hoje ("" = não se sabe).
+	 */
+	public record Mostrar(int entidade, int passo, String nome, String papel, int confianca, String fala, String motivo, List<Escolha> escolhas, int outro, String humor, int cor)
+			implements CustomPacketPayload {
 		public static final Type<Mostrar> TYPE = new Type<>(id("convivio_mostrar"));
-		public static final StreamCodec<RegistryFriendlyByteBuf, Mostrar> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Mostrar::entidade, ByteBufCodecs.VAR_INT, Mostrar::passo, ByteBufCodecs.stringUtf8(128), Mostrar::nome,
-				ByteBufCodecs.stringUtf8(128), Mostrar::papel, ByteBufCodecs.INT, Mostrar::confianca, ByteBufCodecs.stringUtf8(TEXTO), Mostrar::fala, ByteBufCodecs.stringUtf8(TEXTO), Mostrar::motivo,
-				Escolha.CODEC.apply(ByteBufCodecs.list(12)), Mostrar::escolhas, Mostrar::new);
+		private static final StreamCodec<io.netty.buffer.ByteBuf, String> CURTO = ByteBufCodecs.stringUtf8(128), LONGO = ByteBufCodecs.stringUtf8(TEXTO);
+		private static final StreamCodec<RegistryFriendlyByteBuf, List<Escolha>> ESCOLHAS = Escolha.CODEC.apply(ByteBufCodecs.list(12));
+		public static final StreamCodec<RegistryFriendlyByteBuf, Mostrar> CODEC = StreamCodec.of((b, m) -> {
+			b.writeVarInt(m.entidade).writeVarInt(m.passo);
+			CURTO.encode(b, m.nome);
+			CURTO.encode(b, m.papel);
+			b.writeInt(m.confianca);
+			LONGO.encode(b, m.fala);
+			LONGO.encode(b, m.motivo);
+			ESCOLHAS.encode(b, m.escolhas);
+			b.writeInt(m.outro);
+			CURTO.encode(b, m.humor);
+			b.writeInt(m.cor);
+		}, b -> new Mostrar(b.readVarInt(), b.readVarInt(), CURTO.decode(b), CURTO.decode(b), b.readInt(), LONGO.decode(b), LONGO.decode(b), ESCOLHAS.decode(b), b.readInt(), CURTO.decode(b), b.readInt()));
 
 		@Override
 		public Type<Mostrar> type() {
@@ -72,7 +87,7 @@ public final class PacotesConvivio {
 
 	@SubscribeEvent
 	public static void registrar(RegisterPayloadHandlersEvent event) {
-		PayloadRegistrar r = event.registrar(ModEspiritismoMinecraftMod.MODID).versioned("convivio-1");
+		PayloadRegistrar r = event.registrar(ModEspiritismoMinecraftMod.MODID).versioned("convivio-2");
 		r.playToClient(Balao.TYPE, Balao.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> Cliente.balao(msg)));
 		r.playToClient(Mostrar.TYPE, Mostrar.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> Cliente.mostrar(msg)));
 		r.playToServer(Responder.TYPE, Responder.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {

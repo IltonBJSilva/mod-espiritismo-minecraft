@@ -90,6 +90,21 @@ public final class Vinculo {
 			return l;
 		}
 
+		/** A confiança desta pessoa, sem criar um vínculo novo. */
+		int confiancaCom(long id) {
+			for (var e : mapa.entrySet())
+				if (e.getKey() == id)
+					return e.getValue().confianca;
+			return 0;
+		}
+
+		int cicloCom(long id) {
+			for (var e : mapa.entrySet())
+				if (e.getKey() == id)
+					return e.getValue().ciclo;
+			return 0;
+		}
+
 		public int quantos() {
 			return mapa.size();
 		}

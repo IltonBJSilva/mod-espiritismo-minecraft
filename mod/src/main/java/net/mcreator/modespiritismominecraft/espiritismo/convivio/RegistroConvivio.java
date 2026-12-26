@@ -23,10 +23,20 @@ public final class RegistroConvivio {
 	static final Supplier<AttachmentType<List<Cidades.Noticia>>> NOTICIAS = DADOS.register("noticias_cidades",
 			() -> AttachmentType.<List<Cidades.Noticia>>builder(() -> List.of()).serialize(Codec.list(Cidades.Noticia.CODEC).fieldOf("valor")).build());
 
+	/** No jogador: quem ele conheceu, o que prometeu e com quem vive. */
+	static final Supplier<AttachmentType<Caderno>> CADERNO = DADOS.register("caderno_pessoas", () -> AttachmentType.builder(Caderno::new).serialize(Caderno.CODEC.fieldOf("valor")).copyOnDeath().build());
+	/** No mundo: o que mudou na vida dos moradores. */
+	static final Supplier<AttachmentType<List<Vida.Fato>>> VIDA = DADOS.register("vida_moradores",
+			() -> AttachmentType.<List<Vida.Fato>>builder(() -> List.of()).serialize(Vida.Fato.CODEC.listOf().fieldOf("valor")).build());
+	/** No mundo: o quanto o ambiente de cada casa mudou (posição, valor, dia). */
+	static final Supplier<AttachmentType<List<Ambientes.Mudanca>>> AMBIENTES = DADOS.register("ambiente_casas",
+			() -> AttachmentType.<List<Ambientes.Mudanca>>builder(() -> List.of()).serialize(Ambientes.Mudanca.CODEC.listOf().fieldOf("valor")).build());
+
 	private RegistroConvivio() {
 	}
 
 	public static void registrar(IEventBus modBus) {
 		DADOS.register(modBus);
+		RegistroGente.registrar(modBus);
 	}
 }

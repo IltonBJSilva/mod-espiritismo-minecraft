@@ -69,8 +69,26 @@ public final class Papo {
 	}
 
 	public static Roteiro gerar(Pessoa a, Pessoa b, boolean chuva, boolean noite, @Nullable String noticia, RandomSource r) {
+		return gerar(a.laco(b), a, b, chuva, noite, noticia, r);
+	}
+
+	/** Gente da mesma casa que se encontra na rua. {@code eDeA}: o que b é de a ("minha filha"). */
+	static Roteiro emFamilia(Pessoa a, Pessoa b, String eDeA, String eDeB, RandomSource r) {
+		String[][] v = a.crianca() && b.crianca() ? new String[][]{v("Aposto que chego primeiro!", "Você pegou o meu pião?"), v("Chega nada!", "Peguei emprestado. Emprestado!"), v("Vou contar lá em casa!", "Então amanhã é a minha vez."), v("Conta nada. Toma metade da bala.", "Combinado. Toca aqui!")}
+				: b.crianca() ? new String[][]{v("{outro}! Eu estava te procurando.", "{outro}, já fez a lição?"), v("Eu só fui ali ver o cachorro!", "Quase! Falta... a lição."), v("Da próxima vez, avisa antes. Eu fico com o coração na mão.", "Quase é uma palavra muito comprida. Vamos fazer {2:juntos|juntas}?"), v("Aviso. Prometo. Posso levar o cachorro?", "Só se tiver bolo!")}
+				: a.crianca() ? new String[][]{v("Olha! Achei você!", "Falta muito para chegar em casa?"), v("E eu achei você. Cadê o casaco?", "Falta o tanto de contar até cem."), v("No outro bolso. Do outro casaco.", "Um, dois, três... cem! Chegamos?"), v("Vem cá, sua mão está gelada.", "Espert{L:o|a}. Dá a mão para atravessar.")}
+				: new String[][]{v("Olha quem eu encontro na rua! Já almoçou?", "Que bom te achar aqui. Leva o pão para casa?"), v("Comi em pé. Não conta para ninguém.", "Levo. E você, volta cedo?"), v("Guardei um prato para você no forno.", "Volto antes de escurecer. Hoje eu faço a janta."), v("É por isso que eu volto para casa.", "Então compro a sobremesa.")};
 		List<Linha> l = new ArrayList<>();
-		Pessoa.Laco laco = a.laco(b);
+		int k = r.nextInt(2);
+		for (String[] vaga : v) {
+			boolean primeiro = l.size() % 2 == 0;
+			l.add(new Linha(primeiro, (primeiro ? a : b).falar(vaga[k], primeiro ? b : a)));
+		}
+		return new Roteiro(l, false, false);
+	}
+
+	static Roteiro gerar(Pessoa.Laco laco, Pessoa a, Pessoa b, boolean chuva, boolean noite, @Nullable String noticia, RandomSource r) {
+		List<Linha> l = new ArrayList<>();
 		boolean atrito = laco == Pessoa.Laco.ESTREMECIDO && r.nextInt(3) > 0, paz = false;
 		if (atrito) {
 			por(l, a, b, ATRITO[r.nextInt(ATRITO.length)], noticia, r);

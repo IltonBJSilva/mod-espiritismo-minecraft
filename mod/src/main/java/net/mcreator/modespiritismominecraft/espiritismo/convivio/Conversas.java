@@ -35,6 +35,9 @@ public final class Conversas {
 		final Pessoa pessoa;
 		final String nome, papel;
 		Dialogo.Quadro quadro;
+		/** Conversa a três: quem mais participa. */
+		Entity outro;
+		Humor humor;
 		int passo;
 		long ate;
 
@@ -54,7 +57,7 @@ public final class Conversas {
 
 	public static boolean ocupado(Entity e) {
 		for (Sessao s : ABERTAS.values())
-			if (s.quem == e)
+			if (s.quem == e || s.outro == e)
 				return true;
 		return false;
 	}
@@ -76,9 +79,28 @@ public final class Conversas {
 			sp.sendOverlayMessage(Component.literal(f.pessoa().nome() + " está conversando com outra pessoa."));
 			return true;
 		}
+		Entity outro = Rodas.outro(e);
+		boolean briga = Rodas.atrito(e);
 		Rodas.interromper(e);
 		encerrar(sp);
 		Pessoa p = f.pessoa();
+		String chamado = e.hasCustomName() && p.funcao().isEmpty() ? e.getCustomName().getString() : p.nomeCompleto();
+		Caderno.de(sp).anotar(p, chamado, e.position(), Cidades.dia(l));
+		Caderno.guardar(sp);
+		if (outro instanceof Falante o && !ocupado(outro) && !p.crianca() && !o.pessoa().crianca()) {
+			Sessao s = new Sessao(e, p, chamado, p.trabalho());
+			s.outro = outro;
+			o.parar(e.position(), 70);
+			Caderno.de(sp).anotar(o.pessoa(), o.pessoa().nomeCompleto(), outro.position(), Cidades.dia(l));
+			ABERTAS.put(sp.getUUID(), s);
+			mostrar(sp, s, Tres.abrir(sp, e, p, o.pessoa(), briga));
+			return true;
+		}
+		if (p.crianca()) {
+			Vinculo v = sp.getData(RegistroConvivio.VINCULOS).de(p.id());
+			roteiro(sp, e, p, p.idade() + " anos", () -> Criancas.abrir(sp, p, e.position(), v));
+			return true;
+		}
 		Vinculo.Todos todos = sp.getData(RegistroConvivio.VINCULOS);
 		Dialogo.Efeitos efeitos = new Dialogo.Efeitos() {
 			@Override
@@ -127,8 +149,10 @@ public final class Conversas {
 				sp.getInventory().placeItemBackInInventory(new net.minecraft.world.item.ItemStack(net.mcreator.modespiritismominecraft.espiritismo.itens.RegistroMoveis.FLOR_GRATIDAO.get()));
 			}
 		};
-		Sessao s = new Sessao(e, p, e.hasCustomName() && p.funcao().isEmpty() ? e.getCustomName().getString() : p.nomeCompleto(), p.trabalho());
-		Dialogo d = new Dialogo(p, todos.de(p.id()), momento(l, sp, e, p), efeitos, l.getRandom()).comMotivo(f.motivo(sp));
+		Sessao s = new Sessao(e, p, chamado, p.trabalho());
+		Assuntos assuntos = new Assuntos(sp, e.position(), p, todos.de(p.id()));
+		s.humor = assuntos.humor.humor();
+		Dialogo d = new Dialogo(p, todos.de(p.id()), momento(l, sp, e, p), efeitos, l.getRandom()).comMotivo(f.motivo(sp)).comExtras(assuntos);
 		ABERTAS.put(sp.getUUID(), s);
 		Dialogo.Quadro q = d.abrir();
 		String sonho = net.mcreator.modespiritismominecraft.espiritismo.colonia.MensagensTerra.sonho(sp, p.id());
@@ -165,8 +189,12 @@ public final class Conversas {
 		s.passo = ++passos;
 		s.ate = sp.level().getGameTime() + PACIENCIA;
 		sp.setData(RegistroConvivio.VINCULOS, sp.getData(RegistroConvivio.VINCULOS));
-		PacketDistributor.sendToPlayer(sp, new PacotesConvivio.Mostrar(s.quem.getId(), s.passo, s.nome, s.papel, q.confianca(), q.fala(), q.motivo(),
-				q.opcoes().stream().map(o -> new PacotesConvivio.Escolha(o.atitude().ordinal(), o.texto(), o.chance())).toList()));
+		Caderno.guardar(sp);
+		boolean vira = q.segundo() && s.outro != null;
+		Pessoa quem = vira ? ((Falante) s.outro).pessoa() : null;
+		PacotesGente.enviar(sp, new PacotesConvivio.Mostrar(vira ? s.outro.getId() : s.quem.getId(), s.passo, vira ? quem.nomeCompleto() : s.nome, vira ? quem.trabalho() : s.papel, q.confianca(), q.fala(), q.motivo(),
+				q.opcoes().stream().map(o -> new PacotesConvivio.Escolha(o.atitude().ordinal(), o.texto(), o.chance())).toList(), s.outro == null ? -1 : vira ? s.quem.getId() : s.outro.getId(),
+				s.humor == null ? "" : s.humor.rotulo, s.humor == null ? 0 : s.humor.cor));
 		if (q.opcoes().isEmpty())
 			encerrar(sp);
 	}
@@ -201,11 +229,13 @@ public final class Conversas {
 			Sessao s = ABERTAS.get(sp.getUUID());
 			if (s == null)
 				continue;
-			if (vale(sp, s))
+			if (vale(sp, s)) {
 				((Falante) s.quem).parar(sp.position(), 25);
-			else {
+				if (s.outro instanceof Falante o && !s.outro.isRemoved())
+					o.parar(sp.position(), 25);
+			} else {
 				encerrar(sp);
-				PacketDistributor.sendToPlayer(sp, new PacotesConvivio.Mostrar(s.quem.getId(), 0, s.nome, s.papel, 0, "", "", List.of()));
+				PacketDistributor.sendToPlayer(sp, new PacotesConvivio.Mostrar(s.quem.getId(), 0, s.nome, s.papel, 0, "", "", List.of(), -1, "", 0));
 			}
 		}
 	}

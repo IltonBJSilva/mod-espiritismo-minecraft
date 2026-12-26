@@ -51,8 +51,28 @@ public final class Dialogo {
 	public record Opcao(Atitude atitude, String texto, int chance, Supplier<Quadro> fazer) {
 	}
 
-	/** @param motivo por que deu certo ou não ("" = nada a explicar); sem opções, a conversa acabou */
-	public record Quadro(String fala, String motivo, int confianca, List<Opcao> opcoes) {
+	/**
+	 * @param motivo por que deu certo ou não ("" = nada a explicar); sem opções, a conversa acabou
+	 * @param segundo numa conversa a três, quem fala é a outra pessoa
+	 */
+	public record Quadro(String fala, String motivo, int confianca, List<Opcao> opcoes, boolean segundo) {
+		public Quadro(String fala, String motivo, int confianca, List<Opcao> opcoes) {
+			this(fala, motivo, confianca, opcoes, false);
+		}
+	}
+
+	/** Assuntos que dependem do mundo (família, humor, promessas...), postos na conversa por quem a abre. */
+	interface Extras {
+		/** Uma saudação que passa na frente das outras, ou null. */
+		@Nullable
+		Quadro abrir(Dialogo d);
+
+		void opcoes(Dialogo d, List<Opcao> o);
+
+		/** Quanto o humor de hoje ajuda ou atrapalha. */
+		int tato();
+
+		void soube(int bits);
 	}
 
 	private record Pergunta(String texto, String[] respostas, String[] reacoes, String[] lembrancas) {
@@ -77,11 +97,12 @@ public final class Dialogo {
 					new String[]{"Um freguês gritou comigo e eu lembrei de você. Perguntei se estava tudo bem. Ele desabou.", "Falei \"não gostei\" com calma, igual você faz. Funcionou. Estou até agora sem acreditar.",
 							"Fiquei com raiva ontem e pensei: depois passa, como você disse. Passou."})};
 
-	private final Pessoa p;
-	private final Vinculo v;
-	private final Momento m;
-	private final Efeitos efeitos;
-	private final RandomSource r;
+	final Pessoa p;
+	final Vinculo v;
+	final Momento m;
+	final Efeitos efeitos;
+	final RandomSource r;
+	private @Nullable Extras extras;
 	private @Nullable Motivo motivo;
 	private final Set<Atitude> tentadas = EnumSet.noneOf(Atitude.class);
 	private boolean trabalho, sobre, novidade, comoVai, perguntou, rude, desculpa, estranho;
@@ -99,6 +120,16 @@ public final class Dialogo {
 	public Dialogo comMotivo(@Nullable Motivo m) {
 		motivo = m;
 		return this;
+	}
+
+	Dialogo comExtras(Extras e) {
+		extras = e;
+		return this;
+	}
+
+	private void soube(int bits) {
+		if (extras != null)
+			extras.soube(bits);
 	}
 
 	// ================================================================ Iniciativa
@@ -151,32 +182,32 @@ public final class Dialogo {
 
 	/** Chance de este tom ser bem recebido agora. */
 	public int chance(Atitude a) {
-		int c = 52 + v.confianca / 2 + p.jeito().peso(a) + (m.moral() - 50) / 8 - (m.chuva() ? 4 : 0) - (rude ? 15 : 0);
+		int c = 52 + v.confianca / 2 + p.jeito().peso(a) + (m.moral() - 50) / 8 - (m.chuva() ? 4 : 0) - (rude ? 15 : 0) + (extras == null ? 0 : extras.tato());
 		return Mth.clamp(c, 5, 95);
 	}
 
-	private Opcao tom(Atitude a, String texto, Supplier<Quadro> bem, Supplier<Quadro> mal) {
+	Opcao tom(Atitude a, String texto, Supplier<Quadro> bem, Supplier<Quadro> mal) {
 		int c = chance(a);
 		return new Opcao(a, texto, c, () -> r.nextInt(100) < c ? bem.get() : mal.get());
 	}
 
-	private static Opcao livre(String texto, Supplier<Quadro> f) {
+	static Opcao livre(String texto, Supplier<Quadro> f) {
 		return new Opcao(Atitude.NEUTRA, texto, -1, f);
 	}
 
-	private String diz(String modelo) {
+	String diz(String modelo) {
 		return p.falar(modelo, m.outro(), "ola", m.saudacao());
 	}
 
-	private String um(String... l) {
+	String um(String... l) {
 		return diz(l[r.nextInt(l.length)]);
 	}
 
-	private String porque(int mudou) {
+	String porque(int mudou) {
 		return (mudou > 0 ? "Confiança +" + mudou : mudou < 0 ? "Confiança −" + -mudou : "Nada mudou") + ". " + p.jeito().dica;
 	}
 
-	private Quadro quadro(String fala, String motivo, List<Opcao> o) {
+	Quadro quadro(String fala, String motivo, List<Opcao> o) {
 		return new Quadro(fala, motivo, v.confianca, o);
 	}
 
@@ -187,8 +218,14 @@ public final class Dialogo {
 		if (primeira || outroDia)
 			v.encontros++;
 		v.dia = m.dia();
-		if (motivo != null)
+		if (motivo != null && motivo != Motivo.PROMESSA)
 			return chegada();
+		motivo = null;
+		if (extras != null) {
+			Quadro q = extras.abrir(this);
+			if (q != null)
+				return q;
+		}
 		if (primeira) {
 			estranho = true;
 			return centro(um("{^ola}! Acho que ainda não nos conhecemos. Sou {nome}.", "Oi. {eu}, prazer. Você é daqui?", "{^ola}. Pois não? Ah, só conversar? Que raro. Eu sou {nome}.", "Opa, {ola}! {nome}, {trabalho}. E você, está de passagem?"), "");
@@ -227,7 +264,7 @@ public final class Dialogo {
 
 	// ================================================================ Assuntos
 
-	private Quadro centro(String fala, String motivo) {
+	Quadro centro(String fala, String motivo) {
 		List<Opcao> o = new ArrayList<>();
 		if (v.confianca < 0 && !desculpa)
 			o.add(tom(Atitude.SINCERA, "Fui rude com você. Quero pedir desculpa.", () -> {
@@ -254,6 +291,7 @@ public final class Dialogo {
 				comoVai = true;
 				assuntos++;
 				v.etapa = Vinculo.CONTOU;
+				soube(Caderno.PROBLEMA);
 				int d = v.mudar(4);
 				return problema(um("Quer saber mesmo? ", "Olha, faz tempo que ninguém pergunta. ", "Vou contar, porque você parou para ouvir. ") + diz(p.tema(v.ciclo).relato), porque(d));
 			}, () -> {
@@ -264,6 +302,7 @@ public final class Dialogo {
 		if (!trabalho)
 			o.add(livre("O que você faz da vida?", () -> {
 				trabalho = true;
+				soube(Caderno.TRABALHO);
 				assuntos++;
 				return centro(p.funcao().isEmpty() ? diz("Sou {trabalho}. ") + diz(p.oficio().dia) + " " + diz(p.oficio().detalhe)
 						: um("Aqui eu sou {trabalho}. ", "Trabalho neste prédio: {trabalho}. ") + um("Quem me vê todo dia nem imagina o tanto que dá para reparar daqui.", "A gente aprende a conhecer as pessoas pelo jeito de dar bom dia.", "Tem hora corrida e tem hora de silêncio. Gosto das duas."), "Confiança +" + v.mudar(1) + ".");
@@ -271,11 +310,14 @@ public final class Dialogo {
 		else if (!sobre)
 			o.add(livre("Me conta mais de você.", () -> {
 				sobre = true;
+				soube(Caderno.SOBRE);
 				assuntos++;
 				String[] l = {"Gosto de {gosto}. E tenho um sonho: {sonho}. ", "Dizem que sou pessoa " + p.jeito().texto + ". ", p.mania() + " ", p.fe() + " "};
 				int a = r.nextInt(l.length), b = (a + 1 + r.nextInt(l.length - 1)) % l.length;
 				return centro(diz(l[a]) + diz(l[b]) + um("Você precisa conhecer {outroTodo}, {relacao}.", "Se encontrar {outroTodo} por aí, {L:ele|ela} é {relacao}.", "Quem sabe mais de mim é {outroTodo}, {relacao}."), "Confiança +" + v.mudar(2) + ".");
 			}));
+		if (extras != null)
+			extras.opcoes(this, o);
 		if (!novidade)
 			o.add(livre("Alguma novidade por aqui?", () -> {
 				novidade = true;

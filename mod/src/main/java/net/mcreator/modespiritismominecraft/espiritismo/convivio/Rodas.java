@@ -94,7 +94,10 @@ public final class Rodas {
 		if (pa == null || pb == null || pa.id() == pb.id() || envolvida(a) != null || envolvida(b) != null)
 			return false;
 		RandomSource r = l.getRandom();
-		Roda n = new Roda(l, a, b, Papo.gerar(pa, pb, l.isRainingAt(a.blockPosition().above()), l.isDarkOutside(), Cidades.noticia(l, a.position(), r, pa, pb), r));
+		Pessoa.Laco laco = Vida.laco(l, a.position(), pa, pb);
+		Familia f = laco == Pessoa.Laco.PARENTE ? Familias.de(l, a.position(), pa) : null;
+		String pb2 = f == null ? "" : f.parentesco(pa, pb), pa2 = f == null ? "" : f.parentesco(pb, pa);
+		Roda n = new Roda(l, a, b, !pb2.isEmpty() ? Papo.emFamilia(pa, pb, pb2, pa2, r) : Papo.gerar(laco, pa, pb, l.isRainingAt(a.blockPosition().above()), l.isDarkOutside(), Cidades.noticia(l, a.position(), r, pa, pb), r));
 		RODAS.add(n);
 		return seguir(n);
 	}
@@ -114,6 +117,7 @@ public final class Rodas {
 		if (r.linha >= l.size()) {
 			if (r.roteiro.atrito()) {
 				Pessoa a = ((Falante) r.a).pessoa(), b = ((Falante) r.b).pessoa();
+				Vida.entender(r.level, r.a.position(), a, b, r.roteiro.paz());
 				if (r.roteiro.paz()) {
 					Cidades.noticiar(r.level, r.a.position(), a.nomeCompleto() + " e " + b.nomeCompleto() + " fizeram as pazes no meio da rua.");
 					r.level.sendParticles(ParticleTypes.HEART, (r.a.getX() + r.b.getX()) / 2, r.a.getY() + 2, (r.a.getZ() + r.b.getZ()) / 2, 3, 0.3, 0.2, 0.3, 0);
@@ -163,6 +167,19 @@ public final class Rodas {
 
 	public static boolean conversando(Entity e) {
 		return envolvida(e) != null;
+	}
+
+	/** Com quem {@code e} está conversando na rua, ou null. */
+	@Nullable
+	static Entity outro(Entity e) {
+		Roda r = envolvida(e);
+		return r == null ? null : r.a == e ? r.b : r.a;
+	}
+
+	/** É uma conversa azeda? */
+	static boolean atrito(Entity e) {
+		Roda r = envolvida(e);
+		return r != null && r.roteiro.atrito();
 	}
 
 	/** O jogador chamou um dos dois: a conversa deles para. */
