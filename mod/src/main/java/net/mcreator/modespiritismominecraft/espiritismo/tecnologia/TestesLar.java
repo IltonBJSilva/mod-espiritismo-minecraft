@@ -216,12 +216,14 @@ public final class TestesLar {
 	/** Um morador livre caminha até o aparelho, fica de frente para ele e o acende. */
 	private static void morador(GameTestHelper h) {
 		BlockPos onde = new BlockPos(1, 1, 1), pos = h.absolutePos(onde);
-		for (int x = -4; x <= 6; x++)
-			for (int z = -2; z <= 9; z++)
+		for (int x = 0; x <= 2; x++)
+			for (int z = 1; z <= 9; z++) {
 				h.getLevel().setBlock(h.absolutePos(new BlockPos(x, 0, z)), Blocks.QUARTZ_BLOCK.defaultBlockState(), 3);
+				for (int y = 1; y <= 3; y++) // o corredor até o aparelho tem de estar livre
+					h.getLevel().setBlock(h.absolutePos(new BlockPos(x, y, z)), Blocks.AIR.defaultBlockState(), 3);
+			}
 		h.getLevel().setBlock(pos, AparelhoBlock.estado(Aparelho.PAINEL, Direction.SOUTH), 3);
-		var chunk = net.minecraft.world.level.ChunkPos.containing(pos.south(6));
-		h.getLevel().setChunkForced(chunk.x(), chunk.z(), true); // a área pode passar da borda do chunk do teste
+		var area = AreaTeste.carregar(h.getLevel(), pos.getX(), pos.getZ(), pos.getX(), pos.getZ() + 9);
 		ServerPlayer p = h.makeMockServerPlayerInLevel(); // sem ninguém por perto o morador some
 		p.snapTo(pos.offset(9, 0, 9).getBottomCenter());
 		MoradorEntity m = Povoamento.criarGenerico(h.getLevel(), "praca", pos.south(6));
@@ -237,7 +239,7 @@ public final class TestesLar {
 			String como = m.rotina().estado();
 			m.discard();
 			p.level().getServer().getPlayerList().remove(p);
-			h.getLevel().setChunkForced(chunk.x(), chunk.z(), false);
+			AreaTeste.soltar(h.getLevel(), area);
 			h.assertTrue(la && aceso && dele, "diante " + la + " (" + onde2 + "), aceso " + aceso + ", dono " + dele + ": " + como);
 			h.succeed();
 		});

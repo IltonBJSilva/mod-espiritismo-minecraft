@@ -34,12 +34,12 @@ public class TelaReceptor extends TelaAparelho {
 		int hora = d.getIntOr("relogio", 0), apelo = Noticias.apelo(dia);
 		boolean prece = hora >= 12000 && hora <= 13200, orou = d.getBooleanOr("orou", false);
 		Noticias.Canal n = Noticias.canal(canal);
-		int cw = Math.min(110, w * 28 / 100);
+		int cw = Math.min(126, w * 32 / 100);
 		for (int i = 0; i < Noticias.quantos(); i++) {
 			int yy = y + i * 24, k = i;
 			cartao(g, x, yy, cw, 22, i == canal);
 			g.fill(x + 3, yy + 3, x + 6, yy + 19, 0xFF000000 | Noticias.canal(i).cor());
-			g.text(font, font.plainSubstrByWidth(Noticias.canal(i).nome(), cw - 22), x + 10, yy + 7, i == canal ? CLARO : SUAVE);
+			g.text(font, font.plainSubstrByWidth(Noticias.canal(i).nome(), cw - (i == apelo && !orou ? 25 : 12)), x + 10, yy + 7, i == canal ? CLARO : SUAVE);
 			if (i == apelo && !orou) // pedido de prece esperando
 				imagem(g, "halo", x + cw - 15, yy + 4, 14, 14, alfa(0xFFE08A, .7F + .3F * Mth.sin(seg() * 4)));
 			area(x, yy, cw, 22, () -> ir(k));

@@ -85,7 +85,7 @@ public final class UsoAparelhos {
 			if (m.getNavigation().isDone()) {
 				if (vez > 24 && m.position().distanceToSqr(lugar) > 9)
 					return false;
-				m.getNavigation().moveTo(lugar.x, lugar.y, lugar.z, .65);
+				m.getNavigation().moveTo(lugar.x, lugar.y, lugar.z, 0, .65);
 			}
 			return true;
 		}
