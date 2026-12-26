@@ -90,8 +90,8 @@ Ao entrar no mundo você recebe uma **Bússola Espiritual** e uma breve introdu�
 - **Cidade em movimento**: [semáforos](docs/imagens/54_semaforos.jpg), [batidas com socorro](docs/imagens/55_batida_com_socorro.jpg), [visita no hospital](docs/imagens/56_visita_no_hospital.jpg), festa no parque e [SUV, picape, bicicleta e patinete](docs/imagens/59_veiculos_novos.jpg).
 - **Lojas e dinheiro próprio**: [doze tipos de loja](docs/imagens/66_lojas.jpg), [compra de veículos](docs/imagens/67_compra_de_veiculos.jpg), entregas com rota no GPS e carteira em vinténs, que nunca compra evolução espiritual.
 - **Polícia e bombeiros**: casas protegidas contra quebra-quebra, com [visita e conserto](docs/imagens/68_visita_da_policia.jpg), e [incêndios sem feridos](docs/imagens/69_bombeiros.jpg).
-- **Vida na cidade**: moradores com [família](docs/imagens/70_familia.jpg), [diário de pessoas](docs/imagens/71_diario_de_pessoas.jpg), casa própria com móveis, sete profissões, celular e jornal do dia.
-- **Ruas**: ônibus com horário, oito veículos novos e Oficina com pintura e conserto.
+- **Vida na cidade**: moradores com [família](docs/imagens/70_familia.jpg), [diário de pessoas](docs/imagens/71_diario_de_pessoas.jpg), casa própria com móveis, sete profissões, [celular](docs/imagens/80_celular.jpg), [jornal do dia](docs/imagens/81_jornal.jpg) e [projeto do bairro](docs/imagens/82_projeto_do_bairro.jpg).
+- **Ruas**: [ônibus com horário](docs/imagens/79_onibus.jpg), oito veículos novos e [Oficina](docs/imagens/78_oficina.jpg) com pintura e conserto.
 - **Lazer**: [futebol no parque](docs/imagens/72_futebol.jpg), [cachorro e gato](docs/imagens/73_bichos.jpg), modo foto, cinema ao ar livre e nove [festas](docs/imagens/74_festa_junina.jpg) de várias religiões e culturas.
 - **Cutscenes** curtas e puláveis nos momentos fortes, como a [chegada a Nosso Lar](docs/imagens/75_cutscene_nosso_lar.jpg).
 - **Oito tecnologias em Nosso Lar**: [globo de cristal](docs/imagens/76_globo_de_cristal.jpg), leito de luz, [treino de volitação](docs/imagens/77_volitacao.jpg) e outras.
