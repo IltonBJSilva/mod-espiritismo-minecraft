@@ -7,15 +7,21 @@
     "mod_espiritismo_minecraft:cadeira_espera",
     "mod_espiritismo_minecraft:caixa_eletronico",
     "mod_espiritismo_minecraft:caixa_registradora",
+    "mod_espiritismo_minecraft:chuveiro",
     "mod_espiritismo_minecraft:filtro_barro",
+    "mod_espiritismo_minecraft:fogao",
+    "mod_espiritismo_minecraft:geladeira",
     "mod_espiritismo_minecraft:hidrante",
     "mod_espiritismo_minecraft:laje_asfalto",
     "mod_espiritismo_minecraft:luminaria_mesa",
+    "mod_espiritismo_minecraft:luminaria_pe",
     "mod_espiritismo_minecraft:maca_hospitalar",
     "mod_espiritismo_minecraft:maquina_escrever",
+    "mod_espiritismo_minecraft:pia_cozinha",
     "mod_espiritismo_minecraft:poste_semaforo",
     "mod_espiritismo_minecraft:semaforo",
     "mod_espiritismo_minecraft:semaforo_pedestre",
-    "mod_espiritismo_minecraft:suporte_soro"
+    "mod_espiritismo_minecraft:suporte_soro",
+    "mod_espiritismo_minecraft:televisao"
   ]
 }

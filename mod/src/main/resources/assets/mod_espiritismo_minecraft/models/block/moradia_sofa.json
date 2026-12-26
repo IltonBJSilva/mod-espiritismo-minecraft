@@ -1,0 +1,1007 @@
+{
+  "parent": "minecraft:block/block",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        205,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.248,
+        0.248,
+        0.248
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.496,
+        0.496,
+        0.496
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.372,
+        0.372,
+        0.372
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        135,
+        0
+      ],
+      "scale": [
+        0.397,
+        0.397,
+        0.397
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "scale": [
+        0.397,
+        0.397,
+        0.397
+      ]
+    }
+  },
+  "textures": {
+    "lar_sofa": "mod_espiritismo_minecraft:block/modelos/lar_sofa",
+    "lar_sofa_claro": "mod_espiritismo_minecraft:block/modelos/lar_sofa_claro",
+    "lar_imbuia_escura": "mod_espiritismo_minecraft:block/modelos/lar_imbuia_escura",
+    "lar_almofada": "mod_espiritismo_minecraft:block/modelos/lar_almofada",
+    "particle": "mod_espiritismo_minecraft:block/modelos/lar_sofa"
+  },
+  "elements": [
+    {
+      "from": [
+        2.6,
+        2,
+        2.4
+      ],
+      "to": [
+        13.4,
+        5.6,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.6,
+            10.4,
+            13.4,
+            14.0
+          ],
+          "texture": "#lar_sofa"
+        },
+        "south": {
+          "uv": [
+            2.6,
+            10.4,
+            13.4,
+            14.0
+          ],
+          "texture": "#lar_sofa"
+        },
+        "east": {
+          "uv": [
+            2.4,
+            10.4,
+            15.0,
+            14.0
+          ],
+          "texture": "#lar_sofa"
+        },
+        "west": {
+          "uv": [
+            2.4,
+            10.4,
+            15.0,
+            14.0
+          ],
+          "texture": "#lar_sofa"
+        },
+        "up": {
+          "uv": [
+            2.6,
+            2.4,
+            13.4,
+            15.0
+          ],
+          "texture": "#lar_sofa"
+        },
+        "down": {
+          "uv": [
+            2.6,
+            2.4,
+            13.4,
+            15.0
+          ],
+          "texture": "#lar_sofa"
+        }
+      }
+    },
+    {
+      "from": [
+        2.75,
+        5.6,
+        1.8
+      ],
+      "to": [
+        13.25,
+        8.6,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.75,
+            7.4,
+            13.25,
+            10.4
+          ],
+          "texture": "#lar_sofa_claro"
+        },
+        "south": {
+          "uv": [
+            2.75,
+            7.4,
+            13.25,
+            10.4
+          ],
+          "texture": "#lar_sofa_claro"
+        },
+        "east": {
+          "uv": [
+            1.8,
+            7.4,
+            12.0,
+            10.4
+          ],
+          "texture": "#lar_sofa_claro"
+        },
+        "west": {
+          "uv": [
+            1.8,
+            7.4,
+            12.0,
+            10.4
+          ],
+          "texture": "#lar_sofa_claro"
+        },
+        "up": {
+          "uv": [
+            2.75,
+            1.8,
+            13.25,
+            12.0
+          ],
+          "texture": "#lar_sofa_claro"
+        },
+        "down": {
+          "uv": [
+            2.75,
+            1.8,
+            13.25,
+            12.0
+          ],
+          "texture": "#lar_sofa_claro"
+        }
+      }
+    },
+    {
+      "from": [
+        2.6,
+        5.6,
+        12
+      ],
+      "to": [
+        13.4,
+        16,
+        15.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.6,
+            0,
+            13.4,
+            10.4
+          ],
+          "texture": "#lar_sofa"
+        },
+        "south": {
+          "uv": [
+            2.6,
+            0,
+            13.4,
+            10.4
+          ],
+          "texture": "#lar_sofa"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            15.4,
+            10.4
+          ],
+          "texture": "#lar_sofa"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            15.4,
+            10.4
+          ],
+          "texture": "#lar_sofa"
+        },
+        "up": {
+          "uv": [
+            2.6,
+            12,
+            13.4,
+            15.4
+          ],
+          "texture": "#lar_sofa",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            2.6,
+            12,
+            13.4,
+            15.4
+          ],
+          "texture": "#lar_sofa"
+        }
+      }
+    },
+    {
+      "from": [
+        2.9,
+        8.6,
+        10.4
+      ],
+      "to": [
+        13.1,
+        15.2,
+        12.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.9,
+            0.8,
+            13.1,
+            7.4
+          ],
+          "texture": "#lar_sofa_claro"
+        },
+        "south": {
+          "uv": [
+            2.9,
+            0.8,
+            13.1,
+            7.4
+          ],
+          "texture": "#lar_sofa_claro"
+        },
+        "east": {
+          "uv": [
+            10.4,
+            0.8,
+            12.2,
+            7.4
+          ],
+          "texture": "#lar_sofa_claro"
+        },
+        "west": {
+          "uv": [
+            10.4,
+            0.8,
+            12.2,
+            7.4
+          ],
+          "texture": "#lar_sofa_claro"
+        },
+        "up": {
+          "uv": [
+            2.9,
+            10.4,
+            13.1,
+            12.2
+          ],
+          "texture": "#lar_sofa_claro"
+        },
+        "down": {
+          "uv": [
+            2.9,
+            10.4,
+            13.1,
+            12.2
+          ],
+          "texture": "#lar_sofa_claro"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8.6,
+          12
+        ],
+        "axis": "x",
+        "angle": -8
+      }
+    },
+    {
+      "from": [
+        0,
+        2,
+        1.8
+      ],
+      "to": [
+        2.6,
+        10.6,
+        15.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            5.4,
+            2.6,
+            14.0
+          ],
+          "texture": "#lar_sofa"
+        },
+        "south": {
+          "uv": [
+            0,
+            5.4,
+            2.6,
+            14.0
+          ],
+          "texture": "#lar_sofa"
+        },
+        "east": {
+          "uv": [
+            1.8,
+            5.4,
+            15.2,
+            14.0
+          ],
+          "texture": "#lar_sofa"
+        },
+        "west": {
+          "uv": [
+            1.8,
+            5.4,
+            15.2,
+            14.0
+          ],
+          "texture": "#lar_sofa",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            1.8,
+            2.6,
+            15.2
+          ],
+          "texture": "#lar_sofa"
+        },
+        "down": {
+          "uv": [
+            0,
+            1.8,
+            2.6,
+            15.2
+          ],
+          "texture": "#lar_sofa"
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        10.6,
+        1.6
+      ],
+      "to": [
+        2.6,
+        11.8,
+        15.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            4.2,
+            2.6,
+            5.4
+          ],
+          "texture": "#lar_sofa_claro"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            4.2,
+            2.6,
+            5.4
+          ],
+          "texture": "#lar_sofa_claro"
+        },
+        "east": {
+          "uv": [
+            1.6,
+            4.2,
+            15.2,
+            5.4
+          ],
+          "texture": "#lar_sofa_claro"
+        },
+        "west": {
+          "uv": [
+            1.6,
+            4.2,
+            15.2,
+            5.4
+          ],
+          "texture": "#lar_sofa_claro",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            1.6,
+            2.6,
+            15.2
+          ],
+          "texture": "#lar_sofa_claro"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            1.6,
+            2.6,
+            15.2
+          ],
+          "texture": "#lar_sofa_claro"
+        }
+      }
+    },
+    {
+      "from": [
+        0.5,
+        0,
+        2.4
+      ],
+      "to": [
+        2,
+        2,
+        4.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            14,
+            2.0,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            14,
+            2.0,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "east": {
+          "uv": [
+            2.4,
+            14,
+            4.0,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "west": {
+          "uv": [
+            2.4,
+            14,
+            4.0,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            2.4,
+            2.0,
+            4.0
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            2.4,
+            2.0,
+            4.0
+          ],
+          "texture": "#lar_imbuia_escura",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0.5,
+        0,
+        12.8
+      ],
+      "to": [
+        2,
+        2,
+        14.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            14,
+            2.0,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            14,
+            2.0,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "east": {
+          "uv": [
+            12.8,
+            14,
+            14.4,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "west": {
+          "uv": [
+            12.8,
+            14,
+            14.4,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            12.8,
+            2.0,
+            14.4
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            12.8,
+            2.0,
+            14.4
+          ],
+          "texture": "#lar_imbuia_escura",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        13.4,
+        2,
+        1.8
+      ],
+      "to": [
+        16,
+        10.6,
+        15.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.4,
+            5.4,
+            16,
+            14.0
+          ],
+          "texture": "#lar_sofa"
+        },
+        "south": {
+          "uv": [
+            13.4,
+            5.4,
+            16,
+            14.0
+          ],
+          "texture": "#lar_sofa"
+        },
+        "east": {
+          "uv": [
+            1.8,
+            5.4,
+            15.2,
+            14.0
+          ],
+          "texture": "#lar_sofa",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            1.8,
+            5.4,
+            15.2,
+            14.0
+          ],
+          "texture": "#lar_sofa"
+        },
+        "up": {
+          "uv": [
+            13.4,
+            1.8,
+            16,
+            15.2
+          ],
+          "texture": "#lar_sofa"
+        },
+        "down": {
+          "uv": [
+            13.4,
+            1.8,
+            16,
+            15.2
+          ],
+          "texture": "#lar_sofa"
+        }
+      }
+    },
+    {
+      "from": [
+        13.4,
+        10.6,
+        1.6
+      ],
+      "to": [
+        16,
+        11.8,
+        15.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.4,
+            4.2,
+            16,
+            5.4
+          ],
+          "texture": "#lar_sofa_claro"
+        },
+        "south": {
+          "uv": [
+            13.4,
+            4.2,
+            16,
+            5.4
+          ],
+          "texture": "#lar_sofa_claro"
+        },
+        "east": {
+          "uv": [
+            1.6,
+            4.2,
+            15.2,
+            5.4
+          ],
+          "texture": "#lar_sofa_claro",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            1.6,
+            4.2,
+            15.2,
+            5.4
+          ],
+          "texture": "#lar_sofa_claro"
+        },
+        "up": {
+          "uv": [
+            13.4,
+            1.6,
+            16,
+            15.2
+          ],
+          "texture": "#lar_sofa_claro"
+        },
+        "down": {
+          "uv": [
+            13.4,
+            1.6,
+            16,
+            15.2
+          ],
+          "texture": "#lar_sofa_claro"
+        }
+      }
+    },
+    {
+      "from": [
+        13.9,
+        0,
+        2.4
+      ],
+      "to": [
+        15.4,
+        2,
+        4.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.9,
+            14,
+            15.4,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "south": {
+          "uv": [
+            13.9,
+            14,
+            15.4,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "east": {
+          "uv": [
+            2.4,
+            14,
+            4.0,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "west": {
+          "uv": [
+            2.4,
+            14,
+            4.0,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "up": {
+          "uv": [
+            13.9,
+            2.4,
+            15.4,
+            4.0
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "down": {
+          "uv": [
+            13.9,
+            2.4,
+            15.4,
+            4.0
+          ],
+          "texture": "#lar_imbuia_escura",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        13.9,
+        0,
+        12.8
+      ],
+      "to": [
+        15.4,
+        2,
+        14.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.9,
+            14,
+            15.4,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "south": {
+          "uv": [
+            13.9,
+            14,
+            15.4,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "east": {
+          "uv": [
+            12.8,
+            14,
+            14.4,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "west": {
+          "uv": [
+            12.8,
+            14,
+            14.4,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "up": {
+          "uv": [
+            13.9,
+            12.8,
+            15.4,
+            14.4
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "down": {
+          "uv": [
+            13.9,
+            12.8,
+            15.4,
+            14.4
+          ],
+          "texture": "#lar_imbuia_escura",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        8.6,
+        7.4
+      ],
+      "to": [
+        8,
+        13.4,
+        9.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            2.6,
+            8,
+            7.4
+          ],
+          "texture": "#lar_almofada"
+        },
+        "south": {
+          "uv": [
+            3,
+            2.6,
+            8,
+            7.4
+          ],
+          "texture": "#lar_almofada"
+        },
+        "east": {
+          "uv": [
+            7.4,
+            2.6,
+            9.2,
+            7.4
+          ],
+          "texture": "#lar_almofada"
+        },
+        "west": {
+          "uv": [
+            7.4,
+            2.6,
+            9.2,
+            7.4
+          ],
+          "texture": "#lar_almofada"
+        },
+        "up": {
+          "uv": [
+            3,
+            7.4,
+            8,
+            9.2
+          ],
+          "texture": "#lar_almofada"
+        },
+        "down": {
+          "uv": [
+            3,
+            7.4,
+            8,
+            9.2
+          ],
+          "texture": "#lar_almofada"
+        }
+      },
+      "rotation": {
+        "origin": [
+          5.5,
+          8.6,
+          9
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
+    }
+  ]
+}

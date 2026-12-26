@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "W": "#minecraft:wool",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "  W",
+    "WWW",
+    "P P"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:sofa",
+    "count": 2
+  }
+}

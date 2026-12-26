@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "R": "minecraft:red_carpet",
+    "W": "minecraft:white_carpet"
+  },
+  "pattern": [
+    "RWR"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:tapete_sala",
+    "count": 2
+  }
+}

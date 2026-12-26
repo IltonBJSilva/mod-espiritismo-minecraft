@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,parte=unico": {
+      "model": "mod_espiritismo_minecraft:block/moradia_sofa"
+    },
+    "facing=north,parte=esquerda": {
+      "model": "mod_espiritismo_minecraft:block/moradia_sofa_esquerda"
+    },
+    "facing=north,parte=direita": {
+      "model": "mod_espiritismo_minecraft:block/moradia_sofa_direita"
+    },
+    "facing=north,parte=meio": {
+      "model": "mod_espiritismo_minecraft:block/moradia_sofa_meio"
+    },
+    "facing=east,parte=unico": {
+      "model": "mod_espiritismo_minecraft:block/moradia_sofa",
+      "y": 90
+    },
+    "facing=east,parte=esquerda": {
+      "model": "mod_espiritismo_minecraft:block/moradia_sofa_esquerda",
+      "y": 90
+    },
+    "facing=east,parte=direita": {
+      "model": "mod_espiritismo_minecraft:block/moradia_sofa_direita",
+      "y": 90
+    },
+    "facing=east,parte=meio": {
+      "model": "mod_espiritismo_minecraft:block/moradia_sofa_meio",
+      "y": 90
+    },
+    "facing=south,parte=unico": {
+      "model": "mod_espiritismo_minecraft:block/moradia_sofa",
+      "y": 180
+    },
+    "facing=south,parte=esquerda": {
+      "model": "mod_espiritismo_minecraft:block/moradia_sofa_esquerda",
+      "y": 180
+    },
+    "facing=south,parte=direita": {
+      "model": "mod_espiritismo_minecraft:block/moradia_sofa_direita",
+      "y": 180
+    },
+    "facing=south,parte=meio": {
+      "model": "mod_espiritismo_minecraft:block/moradia_sofa_meio",
+      "y": 180
+    },
+    "facing=west,parte=unico": {
+      "model": "mod_espiritismo_minecraft:block/moradia_sofa",
+      "y": 270
+    },
+    "facing=west,parte=esquerda": {
+      "model": "mod_espiritismo_minecraft:block/moradia_sofa_esquerda",
+      "y": 270
+    },
+    "facing=west,parte=direita": {
+      "model": "mod_espiritismo_minecraft:block/moradia_sofa_direita",
+      "y": 270
+    },
+    "facing=west,parte=meio": {
+      "model": "mod_espiritismo_minecraft:block/moradia_sofa_meio",
+      "y": 270
+    }
+  }
+}

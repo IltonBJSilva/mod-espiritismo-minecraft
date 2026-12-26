@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "#minecraft:planks",
+    "G": "minecraft:glass_pane",
+    "C": "minecraft:chest"
+  },
+  "pattern": [
+    "PGP",
+    "PCP",
+    "P P"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:armario_roupa"
+  }
+}

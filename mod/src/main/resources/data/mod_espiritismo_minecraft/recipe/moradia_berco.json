@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "S": "minecraft:stick",
+    "W": "#minecraft:wool",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "S S",
+    "SWS",
+    "PPP"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:berco"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "#minecraft:planks",
+    "W": "#minecraft:wool"
+  },
+  "pattern": [
+    "P  ",
+    "WWW",
+    "PPP"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:cama_casal"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,aberto=false": {
+      "model": "mod_espiritismo_minecraft:block/moradia_armario_roupa"
+    },
+    "facing=north,aberto=true": {
+      "model": "mod_espiritismo_minecraft:block/moradia_armario_roupa_aberto"
+    },
+    "facing=east,aberto=false": {
+      "model": "mod_espiritismo_minecraft:block/moradia_armario_roupa",
+      "y": 90
+    },
+    "facing=east,aberto=true": {
+      "model": "mod_espiritismo_minecraft:block/moradia_armario_roupa_aberto",
+      "y": 90
+    },
+    "facing=south,aberto=false": {
+      "model": "mod_espiritismo_minecraft:block/moradia_armario_roupa",
+      "y": 180
+    },
+    "facing=south,aberto=true": {
+      "model": "mod_espiritismo_minecraft:block/moradia_armario_roupa_aberto",
+      "y": 180
+    },
+    "facing=west,aberto=false": {
+      "model": "mod_espiritismo_minecraft:block/moradia_armario_roupa",
+      "y": 270
+    },
+    "facing=west,aberto=true": {
+      "model": "mod_espiritismo_minecraft:block/moradia_armario_roupa_aberto",
+      "y": 270
+    }
+  }
+}

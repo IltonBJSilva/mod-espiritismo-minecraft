@@ -38,7 +38,10 @@ public enum Loja {
 	/** Barraca sem placa: o que a feira tem. */
 	FEIRA("Banca", "da Feira", 0xA8D98A, "apple*4=7 glow_berries*6=6 cocoa_beans*4=8 melon_seeds*4=5 pumpkin_seeds*4=5 ~pao_caseiro*1=5 ~flor_gratidao*1=6", "wheat*6=5 carrot*8=6 potato*8=6 beetroot*8=6 egg*6=5 pumpkin*2=5"),
 	/** Só saldo, saque e câmbio. */
-	BANCO("Caixa", "Eletrônico", 0x7FA8E8, "", "");
+	BANCO("Caixa", "Eletrônico", 0x7FA8E8, "", ""),
+	/** Encomenda pela tela da casa. */
+	MOVEIS("Casa Nova", "Móveis", 0xC89868,
+			"~sofa*1=60 ~poltrona*1=48 ~cama_casal*1=70 ~berco*1=55 ~mesa_jantar*1=30 ~estante_sala*1=52 ~armario_roupa*1=58 ~criado_mudo*1=28 ~fogao*1=90 ~geladeira*1=110 ~pia_cozinha*1=45 ~chuveiro*1=65 ~televisao*1=140 ~radio_mesa*1=50 ~luminaria_pe*1=32 ~tapete_sala*1=18 ~quadro_parede*1=24 ~vaso_flores*1=14", "");
 
 	/** Quantas são lojas de prédio, com placa. */
 	public static final int DE_PLACA = 10;

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,ligado=false": {
+      "model": "mod_espiritismo_minecraft:block/moradia_radio_mesa"
+    },
+    "facing=north,ligado=true": {
+      "model": "mod_espiritismo_minecraft:block/moradia_radio_mesa_ligado"
+    },
+    "facing=east,ligado=false": {
+      "model": "mod_espiritismo_minecraft:block/moradia_radio_mesa",
+      "y": 90
+    },
+    "facing=east,ligado=true": {
+      "model": "mod_espiritismo_minecraft:block/moradia_radio_mesa_ligado",
+      "y": 90
+    },
+    "facing=south,ligado=false": {
+      "model": "mod_espiritismo_minecraft:block/moradia_radio_mesa",
+      "y": 180
+    },
+    "facing=south,ligado=true": {
+      "model": "mod_espiritismo_minecraft:block/moradia_radio_mesa_ligado",
+      "y": 180
+    },
+    "facing=west,ligado=false": {
+      "model": "mod_espiritismo_minecraft:block/moradia_radio_mesa",
+      "y": 270
+    },
+    "facing=west,ligado=true": {
+      "model": "mod_espiritismo_minecraft:block/moradia_radio_mesa_ligado",
+      "y": 270
+    }
+  }
+}

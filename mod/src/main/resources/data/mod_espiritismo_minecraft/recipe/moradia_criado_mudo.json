@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "#minecraft:planks",
+    "C": "minecraft:chest",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "PPP",
+    "PCP",
+    "S S"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:criado_mudo"
+  }
+}

@@ -1,0 +1,515 @@
+{
+  "parent": "minecraft:block/block",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        135,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  },
+  "textures": {
+    "lar_imbuia_clara": "mod_espiritismo_minecraft:block/modelos/lar_imbuia_clara",
+    "lar_imbuia": "mod_espiritismo_minecraft:block/modelos/lar_imbuia",
+    "lar_imbuia_escura": "mod_espiritismo_minecraft:block/modelos/lar_imbuia_escura",
+    "particle": "mod_espiritismo_minecraft:block/modelos/lar_imbuia_clara"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        13.6,
+        0
+      ],
+      "to": [
+        16,
+        15.2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0.8,
+            16,
+            2.4
+          ],
+          "texture": "#lar_imbuia_clara",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0,
+            0.8,
+            16,
+            2.4
+          ],
+          "texture": "#lar_imbuia_clara",
+          "cullface": "south"
+        },
+        "east": {
+          "uv": [
+            0,
+            0.8,
+            16,
+            2.4
+          ],
+          "texture": "#lar_imbuia_clara",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            0,
+            0.8,
+            16,
+            2.4
+          ],
+          "texture": "#lar_imbuia_clara",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#lar_imbuia_clara"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#lar_imbuia_clara"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        12.6,
+        0
+      ],
+      "to": [
+        16,
+        13.6,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            2.4,
+            16,
+            3.4
+          ],
+          "texture": "#lar_imbuia",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0,
+            2.4,
+            16,
+            3.4
+          ],
+          "texture": "#lar_imbuia",
+          "cullface": "south"
+        },
+        "east": {
+          "uv": [
+            0,
+            2.4,
+            16,
+            3.4
+          ],
+          "texture": "#lar_imbuia",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            0,
+            2.4,
+            16,
+            3.4
+          ],
+          "texture": "#lar_imbuia",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#lar_imbuia"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#lar_imbuia"
+        }
+      }
+    },
+    {
+      "from": [
+        0.8,
+        0,
+        0.8
+      ],
+      "to": [
+        3.0,
+        12.6,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.8,
+            3.4,
+            3.0,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "south": {
+          "uv": [
+            0.8,
+            3.4,
+            3.0,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "east": {
+          "uv": [
+            0.8,
+            3.4,
+            3.0,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "west": {
+          "uv": [
+            0.8,
+            3.4,
+            3.0,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "up": {
+          "uv": [
+            0.8,
+            0.8,
+            3.0,
+            3.0
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "down": {
+          "uv": [
+            0.8,
+            0.8,
+            3.0,
+            3.0
+          ],
+          "texture": "#lar_imbuia_escura",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0.8,
+        0,
+        13
+      ],
+      "to": [
+        3.0,
+        12.6,
+        15.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.8,
+            3.4,
+            3.0,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "south": {
+          "uv": [
+            0.8,
+            3.4,
+            3.0,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "east": {
+          "uv": [
+            13,
+            3.4,
+            15.2,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "west": {
+          "uv": [
+            13,
+            3.4,
+            15.2,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "up": {
+          "uv": [
+            0.8,
+            13,
+            3.0,
+            15.2
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "down": {
+          "uv": [
+            0.8,
+            13,
+            3.0,
+            15.2
+          ],
+          "texture": "#lar_imbuia_escura",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        0,
+        0.8
+      ],
+      "to": [
+        15.2,
+        12.6,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            3.4,
+            15.2,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "south": {
+          "uv": [
+            13,
+            3.4,
+            15.2,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "east": {
+          "uv": [
+            0.8,
+            3.4,
+            3.0,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "west": {
+          "uv": [
+            0.8,
+            3.4,
+            3.0,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "up": {
+          "uv": [
+            13,
+            0.8,
+            15.2,
+            3.0
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "down": {
+          "uv": [
+            13,
+            0.8,
+            15.2,
+            3.0
+          ],
+          "texture": "#lar_imbuia_escura",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        0,
+        13
+      ],
+      "to": [
+        15.2,
+        12.6,
+        15.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            3.4,
+            15.2,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "south": {
+          "uv": [
+            13,
+            3.4,
+            15.2,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "east": {
+          "uv": [
+            13,
+            3.4,
+            15.2,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "west": {
+          "uv": [
+            13,
+            3.4,
+            15.2,
+            16
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "up": {
+          "uv": [
+            13,
+            13,
+            15.2,
+            15.2
+          ],
+          "texture": "#lar_imbuia_escura"
+        },
+        "down": {
+          "uv": [
+            13,
+            13,
+            15.2,
+            15.2
+          ],
+          "texture": "#lar_imbuia_escura",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "W": "#minecraft:wool",
+    "T": "minecraft:torch",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "W",
+    "T",
+    "I"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:luminaria_pe"
+  }
+}

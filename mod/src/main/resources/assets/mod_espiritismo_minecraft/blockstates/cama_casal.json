@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,part=foot": {
+      "model": "mod_espiritismo_minecraft:block/moradia_cama_casal_pe"
+    },
+    "facing=north,part=head": {
+      "model": "mod_espiritismo_minecraft:block/moradia_cama_casal_cabeceira"
+    },
+    "facing=east,part=foot": {
+      "model": "mod_espiritismo_minecraft:block/moradia_cama_casal_pe",
+      "y": 90
+    },
+    "facing=east,part=head": {
+      "model": "mod_espiritismo_minecraft:block/moradia_cama_casal_cabeceira",
+      "y": 90
+    },
+    "facing=south,part=foot": {
+      "model": "mod_espiritismo_minecraft:block/moradia_cama_casal_pe",
+      "y": 180
+    },
+    "facing=south,part=head": {
+      "model": "mod_espiritismo_minecraft:block/moradia_cama_casal_cabeceira",
+      "y": 180
+    },
+    "facing=west,part=foot": {
+      "model": "mod_espiritismo_minecraft:block/moradia_cama_casal_pe",
+      "y": 270
+    },
+    "facing=west,part=head": {
+      "model": "mod_espiritismo_minecraft:block/moradia_cama_casal_cabeceira",
+      "y": 270
+    }
+  }
+}

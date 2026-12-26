@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "facing=north,canal=0": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao"
+    },
+    "facing=north,canal=1": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao_novela"
+    },
+    "facing=north,canal=2": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao_futebol"
+    },
+    "facing=north,canal=3": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao_jornal"
+    },
+    "facing=north,canal=4": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao_desenho"
+    },
+    "facing=north,canal=5": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao_culinaria"
+    },
+    "facing=east,canal=0": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao",
+      "y": 90
+    },
+    "facing=east,canal=1": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao_novela",
+      "y": 90
+    },
+    "facing=east,canal=2": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao_futebol",
+      "y": 90
+    },
+    "facing=east,canal=3": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao_jornal",
+      "y": 90
+    },
+    "facing=east,canal=4": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao_desenho",
+      "y": 90
+    },
+    "facing=east,canal=5": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao_culinaria",
+      "y": 90
+    },
+    "facing=south,canal=0": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao",
+      "y": 180
+    },
+    "facing=south,canal=1": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao_novela",
+      "y": 180
+    },
+    "facing=south,canal=2": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao_futebol",
+      "y": 180
+    },
+    "facing=south,canal=3": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao_jornal",
+      "y": 180
+    },
+    "facing=south,canal=4": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao_desenho",
+      "y": 180
+    },
+    "facing=south,canal=5": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao_culinaria",
+      "y": 180
+    },
+    "facing=west,canal=0": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao",
+      "y": 270
+    },
+    "facing=west,canal=1": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao_novela",
+      "y": 270
+    },
+    "facing=west,canal=2": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao_futebol",
+      "y": 270
+    },
+    "facing=west,canal=3": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao_jornal",
+      "y": 270
+    },
+    "facing=west,canal=4": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao_desenho",
+      "y": 270
+    },
+    "facing=west,canal=5": {
+      "model": "mod_espiritismo_minecraft:block/moradia_televisao_culinaria",
+      "y": 270
+    }
+  }
+}

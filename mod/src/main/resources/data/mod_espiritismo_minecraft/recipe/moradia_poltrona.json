@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "W": "#minecraft:wool",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "W ",
+    "WW",
+    "PP"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:poltrona"
+  }
+}

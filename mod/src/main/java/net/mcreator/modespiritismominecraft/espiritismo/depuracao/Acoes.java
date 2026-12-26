@@ -111,6 +111,7 @@ public final class Acoes {
 			eventos();
 			sons();
 			conferir();
+			lares();
 		}
 		return todas;
 	}
@@ -674,6 +675,22 @@ public final class Acoes {
 				a("som:" + id, SONS, titulo(id.getPath().replace('.', ' ')), "Toca só para você (" + id + ").", p -> p.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundEntityPacket(
 						BuiltInRegistries.SOUND_EVENT.wrapAsHolder(s), SoundSource.MASTER, p, 1F, 1F, p.getRandom().nextLong())));
 		}
+	}
+
+	// ================================================================ Moradia
+
+	private static void lares() {
+		c("lares:imobiliaria", TELAS, "Imobiliária", "Casas, apartamentos e salas livres.", "imoveis procurar");
+		c("lares:casa", TELAS, "Minha casa", "", "imoveis");
+		a("lares:comprar", EVENTOS, "Comprar a casa mais próxima", "Dá o dinheiro, compra e leva para dentro.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio.morar(p, false, net.mcreator.modespiritismominecraft.espiritismo.moradia.Imovel.Tipo.CASA)));
+		a("lares:alugar", EVENTOS, "Alugar o apartamento mais próximo", "Dá o dinheiro, aluga e leva para dentro.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio.morar(p, true, net.mcreator.modespiritismominecraft.espiritismo.moradia.Imovel.Tipo.APARTAMENTO)));
+		a("lares:sala", EVENTOS, "Comprar a sala comercial mais próxima", "", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio.morar(p, false, net.mcreator.modespiritismominecraft.espiritismo.moradia.Imovel.Tipo.SALA)));
+		a("lares:mobiliar", EVENTOS, "Mobiliar esta casa", "Encosta os móveis novos nas paredes livres.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio.mobiliar(p)));
+		a("lares:vitrine", CONSTRUIR, "Móveis da casa em fila", "Todos os móveis novos, à sua frente.", net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio::vitrine);
+		a("lares:visita", NPCS, "Receber uma visita", "Alguém amigo bate à porta da casa em que você está.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio.visita(p)));
+		a("lares:bolo", NPCS, "Bolo de boas-vindas", "O vizinho traz um bolo.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio.bolo(p)));
+		a("lares:semana", EVENTOS, "Vencer o aluguel", "Como se uma semana tivesse passado.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio.semana(p)));
+		a("lares:devolver", EVENTOS, "Entregar as chaves", "Desfaz a compra ou o aluguel da casa em que você está.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio.devolver(p)));
 	}
 
 	// ================================================================ Conferir

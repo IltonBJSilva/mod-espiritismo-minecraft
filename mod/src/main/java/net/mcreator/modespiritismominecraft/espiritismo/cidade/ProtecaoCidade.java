@@ -46,6 +46,7 @@ import net.mcreator.modespiritismominecraft.espiritismo.comercio.Carteira;
 import net.mcreator.modespiritismominecraft.espiritismo.comercio.RegistroComercio;
 import net.mcreator.modespiritismominecraft.espiritismo.metropole.Malha;
 import net.mcreator.modespiritismominecraft.espiritismo.metropole.Metropoles;
+import net.mcreator.modespiritismominecraft.espiritismo.moradia.Moradia;
 import net.mcreator.modespiritismominecraft.espiritismo.mundo.RegistroMundo;
 import net.mcreator.modespiritismominecraft.espiritismo.transito.ConfigTransito;
 import net.mcreator.modespiritismominecraft.espiritismo.transito.Policia;
@@ -195,11 +196,11 @@ public final class ProtecaoCidade {
 		return !s.isAir() && !s.canBeReplaced() && !s.is(BlockTags.CROPS) && !s.is(BlockTags.LEAVES) && s.getDestroySpeed(l, pos) != 0 && !s.is(RegistroComercio.CHAMA);
 	}
 
-	private static boolean deJogador(ServerLevel l, BlockPos pos) {
+	public static boolean deJogador(ServerLevel l, BlockPos pos) {
 		return l.getChunkAt(pos).getExistingData(RegistroComercio.DE_JOGADORES).map(x -> x.contains(pos.asLong())).orElse(false);
 	}
 
-	private static void esquecer(ServerLevel l, BlockPos pos) {
+	public static void esquecer(ServerLevel l, BlockPos pos) {
 		if (!deJogador(l, pos))
 			return;
 		List<Long> x = new ArrayList<>(l.getChunkAt(pos).getData(RegistroComercio.DE_JOGADORES));
@@ -241,6 +242,8 @@ public final class ProtecaoCidade {
 			livre = e.getPos().immutable();
 			return;
 		}
+		if (Moradia.libera(p, e.getPos())) // em casa própria, cada um faz a sua obra
+			return;
 		Dano d = DANOS.computeIfAbsent(p.getUUID(), k -> new Dano(l, k));
 		d.anotar(e.getPos(), e.getState());
 		alerta(p, d, 1);
@@ -249,7 +252,7 @@ public final class ProtecaoCidade {
 	/** O que é da casa não vai para a mochila de quem quebra. */
 	@SubscribeEvent
 	public static void cair(BlockDropsEvent e) {
-		if (!(e.getBreaker() instanceof Player p) || isento(p) || e.getPos().equals(livre) || !conta(e.getState(), e.getLevel(), e.getPos()) || !cuidado(e.getLevel(), e.getPos()))
+		if (!(e.getBreaker() instanceof Player p) || isento(p) || e.getPos().equals(livre) || !conta(e.getState(), e.getLevel(), e.getPos()) || !cuidado(e.getLevel(), e.getPos()) || Moradia.guardaOsBlocos(p, e.getPos()))
 			return;
 		e.setCanceled(true);
 	}
@@ -309,7 +312,7 @@ public final class ProtecaoCidade {
 		var a = p.getAttribute(Attributes.BLOCK_BREAK_SPEED);
 		if (a == null)
 			return;
-		boolean dentro = !isento(p) && cuidado(p.level(), p.blockPosition());
+		boolean dentro = !isento(p) && cuidado(p.level(), p.blockPosition()) && !Moradia.libera(p, p.blockPosition());
 		if (dentro != a.hasModifier(LENTO))
 			if (dentro)
 				a.addTransientModifier(new AttributeModifier(LENTO, -0.85, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));

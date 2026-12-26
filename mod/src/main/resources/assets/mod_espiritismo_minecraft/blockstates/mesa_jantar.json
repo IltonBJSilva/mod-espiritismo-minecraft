@@ -1,0 +1,48 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "mod_espiritismo_minecraft:block/moradia_mesa_tampo"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "mod_espiritismo_minecraft:block/moradia_mesa_pe"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "mod_espiritismo_minecraft:block/moradia_mesa_pe",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "mod_espiritismo_minecraft:block/moradia_mesa_pe",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "mod_espiritismo_minecraft:block/moradia_mesa_pe",
+        "y": 270
+      }
+    }
+  ]
+}

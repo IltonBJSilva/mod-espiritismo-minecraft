@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,aberto=false": {
+      "model": "mod_espiritismo_minecraft:block/moradia_estante_sala"
+    },
+    "facing=north,aberto=true": {
+      "model": "mod_espiritismo_minecraft:block/moradia_estante_sala"
+    },
+    "facing=east,aberto=false": {
+      "model": "mod_espiritismo_minecraft:block/moradia_estante_sala",
+      "y": 90
+    },
+    "facing=east,aberto=true": {
+      "model": "mod_espiritismo_minecraft:block/moradia_estante_sala",
+      "y": 90
+    },
+    "facing=south,aberto=false": {
+      "model": "mod_espiritismo_minecraft:block/moradia_estante_sala",
+      "y": 180
+    },
+    "facing=south,aberto=true": {
+      "model": "mod_espiritismo_minecraft:block/moradia_estante_sala",
+      "y": 180
+    },
+    "facing=west,aberto=false": {
+      "model": "mod_espiritismo_minecraft:block/moradia_estante_sala",
+      "y": 270
+    },
+    "facing=west,aberto=true": {
+      "model": "mod_espiritismo_minecraft:block/moradia_estante_sala",
+      "y": 270
+    }
+  }
+}

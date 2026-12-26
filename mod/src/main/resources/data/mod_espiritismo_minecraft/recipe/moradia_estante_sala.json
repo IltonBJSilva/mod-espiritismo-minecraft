@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "#minecraft:planks",
+    "B": "minecraft:bookshelf",
+    "C": "minecraft:chest"
+  },
+  "pattern": [
+    "PBP",
+    "PCP",
+    "PBP"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:estante_sala"
+  }
+}

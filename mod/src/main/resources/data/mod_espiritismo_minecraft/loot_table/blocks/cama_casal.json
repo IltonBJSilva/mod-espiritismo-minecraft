@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "mod_espiritismo_minecraft:blocks/cama_casal",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "mod_espiritismo_minecraft:cama_casal",
+          "properties": {
+            "part": "head"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mod_espiritismo_minecraft:cama_casal"
+        }
+      ]
+    }
+  ]
+}

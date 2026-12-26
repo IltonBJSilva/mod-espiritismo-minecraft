@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "P": "#minecraft:planks",
+    "R": "minecraft:note_block"
+  },
+  "pattern": [
+    "  N",
+    "PRP",
+    "PPP"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:radio_mesa"
+  }
+}
