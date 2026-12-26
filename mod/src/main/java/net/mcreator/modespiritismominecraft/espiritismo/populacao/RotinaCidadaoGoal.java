@@ -59,6 +59,9 @@ public class RotinaCidadaoGoal extends Goal {
 	private List<int[]> rota = List.of();
 	private int trecho, falhas, vez;
 	private long ateQuando, proximaAcao;
+	/** Aparelho da cidade que vai usar, ou null. */
+	@Nullable
+	private net.mcreator.modespiritismominecraft.espiritismo.colonia.AparelhosColonia.Posto aparelho;
 	@Nullable
 	private Locais.Banco banco;
 	/** Centro da roda de conversa em que está. */
@@ -103,6 +106,33 @@ public class RotinaCidadaoGoal extends Goal {
 
 	public Horario.Afazer afazer() {
 		return afazer;
+	}
+
+	/** Vai usar um aparelho da cidade por um tempo; depois volta à rotina. */
+	void usar(net.mcreator.modespiritismominecraft.espiritismo.colonia.AparelhosColonia.Posto a) {
+		if (m.level() instanceof ServerLevel l && m.cidadao() != null) {
+			levantar(l);
+			Horario.Momento mom = Horario.em(m.cidadao(), Locais.relogio(l));
+			zonaAtual = Locais.chave(m.cidadao(), mom.zona());
+			afazer = mom.afazer();
+		}
+		aparelho = a;
+		passeio = true;
+		roda = null;
+		guia = null;
+		destino = a.diante();
+		fase = Fase.DECIDIR;
+	}
+
+	/** O aparelho que está usando ou para o qual caminha. */
+	@Nullable
+	public BlockPos aparelho() {
+		return aparelho == null ? null : aparelho.pos();
+	}
+
+	/** Livre para ser chamado a um aparelho? */
+	boolean disponivel() {
+		return aparelho == null && !passante && guia == null && banco == null && fase == Fase.PARADO && afazer != Horario.Afazer.PRECE;
 	}
 
 	/** Para depuração e testes. */
@@ -175,6 +205,7 @@ public class RotinaCidadaoGoal extends Goal {
 		}
 		if (!zona.equals(zonaAtual)) { // mudou o horário: novo destino
 			zonaAtual = zona;
+			aparelho = null;
 			afazer = mom.afazer();
 			passeio = false;
 			fase = Fase.DECIDIR;
@@ -339,7 +370,7 @@ public class RotinaCidadaoGoal extends Goal {
 		fase = Fase.PARADO;
 		m.getNavigation().stop();
 		// Quem gosta de sossego fica mais; quem anda no serviço, menos.
-		int base = c.tarefa().gesto() == Tabelas.Gesto.ANDAR && afazer == Horario.Afazer.TRABALHO ? 160 : passeio ? 240 : 700;
+		int base = aparelho != null ? 500 : c.tarefa().gesto() == Tabelas.Gesto.ANDAR && afazer == Horario.Afazer.TRABALHO ? 160 : passeio ? 240 : 700;
 		ateQuando = l.getGameTime() + base + m.getRandom().nextInt(base);
 		chegou(l, c);
 	}
@@ -347,6 +378,8 @@ public class RotinaCidadaoGoal extends Goal {
 	private void chegou(ServerLevel l, Cidadao c) {
 		levantar(l);
 		roda = null;
+		if (aparelho != null)
+			return; // parado() cuida do resto
 		BlockPos aqui = m.blockPosition();
 		boolean senta = switch (afazer) {
 			case REFEICAO, MUSICA, ESPERA -> m.getRandom().nextInt(4) != 0;
@@ -453,6 +486,11 @@ public class RotinaCidadaoGoal extends Goal {
 			mudar(l, c);
 			return;
 		}
+		if (aparelho != null) {
+			if (!UsoAparelhos.usar(l, m, aparelho, vez++))
+				mudar(l, c);
+			return;
+		}
 		if (!m.longe() && m.getNavigation().isDone())
 			encenar(l, c);
 	}
@@ -463,6 +501,9 @@ public class RotinaCidadaoGoal extends Goal {
 			m.discard(); // entrou em casa
 			return;
 		}
+		if (aparelho != null)
+			segurar(Items.AIR);
+		aparelho = null;
 		int chance = switch (afazer) {
 			case CONVIVENCIA, CAMINHO -> 70;
 			case TRABALHO -> c.grau == Grau.RECEM_CHEGADO ? 25 : c.tarefa().gesto() == Tabelas.Gesto.ANDAR ? 95 : 40;

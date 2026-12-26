@@ -50,6 +50,7 @@ public final class Povoamento {
 			return;
 		garantirNomeados(l, p);
 		povoar(l, p);
+		UsoAparelhos.tick(l, p);
 	}
 
 	// ---------------------------------------------------------------- Moradores registrados (ver Censo)
@@ -367,6 +368,18 @@ public final class Povoamento {
 		m.marcarTemporario();
 		m.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, l.getRandom().nextFloat() * 360F, 0);
 		return l.addFreshEntity(m) ? m : null;
+	}
+
+	/** Alguém que já estava em {@code pos} quando o jogador chegar: só fora da vista dele e dentro do limite da região. */
+	@Nullable
+	static MoradorEntity surgir(ServerLevel l, Player p, BlockPos pos, String zona) {
+		int perto = 0;
+		for (MoradorEntity m : corpos())
+			if (m.level() == l && m.distanceToSqr(p) < RAIO_REGIAO * RAIO_REGIAO)
+				perto++;
+		if (perto >= limite(l) + 4 || !Zonas.cabe(l, pos) || aVista(l, p, pos))
+			return null;
+		return corporificar(l, escolher(l, zona, p), zona, pos);
 	}
 
 	/** Um morador qualquer da zona, com corpo temporário em {@code pos}. */

@@ -103,7 +103,7 @@ public final class ClienteSom {
 		}
 		Music normal = event.getOriginalMusic();
 		boolean chefe = normal == Musics.END_BOSS || normal == Musics.CREDITS;
-		Trilha quer = !ConfigSom.musica() || chefe ? Trilha.NENHUMA : cena.trilha();
+		Trilha quer = !ConfigSom.musica() || chefe || net.mcreator.modespiritismominecraft.espiritismo.tecnologia.AparelhoEntity.tocaPerto(mc.player) ? Trilha.NENHUMA : cena.trilha();
 		Regente.Acao acao = REGENTE.tick(quer, trilhaDe(tocando), tocando != null);
 		Trilha t = REGENTE.desejada();
 		if (acao == Regente.Acao.ABAIXAR) {
