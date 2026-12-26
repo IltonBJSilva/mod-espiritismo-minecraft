@@ -282,7 +282,7 @@ public final class EmCasa {
 		Caderno.Filho f = filho(sp, id);
 		List<Opcao> o = new ArrayList<>();
 		boolean dono = LARES.get(sp.getUUID()) != null && LARES.get(sp.getUUID()).gente.containsValue(e);
-		if (dono && f.cuidado() != dia || f.chegou() == dia) {
+		if (dono && f.cuidado() != dia) {
 			o.add(Assuntos.op(Atitude.GENTIL, "Vamos brincar!", () -> cuidou(sp, e, id, "Eu sou o dragão! Você é a montanha! Montanha não corre!", 12)));
 			o.add(Assuntos.op(Atitude.PRATICA, "Trouxe comida. Vamos comer?", () -> {
 				if (!comida(sp))
@@ -293,7 +293,7 @@ public final class EmCasa {
 		}
 		o.add(new Opcao(Atitude.SAIR, "Daqui a pouco eu volto.", -1, () -> new Quadro("Tá! Eu vou contar até mil. Um, dois, sete...", "", f.carinho(), List.of())));
 		return new Quadro(f.cuidado() < dia - 2 ? "Você sumiu! Eu guardei três desenhos para te mostrar." : f.cuidado() == dia ? "Hoje foi o melhor dia. Amanhã tem de novo?" : "Você chegou! Você chegou!",
-				f.cuidado() == dia && f.chegou() != dia ? "Hoje já recebeu a sua atenção." : "", f.carinho(), o);
+				f.cuidado() == dia ? "Hoje já recebeu a sua atenção." : "", f.carinho(), o);
 	}
 
 	private static Quadro cuidou(ServerPlayer sp, FiguraEntity e, long id, String fala, int mais) {

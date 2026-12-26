@@ -127,7 +127,7 @@ final class Romance {
 		Pessoa par = c.companhia();
 		String s = par == null ? "Silva" : par.sobrenome();
 		long id = Pessoa.parente(sp.getUUID().getMostSignificantBits() ^ hoje, 60 + c.filhos.size(), Pessoa.CRIANCA, sp.getRandom().nextBoolean(), s);
-		Caderno.Filho f = new Caderno.Filho(id, Pessoa.de(id).nome(), s, 5 + sp.getRandom().nextInt(4), hoje, hoje, 50);
+		Caderno.Filho f = new Caderno.Filho(id, Pessoa.de(id).nome(), s, 5 + sp.getRandom().nextInt(4), hoje, hoje - 1, 50);
 		c.filhos.add(f);
 		c.chega = 0;
 		Caderno.guardar(sp);
