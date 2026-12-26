@@ -435,6 +435,19 @@ public final class Acoes {
 			if (!net.mcreator.modespiritismominecraft.espiritismo.transito.Batidas.provocar(p))
 				erro(p, "Já há uma batida em andamento, ou não há rua de cidade livre por perto.");
 		});
+		a("cidade:incendio", NPCS, "Incêndio com bombeiros", "Na cidade: fogo num prédio perto, família na calçada e o caminhão chegando.", p -> {
+			if (!net.mcreator.modespiritismominecraft.espiritismo.transito.Bombeiros.provocar(p))
+				erro(p, "Já há um incêndio em andamento, ou não há casa de cidade grande entre 12 e 48 blocos.");
+		});
+		a("cidade:policia", NPCS, "Visita da polícia", "Como se você tivesse quebrado algo: a viatura vem e alguém conversa com você.", p -> {
+			var d = new net.mcreator.modespiritismominecraft.espiritismo.cidade.ProtecaoCidade.Dano(p.level(), p.getUUID());
+			d.chamada = true;
+			net.mcreator.modespiritismominecraft.espiritismo.transito.Policia.chamar(p, d);
+		});
+		a("dinheiro:mais", JOGADOR, "Ganhar 500 vinténs", "Para testar as lojas.", p -> net.mcreator.modespiritismominecraft.espiritismo.comercio.Carteira.guardar(p, 500));
+		a("dinheiro:zerar", JOGADOR, "Esvaziar a carteira", "", p -> net.mcreator.modespiritismominecraft.espiritismo.comercio.Carteira.pagar(p, net.mcreator.modespiritismominecraft.espiritismo.comercio.Carteira.saldo(p)));
+		for (var loja : net.mcreator.modespiritismominecraft.espiritismo.comercio.Loja.values())
+			a("loja:" + loja.name().toLowerCase(java.util.Locale.ROOT), TELAS, "Loja: " + loja.nome(), "Abre aqui mesmo, sem precisar ir até ela.", p -> net.mcreator.modespiritismominecraft.espiritismo.comercio.Comercio.abrir(p, loja, p.blockPosition()));
 		a("cidade:alta", NPCS, "Dar alta a todos do hospital", "Quem você ajudou passa a procurar você para agradecer.", p -> {
 			aviso(p, net.mcreator.modespiritismominecraft.espiritismo.cidade.Hospital.quantos(p.level()) + " pessoas tiveram alta.");
 			net.mcreator.modespiritismominecraft.espiritismo.cidade.Hospital.darAlta(p.level());
