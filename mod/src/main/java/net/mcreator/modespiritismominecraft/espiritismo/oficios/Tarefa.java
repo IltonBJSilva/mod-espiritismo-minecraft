@@ -7,11 +7,11 @@ import java.util.List;
 
 /** Os tipos de tarefa de cada profissão, e os do trabalho voluntário (sem profissão e sem pagamento). */
 public enum Tarefa {
-	CORRIDA(Profissao.TAXISTA, Jeito.CARONA, "Corrida pela cidade"), CORRIDA_COM_HORA(Profissao.TAXISTA, Jeito.CARONA, "Corrida com hora marcada"), CORRIDA_COM_COMPRAS(Profissao.TAXISTA, Jeito.CARONA, "Passageiro com compras"),
+	CORRIDA(Profissao.TAXISTA, Jeito.CARONA, "Corrida pela cidade"), CORRIDA_COM_HORA(Profissao.TAXISTA, Jeito.CARONA, "Corrida com hora"), CORRIDA_COM_COMPRAS(Profissao.TAXISTA, Jeito.CARONA, "Corrida com compras"),
 	//
 	AULA(Profissao.DOCENTE, Jeito.GENTE, "Tirar dúvidas da turma"), REFORCO(Profissao.DOCENTE, Jeito.GENTE, "Aula de reforço em casa"),
 	//
-	CHAMADO(Profissao.SOCORRISTA, Jeito.GENTE, "Chamado na rua"), PRESSAO(Profissao.SOCORRISTA, Jeito.GENTE, "Medir pressão na calçada"), REMEDIOS(Profissao.SOCORRISTA, Jeito.GENTE, "Levar remédio em casa"),
+	CHAMADO(Profissao.SOCORRISTA, Jeito.GENTE, "Chamado na rua"), PRESSAO(Profissao.SOCORRISTA, Jeito.GENTE, "Medir pressão"), REMEDIOS(Profissao.SOCORRISTA, Jeito.GENTE, "Levar remédio em casa"),
 	//
 	CANTEIROS(Profissao.PAISAGISTA, Jeito.PONTOS, "Reanimar canteiros"), LIMPEZA(Profissao.PAISAGISTA, Jeito.PONTOS, "Limpar a praça"),
 	//
@@ -19,10 +19,10 @@ public enum Tarefa {
 	//
 	REPORTAGEM(Profissao.JORNALISTA, Jeito.GENTE, "Ouvir testemunhas"), FOTO(Profissao.JORNALISTA, Jeito.FOTO, "Foto da edição"), JORNAIS(Profissao.JORNALISTA, Jeito.GENTE, "Entregar o jornal"),
 	//
-	VISITA(Profissao.ASSISTENTE, Jeito.GENTE, "Visita a uma família"), CESTA(Profissao.ASSISTENTE, Jeito.GENTE, "Levar uma cesta"), ACOLHER(Profissao.ASSISTENTE, Jeito.JUNTO, "Acompanhar até o abrigo"),
+	VISITA(Profissao.ASSISTENTE, Jeito.GENTE, "Visita a uma família"), CESTA(Profissao.ASSISTENTE, Jeito.GENTE, "Levar uma cesta"), ACOLHER(Profissao.ASSISTENTE, Jeito.JUNTO, "Até o abrigo"),
 	// Voluntariado
-	SOPA(null, Jeito.GENTE, "Servir na Casa da Sopa"), CONVITE(null, Jeito.GENTE, "Convidar doadores de sangue"),
-	MUTIRAO(null, Jeito.PONTOS, "Mutirão na obra do bairro");
+	SOPA(null, Jeito.GENTE, "Servir a sopa"), CONVITE(null, Jeito.GENTE, "Doadores de sangue"),
+	MUTIRAO(null, Jeito.PONTOS, "Mutirão da obra");
 
 	/** Como se joga: levar no carro, falar com gente, caminhar junto, cuidar de pontos na rua ou fotografar. */
 	enum Jeito {

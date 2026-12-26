@@ -86,7 +86,7 @@ final class Pauta {
 				Projetos.Terreno o = q.fase == Bairro.OBRA ? Projetos.terreno(l, c, q) : null;
 				if (o == null)
 					return null;
-				return new Servico(t.name(), 0, List.of(), List.of(), 0, 0, o.placa().asLong(), "obra: " + Projetos.TIPOS[q.projeto].nome(), "", 0, 0, semente);
+				return new Servico(t.name(), 0, List.of(), List.of(), 0, 0, o.placa().asLong(), Projetos.TIPOS[q.projeto].nome(), "", 0, 0, semente);
 			}
 			case FEIRA -> a = Enderecos.perto(l, c, aqui, Modelo.HOSPEDARIA, Modelo.MERCADO);
 			case MARMITAS, JORNAIS -> {
@@ -169,7 +169,7 @@ final class Pauta {
 	static BlockPos canto(ServerLevel l, Servico s, BlockPos centro, RandomSource r) {
 		Malha.Cidade c = Enderecos.cidade(l, centro.getCenter());
 		if (c == null || s.tipo() == Tarefa.MUTIRAO)
-			return l.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, centro.offset(r.nextInt(17) - 8, 0, r.nextInt(17) - 8));
+			return centro.offset(r.nextInt(17) - 8, 0, r.nextInt(17) - 8); // na calçada, ao alcance de quem passa
 		Urbanismo u = Urbanismo.de(c);
 		Urbanismo.Lote o = u.lotePerto(centro.getX(), centro.getZ());
 		if (o == null)
@@ -281,28 +281,28 @@ final class Pauta {
 		int n = s.faltam(), tudo = s.pontos().size();
 		String conta = tudo > 1 ? " (" + (tudo - n) + " de " + tudo + ")" : "";
 		return switch (t) {
-			case CORRIDA, CORRIDA_COM_HORA, CORRIDA_COM_COMPRAS -> s.etapa() == 0 ? "Busque de carro quem espera em " + s.lugar() + "." : s.etapa() == 1 ? "Leve a pessoa até " + s.ate() + ". Pare perto da porta." : "Leve a sacola até a porta.";
-			case AULA -> "Tire as dúvidas da turma, na primeira sala da " + s.lugar() + conta + ".";
-			case REFORCO -> "Alguém ficou para trás na matéria. Vá até " + s.lugar() + ".";
-			case CHAMADO -> "Alguém passou mal em " + s.lugar() + ". Escute e escolha o cuidado certo.";
+			case CORRIDA, CORRIDA_COM_HORA, CORRIDA_COM_COMPRAS -> s.etapa() == 0 ? "Busque de carro quem espera: " + s.lugar() + "." : s.etapa() == 1 ? "Leve a pessoa: " + s.ate() + ". Pare perto da porta." : "Leve a sacola até a porta.";
+			case AULA -> "Tire as dúvidas da turma, na primeira sala: " + s.lugar() + conta + ".";
+			case REFORCO -> "Alguém ficou para trás na matéria. Endereço: " + s.lugar() + ".";
+			case CHAMADO -> "Alguém passou mal: " + s.lugar() + ". Escute e escolha o cuidado certo.";
 			case PRESSAO -> "Meça a pressão de quem está em frente: " + s.lugar() + conta + ".";
-			case REMEDIOS -> "Leve os remédios até " + s.lugar() + " e explique como tomar.";
-			case CANTEIROS -> s.etapa() == 0 ? "Vá até a " + s.lugar() + ": os canteiros estão secos." : "Regue os canteiros secos" + conta + ". Clique em cada um.";
-			case LIMPEZA -> s.etapa() == 0 ? "Vá até a " + s.lugar() + ": sobrou lixo por lá." : "Recolha o lixo" + conta + ". Clique em cada monte.";
+			case REMEDIOS -> "Leve os remédios e explique como tomar: " + s.lugar() + ".";
+			case CANTEIROS -> s.etapa() == 0 ? "Os canteiros estão secos: " + s.lugar() + "." : "Regue os canteiros secos" + conta + ". Clique em cada um.";
+			case LIMPEZA -> s.etapa() == 0 ? "Sobrou lixo na rua: " + s.lugar() + "." : "Recolha o lixo" + conta + ". Clique em cada monte.";
 			case MARMITAS -> "Entregue as marmitas ainda quentes" + conta + ".";
 			case FEIRA -> {
 				Object[][] f = feira(s.semente());
-				yield "Leve " + f[0][1] + " " + f[0][2] + " e " + f[1][1] + " " + f[1][2] + " até " + s.lugar() + ".";
+				yield "Leve " + f[0][1] + " " + f[0][2] + " e " + f[1][1] + " " + f[1][2] + " para a cozinha: " + s.lugar() + ".";
 			}
-			case REPORTAGEM -> "Ouça as testemunhas em " + s.lugar() + conta + " e escolha a manchete.";
+			case REPORTAGEM -> "Ouça as testemunhas" + conta + " e escolha a manchete: " + s.lugar() + ".";
 			case FOTO -> "Fotografe: " + s.lugar() + ". Use a câmera a alguns passos, mirando o prédio.";
 			case JORNAIS -> "Entregue os jornais do dia" + conta + ".";
-			case VISITA -> "Visite uma família em " + s.lugar() + ". Primeiro escute; depois encaminhe.";
-			case CESTA -> "Leve a cesta básica até " + s.lugar() + ".";
-			case ACOLHER -> s.etapa() == 0 ? "Alguém está dormindo na rua perto de " + s.lugar() + ". Vá conversar, sem pressa." : "Caminhe junto até o abrigo: " + s.ate() + ".";
+			case VISITA -> "Visite uma família: " + s.lugar() + ". Primeiro escute; depois encaminhe.";
+			case CESTA -> "Leve a cesta básica: " + s.lugar() + ".";
+			case ACOLHER -> s.etapa() == 0 ? "Alguém está dormindo na rua, perto daqui: " + s.lugar() + ". Vá conversar, sem pressa." : "Caminhe junto até o abrigo: " + s.ate() + ".";
 			case SOPA -> "Sirva quem está na varanda da Casa da Sopa" + conta + ". Cada um precisa de um prato diferente.";
-			case CONVITE -> "Converse com quem passa em " + s.lugar() + conta + " sobre doar sangue.";
-			case MUTIRAO -> s.etapa() == 0 ? "Vá até a " + s.lugar() + "." : "Carregue e assente o material" + conta + ". Clique em cada pilha.";
+			case CONVITE -> "Converse com quem passa" + conta + " sobre doar sangue: " + s.lugar() + ".";
+			case MUTIRAO -> s.etapa() == 0 ? "Vá até o terreno: " + s.lugar() + "." : "Carregue e assente o material" + conta + ". Clique em cada pilha.";
 		} + (s.prazo() > agora ? " Há gorjeta para quem chega cedo." : "");
 	}
 }

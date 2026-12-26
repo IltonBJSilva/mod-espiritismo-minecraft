@@ -74,7 +74,7 @@ public final class Celular {
 	private static void contatos(ServerPlayer p) {
 		ServerLevel l = p.level();
 		Vinculo.Todos v = p.getData(RegistroConvivio.VINCULOS);
-		Folha f = new Folha(Folha.CELULAR, "Contatos", "Gente que você conhece nesta cidade", 0x4E9A7A);
+		Folha f = new Folha(Folha.CELULAR, "Contatos", "Quem você conhece aqui", 0x4E9A7A);
 		int n = 0;
 		for (long id : v.amigos(1))
 			if (Cidades.mora(l, p.position(), id) && n++ < 20) {

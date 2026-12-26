@@ -96,7 +96,7 @@ public final class Projetos {
 		}
 		Bairro b = Bairro.de(l, c);
 		Terreno t = terreno(l, c, b);
-		Folha f = new Folha(estilo, "Projeto do bairro", c.nome() + " · clima do bairro: " + b.nomeDoClima(), 0x5BA867);
+		Folha f = new Folha(estilo, "Projeto do bairro", c.nome() + " · clima " + b.nomeDoClima().toLowerCase(java.util.Locale.ROOT), 0x5BA867);
 		if (t == null)
 			f.texto("Todos os terrenos vagos da cidade já viraram lugar de encontro. Que coisa boa.");
 		else if (b.fase == Bairro.VOTACAO) {
@@ -104,7 +104,7 @@ public final class Projetos {
 			for (int i = 0; i < TIPOS.length; i++)
 				f.cartao(TIPOS[i].item, TIPOS[i].nome, TIPOS[i].descricao).botao("Votar", "voto", "", i);
 		} else if (b.fase == Bairro.OBRA) {
-			f.texto("O bairro constrói aos poucos, com o que cada um pode dar. Volte para ver crescer.");
+			f.texto("Primeiro sai o estacionamento; depois a obra sobe, com o que cada um pode dar. Volte para ver crescer.");
 			f.cartao(TIPOS[b.projeto].item, TIPOS[b.projeto].nome, b.progresso + "% da obra pronta").barra(b.progresso).botao("Ver no mapa", "ir", "projeto", 0);
 			f.cartao("minecraft:oak_planks", "Doar material", "16 tábuas ou 16 pedregulhos: +" + POR_MATERIAL + "%").botao("Entregar", "material", "", 0);
 			f.cartao("material_obra", "Mutirão", "Assentar material com as próprias mãos: +" + POR_MUTIRAO + "%").botao("Participar", "voluntario", "MUTIRAO", 0);

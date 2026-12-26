@@ -276,7 +276,9 @@ public final class Servicos {
 		Servico s = c.servico;
 		if (!s.vazio()) {
 			t.putString("item", Pauta.icone(s.tipo()));
-			t.putString("titulo", s.tipo().nome + (c.turno >= 0 && s.tipo().profissao != null ? "  " + (c.turno + 1) + "/" + Carreira.TURNO : ""));
+			t.putString("titulo", s.tipo().nome);
+			if (c.turno >= 0 && s.tipo().profissao != null)
+				t.putString("conta", (c.turno + 1) + "/" + Carreira.TURNO);
 			t.putString("texto", Pauta.instrucao(s, p.level().getGameTime()));
 			t.putInt("cor", s.tipo().profissao == null ? 0xD9709F : s.tipo().profissao.cor);
 			t.putLong("prazo", s.prazo());

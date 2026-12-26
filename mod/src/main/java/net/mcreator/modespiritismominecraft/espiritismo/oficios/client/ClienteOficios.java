@@ -149,11 +149,13 @@ public final class ClienteOficios {
 			int cor = 0xFF000000 | tarefa.getIntOr("cor", 0xFFFFFF), larg = 142;
 			List<FormattedCharSequence> v = f.split(Component.literal(tarefa.getStringOr("texto", "")), larg - 12);
 			long falta = tarefa.getLongOr("prazo", 0) - mc.player.level().getGameTime();
-			int alt = 20 + v.size() * 10 + (falta > 0 ? 11 : 0), y = Math.max(70, h / 2 - alt / 2 - 6);
+			int alt = 20 + v.size() * 10 + (falta > 0 ? 11 : 0), y = Math.max(114, h / 2 - alt / 2 + 10);
 			g.fillGradient(4, y, 4 + larg, y + alt, 0xC81A2440, 0xC80C1222);
 			g.fill(4, y, 6, y + alt, cor);
 			item(g, tarefa.getStringOr("item", ""), 17, y + 9, 0.8F);
-			g.text(f, f.plainSubstrByWidth(tarefa.getStringOr("titulo", ""), larg - 26), 27, y + 5, cor, true);
+			String conta = tarefa.getStringOr("conta", "");
+			g.text(f, f.plainSubstrByWidth(tarefa.getStringOr("titulo", ""), larg - 29 - f.width(conta)), 27, y + 5, cor, true);
+			g.text(f, conta, larg - 1 - f.width(conta), y + 5, 0xFFAEB8CC, true);
 			for (int i = 0; i < v.size(); i++)
 				g.text(f, v.get(i), 10, y + 18 + i * 10, 0xFFE6EAF2);
 			if (falta > 0)
@@ -168,7 +170,7 @@ public final class ClienteOficios {
 			larg += 46;
 			int alt = Math.max(30, 19 + v.size() * 10), x = (w - larg) / 2;
 			float entra = Math.min(1, Math.min(tAviso / 6F, (DURA - tAviso) / 8F));
-			int y = (int) (-alt + (alt + 30) * entra);
+			int y = (int) (-alt + (alt + 62) * entra);
 			g.fillGradient(x, y, x + larg, y + alt, 0xF0263556, 0xF0101830);
 			g.outline(x, y, larg, alt, 0xFFF0D48A);
 			item(g, aviso.getStringOr("item", ""), x + 19, y + alt / 2, 1.5F);
