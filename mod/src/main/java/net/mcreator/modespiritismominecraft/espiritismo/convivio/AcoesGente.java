@@ -22,9 +22,11 @@ public final class AcoesGente {
 	}
 
 	public static void todas(Registro r) {
-		r.a("gente:familia", Acoes.NPCS, "Família em frente de casa", "Na cidade: a família com casa mais perto (até 60 blocos) sai para a calçada.", p -> {
-			if (!EmCasa.reunir(p, 60))
+		r.a("gente:familia", Acoes.NPCS, "Família em frente de casa", "Na cidade: a família com casa mais perto (até 60 blocos) sai para a calçada, e você vai até ela.", p -> {
+			if (!EmCasa.reunir(p, 60) || EmCasa.onde(p) == null)
 				aviso(p, "Não há casa de cidade com calçada livre por perto.");
+			else
+				Acoes.verDePerto(p, EmCasa.onde(p), 4);
 		});
 		r.a("gente:amizade", Acoes.NPCS, "Confiança 80 com quem você conheceu", "Vale para todas as pessoas do Diário (tecla Z). Libera segredos e namoro.", p -> {
 			for (long id : Caderno.de(p).fichas.keySet())

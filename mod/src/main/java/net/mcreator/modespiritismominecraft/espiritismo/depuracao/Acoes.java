@@ -62,7 +62,7 @@ import java.util.function.Consumer;
 /** Catálogo de tudo que a Ferramenta do Desenvolvedor faz. O menu mostra a lista; só o servidor executa. */
 @EventBusSubscriber
 public final class Acoes {
-	public static final String IR = "Ir para", JOGADOR = "Jogador", MISSOES = "Missões", NPCS = "NPCs", ITENS = "Itens", CONSTRUIR = "Construir", TELAS = "Telas", EVENTOS = "Eventos", SONS = "Sons",
+	public static final String NOVIDADES = "Novidades", IR = "Ir para", JOGADOR = "Jogador", MISSOES = "Missões", NPCS = "NPCs", ITENS = "Itens", CONSTRUIR = "Construir", TELAS = "Telas", EVENTOS = "Eventos", SONS = "Sons",
 			CONFERIR = "Conferir";
 	/** Etiqueta do que a ferramenta criou, para limpar depois. */
 	public static final String ETIQUETA = "espiritismo_dev";
@@ -97,6 +97,7 @@ public final class Acoes {
 	public static Map<String, Acao> todas() {
 		if (todas == null) {
 			todas = new LinkedHashMap<>();
+			novidades();
 			ir();
 			jogador();
 			missoes();
@@ -200,6 +201,71 @@ public final class Acoes {
 		return false;
 	}
 
+	// ================================================================ Novidades
+
+	/** Onde a novidade acontece: o botão leva até lá antes de começar. */
+	private enum Onde {
+		AQUI, CIDADE, NOSSO_LAR
+	}
+
+	/** Ações que cada botão da aba Novidades roda, em ordem. O teste confere se todas existem. */
+	public static final Map<String, List<String>> PASSOS = new LinkedHashMap<>();
+
+	private static void n(String id, Onde onde, String nome, String dica, String... passos) {
+		PASSOS.put("novo:" + id, List.of(passos));
+		String leva = switch (onde) {
+			case AQUI -> "";
+			case CIDADE -> " Leva a uma cidade grande, se preciso.";
+			case NOSSO_LAR -> " Leva a Nosso Lar, se preciso.";
+		};
+		a("novo:" + id, NOVIDADES, nome, dica + leva, p -> {
+			if (onde == Onde.NOSSO_LAR && p.level().dimension() != Planos.NOSSO_LAR && !levar(p, Lugares.get("nl_governadoria")))
+				return;
+			if (onde == Onde.CIDADE && (p.level().dimension() != Level.OVERWORLD || net.mcreator.modespiritismominecraft.espiritismo.metropole.Metropoles.em(p.level(), p.blockPosition()) == null)
+					&& !levar(p, Lugares.get("met_centro")))
+				return;
+			for (String x : passos)
+				if (!executar(p, x))
+					return;
+		});
+	}
+
+	/** O que entrou na versão mais nova, pronto para experimentar com um clique. Trocar a lista a cada versão. */
+	private static void novidades() {
+		n("cenas", Onde.AQUI, "Cutscenes: rever as dez", "O álbum das cenas. Segure Espaço para pular.", "cena:lista");
+		n("cena_nl", Onde.NOSSO_LAR, "Cutscene: chegada a Nosso Lar", "Pule segurando Espaço ou com Esc.", "cena:chegada");
+		n("cena_cidade", Onde.CIDADE, "Cutscene: a primeira cidade grande", "Pule segurando Espaço ou com Esc.", "cena:cidade");
+		n("globo", Onde.NOSSO_LAR, "Globo de cristal", "Veja quem ficou na Terra e mande um bom pensamento.", "lar:horas", "lar:globo_cristal", "lar:usar");
+		n("receptor", Onde.NOSSO_LAR, "Receptor de imagens", "Outras colônias e pedidos de prece.", "lar:receptor_imagens", "lar:usar");
+		n("painel", Onde.NOSSO_LAR, "Painel das horas", "As horas de serviço e o que elas abrem.", "lar:painel_horas", "lar:usar");
+		n("leito", Onde.NOSSO_LAR, "Leito de luz", "Repouse, ou cuide de alguém.", "lar:novo_dia", "lar:leito_de_luz", "lar:usar");
+		n("agua", Onde.NOSSO_LAR, "Magnetizador de águas", "Junte a sua onda à da água.", "lar:novo_dia", "lar:magnetizador_agua", "lar:usar");
+		n("musica", Onde.NOSSO_LAR, "Aparelho de música", "Seis músicas para o ambiente.", "lar:aparelho_musica", "lar:usar");
+		n("arquivo", Onde.NOSSO_LAR, "Arquivo das memórias", "A sua história até aqui.", "lar:arquivo_memorias", "lar:usar");
+		n("voo", Onde.NOSSO_LAR, "Treino de volitação", "Começa o voo já: passe pelos dez anéis sobre o lago.", "lar:voar");
+		n("familia", Onde.CIDADE, "Família em frente de casa", "Converse com cada pessoa; depois veja o Diário (tecla Z).", "gente:familia");
+		n("vida", Onde.CIDADE, "Acontecimento na cidade", "Namoro, casamento, bebê ou mudança entre moradores; a notícia sai no jornal.", "gente:vida", "oficio:jornal");
+		n("casa", Onde.CIDADE, "Casa própria, já mobiliada", "Compra a casa mais próxima e põe os móveis.", "lares:comprar", "lares:mobiliar");
+		n("apartamento", Onde.CIDADE, "Alugar apartamento", "O mais próximo, com chave.", "lares:alugar");
+		n("moveis", Onde.CIDADE, "Os 17 móveis em fila", "Num piso acima dos prédios. Clique em cada um para usar.", "lares:mostruario");
+		n("onibus", Onde.CIDADE, "Ônibus", "Leva ao ponto e chama o ônibus. Clique nele para subir.", "rua:ponto", "rua:onibus");
+		n("oficina", Onde.CIDADE, "Oficina e veículos novos", "Com dinheiro na carteira: compre, faça a volta de teste, lave e pinte.", "dinheiro:mais", "loja:automoveis");
+		n("empregos", Onde.CIDADE, "Agência de empregos", "Leva ao balcão, onde se escolhe a profissão.", "oficio:posto_agencia", "oficio:agencia");
+		n("taxista", Onde.CIDADE, "Primeiro serviço de taxista", "Começa uma corrida e traz o táxi.", "oficio:corrida");
+		n("celular", Onde.CIDADE, "Celular", "Entrega o aparelho e abre (tecla U).", "celular:inicio");
+		n("jornal", Onde.CIDADE, "Jornal do dia", "Com fatos do seu mundo.", "oficio:jornal");
+		n("obra", Onde.CIDADE, "Projeto do bairro", "Leva ao terreno e faz a obra andar 30%. Repita para ver crescer.", "oficio:obra_30");
+		n("futebol", Onde.CIDADE, "Futebol no parque", "Começa uma partida.", "lazer:futebol");
+		n("cinema", Onde.CIDADE, "Cinema ao ar livre", "O filme começa em dez segundos.", "lazer:cinema");
+		n("roda", Onde.CIDADE, "Roda de violão", "No parque mais próximo.", "lazer:roda");
+		n("junina", Onde.CIDADE, "Festa junina", "As outras oito festas estão na aba Eventos.", "festa:junina");
+		n("cachorro", Onde.AQUI, "Adotar um cachorro", "Já chega com nome e confiando em você.", "lazer:cachorro");
+		n("gato", Onde.AQUI, "Adotar um gato", "Já chega com nome e confiando em você.", "lazer:gato");
+		n("foto", Onde.AQUI, "Modo foto", "O mesmo da tecla Y. Enter tira a foto.", "lazer:foto");
+		n("album", Onde.AQUI, "Álbum de fotos", "", "lazer:album");
+		n("dia", Onde.AQUI, "Passar um dia", "Renova lojas, jornal, turnos e serviços.", "dia:mais");
+	}
+
 	// ================================================================ Ir para
 
 	private static void ir() {
@@ -262,6 +328,18 @@ public final class Acoes {
 				pos = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos);
 		}
 		return chegar(p, level, pos, l.nome());
+	}
+
+	/** Aproxima o jogador do que acabou de acontecer, a {@code dist} blocos, olhando para lá. */
+	public static void verDePerto(ServerPlayer p, net.minecraft.world.phys.@org.jspecify.annotations.Nullable Vec3 alvo, double dist) {
+		if (alvo == null)
+			return;
+		var d = p.position().subtract(alvo).multiply(1, 0, 1);
+		if (d.length() > dist + 1) {
+			var q = alvo.add(d.normalize().scale(dist));
+			Planos.teleportar(p, p.level(), BlockPos.containing(q), "ferramenta do desenvolvedor");
+		}
+		p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, alvo.add(0, 1.4, 0));
 	}
 
 	private static void passeio(ServerPlayer p) {
@@ -383,16 +461,25 @@ public final class Acoes {
 			a("lazer:" + x.id.toLowerCase(java.util.Locale.ROOT), EVENTOS, x.nome, x.dica, p -> {
 				if (!net.mcreator.modespiritismominecraft.espiritismo.lazer.Programa.agora(p, x.id, null))
 					erro(p, "Não há parque com espaço por perto. Vá a uma cidade grande.");
+				else
+					verDePerto(p, net.mcreator.modespiritismominecraft.espiritismo.lazer.Programa.onde(x.id), 11);
 			});
 		for (var f : net.mcreator.modespiritismominecraft.espiritismo.lazer.Calendario.Festa.values())
 			a("festa:" + f.name().toLowerCase(java.util.Locale.ROOT), EVENTOS, "Festa: " + f.nome, "Monta a decoração e a festa no parque mais próximo.", p -> {
 				if (!net.mcreator.modespiritismominecraft.espiritismo.lazer.Programa.agora(p, "FESTA", f))
 					erro(p, "Não há parque com espaço por perto. Vá a uma cidade grande.");
+				else
+					verDePerto(p, net.mcreator.modespiritismominecraft.espiritismo.lazer.Programa.onde("FESTA"), 11);
 			});
 		a("lazer:bicho", EVENTOS, "Bicho perdido por perto", "Um cachorro ou gato perdido aparece na calçada.", p -> {
 			if (net.mcreator.modespiritismominecraft.espiritismo.lazer.Programa.perderAgora(p) == null)
 				erro(p, "Não há calçada livre por perto. Vá a uma rua de cidade grande.");
 		});
+		for (int tipo : new int[]{0, 3})
+			a(tipo == 0 ? "lazer:cachorro" : "lazer:gato", NPCS, tipo == 0 ? "Adotar um cachorro" : "Adotar um gato", "Aparece ao seu lado, com nome, e já segue você.",
+					p -> net.mcreator.modespiritismominecraft.espiritismo.lazer.BichoEntity.adotado(p, tipo + p.getRandom().nextInt(3)));
+		a("lazer:foto", TELAS, "Modo foto", "O mesmo da tecla Y.", p -> net.mcreator.modespiritismominecraft.espiritismo.lazer.PacotesLazer.mandar(p, "modo_foto", new net.minecraft.nbt.CompoundTag()));
+		a("lazer:album", TELAS, "Álbum de fotos", "", p -> net.mcreator.modespiritismominecraft.espiritismo.lazer.PacotesLazer.mandar(p, "album", new net.minecraft.nbt.CompoundTag()));
 		a("lazer:programa", TELAS, "Programa do parque e festas do ano", "O mesmo que o mural ou /lazer.", net.mcreator.modespiritismominecraft.espiritismo.lazer.Programa::abrir);
 	}
 
@@ -502,6 +589,7 @@ public final class Acoes {
 			if (!e.isEmpty())
 				erro(p, e);
 		});
+		a("oficio:nivel", JOGADOR, "Subir um nível na profissão", "Se ainda não há profissão, começa como taxista.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.oficios.AcoesOficios.nivel(p)));
 		a("oficio:taxi_aqui", MISSOES, "Trazer o táxi do turno", "Só durante um turno de taxista.", net.mcreator.modespiritismominecraft.espiritismo.oficios.AcoesOficios::taxi);
 		for (String app : new String[]{"inicio", "contatos", "taxi", "carteira", "noticias", "emprego", "bairro", "identidade", "emergencia"})
 			a("celular:" + app, TELAS, "Celular: " + app, "Entrega o aparelho, se faltar, e abre.", p -> net.mcreator.modespiritismominecraft.espiritismo.oficios.AcoesOficios.celular(p, app));
@@ -653,6 +741,7 @@ public final class Acoes {
 		c("evangelho", EVENTOS, "Iniciar Evangelho no Lar", "", "evangelho_no_lar iniciar");
 		for (String[] h : new String[][]{{"day", "Amanhecer"}, {"noon", "Meio-dia"}, {"night", "Noite"}, {"midnight", "Meia-noite"}})
 			c("hora:" + h[0], EVENTOS, "Hora: " + h[1], "", "time set " + h[0]);
+		c("dia:mais", EVENTOS, "Passar um dia", "Renova lojas, jornal, turnos e serviços.", "time add 24000");
 		for (String[] t : new String[][]{{"clear", "limpo"}, {"rain", "chuva"}, {"thunder", "tempestade"}})
 			c("tempo:" + t[0], EVENTOS, "Tempo: " + t[1], "", "weather " + t[0]);
 		// ---- Cenas de câmera
@@ -687,6 +776,7 @@ public final class Acoes {
 		a("lares:sala", EVENTOS, "Comprar a sala comercial mais próxima", "", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio.morar(p, false, net.mcreator.modespiritismominecraft.espiritismo.moradia.Imovel.Tipo.SALA)));
 		a("lares:mobiliar", EVENTOS, "Mobiliar esta casa", "Encosta os móveis novos nas paredes livres.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio.mobiliar(p)));
 		a("lares:vitrine", CONSTRUIR, "Móveis da casa em fila", "Todos os móveis novos, à sua frente.", net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio::vitrine);
+		a("lares:mostruario", CONSTRUIR, "Móveis da casa num piso no alto", "Ergue um piso acima dos prédios e põe os móveis nele.", net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio::mostruario);
 		a("lares:visita", NPCS, "Receber uma visita", "Alguém amigo bate à porta da casa em que você está.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio.visita(p)));
 		a("lares:bolo", NPCS, "Bolo de boas-vindas", "O vizinho traz um bolo.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio.bolo(p)));
 		a("lares:semana", EVENTOS, "Vencer o aluguel", "Como se uma semana tivesse passado.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio.semana(p)));
@@ -730,6 +820,19 @@ public final class Acoes {
 			net.mcreator.modespiritismominecraft.espiritismo.Moralidade.limparRecarga(p, "lar_repouso");
 			net.mcreator.modespiritismominecraft.espiritismo.Moralidade.limparRecarga(p, "lar_agua");
 			aviso(p, "Pronto: tudo pode ser feito de novo.");
+		});
+		a("lar:voar", EVENTOS, "Começar o treino de volitação", "Em Nosso Lar: leva ao marco do lago e já começa o voo.", p -> {
+			var x = net.mcreator.modespiritismominecraft.espiritismo.colonia.AparelhosColonia.postos(p.level()).stream().filter(q -> q.tipo() == net.mcreator.modespiritismominecraft.espiritismo.tecnologia.Aparelho.VOLITACAO).findFirst().orElse(null);
+			if (x == null) {
+				erro(p, "Vá primeiro para Nosso Lar.");
+				return;
+			}
+			if (net.mcreator.modespiritismominecraft.espiritismo.tecnologia.Horas.total(p) < 3)
+				executar(p, "lar:horas");
+			var o = x.pos().relative(x.frente(), 2).getBottomCenter();
+			p.teleportTo(p.level(), o.x, o.y, o.z, java.util.Set.of(), x.frente().toYRot(), 0F, true);
+			if (!net.mcreator.modespiritismominecraft.espiritismo.tecnologia.Tecnologia.pedir(p, x.pos(), net.mcreator.modespiritismominecraft.espiritismo.tecnologia.Tecnologia.VOLITAR, "", 0))
+				erro(p, "O treino não começou. Se já está voando, termine a volta.");
 		});
 		a("lar:morador", NPCS, "Chamar morador ao aparelho", "Em Nosso Lar: alguém vem usar o aparelho mais próximo.", p -> {
 			var x = aparelhoPerto(p);

@@ -72,6 +72,13 @@ public final class EmCasa {
 
 	// ================================================================ Famílias da rua
 
+	/** Onde está a família posta na calçada para este jogador, ou null. */
+	@org.jspecify.annotations.Nullable
+	public static Vec3 onde(ServerPlayer p) {
+		Cena c = CENAS.get(p.getUUID());
+		return c == null || c.gente.isEmpty() ? null : c.gente.values().iterator().next().position();
+	}
+
 	/** Põe na calçada a família com casa mais perto; false se não há nenhuma que caiba. */
 	public static boolean reunir(ServerPlayer p, double raio) {
 		ServerLevel l = p.level();

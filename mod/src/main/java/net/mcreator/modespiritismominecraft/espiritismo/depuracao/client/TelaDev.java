@@ -26,7 +26,7 @@ public class TelaDev extends Screen {
 	private static final int ALT = 18, FUNDO = 0xF0101A24, PAINEL = 0xFF1A2836, CIANO = 0xFF6FE3E8, OURO = 0xFFE7C15A, TEXTO = 0xFFE8F1F5, FRACO = 0xFF8FA6B2;
 	/** Abas em que faz sentido continuar clicando; nas outras o menu fecha para mostrar o resultado. */
 	private static final List<String> FICA = List.of(Acoes.JOGADOR, Acoes.ITENS, Acoes.SONS);
-	private static String aba = Acoes.IR, busca = "";
+	private static String aba = Acoes.NOVIDADES, busca = "";
 	private static int rolagem;
 
 	private final PacotesDev.Abrir dados;

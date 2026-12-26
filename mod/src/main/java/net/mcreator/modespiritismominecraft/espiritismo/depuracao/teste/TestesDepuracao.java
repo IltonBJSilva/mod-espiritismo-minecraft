@@ -89,6 +89,8 @@ public final class TestesDepuracao {
 				var falha = Commands.getParseException(r);
 				h.assertTrue(falha == null && r.getContext().build(a.comando()).getCommand() != null, "comando inválido: /" + a.comando() + (falha == null ? "" : " (" + falha.getMessage() + ")"));
 			}
+			Acoes.PASSOS.forEach((id, passos) -> passos.forEach(x -> h.assertTrue(Acoes.todas().containsKey(x), id + " chama uma ação que não existe: " + x)));
+			h.assertTrue(Acoes.PASSOS.size() > 25, "faltam novidades: " + Acoes.PASSOS.size());
 			h.assertTrue(linhas.size() > 400, "catálogo pequeno: " + linhas.size());
 			var b = new RegistryFriendlyByteBuf(Unpooled.buffer(), h.getLevel().registryAccess(), ConnectionType.NEOFORGE);
 			PacotesDev.Abrir m = new PacotesDev.Abrir("estado", linhas);
