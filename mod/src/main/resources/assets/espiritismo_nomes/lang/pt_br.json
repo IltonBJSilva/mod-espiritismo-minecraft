@@ -1,10 +1,25 @@
 {
   "entity.mod_espiritismo_minecraft.aerobus": "Aeróbus",
+  "entity.mod_espiritismo_minecraft.figura": "Morador da cidade",
   "entity.mod_espiritismo_minecraft.ponto_aerobus": "Parada do aeróbus",
+  "key.mod_espiritismo_minecraft.gps": "Abrir GPS / mapa",
+  "key.mod_espiritismo_minecraft.minimapa": "Ligar ou desligar o minimapa",
   "key.mod_espiritismo_minecraft.jornadas": "Abrir Jornadas (lugares e missões)",
   "block.mod_espiritismo_minecraft.folhas_lilases": "Folhas Lilases",
   "block.mod_espiritismo_minecraft.folhas_alaranjadas": "Folhas Alaranjadas",
   "item.mod_espiritismo_minecraft.ferramenta_dev": "Ferramenta do Desenvolvedor",
   "block.mod_espiritismo_minecraft.livro": "Livro dos Espíritos (decorativo)",
-  "entity.mod_espiritismo_minecraft.assento": "Assento"
+  "entity.mod_espiritismo_minecraft.assento": "Assento",
+  "block.mod_espiritismo_minecraft.poste_semaforo": "Poste de Semáforo",
+  "tooltip.mod_espiritismo_minecraft.poste_semaforo": "Em pé é poste; colocado na lateral de outro bloco, vira o braço sobre a rua.",
+  "block.mod_espiritismo_minecraft.semaforo": "Semáforo",
+  "tooltip.mod_espiritismo_minecraft.semaforo": "Abre e fecha sozinho. Os que olham para norte e sul se alternam com os de leste e oeste.",
+  "block.mod_espiritismo_minecraft.semaforo_pedestre": "Sinal de Pedestre",
+  "tooltip.mod_espiritismo_minecraft.semaforo_pedestre": "Clique para apertar o botão e pedir a travessia.",
+  "block.mod_espiritismo_minecraft.maca_hospitalar": "Maca Hospitalar",
+  "tooltip.mod_espiritismo_minecraft.maca_hospitalar": "Maca com rodas. Clique para deitar um instante.",
+  "block.mod_espiritismo_minecraft.suporte_soro": "Suporte de Soro",
+  "tooltip.mod_espiritismo_minecraft.suporte_soro": "Para montar um quarto de hospital.",
+  "block.mod_espiritismo_minecraft.cadeira_espera": "Cadeiras de Espera",
+  "tooltip.mod_espiritismo_minecraft.cadeira_espera": "Para salas de espera. Clique para sentar."
 }

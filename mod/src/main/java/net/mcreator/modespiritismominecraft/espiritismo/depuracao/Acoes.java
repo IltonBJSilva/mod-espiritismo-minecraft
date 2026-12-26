@@ -67,7 +67,7 @@ public final class Acoes {
 	/** Etiqueta do que a ferramenta criou, para limpar depois. */
 	public static final String ETIQUETA = "espiritismo_dev";
 	/** Técnicas ou que só existem com dados próprios (rota, assento, linha do aeróbus, perfil). */
-	private static final Set<String> SEM_OVO = Set.of("assento", "aerobus", "ponto_aerobus", "carro_transito", "pedestre", "personagem_nosso_lar", "personagem_literario");
+	private static final Set<String> SEM_OVO = Set.of("assento", "aerobus", "ponto_aerobus", "carro_transito", "pedestre", "figura", "personagem_nosso_lar", "personagem_literario");
 	private static final int PRAZO_CONFIRMAR = 100, PASSO_PASSEIO = 160;
 
 	/** {@code comando}: linha de comando que a ação roda, ou null se é código. */
@@ -394,7 +394,7 @@ public final class Acoes {
 				erro(p, "Não há duas pessoas livres e próximas aqui. Vá a uma rua com pedestres.");
 		});
 		a("convivio:falar", NPCS, "Conversar com o morador mais próximo", "Abre a conversa com escolhas.", p -> {
-			Entity e = p.level().getEntities(p, p.getBoundingBox().inflate(7), x -> x instanceof net.mcreator.modespiritismominecraft.espiritismo.convivio.Falante f && f.pessoa() != null).stream()
+			Entity e = p.level().getEntities(p, p.getBoundingBox().inflate(7), x -> x instanceof net.mcreator.modespiritismominecraft.espiritismo.convivio.Falante f && f.pessoa() != null && !(x instanceof net.mcreator.modespiritismominecraft.espiritismo.cidade.FiguraEntity)).stream()
 					.min(java.util.Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
 			if (e == null || !net.mcreator.modespiritismominecraft.espiritismo.convivio.Conversas.abrir(p, e))
 				erro(p, "Ninguém por perto para conversar.");
@@ -403,6 +403,63 @@ public final class Acoes {
 			var t = p.getData(net.mcreator.modespiritismominecraft.espiritismo.convivio.RegistroConvivio.VINCULOS);
 			aviso(p, t.quantos() + " pessoas esqueceram você.");
 			t.esquecer();
+		});
+		a("cidade:semaforo", NPCS, "Ir até um semáforo", "Leva à calçada do cruzamento com sinais mais próximo, na cidade em que você está.", p -> {
+			var c = net.mcreator.modespiritismominecraft.espiritismo.metropole.Metropoles.em(p.level(), p.blockPosition());
+			if (c == null) {
+				erro(p, "Vá primeiro a uma cidade grande (aba dos lugares ou /cidades).");
+				return;
+			}
+			var u = net.mcreator.modespiritismominecraft.espiritismo.metropole.Urbanismo.de(c);
+			int q = net.mcreator.modespiritismominecraft.espiritismo.metropole.Urbanismo.QUADRA;
+			double melhor = Double.MAX_VALUE;
+			int mx = 0, mz = 0;
+			for (int i = 0; i <= u.n; i++)
+				for (int j = 0; j <= u.n; j++) {
+					double d = Math.hypot(u.mundoX(i * q) - p.getX(), u.mundoZ(j * q) - p.getZ());
+					if (net.mcreator.modespiritismominecraft.espiritismo.metropole.Semaforos.tem(u, i, j) && d < melhor) {
+						melhor = d;
+						mx = u.mundoX(i * q);
+						mz = u.mundoZ(j * q);
+					}
+				}
+			p.teleportTo(p.level(), mx + 6.5, net.mcreator.modespiritismominecraft.espiritismo.metropole.Metropoles.piso(p.level(), c) + 1, mz + 12.5, Set.of(), 160F, 0F, true);
+			aviso(p, "Os postes aparecem em instantes. Clique no sinal de pedestre para pedir a travessia.");
+		});
+		a("cidade:internar", NPCS, "Internar um morador", "Sem esperar a batida: alguém da cidade vai para o Hospital Geral, e você pode visitar.", p -> {
+			var quem = net.mcreator.modespiritismominecraft.espiritismo.convivio.Cidades.sortear(p.level(), p.position(), p.level().getRandom(), x -> net.mcreator.modespiritismominecraft.espiritismo.cidade.Hospital.internado(p.level(), x));
+			net.mcreator.modespiritismominecraft.espiritismo.cidade.Hospital.internar(p.level(), p.position(), quem, Set.of(p.getUUID()));
+			aviso(p, quem.nomeCompleto() + " está no Hospital Geral da cidade.");
+		});
+		a("cidade:batida", NPCS, "Batida com socorro completo", "Na cidade: dois carros batem perto de você e a ambulância vem.", p -> {
+			if (!net.mcreator.modespiritismominecraft.espiritismo.transito.Batidas.provocar(p))
+				erro(p, "Já há uma batida em andamento, ou não há rua de cidade livre por perto.");
+		});
+		a("cidade:alta", NPCS, "Dar alta a todos do hospital", "Quem você ajudou passa a procurar você para agradecer.", p -> {
+			aviso(p, net.mcreator.modespiritismominecraft.espiritismo.cidade.Hospital.quantos(p.level()) + " pessoas tiveram alta.");
+			net.mcreator.modespiritismominecraft.espiritismo.cidade.Hospital.darAlta(p.level());
+		});
+		for (var m : net.mcreator.modespiritismominecraft.espiritismo.convivio.Motivo.values())
+			a("cidade:vem_" + m.name().toLowerCase(java.util.Locale.ROOT), NPCS, "Morador vem até você: " + m.name().toLowerCase(java.util.Locale.ROOT), "Alguém atravessa a rua para falar com você.", p -> {
+				if (net.mcreator.modespiritismominecraft.espiritismo.cidade.Iniciativa.procurar(p, m) == null)
+					erro(p, "Não há calçada de cidade livre por perto.");
+			});
+		a("cidade:festa", NPCS, "Festa no parque agora", "Marca a festa para hoje no parque mais próximo e muda a hora para o entardecer.", p -> {
+			long falta = Math.floorMod(11000 - p.level().getOverworldClockTime(), 24000L); // avança: "time set" voltaria o calendário ao dia zero
+			p.level().getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack().withSuppressedOutput(), "time add " + falta);
+			if (!net.mcreator.modespiritismominecraft.espiritismo.cidade.Festas.agora(p))
+				erro(p, "Não há parque nesta cidade.");
+		});
+		a("cidade:lata_azul", NPCS, "Recomeçar a história da lata azul", "Anselmo, Rosa e Helena, em frente ao centro da cidade grande.", p -> {
+			net.mcreator.modespiritismominecraft.espiritismo.cidade.LataAzul.recomecar(p);
+			aviso(p, "A história recomeçou.");
+		});
+		a("colonia:gabinete", IR, "Gabinete do Governador", "Em Nosso Lar: o alto da Governadoria, com as mesas de mensagens à Terra.", p -> {
+			var pos = p.level().dimension() == Planos.NOSSO_LAR ? net.mcreator.modespiritismominecraft.espiritismo.colonia.ColoniaApi.local(p.level(), "governadoria_gabinete") : null;
+			if (pos == null)
+				erro(p, "Vá primeiro para Nosso Lar.");
+			else
+				p.teleportTo(p.level(), pos.getX() + 0.5, pos.getY() - 1, pos.getZ() + 9.5, Set.of(), 180F, 0F, true);
 		});
 		a("aerobus", NPCS, "Chamar o aeróbus", "Em Nosso Lar: um aeróbus desce na estação mais próxima.", p -> {
 			ServerLevel l = p.level();
@@ -482,6 +539,7 @@ public final class Acoes {
 		c("tela:glossario", TELAS, "Biblioteca: glossário", "", "biblioteca glossario");
 		c("tela:diario", TELAS, "Diário da jornada", "", "diario");
 		c("tela:mapa", TELAS, "Mapa", "", "mapa");
+		c("tela:gps", TELAS, "GPS da Terra", "Mapa das cidades com busca e rota pelas ruas (tecla M).", "gps");
 		c("tela:agenda", TELAS, "Agenda", "", "agenda");
 		c("tela:evangelho", TELAS, "Evangelho no Lar", "", "evangelho_no_lar");
 		a("tela:caminho", TELAS, "Escolha do caminho", "Médium, Doutrinador ou Trabalhador.", p -> PacketDistributor.sendToPlayer(p, new Pacotes.AbrirEscolhaClasse()));

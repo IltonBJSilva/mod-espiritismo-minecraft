@@ -1,10 +1,25 @@
 {
   "entity.mod_espiritismo_minecraft.aerobus": "Aerobus",
+  "entity.mod_espiritismo_minecraft.figura": "Townsperson",
   "entity.mod_espiritismo_minecraft.ponto_aerobus": "Aerobus stop",
+  "key.mod_espiritismo_minecraft.gps": "Open GPS / map",
+  "key.mod_espiritismo_minecraft.minimapa": "Toggle minimap",
   "key.mod_espiritismo_minecraft.jornadas": "Open Journeys (places and quests)",
   "block.mod_espiritismo_minecraft.folhas_lilases": "Lilac Leaves",
   "block.mod_espiritismo_minecraft.folhas_alaranjadas": "Amber Leaves",
   "item.mod_espiritismo_minecraft.ferramenta_dev": "Developer Tool",
   "block.mod_espiritismo_minecraft.livro": "The Spirits' Book (decorative)",
-  "entity.mod_espiritismo_minecraft.assento": "Seat"
+  "entity.mod_espiritismo_minecraft.assento": "Seat",
+  "block.mod_espiritismo_minecraft.poste_semaforo": "Traffic Light Pole",
+  "tooltip.mod_espiritismo_minecraft.poste_semaforo": "Upright it is a pole; placed on the side of a block it becomes the arm over the road.",
+  "block.mod_espiritismo_minecraft.semaforo": "Traffic Light",
+  "tooltip.mod_espiritismo_minecraft.semaforo": "Works by itself. North/south lights alternate with east/west ones.",
+  "block.mod_espiritismo_minecraft.semaforo_pedestre": "Pedestrian Signal",
+  "tooltip.mod_espiritismo_minecraft.semaforo_pedestre": "Click to press the button and ask to cross.",
+  "block.mod_espiritismo_minecraft.maca_hospitalar": "Hospital Stretcher",
+  "tooltip.mod_espiritismo_minecraft.maca_hospitalar": "Wheeled stretcher. Click to rest on it.",
+  "block.mod_espiritismo_minecraft.suporte_soro": "IV Stand",
+  "tooltip.mod_espiritismo_minecraft.suporte_soro": "For building a hospital room.",
+  "block.mod_espiritismo_minecraft.cadeira_espera": "Waiting Chairs",
+  "tooltip.mod_espiritismo_minecraft.cadeira_espera": "For waiting rooms. Click to sit."
 }
