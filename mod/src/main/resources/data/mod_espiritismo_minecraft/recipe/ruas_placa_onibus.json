@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:cyan_dye",
+    "P": "minecraft:paper"
+  },
+  "pattern": [
+    "ICI",
+    "IPI",
+    " I "
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:placa_onibus"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mod_espiritismo_minecraft:block/abrigo_onibus"
+    },
+    "facing=east": {
+      "model": "mod_espiritismo_minecraft:block/abrigo_onibus",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mod_espiritismo_minecraft:block/abrigo_onibus",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mod_espiritismo_minecraft:block/abrigo_onibus",
+      "y": 270
+    }
+  }
+}

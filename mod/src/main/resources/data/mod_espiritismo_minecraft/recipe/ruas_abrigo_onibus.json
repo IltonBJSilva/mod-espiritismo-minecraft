@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "III",
+    "GGG",
+    "IPI"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:abrigo_onibus"
+  }
+}
