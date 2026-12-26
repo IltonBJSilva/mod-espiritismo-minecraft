@@ -38,6 +38,18 @@ public final class AcoesOficios {
 		return "";
 	}
 
+	/** Dá a prática que falta para o próximo nível. */
+	public static String nivel(ServerPlayer p) {
+		Carreira c = Carreira.de(p);
+		if (c.profissao() == null)
+			Agencia.definir(p, Profissao.TAXISTA);
+		Profissao o = c.profissao();
+		int n = Math.min(c.nivel(o) + 1, Profissao.PRECISA.length - 1);
+		c.pratica.put(o.name(), Math.max(c.pratica(o), Profissao.PRECISA[n]));
+		Carreira.salvar(p);
+		return o.nome + ": " + Profissao.NIVEIS[n] + ".";
+	}
+
 	/** Traz o táxi do turno para a rua mais próxima. */
 	public static void taxi(ServerPlayer p) {
 		Taxi.trazer(p);
