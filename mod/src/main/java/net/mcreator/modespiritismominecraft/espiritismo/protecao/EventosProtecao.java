@@ -115,8 +115,8 @@ public final class EventosProtecao {
 		// Nunca usar o item no bloco (colocar, ferramenta, farinha de osso, isqueiro, ovo, balde...).
 		event.setUseItem(TriState.FALSE);
 		BlockState s = level.getBlockState(event.getPos());
-		if (atrilFuncional(level, event.getPos(), s))
-			return; // atril do Auxílio, do Mirante ou de estação do aeróbus: funciona sem aviso de proteção
+		if (atrilFuncional(level, event.getPos(), s) || s.getBlock() instanceof net.mcreator.modespiritismominecraft.espiritismo.tecnologia.AparelhoBlock)
+			return; // atril do Auxílio, do Mirante, de estação do aeróbus ou aparelho da colônia: funciona sem aviso de proteção
 		if (!PoliticaProtecao.usoPermitido(s, mao.isEmpty())) {
 			event.setUseBlock(TriState.FALSE);
 			if (!mao.isEmpty())
