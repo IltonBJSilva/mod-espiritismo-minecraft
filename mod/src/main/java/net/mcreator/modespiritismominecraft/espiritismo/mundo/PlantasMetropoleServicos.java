@@ -277,7 +277,8 @@ final class PlantasMetropoleServicos {
 		o.computador(26, 0, 14, N);
 		for (int z : new int[]{7, 9})
 			for (int x0 : new int[]{17, 27})
-				o.cadeirasX(x0, x0 + 3, 0, z, S);
+				for (int x = x0; x <= x0 + 3; x++)
+					p.movel("cadeira_espera", x, 1, z, S);
 		o.planta(16, 0, 6);
 		o.planta(31, 0, 6);
 		o.porta(18, 0, 17, S);
@@ -286,6 +287,9 @@ final class PlantasMetropoleServicos {
 		o.porta(38, 0, 17, S);
 		o.leitos(4, 13, 0, 13, N, Blocks.WHITE_BED);
 		o.computador(4, 0, 9, W);
+		p.movel("suporte_soro", 5, 1, 13, N);
+		p.movel("suporte_soro", 9, 1, 13, N);
+		p.movel("maca_hospitalar", 12, 1, 10, N);
 		o.cadeirasX(11, 13, 0, 7, S);
 		p.b(14, 1, 11, Plantas.caldeiraoCheio());
 		p.b(3, 1, 6, Plantas.caldeiraoCheio());
