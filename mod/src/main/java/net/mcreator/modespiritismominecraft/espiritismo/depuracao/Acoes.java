@@ -67,7 +67,7 @@ public final class Acoes {
 	/** Etiqueta do que a ferramenta criou, para limpar depois. */
 	public static final String ETIQUETA = "espiritismo_dev";
 	/** Técnicas ou que só existem com dados próprios (rota, assento, linha do aeróbus, perfil). */
-	private static final Set<String> SEM_OVO = Set.of("assento", "aerobus", "ponto_aerobus", "carro_transito", "pedestre", "figura", "personagem_nosso_lar", "personagem_literario");
+	private static final Set<String> SEM_OVO = Set.of("assento", "aerobus", "ponto_aerobus", "carro_transito", "pedestre", "figura", "personagem_nosso_lar", "personagem_literario", "ator_de_cena");
 	private static final int PRAZO_CONFIRMAR = 100, PASSO_PASSEIO = 160;
 
 	/** {@code comando}: linha de comando que a ação roda, ou null se é código. */
@@ -580,6 +580,14 @@ public final class Acoes {
 			c("hora:" + h[0], EVENTOS, "Hora: " + h[1], "", "time set " + h[0]);
 		for (String[] t : new String[][]{{"clear", "limpo"}, {"rain", "chuva"}, {"thunder", "tempestade"}})
 			c("tempo:" + t[0], EVENTOS, "Tempo: " + t[1], "", "weather " + t[0]);
+		// ---- Cenas de câmera
+		for (var x : net.mcreator.modespiritismominecraft.espiritismo.cutscene.Cutscene.values())
+			a("cena:" + x.id(), EVENTOS, "Cena: " + x.titulo, x.resumo + " " + x.quando, p -> {
+				if (!net.mcreator.modespiritismominecraft.espiritismo.cutscene.Cutscenes.forcar(p, x))
+					erro(p, "A cena não cabe aqui e agora. " + x.quando);
+			});
+		c("cena:lista", TELAS, "Cenas vividas", "O álbum das cenas, para rever.", "cenas");
+		a("cena:esquecer", EVENTOS, "Esquecer as cenas vistas", "Todas voltam a tocar na primeira vez.", net.mcreator.modespiritismominecraft.espiritismo.cutscene.Cutscenes::esquecer);
 	}
 
 	// ================================================================ Sons
