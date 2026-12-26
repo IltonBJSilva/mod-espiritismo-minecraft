@@ -16,6 +16,7 @@ Todas as versões são *pré-lançamentos*: testadas por GameTests automáticos,
 - **Obsessores** se resolvem com diálogo, paciência e prece
 - Mediunidade, cidades procedurais, Mansão do Caminho e cinco locais novos na Terra
 - Itens e móveis em 3D, sons e músicas próprias
+- **Telas de entrada novas**: menu inicial com Nosso Lar ao fundo, "Continuar" o último mundo, luzes que seguem o mouse e citações de Kardec com a fonte; mundos em cartões com foto; criação de mundo em uma tela só; carregamento com barra, etapas e dicas. O link "Usar o menu comum" volta ao original
 - **Ferramenta do Desenvolvedor** (só com trapaças ligadas): item com um menu para testar tudo, indo a qualquer lugar, criando NPCs, itens e construções, mudando moral, caminho e missões, e conferindo o mod inteiro
 - 230 testes automáticos
 

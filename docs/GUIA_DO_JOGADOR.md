@@ -47,6 +47,14 @@ Você começa como um Espírito que acabou de reencarnar e recebe uma **Bússola
 mais próximo. O jogo segue três grandes momentos: a vida na Terra, o plano espiritual (Nosso Lar ou Umbral, conforme a
 moralidade) e a volta pela reencarnação.
 
+### As telas de entrada
+
+- **Continuar** abre o último mundo; **Meus mundos** mostra cada mundo num cartão: clique na foto para entrar, ou escolha o
+  cartão e use os botões de baixo (Entrar, Editar, Refazer, Apagar).
+- **Criar novo mundo** pede só nome, semente, modo e dificuldade. *Jornada* é a sobrevivência, *Explorar* é o criativo e
+  *Grande prova* é o modo extremo. **Mais opções** abre a tela completa do Minecraft (tipo de mundo, regras, pacotes).
+- Prefere o menu original? Clique em **Usar o menu comum**, no canto de cima à direita. O mesmo lugar traz o do mod de volta.
+
 ### Comece pelo Livro de Missões
 
 Ao entrar pela primeira vez no survival, você recebe o **Livro de Missões**. Clique nele com o botão direito, aperte **K**
