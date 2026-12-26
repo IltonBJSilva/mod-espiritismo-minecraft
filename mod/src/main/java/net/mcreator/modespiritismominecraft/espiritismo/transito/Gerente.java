@@ -54,8 +54,13 @@ final class Gerente {
 
 	/** null se o lugar estiver ocupado ou fora da área ativa. */
 	CarroTransitoEntity criarCarro(ServerLevel level, Trecho t, int aparencia) {
+		return criarCarro(level, t, aparencia, vias);
+	}
+
+	/** @param caminho quem escolhe as ruas (uma ambulância tem destino certo) */
+	CarroTransitoEntity criarCarro(ServerLevel level, Trecho t, int aparencia, Vias caminho) {
 		CarroTransitoEntity c = new CarroTransitoEntity(RegistroTransito.CARRO_TRANSITO.get(), level);
-		c.iniciar(this, t, aparencia);
+		c.iniciar(this, t, aparencia, caminho);
 		if (!level.isPositionEntityTicking(c.blockPosition()))
 			return null;
 		for (Entity e : level.getEntities(c, c.getBoundingBox().inflate(9, 2, 9), e -> e instanceof Veiculo))
@@ -67,14 +72,25 @@ final class Gerente {
 		return c;
 	}
 
+	/** Um trecho sorteado para alguém que precisa chegar logo, ou null. */
+	@org.jspecify.annotations.Nullable
+	PedestreEntity trazer(ServerLevel level, Vec3 centro, net.mcreator.modespiritismominecraft.espiritismo.convivio.Pessoa quem) {
+		Trecho t = vias.sortear(level, centro, 14, 34, level.getRandom(), true);
+		return t == null || t.cruzamento() || t.pontos().length < 2 ? null : criarPedestre(level, t, quem);
+	}
+
 	PedestreEntity criarPedestre(ServerLevel level, Trecho t) {
-		PedestreEntity p = new PedestreEntity(RegistroTransito.PEDESTRE.get(), level);
-		p.iniciar(this, t, Cidades.sortear(level, t.pontos()[0], level.getRandom(), id -> {
+		return criarPedestre(level, t, Cidades.sortear(level, t.pontos()[0], level.getRandom(), id -> {
 			for (PedestreEntity o : pedestres)
 				if (!o.isRemoved() && o.pessoa() != null && o.pessoa().id() == id)
 					return true;
-			return false;
+			return net.mcreator.modespiritismominecraft.espiritismo.cidade.Hospital.internado(level, id);
 		}));
+	}
+
+	private PedestreEntity criarPedestre(ServerLevel level, Trecho t, net.mcreator.modespiritismominecraft.espiritismo.convivio.Pessoa quem) {
+		PedestreEntity p = new PedestreEntity(RegistroTransito.PEDESTRE.get(), level);
+		p.iniciar(this, t, quem);
 		if (!level.isPositionEntityTicking(p.blockPosition()) || !level.addFreshEntity(p))
 			return null;
 		pedestres.add(p);

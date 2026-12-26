@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,sinal=pare": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_pedestre_pare"
+    },
+    "facing=north,sinal=siga": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_pedestre_siga"
+    },
+    "facing=north,sinal=pisca": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_pedestre_pisca"
+    },
+    "facing=east,sinal=pare": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_pedestre_pare",
+      "y": 90
+    },
+    "facing=east,sinal=siga": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_pedestre_siga",
+      "y": 90
+    },
+    "facing=east,sinal=pisca": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_pedestre_pisca",
+      "y": 90
+    },
+    "facing=south,sinal=pare": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_pedestre_pare",
+      "y": 180
+    },
+    "facing=south,sinal=siga": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_pedestre_siga",
+      "y": 180
+    },
+    "facing=south,sinal=pisca": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_pedestre_pisca",
+      "y": 180
+    },
+    "facing=west,sinal=pare": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_pedestre_pare",
+      "y": 270
+    },
+    "facing=west,sinal=siga": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_pedestre_siga",
+      "y": 270
+    },
+    "facing=west,sinal=pisca": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_pedestre_pisca",
+      "y": 270
+    }
+  }
+}

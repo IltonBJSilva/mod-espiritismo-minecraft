@@ -1,0 +1,14 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "mod_espiritismo_minecraft:block/cidade_poste_semaforo"
+    },
+    "axis=z": {
+      "model": "mod_espiritismo_minecraft:block/cidade_poste_semaforo_deitado"
+    },
+    "axis=x": {
+      "model": "mod_espiritismo_minecraft:block/cidade_poste_semaforo_deitado",
+      "y": 90
+    }
+  }
+}

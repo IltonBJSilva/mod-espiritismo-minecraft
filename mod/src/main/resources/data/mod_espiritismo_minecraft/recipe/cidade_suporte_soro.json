@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "B": "minecraft:glass_bottle",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "NN",
+    "BN",
+    " I"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:suporte_soro"
+  }
+}

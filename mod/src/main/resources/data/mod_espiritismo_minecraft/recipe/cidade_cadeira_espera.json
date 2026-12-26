@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "minecraft:cyan_dye",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "C C",
+    "III"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:cadeira_espera",
+    "count": 2
+  }
+}

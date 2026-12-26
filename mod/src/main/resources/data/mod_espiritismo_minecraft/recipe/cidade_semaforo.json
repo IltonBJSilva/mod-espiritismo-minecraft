@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:red_dye",
+    "Y": "minecraft:yellow_dye",
+    "G": "minecraft:lime_dye"
+  },
+  "pattern": [
+    "IRI",
+    "IYI",
+    "IGI"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:semaforo",
+    "count": 2
+  }
+}

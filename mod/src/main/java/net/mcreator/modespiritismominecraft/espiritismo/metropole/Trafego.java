@@ -6,6 +6,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 
+import net.mcreator.modespiritismominecraft.espiritismo.transito.ConfigTransito;
 import net.mcreator.modespiritismominecraft.espiritismo.transito.Trecho;
 import net.mcreator.modespiritismominecraft.espiritismo.transito.Vias;
 
@@ -54,7 +55,7 @@ public final class Trafego implements Vias {
 		return p;
 	}
 
-	private static boolean rua(Urbanismo u, int i, int j, Direction d) {
+	static boolean rua(Urbanismo u, int i, int j, Direction d) {
 		return switch (d) {
 			case EAST -> i < u.n && (u.ativa(i, j - 1) || u.ativa(i, j));
 			case WEST -> i > 0 && (u.ativa(i - 1, j - 1) || u.ativa(i - 1, j));
@@ -193,7 +194,7 @@ public final class Trafego implements Vias {
 		return new Trecho("x|" + alvo.id(), p, sai == para ? NA_CIDADE : CURVA, true);
 	}
 
-	private static boolean portao(Urbanismo u, int i, int j, Direction o) {
+	static boolean portao(Urbanismo u, int i, int j, Direction o) {
 		int h = u.n / 2;
 		return switch (o) {
 			case EAST -> i == u.n && j == h;
@@ -216,6 +217,84 @@ public final class Trafego implements Vias {
 			return null;
 		int i = Integer.parseInt(s[3]), j = Integer.parseInt(s[4]), k = Integer.parseInt(s[5]);
 		return s[0].equals("c") ? trechoDeRua(Urbanismo.de(c), y + 1, i, j, Direction.from2DDataValue(k)) : calcada(Urbanismo.de(c), y + 1, i, j, k, Integer.parseInt(s[6]));
+	}
+
+	// ================================================================ Sinais e socorro
+
+	/** Rua da cidade a partir do id, ou null (estradas, cruzamentos e calçadas não têm sinal). */
+	private static Semaforos.Esquina esquinaDe(ServerLevel l, Trecho t) {
+		if (!t.id().startsWith("c:"))
+			return null;
+		String[] s = t.id().split(":");
+		Malha m = Metropoles.malha(l);
+		Malha.Cidade c = m == null ? null : m.cidade(Integer.parseInt(s[1]), Integer.parseInt(s[2]));
+		if (c == null)
+			return null;
+		Direction d = Direction.from2DDataValue(Integer.parseInt(s[5]));
+		Urbanismo u = Urbanismo.de(c);
+		int i = Integer.parseInt(s[3]) + d.getStepX(), j = Integer.parseInt(s[4]) + d.getStepZ();
+		return Semaforos.tem(u, i, j) ? new Semaforos.Esquina(u, i, j) : null;
+	}
+
+	private static boolean ruaX(Trecho t) {
+		return Direction.from2DDataValue(t.id().charAt(t.id().length() - 1) - '0').getAxis() == Direction.Axis.X;
+	}
+
+	@Override
+	public int sinal(ServerLevel l, Trecho t) {
+		Semaforos.Esquina e = ConfigTransito.semaforos() ? esquinaDe(l, t) : null;
+		return e == null ? LIVRE : switch (Semaforos.luz(Semaforos.momento(l, e), ruaX(t))) {
+			case VERDE -> ABERTO;
+			case AMARELO -> AMARELO;
+			default -> FECHADO;
+		};
+	}
+
+	@Override
+	public int travessia(ServerLevel l, Vec3 de, Vec3 ate) {
+		Semaforos.Esquina e = ConfigTransito.semaforos() ? Semaforos.esquina(l, de.x, de.z, 12) : null;
+		// Quem anda para leste ou oeste atravessa a rua norte-sul.
+		return e == null ? LIVRE : Semaforos.pedestre(Semaforos.momento(l, e), Math.abs(ate.z - de.z) > Math.abs(ate.x - de.x)) == Semaforos.Sinal.SIGA ? ABERTO : FECHADO;
+	}
+
+	@Override
+	public void abrir(ServerLevel l, Trecho t) {
+		Semaforos.Esquina e = ConfigTransito.semaforos() ? esquinaDe(l, t) : null;
+		if (e != null)
+			Semaforos.abrirPara(l, e, ruaX(t));
+	}
+
+	@Override
+	public Trecho contraria(ServerLevel l, Trecho t) {
+		if (!t.id().startsWith("c:"))
+			return null;
+		String[] s = t.id().split(":");
+		Direction d = Direction.from2DDataValue(Integer.parseInt(s[5]));
+		return doId(l, Metropoles.malha(l), String.join(":", s[0], s[1], s[2], "" + (Integer.parseInt(s[3]) + d.getStepX()), "" + (Integer.parseInt(s[4]) + d.getStepZ()), "" + d.getOpposite().get2DDataValue()));
+	}
+
+	@Override
+	public List<Trecho> chegada(ServerLevel l, Trecho destino, RandomSource r) {
+		if (!destino.id().startsWith("c:"))
+			return List.of();
+		String[] s = destino.id().split(":");
+		Malha m = Metropoles.malha(l);
+		Urbanismo u = Urbanismo.de(m.cidade(Integer.parseInt(s[1]), Integer.parseInt(s[2])));
+		int i = Integer.parseInt(s[3]), j = Integer.parseInt(s[4]);
+		Direction para = Direction.from2DDataValue(Integer.parseInt(s[5]));
+		double y = destino.pontos()[0].y;
+		for (Direction d : new Direction[]{para, para.getClockWise(), para.getCounterClockWise()}) {
+			int a = i - d.getStepX(), b = j - d.getStepZ();
+			if (a < 0 || b < 0 || a > u.n || b > u.n || !rua(u, a, b, d))
+				continue;
+			Trecho antes = trechoDeRua(u, y, a, b, d);
+			for (int k = 0; k < 60; k++) {
+				Trecho x = seguinte(l, antes, r, false);
+				if (x != null && x.id().equals("x|" + destino.id()))
+					return List.of(antes, x, destino);
+			}
+		}
+		return List.of();
 	}
 
 	// ================================================================ Nascer

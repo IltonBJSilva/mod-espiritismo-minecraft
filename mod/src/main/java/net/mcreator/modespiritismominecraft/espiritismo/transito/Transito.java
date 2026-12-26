@@ -21,7 +21,7 @@ import java.util.UUID;
 @EventBusSubscriber
 public final class Transito {
 	private static final int INTERVALO = 20, SEM_RUA = 200;
-	private static @Nullable Gerente gerente;
+	static @Nullable Gerente gerente;
 	/** Jogador → próximo tick em que vale a pena procurar ruas. */
 	private static final Map<UUID, Long> PROXIMA = new HashMap<>();
 
@@ -57,6 +57,12 @@ public final class Transito {
 		}
 		if (!gerente.vazio())
 			gerente.recolher(level, jogadores);
+	}
+
+	/** Traz {@code quem} para uma calçada perto de {@code p}; null se não há calçada livre. */
+	@Nullable
+	public static PedestreEntity trazer(ServerPlayer p, net.mcreator.modespiritismominecraft.espiritismo.convivio.Pessoa quem) {
+		return gerente == null ? null : gerente.trazer(p.level(), p.position(), quem);
 	}
 
 	@SubscribeEvent

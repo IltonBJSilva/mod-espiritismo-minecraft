@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,luz=vermelho": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_vermelho"
+    },
+    "facing=north,luz=amarelo": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_amarelo"
+    },
+    "facing=north,luz=verde": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_verde"
+    },
+    "facing=north,luz=desligado": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_desligado"
+    },
+    "facing=east,luz=vermelho": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_vermelho",
+      "y": 90
+    },
+    "facing=east,luz=amarelo": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_amarelo",
+      "y": 90
+    },
+    "facing=east,luz=verde": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_verde",
+      "y": 90
+    },
+    "facing=east,luz=desligado": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_desligado",
+      "y": 90
+    },
+    "facing=south,luz=vermelho": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_vermelho",
+      "y": 180
+    },
+    "facing=south,luz=amarelo": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_amarelo",
+      "y": 180
+    },
+    "facing=south,luz=verde": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_verde",
+      "y": 180
+    },
+    "facing=south,luz=desligado": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_desligado",
+      "y": 180
+    },
+    "facing=west,luz=vermelho": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_vermelho",
+      "y": 270
+    },
+    "facing=west,luz=amarelo": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_amarelo",
+      "y": 270
+    },
+    "facing=west,luz=verde": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_verde",
+      "y": 270
+    },
+    "facing=west,luz=desligado": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_desligado",
+      "y": 270
+    }
+  }
+}

@@ -42,6 +42,11 @@ public class PedestreEntity extends Entity implements Falante {
 	private Pessoa pessoa;
 	/** Tick em que volta a ter vontade de conversar. */
 	private int calado = 60;
+	/** Visita a um jogador: quem, por quê, até quando; {@code voltando} para a calçada depois. */
+	private java.util.UUID visitado;
+	private net.mcreator.modespiritismominecraft.espiritismo.convivio.Motivo motivo;
+	private int prazo;
+	private boolean chegou, voltando;
 
 	// ---------------------------------------------------------------- Cliente
 	private final InterpolationHandler interpolacao = new InterpolationHandler(this, 3);
@@ -106,6 +111,10 @@ public class PedestreEntity extends Entity implements Falante {
 			pausa--;
 			return;
 		}
+		if (visitado != null || voltando) {
+			visitar(level);
+			return;
+		}
 		caminho.garantir(level, s + 6, random);
 		if (caminho.acabou() && s > caminho.fim() - 0.3) {
 			discard();
@@ -124,6 +133,67 @@ public class PedestreEntity extends Entity implements Falante {
 		aplicar(false);
 	}
 
+	// ---------------------------------------------------------------- Iniciativa (ver cidade.Iniciativa)
+
+	/** Vai em linha reta até o jogador, para falar com ele. */
+	public void procurar(Player p, net.mcreator.modespiritismominecraft.espiritismo.convivio.Motivo m) {
+		visitado = p.getUUID();
+		motivo = m;
+		prazo = tickCount + 420;
+		chegou = voltando = false;
+	}
+
+	public boolean procurando() {
+		return visitado != null;
+	}
+
+	private void visitar(ServerLevel level) {
+		Vec3 alvo;
+		if (voltando) {
+			alvo = lugar(s, lado);
+			if (Pessoas.plano(position(), alvo) < 0.2) {
+				voltando = false;
+				return;
+			}
+		} else {
+			Player p = level.getPlayerByUUID(visitado);
+			if (p == null || p.isSpectator() || tickCount > prazo || Pessoas.plano(position(), p.position()) > 48 || Math.abs(p.getY() - getY()) > 3) {
+				visitado = null;
+				voltando = true;
+				return;
+			}
+			alvo = p.position();
+			if (Pessoas.plano(position(), alvo) < 2.2) {
+				virar(alvo.subtract(position()), 0.4F);
+				if (!chegou) {
+					chegou = true;
+					prazo = tickCount + 260;
+					Rodas.balao(this, motivo.chamado, 120, 2);
+				}
+				return;
+			}
+			if (!chegou && tickCount % 90 == 0)
+				Rodas.balao(this, "Ei! Espera!", 50, 0);
+		}
+		Vec3 d = alvo.subtract(position()).multiply(1, 0, 1).normalize();
+		// Olha a rua antes de pisar nela.
+		if (gerente != null)
+			for (CarroTransitoEntity c : gerente.carros)
+				if (!c.isRemoved() && c.velocidade() > 0.1 && Pessoas.plano(c.position().add(c.rumo().scale(5)), position().add(d.scale(2.5))) < 4.5)
+					return;
+		virar(d, 0.3F);
+		setPos(position().add(d.scale(0.15)));
+	}
+
+	@Override
+	public net.mcreator.modespiritismominecraft.espiritismo.convivio.Motivo motivo(Player p) {
+		if (visitado == null || !visitado.equals(p.getUUID()))
+			return null;
+		visitado = null;
+		voltando = true;
+		return motivo;
+	}
+
 	/** Na beira da faixa de pedestres: deixa passar quem já vem perto; depois de um tempo, atravessa (os carros param). */
 	private boolean esperaCarro() {
 		if (caminho.trecho(s).cruzamento()) {
@@ -136,7 +206,12 @@ public class PedestreEntity extends Entity implements Falante {
 			espera = 0;
 			return false;
 		}
-		if (atravessa || ++espera > 160)
+		if (atravessa)
+			return false;
+		int sinal = gerente.vias.travessia((ServerLevel) level(), caminho.ponto(de), caminho.ponto(caminho.fimDoCruzamento(de)));
+		if (sinal == Vias.FECHADO)
+			return true;
+		if (++espera > (sinal == Vias.ABERTO ? 40 : 160))
 			return false;
 		Vec3 meio = caminho.ponto((de + caminho.fimDoCruzamento(de)) / 2);
 		for (CarroTransitoEntity c : gerente.carros)
@@ -172,7 +247,7 @@ public class PedestreEntity extends Entity implements Falante {
 			return InteractionResult.SUCCESS;
 		if (hand != InteractionHand.MAIN_HAND || caminho == null)
 			return InteractionResult.PASS;
-		if (caminho.trecho(s).cruzamento()) // no meio da rua, responde andando
+		if (visitado == null && caminho.trecho(s).cruzamento()) // no meio da rua, responde andando
 			Rodas.balao(this, "Agora não, estou atravessando!", 60, 0);
 		else
 			Conversas.abrir(player, this);
@@ -188,7 +263,7 @@ public class PedestreEntity extends Entity implements Falante {
 
 	@Override
 	public boolean livre() {
-		return caminho != null && pausa == 0 && tickCount > calado && !caminho.trecho(s).cruzamento();
+		return caminho != null && visitado == null && !voltando && pausa == 0 && tickCount > calado && !caminho.trecho(s).cruzamento();
 	}
 
 	@Override

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:red_dye",
+    "G": "minecraft:lime_dye",
+    "B": "minecraft:stone_button"
+  },
+  "pattern": [
+    "RI",
+    "GI",
+    "BI"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:semaforo_pedestre",
+    "count": 2
+  }
+}

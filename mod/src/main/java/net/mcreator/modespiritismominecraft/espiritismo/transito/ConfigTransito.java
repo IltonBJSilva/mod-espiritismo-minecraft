@@ -56,6 +56,8 @@ public final class ConfigTransito {
 		p.setProperty("carros_por_jogador", "10");
 		p.setProperty("pedestres_por_jogador", "14");
 		p.setProperty("conversas_por_jogador", "3");
+		for (String k : new String[]{"semaforos", "batidas", "iniciativa"})
+			p.setProperty(k, "1");
 		return p;
 	}
 
@@ -73,6 +75,21 @@ public final class ConfigTransito {
 
 	public static int pedestresPorJogador() {
 		return inteiro("pedestres_por_jogador", 60);
+	}
+
+	/** Semáforos nas cidades: postes, carros e pedestres que os obedecem. */
+	public static boolean semaforos() {
+		return inteiro("semaforos", 1) > 0;
+	}
+
+	/** Batidas leves de vez em quando, com socorro e hospital (ninguém morre). */
+	public static boolean batidas() {
+		return inteiro("batidas", 1) > 0;
+	}
+
+	/** Quem confia no jogador vem falar com ele. */
+	public static boolean iniciativa() {
+		return inteiro("iniciativa", 1) > 0;
 	}
 
 	/** Quantas conversas entre moradores acontecem ao mesmo tempo perto de cada jogador. */
