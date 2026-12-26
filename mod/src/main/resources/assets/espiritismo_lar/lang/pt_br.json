@@ -1,0 +1,18 @@
+{
+  "block.mod_espiritismo_minecraft.globo_cristal": "Globo de Cristal",
+  "tooltip.mod_espiritismo_minecraft.globo_cristal": "Mostra quem ficou na Terra e leva um pensamento bom.",
+  "block.mod_espiritismo_minecraft.receptor_imagens": "Receptor de Imagens",
+  "tooltip.mod_espiritismo_minecraft.receptor_imagens": "Notícias da colônia, das vizinhas e dos Postos, numa tela de luz.",
+  "block.mod_espiritismo_minecraft.painel_horas": "Painel das Horas",
+  "tooltip.mod_espiritismo_minecraft.painel_horas": "Mostra o tempo de serviço e onde ajudar hoje.",
+  "block.mod_espiritismo_minecraft.leito_de_luz": "Leito de Luz",
+  "tooltip.mod_espiritismo_minecraft.leito_de_luz": "Para descansar ou cuidar de quem descansa.",
+  "block.mod_espiritismo_minecraft.magnetizador_agua": "Magnetizador de Águas",
+  "tooltip.mod_espiritismo_minecraft.magnetizador_agua": "Prepara a água com um pensamento bom.",
+  "block.mod_espiritismo_minecraft.aparelho_musica": "Aparelho de Música",
+  "tooltip.mod_espiritismo_minecraft.aparelho_musica": "Seis músicas que se ouvem até na rua.",
+  "block.mod_espiritismo_minecraft.arquivo_memorias": "Arquivo das Memórias",
+  "tooltip.mod_espiritismo_minecraft.arquivo_memorias": "Guarda a sua jornada em quadros de luz.",
+  "block.mod_espiritismo_minecraft.marco_volitacao": "Marco da Volitação",
+  "tooltip.mod_espiritismo_minecraft.marco_volitacao": "Começa o treino pelos anéis de luz."
+}

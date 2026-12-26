@@ -1,0 +1,18 @@
+{
+  "block.mod_espiritismo_minecraft.globo_cristal": "Crystal Globe",
+  "tooltip.mod_espiritismo_minecraft.globo_cristal": "Shows someone back on Earth and carries a kind thought.",
+  "block.mod_espiritismo_minecraft.receptor_imagens": "Image Receiver",
+  "tooltip.mod_espiritismo_minecraft.receptor_imagens": "News from the colony, its neighbours and the Aid Posts, on a screen of light.",
+  "block.mod_espiritismo_minecraft.painel_horas": "Hours Panel",
+  "tooltip.mod_espiritismo_minecraft.painel_horas": "Shows hours of service and where to help today.",
+  "block.mod_espiritismo_minecraft.leito_de_luz": "Bed of Light",
+  "tooltip.mod_espiritismo_minecraft.leito_de_luz": "To rest, or to care for someone resting.",
+  "block.mod_espiritismo_minecraft.magnetizador_agua": "Water Magnetizer",
+  "tooltip.mod_espiritismo_minecraft.magnetizador_agua": "Prepares water with a kind thought.",
+  "block.mod_espiritismo_minecraft.aparelho_musica": "Music Device",
+  "tooltip.mod_espiritismo_minecraft.aparelho_musica": "Six songs that carry into the street.",
+  "block.mod_espiritismo_minecraft.arquivo_memorias": "Archive of Memories",
+  "tooltip.mod_espiritismo_minecraft.arquivo_memorias": "Keeps your journey in frames of light.",
+  "block.mod_espiritismo_minecraft.marco_volitacao": "Volitation Marker",
+  "tooltip.mod_espiritismo_minecraft.marco_volitacao": "Starts the course through the rings of light."
+}
