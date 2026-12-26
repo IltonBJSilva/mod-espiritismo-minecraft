@@ -258,7 +258,7 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 	}
 
 	private void esperar(ServerLevel level) {
-		if (noSinal || parada >= 0) { // sinal fechado ou socorro em andamento: tem paciência
+		if (noSinal || parada >= 0 && (modelo().servico() || chegou())) { // sinal fechado, socorro em andamento ou no ponto: tem paciência
 			parado = Math.min(parado, 1);
 			return;
 		}
