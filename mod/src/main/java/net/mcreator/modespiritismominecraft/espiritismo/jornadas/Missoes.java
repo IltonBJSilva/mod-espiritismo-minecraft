@@ -45,7 +45,7 @@ public final class Missoes {
 	public static final Map<String, Missao> TODAS = new LinkedHashMap<>();
 	public static final String INICIO = "Primeiros passos", TERRA = "Explorar a Terra", AMELIE = "Com Amélie Boudet", ESTUDO = "Estudar", BEM = "Fazer o bem",
 			CHEGADA = "Chegar a Nosso Lar", COLONIA = "Conhecer Nosso Lar", HISTORIAS = "Ouvir histórias", COMUNIDADE = "Viver em comunidade", UMBRAL = "Socorro no Umbral", CAMINHO = "Seu caminho",
-			LIVROS = "Pelos livros", CIDADES = "Cidades grandes";
+			LIVROS = "Pelos livros", CIDADES = "Cidades grandes", TRES_LADOS = "Uma história, três lados";
 
 	private static void m(String id, String cap, String titulo, String lugar, String objetivo, String aprende, String ref, String tema, String requer, Predicate<Player> feita) {
 		if (TODAS.put(id, new Missao(id, cap, titulo, lugar, objetivo, aprende, ref, tema, requer, feita)) != null)
@@ -183,6 +183,15 @@ public final class Missoes {
 				"met_centro", visitou("met_federacao"));
 		m("met_estrada", CIDADES, "Do outro lado da estrada", "", "Conheça duas cidades grandes. Siga as estradas asfaltadas e as placas.", "Viajar é conhecer outros jeitos de viver, sem se julgar melhor que ninguém.",
 				"O Livro dos Espíritos, q. 789", "progresso", "met_chegar", p -> DadosNarrativa.valor(p, "metro_cidades", 0) >= 2);
+
+		m("tl_encarnado", TRES_LADOS, "A lata azul: quem ficou", "met_centro", "Em frente ao centro da cidade grande, ouça Anselmo e Rosa e junte o que cada um sabe.", "Ouvir os dois lados desfaz muita mágoa.",
+				"O Evangelho segundo o Espiritismo, cap. X", "caridade", "", p -> DadosNarrativa.tem(p, "tl_enc"));
+		m("tl_medium", TRES_LADOS, "A lata azul: quem ouve", "met_centro", "Percebendo os Espíritos, converse com Helena em frente ao centro. Confira antes de transmitir.", "Toda comunicação se examina, com respeito e sem pressa.",
+				"O Livro dos Médiuns, cap. XXIV", "mediunidade", "", p -> DadosNarrativa.tem(p, "tl_med"));
+		m("tl_espirito", TRES_LADOS, "A lata azul: quem partiu", "met_centro", "Em Espírito, combine com Helena (em frente ao centro ou em Nosso Lar) e inspire Anselmo.", "Os Espíritos sugerem e amparam; quem decide é cada um.",
+				"O Livro dos Espíritos, q. 459", "mundo espiritual", "", p -> DadosNarrativa.tem(p, "tl_esp"));
+		m("tl_reencontro", TRES_LADOS, "A lata azul: o reencontro", "met_centro", "Quando a lata aparecer, fale com Rosa.", "Reconciliar-se logo, enquanto se caminha junto.", "O Evangelho segundo o Espiritismo, cap. X, itens 5 e 6", "caridade", "",
+				p -> DadosNarrativa.tem(p, "tl_fim"));
 
 		m("est_evangelho", ESTUDO, "Evangelho no Lar", "", "Participe até o fim de um Evangelho no Lar (/evangelho_no_lar).", "Prece, leitura e conversa em família, com simplicidade.",
 				"O Evangelho segundo o Espiritismo, cap. XXVIII", "prece", "", p -> BibliotecaApi.progresso(p).evangelhos() > 0);
