@@ -67,6 +67,7 @@ public class ModEspiritismoMinecraftMod {
 		net.mcreator.modespiritismominecraft.espiritismo.transito.RegistroTransito.registrar(modEventBus);
 		net.mcreator.modespiritismominecraft.espiritismo.convivio.RegistroConvivio.registrar(modEventBus);
 		net.mcreator.modespiritismominecraft.espiritismo.cidade.RegistroCidade.registrar(modEventBus);
+		net.mcreator.modespiritismominecraft.espiritismo.comercio.RegistroComercio.registrar(modEventBus);
 		net.mcreator.modespiritismominecraft.espiritismo.metropole.RegistroMetropole.registrar(modEventBus);
 		net.mcreator.modespiritismominecraft.espiritismo.colonia.RegistroColonia.registrar(modEventBus);
 		net.mcreator.modespiritismominecraft.espiritismo.narrativa.RegistroNarrativa.registrar(modEventBus);

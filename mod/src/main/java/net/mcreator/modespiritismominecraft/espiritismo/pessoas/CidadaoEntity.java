@@ -108,6 +108,9 @@ public class CidadaoEntity extends Villager implements Falante {
 	/** Agachado e de mãos vazias (ou com quem não vende nada), o clique abre uma conversa em vez da troca. */
 	@Override
 	public InteractionResult mobInteract(Player player, InteractionHand hand) {
+		if (hand == InteractionHand.MAIN_HAND && !player.isSecondaryUseActive() && isAlive() && !isBaby() && !isSleeping() && !Jornada.faminto(this) && net.mcreator.modespiritismominecraft.espiritismo.comercio.Comercio.vendedor(this))
+			if (!(player instanceof net.minecraft.server.level.ServerPlayer sp) || net.mcreator.modespiritismominecraft.espiritismo.comercio.Comercio.atender(sp, this))
+				return InteractionResult.SUCCESS;
 		if (!conversaCom(player, hand))
 			return super.mobInteract(player, hand);
 		if (!level().isClientSide())

@@ -417,8 +417,7 @@ final class Obra {
 	// ------------------------------------------------------------------ lojas
 
 	/** Letreiros das lojas (nomes comuns, nenhuma marca). */
-	private static final String[][] LOJAS = {{"Padaria", "Pão Quentinho"}, {"Farmácia", "do Bairro"}, {"Papelaria", "Caderno Novo"}, {"Mercadinho", "Boa Compra"}, {"Salão de", "Cabeleireiro"},
-			{"Lanchonete", "Bom Dia"}, {"Loja de Roupas", "Ponto e Linha"}, {"Sebo", "Página Virada"}, {"Floricultura", "Jardim"}, {"Ferragens", "e Consertos"}};
+	private static final String[][] LOJAS = java.util.Arrays.stream(net.mcreator.modespiritismominecraft.espiritismo.comercio.Loja.values()).limit(net.mcreator.modespiritismominecraft.espiritismo.comercio.Loja.DE_PLACA).map(l -> new String[]{l.linha1, l.linha2}).toArray(String[][]::new);
 	static final int TIPOS_LOJA = LOJAS.length;
 
 	String[] nomeLoja(int tipo) {
@@ -451,6 +450,7 @@ final class Obra {
 		}
 		int zb = z1 - 2;
 		caixa(x0, f + 1, zb, x1 - 1, f + 1, zb, tipo == 5 || tipo == 0 ? Blocks.SMOOTH_QUARTZ : Blocks.STRIPPED_SPRUCE_WOOD);
+		p.b(x0 + 1, f + 2, zb, net.mcreator.modespiritismominecraft.espiritismo.comercio.RegistroComercio.CAIXA_REGISTRADORA.get().defaultBlockState().setValue(net.mcreator.modespiritismominecraft.espiritismo.itens.BlocoOrientado.FACING, S)); // teclas para quem atende
 		// Salão: mesas na padaria e na lanchonete, espelhos no cabeleireiro, gôndolas nas outras.
 		int espaco = zb - z0;
 		if (tipo == 4) {

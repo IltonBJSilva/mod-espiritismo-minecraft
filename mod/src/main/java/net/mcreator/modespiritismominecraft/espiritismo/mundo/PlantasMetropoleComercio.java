@@ -222,6 +222,8 @@ final class PlantasMetropoleComercio {
 		o.solar(3, 9, 13, 14);
 		o.solar(22, 28, 13, 8);
 
+		p.b(15, 1, 14, net.mcreator.modespiritismominecraft.espiritismo.comercio.RegistroComercio.CAIXA_ELETRONICO.get().defaultBlockState().setValue(net.mcreator.modespiritismominecraft.espiritismo.itens.BlocoOrientado.FACING, N));
+		p.b(16, 1, 14, net.mcreator.modespiritismominecraft.espiritismo.comercio.RegistroComercio.CAIXA_ELETRONICO.get().defaultBlockState().setValue(net.mcreator.modespiritismominecraft.espiritismo.itens.BlocoOrientado.FACING, N));
 		o.pessoa("comerciante", "Comerciante", 7, 1, 11);
 		o.pessoa("morador", null, 12, 7, 13);
 	}

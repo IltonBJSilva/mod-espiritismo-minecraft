@@ -58,6 +58,16 @@ public final class MoralidadeHud {
 			y += 8;
 		}
 
+		int vintens = net.mcreator.modespiritismominecraft.espiritismo.comercio.Carteira.saldo(player);
+		if (vintens > 0) {
+			g.pose().pushMatrix();
+			g.pose().translate(x - 1, y - 1);
+			g.pose().scale(0.6F, 0.6F);
+			g.fakeItem(new net.minecraft.world.item.ItemStack(net.mcreator.modespiritismominecraft.espiritismo.comercio.RegistroComercio.VINTEM.get()), 0, 0);
+			g.pose().popMatrix();
+			g.text(mc.font, net.mcreator.modespiritismominecraft.espiritismo.comercio.Carteira.nome(vintens), x + 11, y, 0xFFF0D48A, true);
+			y += 11;
+		}
 		// Objetivo atual da Jornada Espiritual (tutorial)
 		int etapa = Jornada.etapa(player);
 		if (etapa < Jornada.CONCLUIDA) {

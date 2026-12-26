@@ -39,7 +39,7 @@ public enum Tipo {
 			case MERCADO -> "Mercado";
 			case GALERIA -> "Galeria de lojas";
 			case HOSPEDARIA -> "Hospedaria";
-			case OFICINA -> "Oficina";
+			case OFICINA -> "Oficina e automóveis";
 			case SOBRADO_LOJA -> "Loja";
 			case PREFEITURA -> "Prefeitura";
 			case RODOVIARIA -> "Rodoviária";
