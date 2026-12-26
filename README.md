@@ -47,6 +47,7 @@ Ao entrar no mundo você recebe uma **Bússola Espiritual** e uma breve introdu�
 | Comando | Quem | O que faz |
 |---|---|---|
 | `/moralidade` | todos | Mostra sua moralidade |
+| `/carteira` | todos | Mostra o seu dinheiro; `/carteira dar <jogador> <valor>` passa a alguém |
 | `/centro` | todos | Mostra onde fica o Centro Espírita do tutorial |
 | `/biblioteca` | todos | Abre a Biblioteca Espírita |
 | `/guia` | todos | Abre o Livro de Missões |
@@ -87,6 +88,8 @@ Ao entrar no mundo você recebe uma **Bússola Espiritual** e uma breve introdu�
 - **Pessoas que conversam**: moradores com nome, trabalho, jeito e problemas; falam entre si com balões e com você em diálogos com escolhas, e lembram do que foi dito. Ver [balões](docs/imagens/52_moradores_conversando.jpg) e [conversa](docs/imagens/53_conversa_com_escolhas.jpg).
 - **GPS da Terra** (tecla **M**): busca por lugar, rota pelas ruas e minimapa. Ver [mapa](docs/imagens/57_gps_da_terra.jpg) e [minimapa](docs/imagens/58_minimapa.jpg).
 - **Cidade em movimento**: [semáforos](docs/imagens/54_semaforos.jpg), [batidas com socorro](docs/imagens/55_batida_com_socorro.jpg), [visita no hospital](docs/imagens/56_visita_no_hospital.jpg), festa no parque e [SUV, picape, bicicleta e patinete](docs/imagens/59_veiculos_novos.jpg).
+- **Lojas e dinheiro próprio**: [doze tipos de loja](docs/imagens/66_lojas.jpg), [compra de veículos](docs/imagens/67_compra_de_veiculos.jpg), entregas com rota no GPS e carteira em vinténs, que nunca compra evolução espiritual.
+- **Polícia e bombeiros**: casas protegidas contra quebra-quebra, com [visita e conserto](docs/imagens/68_visita_da_policia.jpg), e [incêndios sem feridos](docs/imagens/69_bombeiros.jpg).
 - **Palácio da Governadoria** com [escadaria](docs/imagens/62_escadaria_da_governadoria.jpg), [gabinete](docs/imagens/61_gabinete_do_governador.jpg) e [mensagens à Terra](docs/imagens/63_mensagens_a_terra.jpg).
 - **Cidades grandes na Terra**: metrópoles com prédios, hospital, escolas, livraria e centros espíritas, ligadas por estradas com pontes, túneis, carros e ônibus. Ver [fotos](docs/imagens) e a [lista do que entrou e do que falta](docs/O_QUE_ENTROU_E_O_QUE_FALTA.md).
 - **Nosso Lar**: uma **cidade gigante em forma de estrela**, com 1.805 edifícios e a Terra em cubo no céu: muralha com portões, Governadoria com torre de luz, os seis Ministérios, Câmaras de Retificação, Hospital, Biblioteca, Escola, bosque, bairros e **aeróbus 3D** voando entre 36 estações com moradores a bordo. Nada pode ser quebrado ou destruído na colônia.
@@ -118,6 +121,7 @@ O histórico completo está no **[CHANGELOG](./CHANGELOG.md)**.
 - [x] **Biblioteca espírita** com catálogo, trilhas de aprendizagem, quizzes e Evangelho no Lar *(v0.6.0)*
 - [x] Revisão final integrada *(v1.0.0-beta)*
 - [x] Livro de Missões, moradores, modelos 3D, sons, postos do Umbral e **Nosso Lar gigante** *(próxima versão)*
+- [x] Cidades vivas: conversas, GPS, trânsito, dinheiro, lojas, polícia e bombeiros *(v1.1.0 a v1.3.0)*
 - [ ] Validação visual completa no jogo e versão 1.0 estável
 - [ ] Próximas ideias: mundos da escala espírita visitáveis, reuniões mediúnicas, psicografia com textos, família espiritual, minimapa
 

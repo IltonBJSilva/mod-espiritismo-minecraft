@@ -2,6 +2,17 @@
 
 Todas as versões são *pré-lançamentos*: testadas por GameTests automáticos, ainda em fase de testes dentro do jogo.
 
+## v1.3.0 — Dinheiro, lojas, polícia e bombeiros
+- **Dinheiro próprio, o vintém**: carteira na tela, moeda e cédulas em 3D, saque, troca por esmeraldas e `/carteira`. **O dinheiro nunca compra evolução espiritual, passe, prece ou atendimento** (O Evangelho segundo o Espiritismo, cap. XXVI)
+- **Doze tipos de loja** com tela própria, estoque e preços que mudam a cada dia e uma oferta diária. Abrem pela placa, pela caixa registradora ou falando com quem atende; agachar e clicar continua abrindo a conversa. Funcionam também nas cidades que já existem
+- **Vender e trabalhar**: as lojas compram colheitas e materiais, e pagam por entregas com rota no GPS e gorjeta para quem chega no prazo
+- **Compra de veículos** na Oficina: 17 opções, de patinete a SUV
+- **Casas protegidas**: quebrar nas cidades da Terra é lento e não rende blocos; quem insiste recebe a **visita da polícia**, que conversa e pede o conserto. Ninguém é preso. O que você construiu continua livre, e o criativo não tem restrição
+- **Incêndios com bombeiros**: a família espera na calçada, o caminhão vem pela rua e você pode ajudar com o extintor. Nenhum bloco queima e ninguém se fere
+- Blocos novos em 3D: caixa registradora, caixa eletrônico e hidrante; item extintor; fardas de polícia e bombeiros
+- Para desligar: `incendios=0` ou `protecao=0` em `config/espiritismo_transito.properties`
+- 250 testes automáticos
+
 ## v1.2.0 — Cidades vivas, parte 2, GPS e palácio da Governadoria
 - **GPS da Terra** (tecla **M**): mapa com ruas, prédios e estradas, busca por nome, filtro por assunto e rota desenhada pelas ruas. **Minimapa** com a próxima curva e o nome da rua (tecla **N** liga e desliga). As missões na Terra usam a mesma rota
 - **Menos texto no chat**: clicar num personagem abre uma tela de fala com retrato e botões; avisos curtos viram cartões no canto
