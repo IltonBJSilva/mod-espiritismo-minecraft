@@ -86,8 +86,10 @@ public final class FiguraRenderer extends EntityRenderer<FiguraEntity, FiguraRen
 
 	/** Para o retrato da conversa: a mesma pessoa, de pé. */
 	public static void paraRetrato(net.minecraft.client.renderer.entity.state.EntityRenderState s) {
-		if (s instanceof Estado e && deitada(e))
+		if (s instanceof Estado e && (deitada(e) || e.pose == FiguraEntity.Pose.SENTADA)) {
 			e.pose = FiguraEntity.Pose.EM_PE;
+			e.isPassenger = false;
+		}
 		if (s instanceof Estado e && e.visual.indexOf(':') > 0) // criança: o rosto enche a moldura
 			e.visual = e.visual.substring(0, e.visual.indexOf(':'));
 	}
