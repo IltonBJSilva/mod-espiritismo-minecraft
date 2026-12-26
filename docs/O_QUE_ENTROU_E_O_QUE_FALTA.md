@@ -21,6 +21,14 @@ importante da Doutrina tenha um lugar no jogo e que nada nele contradiga Kardec.
 - Pedestres na calçada, que atravessam na faixa e conversam entre si com balões.
 - Conversas com escolhas: cada morador tem nome, trabalho, jeito e um problema, confia ou não em você e lembra do que foi
   dito.
+- Semáforos com botão de pedestre, obedecidos por carros e pessoas.
+- Batidas leves com socorro completo: ambulância, maca, hospital, visita, alta e agradecimento, vistos dos dois lados.
+- Moradores que procuram o jogador, e festa no parque ao entardecer.
+- GPS da Terra (tecla M) com busca, rota pelas ruas e minimapa (tecla N).
+- SUV, picape, bicicleta e patinete, também usados pelos moradores.
+- Governadoria por dentro como palácio, com escadaria e o Governador no alto, e mensagens à Terra.
+- Falas dos personagens em tela própria, com retrato e botões, em vez do chat; Mapa dos Caminhos refeito.
+- "A lata azul", história vivida como encarnado, como médium e como Espírito.
 - Nomes de ruas, boas-vindas ao chegar e o comando `/cidades`.
 - Centros espíritas de três tamanhos, casa de Allan Kardec, casa de Chico Xavier, casa de Pedro Leopoldo, Mansão do
   Caminho, auditório de palestras, Colégio Allan Kardec, consultório dos pobres, horta comunitária e Gruta da Prece.

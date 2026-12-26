@@ -17,7 +17,11 @@
   nunca são salvos no mundo.
 - **Configuração**: `config/espiritismo_cidades.properties` (ligar cidades, ruas sem monstros) e
   `config/espiritismo_transito.properties` (quantidade de carros, de pedestres e de conversas na rua;
-  `conversas_por_jogador=0` desliga os balões).
+  `conversas_por_jogador=0` desliga os balões). `semaforos`, `batidas` e `iniciativa` aceitam 1 (liga) ou 0 (desliga).
+- **Semáforos** (`Semaforos`): a cor sai do relógio do mundo e da posição do cruzamento, sem nada salvo; blocos, carros e
+  pedestres fazem a mesma conta. Os postes são colocados uma vez por cruzamento, perto do jogador, e só onde há espaço.
+- **Socorro** (`Batidas` e `cidade/Hospital`): uma batida de cada vez, com etapas. A lista de internados fica no mundo; as
+  pessoas das cenas (`FiguraEntity`) nunca são salvas e somem quando a cena acaba.
 - **Convivência** (pacote `convivio`): a ficha (`Pessoa`) sai inteira de um número, sem nada salvo. Os pedestres vêm de
   um grupo de 140 pessoas por região de 1.024 blocos, então dá para reencontrar alguém. O que cada pessoa guarda do
   jogador (`Vinculo`) fica no jogador, até 300 pessoas. `Dialogo` é a conversa com escolhas, `Papo` gera a conversa entre

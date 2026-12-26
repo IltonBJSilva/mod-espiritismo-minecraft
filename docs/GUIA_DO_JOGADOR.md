@@ -175,6 +175,48 @@ resposta mostram a chance de ela ser bem recebida, e a barra no alto mostra a co
 Quando alguém contar um problema, ouvir antes de aconselhar costuma ajudar. O resultado aparece em outro dia, e quem
 decide é a pessoa. Se a conversa azedou por sua causa, dá para pedir desculpa.
 
+Quem já confia em você também **toma a iniciativa**: atravessa a rua para cumprimentar, pedir comida para uma família,
+apresentar alguém ou convidar para a **festa no parque**, ao entardecer. Clique na pessoa para responder.
+
+#### Semáforos
+
+As avenidas têm semáforo para os carros e sinal com botão para quem anda a pé. Clique no bonequinho para pedir a
+travessia. Carros e pedestres obedecem; só a ambulância com sirene passa. Você também pode fabricar os blocos.
+
+#### Quando há uma batida
+
+De vez em quando, um motorista distraído encosta no carro da frente. Ninguém morre e não há sangue, mas alguém pode
+machucar a perna. Chegue perto de quem está sentado na calçada e ajude: ligue para o **192**, acalme, faça companhia e não
+tente levantar a pessoa. A ambulância vem com a maca e leva o ferido ao **Hospital Geral**, onde ele fica de dois a três
+dias e gosta de receber visita, flor ou algo de comer. Depois da alta, ele procura você para agradecer.
+
+Quem percebe os Espíritos vê também o socorro do outro lado.
+
+#### GPS da Terra (tecla M)
+
+A tecla **M** abre o mapa das cidades, com ruas, prédios e estradas. Procure por nome (hospital, livraria, uma rua, outra
+cidade) ou escolha um assunto e clique no lugar: a rota aparece desenhada pelas ruas. Clicar num ponto qualquer do mapa
+também vale. O **minimapa** fica no canto de baixo, com a próxima curva, a distância e o nome da rua; a tecla **N** liga e
+desliga. Objetivos de missões na Terra usam a mesma rota. Em Nosso Lar e no Umbral, a tecla M abre o Mapa dos Caminhos.
+
+#### Veículos
+
+Além do carro e do táxi, há **SUV, picape** (com dois lugares na caçamba), **bicicleta** e **patinete**, todos fabricáveis e
+em várias cores. Bicicleta e patinete são mais lentos, mas fazem curvas fechadas; o pulo toca a campainha. Os moradores
+também andam neles pela cidade.
+
+#### Mensagens à Terra
+
+No alto da Governadoria, subindo a escadaria do palácio, ficam duas mesas de comunicação. Por elas você manda, uma vez por
+dia, um recado curto a um amigo ou a outro jogador. Ele chega como um sonho bom, sem dar ordens nem prever o futuro.
+
+#### A lata azul: uma história, três lados
+
+Em frente ao centro espírita da avenida, Anselmo e a filha Rosa não se falam desde que Helena desencarnou. Dá para viver
+o caso como **encarnado** (ouvindo os dois), como **médium** (ouvindo Helena e conferindo antes de transmitir) e como
+**Espírito** (inspirando Anselmo). Qualquer lado resolve, e os outros continuam abertos. O Livro de Missões mostra os
+passos em "Uma história, três lados".
+
 ### Nosso Lar
 
 Cidade enorme em forma de estrela de seis pontas, com 1.805 edifícios e 1.400 blocos de um portão ao outro (uns cinco

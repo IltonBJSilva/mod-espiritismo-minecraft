@@ -42,6 +42,19 @@ Desfazer vale só para a última construção e até fechar o mundo.
    próximo" e "Fazer os moradores me esquecerem".
 6. Desencarnado, tente falar com alguém: a pessoa não percebe você.
 
+## Cidades vivas, parte 2
+
+Tudo isto está também na Ferramenta do Desenvolvedor, na aba dos NPCs, para não precisar esperar.
+
+1. **Semáforos**: ande por uma avenida. Os postes aparecem quando você chega perto, também em cidades antigas. Clique no
+   sinal de pedestre e veja os carros pararem.
+2. **Batida**: use "Batida com socorro completo". Fale com quem está sentado na calçada, espere a ambulância e depois
+   visite a pessoa no Hospital Geral.
+3. **Agradecimento**: use "Dar alta a todos do hospital" e depois "Morador vem até você: gratidao".
+4. **Iniciativa**: "Morador vem até você" tem um botão para cada motivo.
+5. **Festa**: "Festa no parque agora" muda a hora para o entardecer. Vá ao parque da cidade.
+6. **A lata azul**: vá ao centro da cidade grande e fale com Anselmo e Rosa. "Recomeçar a história" zera tudo.
+
 ## Roteiro rápido das versões 0.6 a 0.9
 
 > Jeito mais seguro de testar: baixe o `.jar` da release mais recente, coloque em `%appdata%\.minecraft\mods` e jogue pelo perfil do NeoForge 26.1.2 (sem abrir o MCreator). Crie um **mundo novo**.

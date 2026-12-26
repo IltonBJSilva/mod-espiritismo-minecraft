@@ -2,8 +2,8 @@
 
 Pedido de 26/12/2026: cidades onde as pessoas conversam entre si, negociam, vivem conflitos e respondem de acordo com o
 que o jogador diz; lojas, casas e carros à venda; mais modelos de carro; vida de cidade (roleplay) e coisas que só um
-Espírito vê. **A leva 1 está pronta** (pacote `convivio`); as outras ainda não
-começaram.
+Espírito vê. **As levas 1 e 2 estão prontas** (pacotes `convivio` e
+`cidade`, mais `Semaforos` e `Batidas`); as outras ainda não começaram.
 
 ## É possível gerar conversas de forma procedural?
 
@@ -18,6 +18,8 @@ respostas prontas, como em *Baldur's Gate*, e não digita texto livre.
 
 - Metrópoles, cidades menores e estradas; trânsito com carros, táxi, ônibus e pedestres na calçada.
 - **Leva 1**: pessoas com ficha própria, balões, conversas entre moradores e diálogo com escolhas e memória.
+- **Leva 2**: semáforos com botão de pedestre, batida leve com socorro completo e hospital, moradores que tomam a
+  iniciativa, festa no parque e a primeira história de três lados ("A lata azul").
 - Os carros sempre param para as pessoas.
 - 3 formas de veículo (hatch, sedã e ônibus) e 8 carros para o jogador.
 - Moradores com aparência, casa, trabalho e sono.
@@ -105,10 +107,11 @@ respostas prontas, como em *Baldur's Gate*, e não digita texto livre.
 | Leva | O que entra | Por que nesta ordem |
 | --- | --- | --- |
 | 1 (feita) | Fichas, balões, conversas entre moradores e diálogo com escolhas e memória | É a base de todo o resto |
-| 2 | Conflitos, boas notícias e batidas leves; a camada que só o Espírito vê | Usa as fichas e já dá a cara única do mod |
+| 2 (feita) | Semáforos, batidas com socorro, iniciativa, festa e a história de três lados | Usa as fichas e já dá a cara única do mod |
+| 2b | Famílias, humor, segredos, promessas, conversa a três, noite em desdobramento e ambiente das casas | Completa a vida dos moradores antes do dinheiro |
 | 3 | Dinheiro, lojas, concessionária e 6 carros novos | Dá motivo para andar pela cidade |
 | 4 | Imóveis, móveis, eventos e empregos | Depende do dinheiro |
-| 5 | Mais veículos, semáforos, celular e serviços públicos | Acabamento |
+| 5 | Mais veículos, transporte público, celular e serviços públicos | Acabamento |
 
 ## Decisões do autor (26/12/2026)
 
@@ -133,7 +136,8 @@ Ainda em aberto: se os imóveis à venda valem também nas cidades que já exist
 
 ## Terceira rodada de ideias (26/12/2026)
 
-Ainda não aprovadas uma a uma; a leva entre parênteses é onde cada uma caberia.
+**Todas aprovadas pelo autor em 26/12/2026** ("pode fazer elas"), para entrar em partes. A leva entre parênteses é onde
+cada uma entra. Já feitas: 3, 8 (primeira história), 13 e 14.
 
 ### Moradores mais inteligentes
 
@@ -187,3 +191,22 @@ Ainda não aprovadas uma a uma; a leva entre parênteses é onde cada uma caberi
 
 Uma história de três lados (8), iniciativa dos moradores (3), socorro completo (14), projetos do bairro (24) e sua
 própria loja (19).
+
+## Pedidos depois do primeiro teste no jogo (26/12/2026)
+
+Na ordem em que serão feitos (na **v1.2.0** entraram os itens 1, 2, 4 e 8 e, do item 3, o palácio e as mensagens à Terra):
+
+1. **Menos texto no chat**: clicar num personagem abre a tela de conversa, como já é com os moradores das cidades. Avisos
+   curtos vão para a tela; no chat fica só o que vale reler.
+2. **Mapa dos caminhos** mais bonito e legível, sem nomes cortados.
+3. **Governadoria por dentro**: palácio coberto, com escadaria até o Governador, no espírito do primeiro filme *Nosso Lar*,
+   sem copiar cenas. Mais tecnologia na colônia e formas de mandar mensagem à Terra.
+4. **Mais veículos**: outros tipos de carro, bicicleta e patinete, usados também pelos moradores.
+5. **Dinheiro e lojas**, com compra de carros.
+6. **Polícia e bombeiros**, que respondem a quebra-quebra e incêndio.
+7. **Proteção das casas**: quebrar o que é dos outros fica difícil e chama a polícia.
+8. **GPS da Terra**: mapa com ruas, busca por lugar, minimapa e rota pelas ruas, a pé ou de carro.
+9. **Cutscenes**: cenas de câmera dentro do jogo nos momentos fortes (despertar, chegada a Nosso Lar, subida ao gabinete,
+   socorro no Umbral, reencontros, renascimento), curtas e sempre puláveis.
+10. **Quatro vídeos no fim de tudo**: os dois trailers refeitos com cenas do jogo (horizontal e vertical) e mais dois em
+   animação 3D cinematográfica, feita no Blender (horizontal e vertical), com música, emoção e drama, mostrando tudo.
