@@ -130,3 +130,60 @@ Ainda em aberto: se os imóveis à venda valem também nas cidades que já exist
 6. **Datas**: feira no fim de semana, festa junina, Natal solidário, aniversário dos moradores.
 7. **Interiores com vida**: gente sentada no café, na sala de aula e na sala de espera.
 8. **Diário de pessoas**: quem você conheceu, o que contou e o que ficou por resolver.
+
+## Terceira rodada de ideias (26/12/2026)
+
+Ainda não aprovadas uma a uma; a leva entre parênteses é onde cada uma caberia.
+
+### Moradores mais inteligentes
+
+1. **Família de verdade** (2): pais, filhos e avós na mesma casa, que se procuram, se preocupam e contam uns dos outros.
+2. **Humor do dia** (2): dormiu mal, recebeu boa notícia, está com fome; muda o andar, o rosto e as respostas.
+3. **Iniciativa** (2): quem confia em você atravessa a rua para cumprimentar, pedir ajuda, convidar ou apresentar alguém.
+4. **Conversa a três** (2): você entra na discussão de dois moradores e ajuda, toma partido ou piora.
+5. **Segredos** (2): alguém pede sigilo; contar ou guardar tem consequência.
+6. **Promessas** (2): "volto amanhã" vira compromisso, e a pessoa repara se você cumpriu.
+7. **Vida que passa** (4): namoro, casamento, bebê, mudança de casa, aposentadoria e despedida.
+
+### Espírito e matéria
+
+8. **Uma história, três lados** (2): viver o mesmo caso como encarnado, como médium e como Espírito, cada um com uma parte da verdade.
+9. **Noite na cidade** (2): quem dorme sai em desdobramento e conversa com você sem lembrar direito ao acordar.
+10. **Ambiente dos lugares** (2): o Espírito vê a cor do ambiente de cada casa e bar mudar com prece, briga ou música.
+11. **Laços de outras vidas** (4): entender por que duas pessoas se estranham, sem usar isso como castigo nem acusação.
+12. **Carta consoladora** (4): ajudar uma família em luto, com prudência e sem prometer notícia de ninguém.
+
+### Ruas e veículos
+
+13. **Semáforo que funciona** (2): blocos de semáforo e botão de pedestre, obedecidos por carros e gente.
+14. **Socorro completo** (2): ambulância com sirene, maca, sala de espera, visita ao ferido e alta dias depois.
+15. **Carro com vida própria** (3): amassado, sujeira, combustível, porta-malas, rádio, cor e oficina.
+16. **Transporte público** (5): linhas de ônibus com horário, metrô, bicicleta e moto.
+17. **Obras e imprevistos** (5): rua interditada, falta de luz, chuva forte com poças e trânsito lento.
+
+### Comércio e casa
+
+18. **Preço que se mexe** (3): safra, falta de produto e festa mudam o preço; feirante negocia conforme a amizade.
+19. **Sua própria loja** (4): escolher ponto, produtos, preço e funcionários.
+20. **Banco comunitário** (3): poupança e empréstimo justo; dívida se renegocia conversando.
+21. **Casa que se usa** (4): fogão, chuveiro, TV, armário, cama e visitas que comentam a decoração.
+22. **Vizinhos** (4): síndico, reunião de condomínio, bolo de boas-vindas e reclamação de barulho.
+
+### Profissões e solidariedade
+
+23. **Profissões jogáveis** (4): socorrista, professor, jornalista, cozinheiro, motorista e assistente social, com tarefas que mudam.
+24. **Projetos do bairro** (4): horta, creche, biblioteca ou praça que os moradores votam e constroem aos poucos diante de você.
+25. **Rede de apoio** (4): Casa da Sopa, abrigo e doação de sangue que dependem de voluntários e mantimentos.
+
+### Diversão
+
+26. **Esporte e lazer** (5): futebol de várzea, dominó, pipa, cinema, teatro e roda de violão.
+27. **Bichos** (5): cachorro que segue o dono, gato na janela e adoção de animal perdido.
+28. **Modo foto e álbum** (5): fotografar pessoas e lugares e montar a história da sua vida.
+29. **Ligação entre cidades** (5): parente que mora longe, viagem, entrega e carta de uma cidade à outra.
+30. **Festas das várias religiões** (5), todas com o mesmo respeito.
+
+### As cinco que mais mudam o jogo
+
+Uma história de três lados (8), iniciativa dos moradores (3), socorro completo (14), projetos do bairro (24) e sua
+própria loja (19).
