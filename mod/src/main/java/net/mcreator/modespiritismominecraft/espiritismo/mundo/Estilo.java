@@ -66,7 +66,23 @@ public enum Estilo {
 			Blocks.GLASS_PANE, Blocks.COBBLESTONE, Blocks.DIRT_PATH, Blocks.YELLOW_CARPET),
 	/** Recanto de pedra e musgo. */
 	NATURAL(Blocks.STONE, Blocks.STONE, Blocks.MOSSY_COBBLESTONE, Blocks.STONE_STAIRS, Blocks.STONE, Blocks.OAK_SLAB, Blocks.OAK_DOOR, Blocks.OAK_FENCE, Blocks.OAK_STAIRS, Blocks.GLASS_PANE,
-			Blocks.STONE, Blocks.DIRT_PATH, Blocks.MOSS_CARPET);
+			Blocks.STONE, Blocks.DIRT_PATH, Blocks.MOSS_CARPET),
+	// ---- metrópoles (as fachadas ainda variam de prédio para prédio: ver Obra)
+	/** Prédios brancos e cinza-claros, com um detalhe de cor. */
+	URBANO_CLARO(Blocks.BIRCH_PLANKS, Blocks.WHITE_CONCRETE, Blocks.LIGHT_GRAY_CONCRETE, Blocks.BRICK_STAIRS, Blocks.BRICKS, Blocks.BIRCH_SLAB, Blocks.BIRCH_DOOR, Blocks.BIRCH_FENCE,
+			Blocks.BIRCH_STAIRS, Blocks.GLASS_PANE, Blocks.STONE, Blocks.SMOOTH_STONE, Blocks.LIGHT_GRAY_CARPET),
+	/** Tijolo à vista com lajes claras. */
+	URBANO_TIJOLO(Blocks.OAK_PLANKS, Blocks.BRICKS, Blocks.SMOOTH_STONE, Blocks.BRICK_STAIRS, Blocks.BRICKS, Blocks.SPRUCE_SLAB, Blocks.SPRUCE_DOOR, Blocks.SPRUCE_FENCE,
+			Blocks.SPRUCE_STAIRS, Blocks.GLASS_PANE, Blocks.STONE, Blocks.SMOOTH_STONE, Blocks.BROWN_CARPET),
+	/** Concreto escuro e vidro. */
+	URBANO_VIDRO(Blocks.POLISHED_ANDESITE, Blocks.LIGHT_GRAY_CONCRETE, Blocks.GRAY_CONCRETE, Blocks.DEEPSLATE_TILE_STAIRS, Blocks.DEEPSLATE_TILES, Blocks.DARK_OAK_SLAB, Blocks.DARK_OAK_DOOR,
+			Blocks.DARK_OAK_FENCE, Blocks.DARK_OAK_STAIRS, Blocks.LIGHT_BLUE_STAINED_GLASS_PANE, Blocks.STONE, Blocks.SMOOTH_STONE, Blocks.GRAY_CARPET),
+	/** Fachadas em creme, rosa, verde-água e azul-claro, com molduras brancas. */
+	URBANO_PASTEL(Blocks.OAK_PLANKS, Blocks.SMOOTH_SANDSTONE, Blocks.WHITE_CONCRETE, Blocks.BRICK_STAIRS, Blocks.BRICKS, Blocks.OAK_SLAB, Blocks.OAK_DOOR, Blocks.OAK_FENCE, Blocks.OAK_STAIRS,
+			Blocks.GLASS_PANE, Blocks.STONE, Blocks.SMOOTH_STONE, Blocks.LIGHT_BLUE_CARPET),
+	/** Concreto aparente e madeira, como na arquitetura moderna brasileira. */
+	URBANO_CONCRETO(Blocks.SPRUCE_PLANKS, Blocks.SMOOTH_STONE, Blocks.STONE, Blocks.STONE_BRICK_STAIRS, Blocks.STONE_BRICKS, Blocks.DARK_OAK_SLAB, Blocks.SPRUCE_DOOR, Blocks.SPRUCE_FENCE,
+			Blocks.SPRUCE_STAIRS, Blocks.GLASS_PANE, Blocks.STONE, Blocks.SMOOTH_STONE, Blocks.GREEN_CARPET);
 
 	public final Block piso, parede, estrutura, telhadoEscada, telhadoBloco, laje, porta, cerca, banco, vidro, fundacao, caminho, tapete;
 
@@ -85,6 +101,11 @@ public enum Estilo {
 		this.fundacao = fundacao;
 		this.caminho = caminho;
 		this.tapete = tapete;
+	}
+
+	/** Paleta de metrópole. */
+	public boolean urbano() {
+		return ordinal() >= URBANO_CLARO.ordinal();
 	}
 
 	/** Escolhe a paleta de um Centro Espírita conforme o bioma (com sorteio nos biomas temperados). */

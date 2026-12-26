@@ -41,7 +41,28 @@ public enum Modelo implements StringRepresentable {
 	BIBLIOTECA("biblioteca", 16, 16, 12, null, true),
 	HOSPEDARIA("hospedaria", 16, 16, 12, null, true),
 	OFICINA("oficina", 16, 16, 12, null, true),
-	CENTRO_COMUNITARIO("centro_comunitario", 16, 16, 12, null, true);
+	CENTRO_COMUNITARIO("centro_comunitario", 16, 16, 12, null, true),
+	// ---- lotes das metrópoles (plantas em PlantasMetropole): o lote inteiro é do prédio, sem rua; frente em z = 0
+	PREDIO_BAIXO("predio_baixo", 16, 16, 22, null, true),
+	PREDIO_MEDIO("predio_medio", 16, 16, 42, null, true),
+	PREDIO_ALTO("predio_alto", 16, 16, 66, null, true),
+	TORRE("torre", 32, 32, 86, null, true),
+	SOBRADO_LOJA("sobrado_loja", 16, 16, 14, null, true),
+	GALERIA("galeria", 32, 32, 20, null, true),
+	ESTACIONAMENTO("estacionamento", 16, 16, 8, null, true),
+	PARQUE("parque", 48, 48, 16, null, true),
+	PREFEITURA("prefeitura", 32, 32, 26, null, true),
+	RODOVIARIA("rodoviaria", 48, 32, 16, null, true),
+	ESCOLA_GRANDE("escola_grande", 48, 32, 18, null, true),
+	HOSPITAL_GERAL("hospital_geral", 48, 32, 36, null, true),
+	BIBLIOTECA_CENTRAL("biblioteca_central", 32, 32, 20, null, true),
+	TEATRO("teatro", 32, 32, 20, null, true),
+	CENTRO_URBANO("centro_urbano", 32, 32, 18, null, true),
+	FEDERACAO("federacao", 48, 48, 24, null, true),
+	LIVRARIA_ESPIRITA("livraria_espirita", 16, 16, 14, null, true),
+	CASA_DA_SOPA("casa_da_sopa", 16, 16, 12, null, true),
+	LAR_DE_IDOSOS("lar_de_idosos", 32, 32, 14, null, true),
+	CRECHE("creche", 32, 16, 12, null, true);
 
 	public static final Codec<Modelo> CODEC = StringRepresentable.fromEnum(Modelo::values);
 
@@ -69,6 +90,11 @@ public enum Modelo implements StringRepresentable {
 	/** Um dos cinco locais desenhados em {@link PlantasLocais}. */
 	public boolean novoLocal() {
 		return !lote && ordinal() >= COLEGIO_ALLAN_KARDEC.ordinal();
+	}
+
+	/** Lote de metrópole ({@link PlantasMetropole}): não desenha rua. */
+	public boolean metropole() {
+		return ordinal() >= PREDIO_BAIXO.ordinal();
 	}
 
 	@Override

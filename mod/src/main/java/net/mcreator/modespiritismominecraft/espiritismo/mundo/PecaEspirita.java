@@ -86,6 +86,8 @@ public class PecaEspirita extends ScatteredFeaturePiece {
 	private BoundingBox caixaChunk;
 	private RandomSource aleatorio;
 	private int ox, oz;
+	/** Parte do lote (coordenadas locais, sem {@link #deslocar}) que cai na caixa atual: o resto nem é visitado. */
+	private int lx0, lx1, ly0, ly1, lz0, lz1;
 
 	public PecaEspirita(Modelo modelo, Estilo estilo, int oeste, int piso, int norte, Direction direcao, boolean comNpcs) {
 		this(modelo, estilo, oeste, piso, norte, direcao, comNpcs, 0, "");
@@ -134,11 +136,30 @@ public class PecaEspirita extends ScatteredFeaturePiece {
 		this.aleatorio = RandomSource.create(Mth.getSeed(boundingBox.minX(), boundingBox.minY(), boundingBox.minZ()));
 		this.ox = 0;
 		this.oz = 0;
+		limites(caixa);
 		try {
 			Plantas.construir(this);
 		} finally {
 			this.level = null;
 			this.caixaChunk = null;
+		}
+	}
+
+	private void limites(BoundingBox c) {
+		BoundingBox b = boundingBox;
+		ly0 = c.minY() - b.minY();
+		ly1 = c.maxY() - b.minY();
+		Direction d = getOrientation();
+		if (d == Direction.WEST || d == Direction.EAST) {
+			lx0 = c.minZ() - b.minZ();
+			lx1 = c.maxZ() - b.minZ();
+			lz0 = d == Direction.EAST ? c.minX() - b.minX() : b.maxX() - c.maxX();
+			lz1 = d == Direction.EAST ? c.maxX() - b.minX() : b.maxX() - c.minX();
+		} else {
+			lx0 = c.minX() - b.minX();
+			lx1 = c.maxX() - b.minX();
+			lz0 = d == Direction.SOUTH ? c.minZ() - b.minZ() : b.maxZ() - c.maxZ();
+			lz1 = d == Direction.SOUTH ? c.maxZ() - b.minZ() : b.maxZ() - c.minZ();
 		}
 	}
 
@@ -191,6 +212,8 @@ public class PecaEspirita extends ScatteredFeaturePiece {
 	// ------------------------------------------------------------------ desenho básico
 
 	public void b(int x, int y, int z, BlockState s) {
+		if (x + ox < lx0 || x + ox > lx1 || z + oz < lz0 || z + oz > lz1 || y < ly0 || y > ly1)
+			return;
 		placeBlock(level, s, x + ox, y, z + oz, caixaChunk);
 	}
 
@@ -199,10 +222,24 @@ public class PecaEspirita extends ScatteredFeaturePiece {
 	}
 
 	public void caixa(int x0, int y0, int z0, int x1, int y1, int z1, BlockState s) {
-		for (int y = Math.min(y0, y1); y <= Math.max(y0, y1); y++)
-			for (int x = Math.min(x0, x1); x <= Math.max(x0, x1); x++)
-				for (int z = Math.min(z0, z1); z <= Math.max(z0, z1); z++)
+		int xa = Math.max(Math.min(x0, x1), lx0 - ox), xb = Math.min(Math.max(x0, x1), lx1 - ox);
+		int za = Math.max(Math.min(z0, z1), lz0 - oz), zb = Math.min(Math.max(z0, z1), lz1 - oz);
+		for (int y = Math.max(Math.min(y0, y1), ly0); y <= Math.min(Math.max(y0, y1), ly1); y++)
+			for (int x = xa; x <= xb; x++)
+				for (int z = za; z <= zb; z++)
 					b(x, y, z, s);
+	}
+
+	/** Esvazia um volume sem reescrever o que já é ar (barato nos lotes altos, quase todos de céu). */
+	public void limpar(int x0, int y0, int z0, int x1, int y1, int z1) {
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		for (int x = Math.max(x0, lx0 - ox); x <= Math.min(x1, lx1 - ox); x++)
+			for (int z = Math.max(z0, lz0 - oz); z <= Math.min(z1, lz1 - oz); z++)
+				for (int y = Math.max(y0, ly0); y <= Math.min(y1, ly1); y++) {
+					pos.set(getWorldX(x + ox, z + oz), getWorldY(y), getWorldZ(x + ox, z + oz));
+					if (!level.getBlockState(pos).isAir())
+						level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+				}
 	}
 
 	public void caixa(int x0, int y0, int z0, int x1, int y1, int z1, Block bloco) {

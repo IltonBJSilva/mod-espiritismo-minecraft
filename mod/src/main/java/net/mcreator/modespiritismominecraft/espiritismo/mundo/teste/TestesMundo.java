@@ -587,8 +587,8 @@ public final class TestesMundo {
 		List<Etapa> etapas = new ArrayList<>();
 		int i = 0;
 		for (Modelo m : Modelo.values()) {
-			if (!m.lote)
-				continue;
+			if (!m.lote || m.metropole())
+				continue; // os lotes de metrópole são conferidos em TestesPredios
 			Estilo est = estilos[i++ % estilos.length];
 			etapas.add(new Etapa(() -> {
 				plataforma(level, origem, m.largura, m.profundidade);

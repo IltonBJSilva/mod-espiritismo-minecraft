@@ -34,6 +34,11 @@ public final class Plantas {
 		Estilo e = p.estilo();
 		// Fundação até o chão, terreno do lote nivelado e volume interno limpo.
 		p.fundacao(0, 0, w, d, e.fundacao.defaultBlockState());
+		if (m.metropole()) {
+			PlantasMetropole.construir(p);
+			p.deslocar(0, 0);
+			return;
+		}
 		p.caixa(0, 0, 0, w, 0, d, chaoExterno(e));
 		p.ar(0, 1, 0, w, m.altura - 1, d);
 		switch (m) {

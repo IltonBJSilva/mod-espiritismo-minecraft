@@ -59,7 +59,7 @@ final class PlantasLocais {
 	}
 
 	/** Telhado colonial baixo (meio bloco por passo), duas águas com a cumeeira ao longo de x e beiral de 1 bloco. */
-	private static void telhadoBaixo(PecaEspirita p, int x0, int z0, int x1, int z1, int h, Block telha) {
+	static void telhadoBaixo(PecaEspirita p, int x0, int z0, int x1, int z1, int h, Block telha) {
 		Estilo e = p.estilo();
 		int yb = h + 1;
 		p.caixa(x0, yb, z0, x1, yb, z1, e.telhadoBloco);
