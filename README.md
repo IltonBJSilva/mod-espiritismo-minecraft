@@ -85,6 +85,9 @@ Ao entrar no mundo você recebe uma **Bússola Espiritual** e uma breve introdu�
 ### 🌅 Plano espiritual
 - **Telas de entrada próprias**: menu com Nosso Lar ao fundo, mundos em cartões com foto, criação de mundo simples e carregamento com dicas. Ver [foto](docs/imagens/48_menu_inicial.jpg).
 - **Pessoas que conversam**: moradores com nome, trabalho, jeito e problemas; falam entre si com balões e com você em diálogos com escolhas, e lembram do que foi dito. Ver [balões](docs/imagens/52_moradores_conversando.jpg) e [conversa](docs/imagens/53_conversa_com_escolhas.jpg).
+- **GPS da Terra** (tecla **M**): busca por lugar, rota pelas ruas e minimapa. Ver [mapa](docs/imagens/57_gps_da_terra.jpg) e [minimapa](docs/imagens/58_minimapa.jpg).
+- **Cidade em movimento**: [semáforos](docs/imagens/54_semaforos.jpg), [batidas com socorro](docs/imagens/55_batida_com_socorro.jpg), [visita no hospital](docs/imagens/56_visita_no_hospital.jpg), festa no parque e [SUV, picape, bicicleta e patinete](docs/imagens/59_veiculos_novos.jpg).
+- **Palácio da Governadoria** com [escadaria](docs/imagens/62_escadaria_da_governadoria.jpg), [gabinete](docs/imagens/61_gabinete_do_governador.jpg) e [mensagens à Terra](docs/imagens/63_mensagens_a_terra.jpg).
 - **Cidades grandes na Terra**: metrópoles com prédios, hospital, escolas, livraria e centros espíritas, ligadas por estradas com pontes, túneis, carros e ônibus. Ver [fotos](docs/imagens) e a [lista do que entrou e do que falta](docs/O_QUE_ENTROU_E_O_QUE_FALTA.md).
 - **Nosso Lar**: uma **cidade gigante em forma de estrela**, com 1.805 edifícios e a Terra em cubo no céu: muralha com portões, Governadoria com torre de luz, os seis Ministérios, Câmaras de Retificação, Hospital, Biblioteca, Escola, bosque, bairros e **aeróbus 3D** voando entre 36 estações com moradores a bordo. Nada pode ser quebrado ou destruído na colônia.
 - **Umbral**: região de sofrimento com **7 Postos de Socorro** protegidos por escudo e o **Vale dos Suicidas** (opcional, com aviso e CVV 188); os socorristas oferecem ajuda e o jogador escolhe aceitar, conversar, pedir tempo ou recusar (livre-arbítrio).
@@ -174,7 +177,7 @@ Este projeto é **não oficial** e não possui vínculo com Mojang, Microsoft, n
 
 ## 📚 Links úteis
 
-- 🏙️ [Plano das cidades vivas](./docs/PLANO_CIDADES_VIVAS.md) (ideias, ainda não feito)
+- 🏙️ [Plano das cidades vivas](./docs/PLANO_CIDADES_VIVAS.md) (o que já entrou e o que vem)
 - 🎮 [Guia do jogador](./docs/GUIA_DO_JOGADOR.md) · [Desenho de Nosso Lar](./docs/NOSSO_LAR_LEVEL_DESIGN.md) · [Fontes do plano espiritual](./docs/FONTES_PLANO_ESPIRITUAL.md)
 - 🔎 [Auditoria do estado atual](./docs/AUDITORIA_ESTADO_ATUAL.md) · [Como testar no Minecraft](./docs/COMO_TESTAR_NO_MINECRAFT.md) · [Testes e validação](./docs/TESTES_E_VALIDACAO.md)
 - 📘 [Documentação inicial do mod (PDF)](./Documenta%C3%A7%C3%A3o%20inicial%20Mod%20Espiritismo%20Minecraft.pdf)

@@ -2,6 +2,21 @@
 
 Todas as versões são *pré-lançamentos*: testadas por GameTests automáticos, ainda em fase de testes dentro do jogo.
 
+## v1.2.0 — Cidades vivas, parte 2, GPS e palácio da Governadoria
+- **GPS da Terra** (tecla **M**): mapa com ruas, prédios e estradas, busca por nome, filtro por assunto e rota desenhada pelas ruas. **Minimapa** com a próxima curva e o nome da rua (tecla **N** liga e desliga). As missões na Terra usam a mesma rota
+- **Menos texto no chat**: clicar num personagem abre uma tela de fala com retrato e botões; avisos curtos viram cartões no canto
+- **Mapa dos Caminhos** refeito: papel antigo, ícone por tipo de lugar, nomes sem sobreposição, zoom e arrasto
+- **Governadoria por dentro**: palácio com escadaria, paredes de vidro, globo da Terra luminoso e o Governador no gabinete do alto. **Em mundos antigos, a colônia se atualiza sozinha ao ser visitada**
+- **Mensagens à Terra**: nas mesas do gabinete, um recado por dia, que chega como sonho
+- **Veículos novos**: SUV, picape, bicicleta e patinete em 3D, fabricáveis e também usados pelos moradores
+- **Semáforos** com sinal de pedestre e botão, obedecidos por carros e pessoas
+- **Batidas com socorro**: sem sangue nem morte; ligação para o 192, ambulância, maca, hospital, visita, alta e agradecimento, vistos também do lado espiritual
+- **Moradores com iniciativa**: quem confia em você atravessa a rua para cumprimentar, pedir ajuda, apresentar alguém ou convidar
+- **Festa no parque** ao entardecer
+- **"A lata azul"**: uma história de três lados, vivida como encarnado, como médium e como Espírito
+- Ferramenta do Desenvolvedor com atalhos para todas as novidades
+- 243 testes automáticos
+
 ## v1.1.0 — Cidades grandes, Nosso Lar gigante e moradores que conversam
 - **Livro de Missões** (tecla **K** ou `/guia`): você o recebe ao entrar no survival; mostra o que fazer agora, lugares, receitas e quem procurar, e muda conforme as suas escolhas
 - **Cidades grandes na Terra**: metrópoles de 640 blocos com torres, prédios, hospital, escolas, livraria, creche, casa da sopa e centros espíritas. Só surgem em terreno novo; `/cidades` mostra as mais próximas
