@@ -144,7 +144,7 @@ final class Assuntos implements Dialogo.Extras {
 			o.add(op(Atitude.SILENCIO, "Pode confiar em mim.", () -> segredo(d)));
 		if (v.confianca >= 20 && Vida.laco(l, onde, p, d.m.outro()) == Pessoa.Laco.ESTREMECIDO)
 			o.add(op(Atitude.SINCERA, "O que há entre você e " + d.m.outro().nome() + "?", () -> antiga(d)));
-		if (v.confianca >= 5 && c.pendente(Tipo.PROMESSA, p.id()) == null)
+		if (v.confianca >= 0 && c.pendente(Tipo.PROMESSA, p.id()) == null)
 			o.add(op(Atitude.GENTIL, "Volto amanhã para te ver.", () -> {
 				c.pendurar(new Pendencia(Tipo.PROMESSA, p.id(), 0, hoje + 1, 0));
 				return d.centro(d.um("Amanhã? Então está marcado. Vou te esperar!", "Olha que eu acredito, hein? Amanhã!"), p.nome() + " vai lembrar. A promessa ficou no Diário de pessoas.");

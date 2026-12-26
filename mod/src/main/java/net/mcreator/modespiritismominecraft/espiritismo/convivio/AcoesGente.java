@@ -44,7 +44,7 @@ public final class AcoesGente {
 				aviso(p, "Primeiro, o casamento.");
 				return;
 			}
-			c.chega = Cidades.dia(p.level());
+			c.chega = Cidades.dia(p.level()) == 0 ? -1 : Cidades.dia(p.level()); // zero é "ninguém a caminho"
 			Caderno.guardar(p);
 		});
 		r.a("gente:vida", Acoes.NPCS, "Acontecimento na cidade", "Namoro, casamento, bebê, mudança ou despedida entre moradores; vira assunto nas ruas.", p -> {

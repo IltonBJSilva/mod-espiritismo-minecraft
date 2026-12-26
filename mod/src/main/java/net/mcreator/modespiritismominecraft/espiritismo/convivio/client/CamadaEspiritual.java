@@ -49,7 +49,7 @@ public final class CamadaEspiritual {
 		float t = mc.level.getGameTime() + mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 		PoseStack pose = event.getPoseStack();
 		for (PacotesGente.Casa c : casas) {
-			int alfa = Mth.clamp((int) ((46 + c.forca() * 0.75F) * (0.86F + 0.14F * Mth.sin(t * 0.05F + c.x0()))), 20, 140);
+			int alfa = Mth.clamp((int) ((62 + c.forca() * 0.75F) * (0.86F + 0.14F * Mth.sin(t * 0.05F + c.x0()))), 20, 140);
 			float alto = (c.y1() - c.y0()) * 0.75F, f = 0.2F;
 			pose.pushPose();
 			pose.translate(c.x0() - camera.pos.x, c.y0() - camera.pos.y, c.z0() - camera.pos.z);

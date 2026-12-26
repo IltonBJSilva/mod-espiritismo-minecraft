@@ -219,6 +219,9 @@ public final class EmCasa {
 		FiguraEntity e = m.gente.get(q.id());
 		if (e != null)
 			return e;
+		for (var o : l.getEntities((net.minecraft.world.entity.Entity) null, net.minecraft.world.phys.AABB.ofSize(m.cama.getCenter(), 120, 24, 120), o -> (o instanceof FiguraEntity || o instanceof net.mcreator.modespiritismominecraft.espiritismo.transito.PedestreEntity)
+				&& ((Falante) o).pessoa() != null && ((Falante) o).pessoa().id() == q.id() && !Conversas.ocupado(o)))
+			o.discard(); // estava na rua: agora está em casa
 		for (Vec3 x : m.lugares)
 			if (vazio(m, x)) {
 				e = FiguraEntity.criar(l, x, l.getRandom().nextInt(360), q, pose, false);
