@@ -1,0 +1,31 @@
+# Publica o .jar de cada release em Packages (Maven), para quem quer usar o mod como dependência.
+name: Pacote
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release (ex.: v1.1.0)"
+        required: true
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          server-id: github
+      - run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.jar' --output mod.jar
+      - run: |
+          mvn -B deploy:deploy-file -Dfile=mod.jar -DrepositoryId=github \
+            -Durl="https://maven.pkg.github.com/$GITHUB_REPOSITORY" \
+            -DgroupId=io.github.iltonbjsilva -DartifactId=mod-espiritismo -Dversion="${TAG#v}" -Dpackaging=jar
