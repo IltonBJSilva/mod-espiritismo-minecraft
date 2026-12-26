@@ -67,9 +67,7 @@ public final class Acoes {
 	/** Etiqueta do que a ferramenta criou, para limpar depois. */
 	public static final String ETIQUETA = "espiritismo_dev";
 	/** Técnicas ou que só existem com dados próprios (rota, assento, linha do aeróbus, perfil). */
-	private static final Set<String> SEM_OVO = Set.of("assento", "aerobus", "ponto_aerobus", "carro_transito", "pedestre", "figura", "personagem_nosso_lar", "personagem_literario", "ator_de_cena");
-	private static final Set<String> SEM_OVO = Set.of("assento", "aerobus", "ponto_aerobus", "carro_transito", "pedestre", "figura", "personagem_nosso_lar", "personagem_literario", "lazer_adereco", "lazer_figura", "lazer_assento", "bola", "bicho");
-	private static final Set<String> SEM_OVO = Set.of("assento", "aerobus", "ponto_aerobus", "carro_transito", "onibus_linha", "pedestre", "figura", "personagem_nosso_lar", "personagem_literario");
+	private static final Set<String> SEM_OVO = Set.of("assento", "aerobus", "ponto_aerobus", "carro_transito", "pedestre", "figura", "personagem_nosso_lar", "personagem_literario", "ator_de_cena", "lazer_adereco", "lazer_figura", "lazer_assento", "bola", "bicho", "onibus_linha");
 	private static final int PRAZO_CONFIRMAR = 100, PASSO_PASSEIO = 160;
 
 	/** {@code comando}: linha de comando que a ação roda, ou null se é código. */
@@ -693,6 +691,8 @@ public final class Acoes {
 		a("lares:bolo", NPCS, "Bolo de boas-vindas", "O vizinho traz um bolo.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio.bolo(p)));
 		a("lares:semana", EVENTOS, "Vencer o aluguel", "Como se uma semana tivesse passado.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio.semana(p)));
 		a("lares:devolver", EVENTOS, "Entregar as chaves", "Desfaz a compra ou o aluguel da casa em que você está.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio.devolver(p)));
+	}
+
 	// ================================================================ Tecnologias de Nosso Lar
 
 	private static net.mcreator.modespiritismominecraft.espiritismo.colonia.AparelhosColonia.Posto aparelhoPerto(ServerPlayer p) {

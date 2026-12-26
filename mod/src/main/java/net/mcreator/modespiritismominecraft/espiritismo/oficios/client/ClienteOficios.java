@@ -75,7 +75,12 @@ public final class ClienteOficios {
 				viagem = d.getStringOr("texto", "");
 				tViagem = 0;
 			}
-			case "camera" -> foto = 6;
+			case "camera" -> {
+				if (tarefa.isEmpty()) // fora do trabalho, o celular usa o modo foto com filtros e álbum
+					net.mcreator.modespiritismominecraft.espiritismo.lazer.client.TelaFoto.abrir();
+				else
+					foto = 6;
+			}
 			default -> {
 			}
 		}

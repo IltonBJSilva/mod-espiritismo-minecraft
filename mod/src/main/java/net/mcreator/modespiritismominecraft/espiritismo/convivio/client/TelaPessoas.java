@@ -29,11 +29,11 @@ import net.mcreator.modespiritismominecraft.espiritismo.gps.Gps;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Diário de pessoas (tecla U): quem você conheceu, como está hoje, a família, o que contou e o que está pendente. */
+/** Diário de pessoas (tecla Z): quem você conheceu, como está hoje, a família, o que contou e o que está pendente. */
 public class TelaPessoas extends Screen {
 	private static final int OURO = 0xFFF0D48A, CLARO = 0xFFF6F1E4, SUAVE = 0xFFAEB8CC, VERDE = 0xFF8FD98A, ALTO = 27;
 	private static final String[] ABAS = {"Todos", "Minha família", "Pendências"};
-	private static final KeyMapping TECLA = new KeyMapping("key." + ModEspiritismoMinecraftMod.MODID + ".pessoas", InputConstants.KEY_U, TeclasEspirituais.CATEGORIA);
+	private static final KeyMapping TECLA = new KeyMapping("key." + ModEspiritismoMinecraftMod.MODID + ".pessoas", InputConstants.KEY_Z, TeclasEspirituais.CATEGORIA);
 
 	private record Area(int x, int y, int w, int h, Runnable fazer) {
 	}

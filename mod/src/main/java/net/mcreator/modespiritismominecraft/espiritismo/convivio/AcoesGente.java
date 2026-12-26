@@ -26,7 +26,7 @@ public final class AcoesGente {
 			if (!EmCasa.reunir(p, 60))
 				aviso(p, "Não há casa de cidade com calçada livre por perto.");
 		});
-		r.a("gente:amizade", Acoes.NPCS, "Confiança 80 com quem você conheceu", "Vale para todas as pessoas do Diário (tecla U). Libera segredos e namoro.", p -> {
+		r.a("gente:amizade", Acoes.NPCS, "Confiança 80 com quem você conheceu", "Vale para todas as pessoas do Diário (tecla Z). Libera segredos e namoro.", p -> {
 			for (long id : Caderno.de(p).fichas.keySet())
 				p.getData(RegistroConvivio.VINCULOS).de(id).confianca = 80;
 			aviso(p, Caderno.de(p).fichas.size() + " pessoa(s) confiam em você.");
@@ -60,6 +60,6 @@ public final class AcoesGente {
 				Ambientes.enviar(p);
 			}
 		});
-		r.a("gente:diario", Acoes.TELAS, "Diário de pessoas", "O mesmo da tecla U.", Diarios::abrir);
+		r.a("gente:diario", Acoes.TELAS, "Diário de pessoas", "O mesmo da tecla Z.", Diarios::abrir);
 	}
 }
