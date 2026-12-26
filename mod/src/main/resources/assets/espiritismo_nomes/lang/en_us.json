@@ -3,5 +3,8 @@
   "entity.mod_espiritismo_minecraft.ponto_aerobus": "Aerobus stop",
   "key.mod_espiritismo_minecraft.jornadas": "Open Journeys (places and quests)",
   "block.mod_espiritismo_minecraft.folhas_lilases": "Lilac Leaves",
-  "block.mod_espiritismo_minecraft.folhas_alaranjadas": "Amber Leaves"
+  "block.mod_espiritismo_minecraft.folhas_alaranjadas": "Amber Leaves",
+  "item.mod_espiritismo_minecraft.ferramenta_dev": "Developer Tool",
+  "block.mod_espiritismo_minecraft.livro": "The Spirits' Book (decorative)",
+  "entity.mod_espiritismo_minecraft.assento": "Seat"
 }

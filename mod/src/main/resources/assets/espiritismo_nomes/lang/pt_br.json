@@ -3,5 +3,8 @@
   "entity.mod_espiritismo_minecraft.ponto_aerobus": "Parada do aeróbus",
   "key.mod_espiritismo_minecraft.jornadas": "Abrir Jornadas (lugares e missões)",
   "block.mod_espiritismo_minecraft.folhas_lilases": "Folhas Lilases",
-  "block.mod_espiritismo_minecraft.folhas_alaranjadas": "Folhas Alaranjadas"
+  "block.mod_espiritismo_minecraft.folhas_alaranjadas": "Folhas Alaranjadas",
+  "item.mod_espiritismo_minecraft.ferramenta_dev": "Ferramenta do Desenvolvedor",
+  "block.mod_espiritismo_minecraft.livro": "Livro dos Espíritos (decorativo)",
+  "entity.mod_espiritismo_minecraft.assento": "Assento"
 }

@@ -1,0 +1,529 @@
+package net.mcreator.modespiritismominecraft.espiritismo.depuracao;
+
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+import net.mcreator.modespiritismominecraft.espiritismo.ClasseEspiritual;
+import net.mcreator.modespiritismominecraft.espiritismo.Jornada;
+import net.mcreator.modespiritismominecraft.espiritismo.Moralidade;
+import net.mcreator.modespiritismominecraft.espiritismo.Pacotes;
+import net.mcreator.modespiritismominecraft.espiritismo.colonia.Aerobus;
+import net.mcreator.modespiritismominecraft.espiritismo.colonia.ColoniaApi;
+import net.mcreator.modespiritismominecraft.espiritismo.colonia.FrotaAerobus;
+import net.mcreator.modespiritismominecraft.espiritismo.colonia.LayoutColonia;
+import net.mcreator.modespiritismominecraft.espiritismo.dimensao.Planos;
+import net.mcreator.modespiritismominecraft.espiritismo.estado.EstadoEspiritual;
+import net.mcreator.modespiritismominecraft.espiritismo.jornadas.Central;
+import net.mcreator.modespiritismominecraft.espiritismo.jornadas.Lugares;
+import net.mcreator.modespiritismominecraft.espiritismo.jornadas.Missoes;
+import net.mcreator.modespiritismominecraft.espiritismo.mediunidade.PerfilMediunico;
+import net.mcreator.modespiritismominecraft.espiritismo.mundo.Modelo;
+import net.mcreator.modespiritismominecraft.espiritismo.narrativa.DadosNarrativa;
+import net.mcreator.modespiritismominecraft.espiritismo.personagens.Personagem;
+import net.mcreator.modespiritismominecraft.espiritismo.personagens.Personagens;
+import net.mcreator.modespiritismominecraft.espiritismo.populacao.Perfil;
+import net.mcreator.modespiritismominecraft.espiritismo.populacao.Perfis;
+import net.mcreator.modespiritismominecraft.espiritismo.umbral2.Necessidades;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.function.Consumer;
+
+/** Catálogo de tudo que a Ferramenta do Desenvolvedor faz. O menu mostra a lista; só o servidor executa. */
+@EventBusSubscriber
+public final class Acoes {
+	public static final String IR = "Ir para", JOGADOR = "Jogador", MISSOES = "Missões", NPCS = "NPCs", ITENS = "Itens", CONSTRUIR = "Construir", TELAS = "Telas", EVENTOS = "Eventos", SONS = "Sons",
+			CONFERIR = "Conferir";
+	/** Etiqueta do que a ferramenta criou, para limpar depois. */
+	public static final String ETIQUETA = "espiritismo_dev";
+	/** Técnicas ou que só existem com dados próprios (rota, assento, linha do aeróbus, perfil). */
+	private static final Set<String> SEM_OVO = Set.of("assento", "aerobus", "ponto_aerobus", "carro_transito", "pedestre", "personagem_nosso_lar", "personagem_literario");
+	private static final int PRAZO_CONFIRMAR = 100, PASSO_PASSEIO = 160;
+
+	/** {@code comando}: linha de comando que a ação roda, ou null se é código. */
+	public record Acao(String id, String aba, String nome, String dica, String comando, Consumer<ServerPlayer> fazer) {
+	}
+
+	private record Confirmacao(String acao, long ate) {
+	}
+
+	private static final class Passeio {
+		final List<Lugares.Lugar> faltam;
+		int espera;
+
+		Passeio(List<Lugares.Lugar> faltam) {
+			this.faltam = faltam;
+		}
+	}
+
+	private static Map<String, Acao> todas;
+	private static final Map<UUID, Confirmacao> CONFIRMAR = new HashMap<>();
+	private static final Map<UUID, Passeio> PASSEIOS = new HashMap<>();
+
+	private Acoes() {
+	}
+
+	/** Montado no primeiro uso, com todos os registros prontos. */
+	public static Map<String, Acao> todas() {
+		if (todas == null) {
+			todas = new LinkedHashMap<>();
+			ir();
+			jogador();
+			missoes();
+			npcs();
+			itens();
+			for (Modelo m : Modelo.values())
+				a("construir:" + m.id, CONSTRUIR, titulo(m.id), m.largura + " × " + m.profundidade + " × " + m.altura + " blocos. Nasce ao norte, com a entrada virada para você.", p -> construir(p, m));
+			telas();
+			eventos();
+			sons();
+			conferir();
+		}
+		return todas;
+	}
+
+	private static void a(String id, String aba, String nome, String dica, Consumer<ServerPlayer> fazer) {
+		if (todas.put(id, new Acao(id, aba, nome, dica, null, fazer)) != null)
+			throw new IllegalStateException("ação repetida: " + id);
+	}
+
+	private static void c(String id, String aba, String nome, String dica, String comando) {
+		if (todas.put(id, new Acao(id, aba, nome, dica.isEmpty() ? "/" + comando : dica + " (/" + comando + ")", comando, p -> comando(p, comando))) != null)
+			throw new IllegalStateException("ação repetida: " + id);
+	}
+
+	private static void comando(ServerPlayer p, String linha) {
+		p.level().getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack(), linha);
+	}
+
+	private static final Map<String, String> ACENTOS = new HashMap<>();
+	static {
+		for (String s : "prédio médio térrea comunitário saúde rodoviária espírita consultório auditório colégio mansão médium vidência audiência estável".split(" "))
+			ACENTOS.put(java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD).replaceAll("\\p{M}", ""), s);
+		ACENTOS.putAll(Map.of("kardec", "Kardec", "allan", "Allan", "chico", "Chico", "haroldo", "Haroldo", "pedro", "Pedro", "leopoldo", "Leopoldo", "umbral", "Umbral", "lar", "Lar", "nosso", "Nosso"));
+	}
+
+	/** "casa_da_sopa" → "Casa da sopa". */
+	private static String titulo(String id) {
+		StringBuilder b = new StringBuilder();
+		for (String x : id.split("_"))
+			b.append(b.isEmpty() ? "" : " ").append(ACENTOS.getOrDefault(x, x));
+		String s = b.toString();
+		return Character.toUpperCase(s.charAt(0)) + s.substring(1);
+	}
+
+	static void aviso(ServerPlayer p, String texto) {
+		p.sendSystemMessage(Component.literal("⚙ " + texto).withStyle(ChatFormatting.AQUA));
+	}
+
+	private static void erro(ServerPlayer p, String texto) {
+		p.sendSystemMessage(Component.literal("⚙ " + texto).withStyle(ChatFormatting.RED));
+	}
+
+	// ================================================================ Abrir e executar
+
+	public static void abrir(ServerPlayer p) {
+		if (!Ferramenta.conferir(p))
+			return;
+		List<PacotesDev.Linha> l = new ArrayList<>();
+		for (Acao a : todas().values()) {
+			Missoes.Missao m = a.id().startsWith("missao:") ? Missoes.get(a.id().substring(7)) : null;
+			String marca = m == null ? "" : switch (Missoes.estado(p, m)) {
+				case Missoes.CONCLUIDA -> "✔ ";
+				case Missoes.BLOQUEADA -> "✖ ";
+				default -> "• ";
+			};
+			l.add(new PacotesDev.Linha(a.id(), a.aba(), marca + a.nome(), a.dica()));
+		}
+		PacketDistributor.sendToPlayer(p, new PacotesDev.Abrir(Diagnostico.resumo(p), l));
+	}
+
+	/** Executa uma ação do catálogo; false se não há permissão, o id não existe ou deu erro. */
+	public static boolean executar(ServerPlayer p, String id) {
+		if (!Ferramenta.conferir(p))
+			return false;
+		Acao a = todas().get(id);
+		if (a == null)
+			return false;
+		try {
+			a.fazer().accept(p);
+		} catch (RuntimeException e) {
+			com.mojang.logging.LogUtils.getLogger().error("[Desenvolvedor] {} falhou", id, e);
+			erro(p, "\"" + a.nome() + "\" deu erro: " + e + ". Detalhes no log.");
+			return false;
+		}
+		return true;
+	}
+
+	/** Ações que apagam progresso pedem um segundo clique em até 5 segundos. */
+	private static boolean confirmado(ServerPlayer p, String acao, String oQue) {
+		long agora = p.level().getServer().getTickCount();
+		Confirmacao c = CONFIRMAR.remove(p.getUUID());
+		if (c != null && c.acao().equals(acao) && agora <= c.ate())
+			return true;
+		CONFIRMAR.put(p.getUUID(), new Confirmacao(acao, agora + PRAZO_CONFIRMAR));
+		p.sendSystemMessage(Component.literal("⚙ " + oQue + " Clique de novo em até 5 segundos para confirmar.").withStyle(ChatFormatting.YELLOW));
+		return false;
+	}
+
+	// ================================================================ Ir para
+
+	private static void ir() {
+		c("ir:terra", IR, "Plano: Terra", "", "espiritismo_plano ir terra");
+		c("ir:nosso_lar", IR, "Plano: Nosso Lar", "", "espiritismo_plano ir nosso_lar");
+		c("ir:umbral", IR, "Plano: Umbral", "", "espiritismo_plano ir umbral");
+		a("ir:passeio", IR, "Passeio automático", "Leva a cada lugar do plano atual, um a cada 8 segundos. Clique de novo para parar. Conta como visita nas missões.", Acoes::passeio);
+		for (Lugares.Lugar l : Lugares.TODOS.values())
+			a("lugar:" + l.id(), IR, l.plano().nome + ": " + l.nome(), "Leva direto até lá, trocando de plano se preciso. Conta como visita nas missões."
+					+ (l.plano() == Lugares.Plano.TERRA ? " A primeira busca pode parar o jogo por alguns segundos." : ""), p -> levar(p, l));
+		c("ir:vale", IR, "Umbral: praça do Vale", "Tema sensível.", "espiritismo_vale ir vale");
+		c("ir:vale_mirante", IR, "Umbral: mirante do Vale", "Tema sensível.", "espiritismo_vale ir mirante");
+		LayoutColonia.destinosAerobus().forEach((id, nome) -> a("estacao:" + id, IR, "Estação do aeróbus: " + nome, LayoutColonia.linhaDe(id), p -> {
+			ServerLevel nl = plano(p, Planos.NOSSO_LAR);
+			if (nl != null)
+				chegar(p, nl, ColoniaApi.local(nl, id), nome);
+		}));
+	}
+
+	/** Leva o jogador ao plano, se já não está nele; null (com aviso) se não deu. */
+	private static ServerLevel plano(ServerPlayer p, ResourceKey<Level> chave) {
+		if (p.level().dimension() != chave && !Planos.ir(p, chave) || p.level().dimension() != chave) {
+			erro(p, "Não foi possível ir ao plano " + chave.identifier() + ".");
+			return null;
+		}
+		return p.level();
+	}
+
+	private static boolean chegar(ServerPlayer p, ServerLevel l, BlockPos pos, String nome) {
+		if (pos == null) {
+			erro(p, nome + ": lugar não encontrado neste mundo (mundo plano ou sem estruturas?).");
+			return false;
+		}
+		if (!Planos.teleportar(p, l, pos, "ferramenta do desenvolvedor")) {
+			erro(p, nome + ": não há chão seguro perto de " + pos.toShortString() + ".");
+			return false;
+		}
+		aviso(p, nome + ": " + p.blockPosition().toShortString());
+		return true;
+	}
+
+	static boolean levar(ServerPlayer p, Lugares.Lugar l) {
+		if (l.id().equals("umb_colonia") || l.id().equals("umb_vale")) {
+			comando(p, "espiritismo_vale ir " + (l.id().equals("umb_vale") ? "entrada" : "colonia"));
+			return true;
+		}
+		ServerLevel level = plano(p, switch (l.plano()) {
+			case TERRA -> Level.OVERWORLD;
+			case NOSSO_LAR -> Planos.NOSSO_LAR;
+			case UMBRAL -> Planos.UMBRAL;
+		});
+		if (level == null)
+			return false;
+		Moralidade.limparRecarga(p, "lugar_busca");
+		BlockPos pos = Lugares.localizar(p, l);
+		if (pos != null && l.plano() == Lugares.Plano.TERRA) {
+			// A busca de estruturas devolve só o chunk, sem altura.
+			level.getChunk(pos);
+			if (pos.getY() <= level.getMinY() + 1 || pos.getY() == 0)
+				pos = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos);
+		}
+		return chegar(p, level, pos, l.nome());
+	}
+
+	private static void passeio(ServerPlayer p) {
+		if (PASSEIOS.remove(p.getUUID()) != null) {
+			aviso(p, "Passeio encerrado.");
+			return;
+		}
+		Lugares.Plano aqui = Lugares.Plano.de(p.level());
+		List<Lugares.Lugar> l = new ArrayList<>(Lugares.TODOS.values().stream().filter(x -> x.plano() == aqui && Lugares.visivel(p, x)).toList());
+		PASSEIOS.put(p.getUUID(), new Passeio(l));
+		aviso(p, "Passeio por " + l.size() + " lugares (" + aqui.nome + "). Feche o menu e aprecie; para parar, clique de novo em Passeio automático.");
+	}
+
+	@SubscribeEvent
+	public static void tick(ServerTickEvent.Post e) {
+		if (PASSEIOS.isEmpty())
+			return;
+		for (UUID u : List.copyOf(PASSEIOS.keySet())) {
+			ServerPlayer p = e.getServer().getPlayerList().getPlayer(u);
+			Passeio x = PASSEIOS.get(u);
+			if (p == null || x.faltam.isEmpty() && x.espera <= 0 || !Ferramenta.permitido(p)) {
+				PASSEIOS.remove(u);
+				if (p != null)
+					aviso(p, "Passeio concluído.");
+			} else if (x.espera-- <= 0) {
+				x.espera = PASSO_PASSEIO;
+				levar(p, x.faltam.removeFirst());
+			}
+		}
+	}
+
+	@SubscribeEvent
+	public static void parou(ServerStoppedEvent e) {
+		PASSEIOS.clear();
+		CONFIRMAR.clear();
+		Montagem.esquecerTudo();
+	}
+
+	// ================================================================ Jogador
+
+	private static void jogador() {
+		for (int v : new int[]{0, 20, 50, 80, 100})
+			a("moral:" + v, JOGADOR, "Moralidade " + v, Moralidade.descricao(v), p -> {
+				Moralidade.set(p, v);
+				aviso(p, Diagnostico.resumo(p));
+			});
+		c("energia:cheia", JOGADOR, "Energia cheia", "", "espiritismo energia_cheia");
+		a("energia:zero", JOGADOR, "Energia zerada", "Para testar habilidades sem energia.", p -> Moralidade.alterarEnergia(p, -Moralidade.ENERGIA_MAX));
+		a("recargas", JOGADOR, "Zerar tempos de espera", "Habilidades, prece, buscas e comandos podem ser usados de novo na hora.", p -> {
+			p.removeData(Moralidade.RECARGAS);
+			aviso(p, "Tempos de espera zerados.");
+		});
+		a("curar", JOGADOR, "Curar e alimentar", "Vida e fome cheias, sem efeitos nem fogo.", p -> {
+			p.setHealth(p.getMaxHealth());
+			p.getFoodData().eat(20, 1F);
+			p.removeAllEffects();
+			p.clearFire();
+		});
+		for (int v : new int[]{0, 30, 60, 90})
+			c("perturbacao:" + v, JOGADOR, "Perturbação " + v, "", "espiritismo_plano perturbacao " + v);
+		for (ClasseEspiritual x : ClasseEspiritual.values())
+			a("classe:" + x.name(), JOGADOR, "Caminho: " + titulo(x.name().toLowerCase()), "Troca o caminho sem passar pela escolha.", p -> {
+				Moralidade.definirClasse(p, x);
+				aviso(p, Diagnostico.resumo(p));
+			});
+		for (PerfilMediunico x : PerfilMediunico.values())
+			c("mediunico:" + x.name(), JOGADOR, "Mediunidade: " + titulo(x.name().toLowerCase()), "", "espiritismo_mediunidade admin definir @s " + x.name().toLowerCase());
+		c("mediunico:limpar", JOGADOR, "Mediunidade: escolher de novo", "", "espiritismo_mediunidade admin limpar @s");
+		for (EstadoEspiritual x : EstadoEspiritual.values())
+			c("estado:" + x.name(), JOGADOR, "Estado: " + titulo(x.name().toLowerCase()), "", "espiritismo_plano estado " + x.name().toLowerCase());
+		for (Necessidades.Tipo t : Necessidades.Tipo.values())
+			for (int v : new int[]{0, 80})
+				a("necessidade:" + t.name() + ":" + v, JOGADOR, t.nome + " no Umbral: " + v, "Necessidade do corpo espiritual no Umbral.", p -> Necessidades.definir(p, t, v));
+		for (String[] m : new String[][]{{"creative", "Modo criativo"}, {"survival", "Modo sobrevivência"}, {"spectator", "Modo espectador"}})
+			c("modo:" + m[0], JOGADOR, m[1], "", "gamemode " + m[0]);
+	}
+
+	// ================================================================ Missões
+
+	private static void missoes() {
+		for (int i = Jornada.FALAR_KARDEC; i <= Jornada.CONCLUIDA; i++)
+			c("etapa:" + i, MISSOES, i == Jornada.CONCLUIDA ? "Tutorial: concluído" : "Tutorial: etapa " + (i + 1), "", "espiritismo jornada " + i);
+		a("lugares:todos", MISSOES, "Marcar todos os lugares como visitados", "Conclui as missões de visita.", p -> {
+			for (Lugares.Lugar l : Lugares.TODOS.values())
+				DadosNarrativa.marcar(p, l.marca());
+			Central.avisarHud(p);
+			aviso(p, Lugares.TODOS.size() + " lugares marcados.");
+		});
+		a("lugares:nenhum", MISSOES, "Esquecer os lugares visitados", "As missões de visita voltam a ficar abertas.", p -> {
+			if (!confirmado(p, "lugares:nenhum", "Isto apaga os lugares visitados deste jogador."))
+				return;
+			for (Lugares.Lugar l : Lugares.TODOS.values())
+				DadosNarrativa.desmarcar(p, l.marca());
+			Central.avisarHud(p);
+			aviso(p, "Lugares esquecidos.");
+		});
+		a("zerar", MISSOES, "Recomeçar do zero", "Apaga TODO o progresso do mod neste jogador (moral, missões, diário, leituras, caminho), como num mundo novo. Os itens ficam.", p -> {
+			if (!confirmado(p, "zerar", "Isto apaga todo o seu progresso no mod, sem volta."))
+				return;
+			NeoForgeRegistries.ATTACHMENT_TYPES.entrySet().stream().filter(x -> Diagnostico.doMod(x.getKey().identifier())).forEach(x -> p.removeData(x.getValue()));
+			Central.avisarHud(p);
+			aviso(p, "Progresso zerado. Saia do mundo e entre de novo para começar como um jogador novo.");
+		});
+		for (Missoes.Missao m : Missoes.TODAS.values())
+			a("missao:" + m.id(), MISSOES, m.titulo(), (m.lugar().isEmpty() ? "Segue esta missão." : "Segue esta missão e leva ao lugar dela.") + " Objetivo: " + m.objetivo(), p -> {
+				Lugares.Lugar l = Lugares.get(m.lugar());
+				if (l == null || levar(p, l))
+					Central.seguir(p, m.id());
+			});
+	}
+
+	// ================================================================ NPCs
+
+	private static void npcs() {
+		a("npc:limpar", NPCS, "Remover o que criei aqui", "Remove as criaturas e carros criados por este menu que estejam carregados.", p -> {
+			int n = 0;
+			for (ServerLevel l : p.level().getServer().getAllLevels()) {
+				List<Entity> meus = new ArrayList<>();
+				for (Entity e : l.getAllEntities())
+					if (e.entityTags().contains(ETIQUETA))
+						meus.add(e);
+				meus.forEach(Entity::discard);
+				n += meus.size();
+			}
+			aviso(p, n + " removidos.");
+		});
+		for (EntityType<?> t : BuiltInRegistries.ENTITY_TYPE) {
+			Identifier id = BuiltInRegistries.ENTITY_TYPE.getKey(t);
+			if (Diagnostico.doMod(id) && !SEM_OVO.contains(id.getPath()))
+				a("npc:" + id, NPCS, titulo(id.getPath()), "Cria um à sua frente (" + id + ").", p -> criar(p, t));
+		}
+		a("aerobus", NPCS, "Chamar o aeróbus", "Em Nosso Lar: um aeróbus desce na estação mais próxima.", p -> {
+			ServerLevel l = p.level();
+			if (l.dimension() != Planos.NOSSO_LAR) {
+				erro(p, "O aeróbus só voa em Nosso Lar.");
+				return;
+			}
+			Map<String, Long> pontos = Planos.pontos(l);
+			String e = Aerobus.estacaoProxima(pontos, p.blockPosition(), 64);
+			if (e == null)
+				erro(p, "Chegue a menos de 64 blocos de uma estação (aba Ir para).");
+			else
+				aviso(p, FrotaAerobus.chamar(l, pontos, e) == null ? "Todos os aeróbus estão ocupados." : "Aeróbus descendo em " + LayoutColonia.destinosAerobus().get(e) + ".");
+		});
+		for (Perfil x : Perfis.todos().values())
+			if (x.nomeado())
+				c("perfil:" + x.id(), NPCS, "Personagem: " + x.nome(), "Traz até você.", "espiritismo_populacao personagem " + x.id());
+		for (Personagem x : Personagens.todos())
+			c("livro:" + x.id(), NPCS, "Personagem de livro: " + x.nome(), x.papel(), "personagem trazer " + x.id());
+	}
+
+	private static void criar(ServerPlayer p, EntityType<?> t) {
+		BlockPos onde = BlockPos.containing(p.position().add(p.getForward().multiply(1, 0, 1).normalize().scale(3)));
+		Entity e = t.spawn(p.level(), onde, EntitySpawnReason.COMMAND);
+		if (e == null) {
+			erro(p, "Não foi possível criar " + t.getDescription().getString() + " aqui.");
+			return;
+		}
+		e.addTag(ETIQUETA);
+		aviso(p, t.getDescription().getString() + " em " + onde.toShortString() + ".");
+	}
+
+	// ================================================================ Itens
+
+	private static List<Item> itensDoMod() {
+		return BuiltInRegistries.ITEM.stream().filter(i -> Diagnostico.doMod(BuiltInRegistries.ITEM.getKey(i))).toList();
+	}
+
+	private static void itens() {
+		a("itens:todos", ITENS, "Todos os itens, em caixas", "Um de cada item do mod, em caixas de shulker.", p -> {
+			List<Item> l = itensDoMod();
+			for (int i = 0; i < l.size(); i += 27) {
+				ItemStack caixa = new ItemStack(Items.SHULKER_BOX);
+				caixa.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(l.subList(i, Math.min(l.size(), i + 27)).stream().map(ItemStack::new).toList()));
+				caixa.set(DataComponents.CUSTOM_NAME, Component.literal("Itens do mod " + (i / 27 + 1)));
+				dar(p, caixa);
+			}
+			aviso(p, l.size() + " itens em " + (l.size() + 26) / 27 + " caixas.");
+		});
+		for (Item i : itensDoMod())
+			a("item:" + BuiltInRegistries.ITEM.getKey(i), ITENS, "", BuiltInRegistries.ITEM.getKey(i).toString(), p -> dar(p, new ItemStack(i, Math.min(16, i.getDefaultMaxStackSize()))));
+	}
+
+	private static void dar(ServerPlayer p, ItemStack s) {
+		if (!p.getInventory().add(s))
+			p.drop(s, false);
+	}
+
+	// ================================================================ Construir
+
+	private static void construir(ServerPlayer p, Modelo m) {
+		if (p.level() != p.level().getServer().overworld()) {
+			erro(p, "Construa na Terra: Nosso Lar e o Umbral têm traçado próprio.");
+			return;
+		}
+		Montagem.colocar(p, m);
+		aviso(p, titulo(m.id) + " erguido ao norte. Para tirar: aba Conferir, \"Desfazer a última construção\".");
+	}
+
+	// ================================================================ Telas
+
+	private static void telas() {
+		c("tela:guia", TELAS, "Livro de Missões", "", "guia");
+		c("tela:jornadas", TELAS, "Central de Jornadas", "", "jornadas");
+		c("tela:biblioteca", TELAS, "Biblioteca", "", "biblioteca");
+		c("tela:trilha", TELAS, "Biblioteca: trilha de estudo", "", "biblioteca trilha");
+		c("tela:glossario", TELAS, "Biblioteca: glossário", "", "biblioteca glossario");
+		c("tela:diario", TELAS, "Diário da jornada", "", "diario");
+		c("tela:mapa", TELAS, "Mapa", "", "mapa");
+		c("tela:agenda", TELAS, "Agenda", "", "agenda");
+		c("tela:evangelho", TELAS, "Evangelho no Lar", "", "evangelho_no_lar");
+		a("tela:caminho", TELAS, "Escolha do caminho", "Médium, Doutrinador ou Trabalhador.", p -> PacketDistributor.sendToPlayer(p, new Pacotes.AbrirEscolhaClasse()));
+		c("tela:mediunidade", TELAS, "Perfil mediúnico", "Abre a escolha se o perfil ainda não foi definido.", "espiritismo_mediunidade perfil");
+		c("tela:vale", TELAS, "Painel do Vale", "Tema sensível.", "espiritismo_vale painel");
+	}
+
+	// ================================================================ Eventos
+
+	private static void eventos() {
+		c("sonho:bom", EVENTOS, "Sonho: desdobramento", "Visita a Nosso Lar durante o sono.", "espiritismo_plano sonho desdobramento");
+		c("sonho:ruim", EVENTOS, "Sonho: pesadelo", "", "espiritismo_plano sonho pesadelo");
+		c("sonho:fim", EVENTOS, "Acordar do sonho", "", "espiritismo_plano sonho acordar");
+		a("desencarnar", EVENTOS, "Desencarnar", "Testa a passagem de verdade: o destino depende da moralidade. Você pode perder os itens.", p -> {
+			if (confirmado(p, "desencarnar", "Seu personagem vai desencarnar e pode largar os itens."))
+				comando(p, "kill @s");
+		});
+		c("reencarnar", EVENTOS, "Reencarnar", "", "espiritismo_plano reencarnar");
+		c("prece", EVENTOS, "Fazer prece", "", "espiritismo_prece");
+		c("socorro", EVENTOS, "Pedir socorro", "Chama o socorrista, no Umbral.", "espiritismo_socorro pedir");
+		c("resgatar", EVENTOS, "Ser resgatado", "", "espiritismo_plano resgatar");
+		c("caravana", EVENTOS, "Chegada da caravana", "No Vale do Umbral.", "espiritismo_vale caravana");
+		c("evangelho", EVENTOS, "Iniciar Evangelho no Lar", "", "evangelho_no_lar iniciar");
+		for (String[] h : new String[][]{{"day", "Amanhecer"}, {"noon", "Meio-dia"}, {"night", "Noite"}, {"midnight", "Meia-noite"}})
+			c("hora:" + h[0], EVENTOS, "Hora: " + h[1], "", "time set " + h[0]);
+		for (String[] t : new String[][]{{"clear", "limpo"}, {"rain", "chuva"}, {"thunder", "tempestade"}})
+			c("tempo:" + t[0], EVENTOS, "Tempo: " + t[1], "", "weather " + t[0]);
+	}
+
+	// ================================================================ Sons
+
+	private static void sons() {
+		c("som:parar", SONS, "Parar todos os sons", "", "stopsound @s");
+		for (SoundEvent s : BuiltInRegistries.SOUND_EVENT) {
+			Identifier id = BuiltInRegistries.SOUND_EVENT.getKey(s);
+			if (Diagnostico.doMod(id))
+				a("som:" + id, SONS, titulo(id.getPath().replace('.', ' ')), "Toca só para você (" + id + ").", p -> p.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundEntityPacket(
+						BuiltInRegistries.SOUND_EVENT.wrapAsHolder(s), SoundSource.MASTER, p, 1F, 1F, p.getRandom().nextLong())));
+		}
+	}
+
+	// ================================================================ Conferir
+
+	private static void conferir() {
+		a("conferir:tudo", CONFERIR, "Conferir o mod inteiro", "Procura lugares sem destino, missões soltas, entidades com erro, nomes, modelos e sons que faltam. Grava um relatório em arquivo.", Diagnostico::rodar);
+		a("conferir:desempenho", CONFERIR, "Desempenho", "Tempo por tick, memória e quantas entidades há em cada plano.", Diagnostico::desempenho);
+		a("conferir:desfazer", CONFERIR, "Desfazer a última construção", "Devolve o terreno como estava antes da última construção da aba Construir.",
+				p -> aviso(p, Montagem.desfazer(p) ? "Terreno devolvido." : "Não há construção para desfazer."));
+		c("conferir:estado", CONFERIR, "Meu estado espiritual", "", "espiritismo_plano estado");
+		c("conferir:populacao", CONFERIR, "Moradores e personagens", "", "espiritismo_populacao info");
+		c("conferir:colonia", CONFERIR, "Construção de Nosso Lar", "", "colonia status");
+		c("conferir:postos", CONFERIR, "Postos do Umbral", "", "espiritismo_plano postos");
+		c("conferir:vale", CONFERIR, "Região do Umbral e necessidades", "", "espiritismo_vale info");
+		c("conferir:cidades", CONFERIR, "Cidades grandes próximas", "", "cidades");
+		c("conferir:entidades", CONFERIR, "Contar entidades", "", "espiritismo_admin entidades contar");
+		c("conferir:orfas", CONFERIR, "Limpar entidades temporárias perdidas", "", "espiritismo_admin entidades limpar");
+		c("conferir:seguro", CONFERIR, "Voltar ao último local seguro", "", "espiritismo_admin teleporte ultimo_seguro");
+		c("conferir:config", CONFERIR, "Configurações do mod", "", "espiritismo_admin config");
+	}
+}
