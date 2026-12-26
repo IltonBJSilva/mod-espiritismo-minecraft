@@ -10,8 +10,8 @@
     "D": "minecraft:orange_dye"
   },
   "pattern": [
-    null,
-    "IFI",
+    "IGI",
+    "FFI",
     "CDC"
   ],
   "result": {

@@ -10,7 +10,7 @@
     "D": "minecraft:white_dye"
   },
   "pattern": [
-    null,
+    "G G",
     "IFI",
     "CDC"
   ],

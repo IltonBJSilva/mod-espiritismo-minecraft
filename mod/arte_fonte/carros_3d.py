@@ -920,6 +920,7 @@ def itens(ms):
         escrever(os.path.join(ATIVOS, "models", "item", "transito_" + item + ".json"), {"parent": "minecraft:item/generated", "textures": {"layer0": ns + "item/transito/" + item}})
         topo = {"hatch": "IGI", "seda": "GGI", "suv": "GGG", "picape": "IGG"}.get(modelo)
         chave, forma = {"I": "minecraft:iron_ingot", "G": "minecraft:glass", "F": "minecraft:furnace", "C": "minecraft:leather", "D": f"minecraft:{corante}_dye"}, [topo, "IFI", "CDC"]
+        forma = {"moto": [" G ", "IFI", "CDC"], "antigo": ["G G", "IFI", "CDC"], "conversivel": ["G  ", "IFI", "CDC"], "perua": ["GGG", "GFI", "CDC"], "van": ["IGG", "GFI", "CDC"], "caminhao": ["IGI", "FFI", "CDC"]}.get(modelo, forma)
         if modelo == "bicicleta":
             chave, forma = {"I": "minecraft:iron_ingot", "C": "minecraft:leather", "D": f"minecraft:{corante}_dye"}, ["I C", "IDI", "I I"]
         if modelo == "patinete":

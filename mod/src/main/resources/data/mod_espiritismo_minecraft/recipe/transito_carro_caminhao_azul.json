@@ -10,8 +10,8 @@
     "D": "minecraft:blue_dye"
   },
   "pattern": [
-    null,
-    "IFI",
+    "IGI",
+    "FFI",
     "CDC"
   ],
   "result": {

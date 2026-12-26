@@ -10,7 +10,7 @@
     "D": "minecraft:light_blue_dye"
   },
   "pattern": [
-    null,
+    "G G",
     "IFI",
     "CDC"
   ],

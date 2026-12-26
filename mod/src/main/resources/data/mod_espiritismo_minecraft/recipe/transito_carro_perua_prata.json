@@ -10,8 +10,8 @@
     "D": "minecraft:light_gray_dye"
   },
   "pattern": [
-    null,
-    "IFI",
+    "GGG",
+    "GFI",
     "CDC"
   ],
   "result": {
