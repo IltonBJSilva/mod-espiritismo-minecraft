@@ -1,10 +1,8 @@
 {
   "item.mod_espiritismo_minecraft.bola": "Football",
   "tooltip.mod_espiritismo_minecraft.bola": "Use to drop it, then run into it to kick. Sneak and use it to pick it up.",
-  "item.mod_espiritismo_minecraft.pipa": "Kite",
-  "tooltip.mod_espiritismo_minecraft.pipa": "Use outdoors to fly it; use again to reel it in. Plain string only, away from power lines.",
   "item.mod_espiritismo_minecraft.camera_fotografica": "Camera",
-  "tooltip.mod_espiritismo_minecraft.camera_fotografica": "Use to open photo mode. Photos go to your album, on your computer. Key P also opens it.",
+  "tooltip.mod_espiritismo_minecraft.camera_fotografica": "Use to open photo mode. Photos go to your album, on your computer. Key Y also opens it.",
   "item.mod_espiritismo_minecraft.racao": "Pet Food",
   "tooltip.mod_espiritismo_minecraft.racao": "Food for dogs and cats. Helps earn a lost pet's trust.",
   "item.mod_espiritismo_minecraft.canjica": "Hominy Pudding",
@@ -41,10 +39,14 @@
   "subtitles.espiritismo_lazer.jogo.torcida": "Crowd cheers",
   "subtitles.espiritismo_lazer.jogo.aplauso": "Applause",
   "subtitles.espiritismo_lazer.jogo.clique": "Camera clicks",
-  "subtitles.espiritismo_lazer.jogo.pedra": "Domino tile on the table",
-  "subtitles.espiritismo_lazer.jogo.acerto": "Right note",
   "subtitles.espiritismo_lazer.cidade.passaros": "Morning birds",
   "subtitles.espiritismo_lazer.cidade.grilos": "Crickets",
   "subtitles.espiritismo_lazer.cidade.burburinho": "Market chatter",
-  "subtitles.espiritismo_lazer.cidade.fabrica": "Distant machinery"
+  "subtitles.espiritismo_lazer.cidade.fabrica": "Distant machinery",
+  "key.espiritismo_lazer.foto": "Photo mode",
+  "entity.mod_espiritismo_minecraft.bicho": "Pet",
+  "entity.mod_espiritismo_minecraft.bola": "Football",
+  "entity.mod_espiritismo_minecraft.lazer_figura": "Resident",
+  "entity.mod_espiritismo_minecraft.lazer_adereco": "Decoration",
+  "entity.mod_espiritismo_minecraft.lazer_assento": "Chair"
 }

@@ -1,4 +1,4 @@
-"""Peças 3D do lazer e das festas: bola, gol, placar, pipa, câmera, comidas, decoração, coletes, instrumentos e os bichos (em
+"""Peças 3D do lazer e das festas: bola, gol, placar, câmera, comidas, decoração, coletes, instrumentos e os bichos (em
 partes, para mexer pernas, cabeça e rabo). Gera texturas, modelos, itens, receitas e as traduções de espiritismo_lazer.
 
 Uso (na pasta do workspace):  python arte_fonte/lazer_3d.py [previa.png]
@@ -143,20 +143,12 @@ for c in ("azul", "laranja"):
     m.cx((3.7, 5.2, 5.7), (12.3, 16.2, 10.3), "colete_" + c)
     m.cx((6.6, 9, 10.3), (9.4, 13, 10.36), "branco", so=("south",)); m.cx((6.6, 9, 5.64), (9.4, 13, 5.7), "branco", so=("north",))
 
-# ================================================================ Pipa, câmera, comida de bicho
-m = P("pipa", mostra(.8, giro=0))
-for k, c in enumerate(("vermelho", "amarelo", "azul", "verde")):
-    x, y = (2 if k % 2 == 0 else 8), (8 if k < 2 else 2)
-    m.cx((x, y, 7.9), (x + 6, y + 6, 8.1), c, rot("z", 45))
-m.cx((7.75, -.6, 7.7), (8.25, 16.6, 7.9), "madeira"); m.cx((-.6, 7.75, 7.6), (16.6, 8.25, 7.8), "madeira")
-for k in range(5):
-    m.cx((7.85, -2.6 - 2.6 * k, 7.95), (8.15, -.4 - 2.6 * k, 8.05), "branco"); m.cx((6.6, -2.4 - 2.6 * k, 7.9), (9.4, -1.5 - 2.6 * k, 8.1), ("amarelo", "vermelho", "azul", "verde", "rosa")[k])
-item("pipa", "Pipa", "Kite", "Use ao ar livre para empinar; use de novo para recolher. Linha comum, sem cerol, longe dos fios.", "Use outdoors to fly it; use again to reel it in. Plain string only, away from power lines.")
+# ================================================================ Câmera, comida de bicho
 m = P("camera_fotografica", mostra(.95, giro=35))
 m.cx((2.5, 4, 5.5), (13.5, 11, 10), "couro"); m.cx((2.4, 9.6, 5.4), (13.6, 11.6, 10.1), "metal"); m.cx((2.4, 3.6, 5.4), (13.6, 4.6, 10.1), "metal")
 m.cx((5.2, 4.8, 10), (10.8, 10.2, 11.4), "metal_escuro"); m.cx((5.7, 5.3, 11.4), (10.3, 9.7, 13), "preto"); m.cx((6.3, 5.9, 13), (9.7, 9.1, 13.15), "lente")
 m.cx((6.4, 11.6, 6.4), (9.6, 13.2, 9.6), "metal"); m.cx((6.9, 12, 9.6), (9.1, 12.8, 9.7), "luz"); m.cx((3.4, 11.6, 7), (5, 12.5, 8.6), "vermelho"); m.cx((11, 11.6, 6.8), (13, 12.3, 8.8), "metal_escuro")
-item("camera_fotografica", "Câmera Fotográfica", "Camera", "Use para abrir o modo foto. As fotos vão para o seu álbum, no seu computador. Tecla P também abre.", "Use to open photo mode. Photos go to your album, on your computer. Key P also opens it.")
+item("camera_fotografica", "Câmera Fotográfica", "Camera", "Use para abrir o modo foto. As fotos vão para o seu álbum, no seu computador. A tecla Y também abre.", "Use to open photo mode. Photos go to your album, on your computer. Key Y also opens it.")
 m = P("racao", mostra(.9, giro=35))
 m.cx((3.5, 0, 5), (12.5, 12, 11), "laranja"); m.cx((3.5, 12, 6.4), (12.5, 14, 9.6), "laranja"); m.cx((3.3, 13.6, 6.2), (12.7, 14.4, 9.8), "branco")
 m.cx((5, 3, 11), (11, 9, 11.2), "branco"); m.cx((6.8, 4, 11.2), (9.2, 6, 11.3), "couro")
@@ -332,7 +324,6 @@ m = P("coleira"); m.cx((5.2, 7, 7), (10.8, 8, 11), "coleira"); m.cx((7.4, 6, 11)
 # ================================================================ Arquivos
 REC = {
     "bola": {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["CWC", "WSW", "CWC"], "key": {"C": "minecraft:leather", "W": "#minecraft:wool", "S": "minecraft:slime_ball"}},
-    "pipa": {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["PSP", "SPS", " F "], "key": {"P": "minecraft:paper", "S": "minecraft:stick", "F": "minecraft:string"}},
     "camera_fotografica": {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["IRI", "LGL", "III"], "key": {"I": "minecraft:iron_ingot", "R": "minecraft:redstone", "L": "minecraft:leather", "G": "minecraft:glass"}},
     "racao": {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": ["minecraft:wheat", "minecraft:carrot", "minecraft:bone_meal"]},
 }

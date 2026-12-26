@@ -331,27 +331,5 @@
    }
   ],
   "subtitle": "subtitles.espiritismo_lazer.jogo.clique"
- },
- "jogo.pedra": {
-  "sounds": [
-   {
-    "name": "espiritismo_lazer:jogo/pedra1",
-    "attenuation_distance": 12
-   },
-   {
-    "name": "espiritismo_lazer:jogo/pedra2",
-    "attenuation_distance": 12
-   }
-  ],
-  "subtitle": "subtitles.espiritismo_lazer.jogo.pedra"
- },
- "jogo.acerto": {
-  "sounds": [
-   {
-    "name": "espiritismo_lazer:jogo/acerto",
-    "attenuation_distance": 8
-   }
-  ],
-  "subtitle": "subtitles.espiritismo_lazer.jogo.acerto"
  }
 }

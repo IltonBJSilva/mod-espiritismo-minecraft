@@ -1,10 +1,8 @@
 {
   "item.mod_espiritismo_minecraft.bola": "Bola de Futebol",
   "tooltip.mod_espiritismo_minecraft.bola": "Use para soltar no chão e chute correndo nela. Agache e use nela para guardar.",
-  "item.mod_espiritismo_minecraft.pipa": "Pipa",
-  "tooltip.mod_espiritismo_minecraft.pipa": "Use ao ar livre para empinar; use de novo para recolher. Linha comum, sem cerol, longe dos fios.",
   "item.mod_espiritismo_minecraft.camera_fotografica": "Câmera Fotográfica",
-  "tooltip.mod_espiritismo_minecraft.camera_fotografica": "Use para abrir o modo foto. As fotos vão para o seu álbum, no seu computador. Tecla P também abre.",
+  "tooltip.mod_espiritismo_minecraft.camera_fotografica": "Use para abrir o modo foto. As fotos vão para o seu álbum, no seu computador. A tecla Y também abre.",
   "item.mod_espiritismo_minecraft.racao": "Ração",
   "tooltip.mod_espiritismo_minecraft.racao": "Comida para cães e gatos. Ajuda a ganhar a confiança de um bicho perdido.",
   "item.mod_espiritismo_minecraft.canjica": "Canjica",
@@ -41,10 +39,14 @@
   "subtitles.espiritismo_lazer.jogo.torcida": "Torcida comemora",
   "subtitles.espiritismo_lazer.jogo.aplauso": "Aplausos",
   "subtitles.espiritismo_lazer.jogo.clique": "Clique da câmera",
-  "subtitles.espiritismo_lazer.jogo.pedra": "Pedra de dominó na mesa",
-  "subtitles.espiritismo_lazer.jogo.acerto": "Nota certa",
   "subtitles.espiritismo_lazer.cidade.passaros": "Pássaros da manhã",
   "subtitles.espiritismo_lazer.cidade.grilos": "Grilos",
   "subtitles.espiritismo_lazer.cidade.burburinho": "Conversa na feira",
-  "subtitles.espiritismo_lazer.cidade.fabrica": "Máquinas ao longe"
+  "subtitles.espiritismo_lazer.cidade.fabrica": "Máquinas ao longe",
+  "key.espiritismo_lazer.foto": "Modo foto",
+  "entity.mod_espiritismo_minecraft.bicho": "Bicho",
+  "entity.mod_espiritismo_minecraft.bola": "Bola de Futebol",
+  "entity.mod_espiritismo_minecraft.lazer_figura": "Morador",
+  "entity.mod_espiritismo_minecraft.lazer_adereco": "Decoração",
+  "entity.mod_espiritismo_minecraft.lazer_assento": "Cadeira"
 }

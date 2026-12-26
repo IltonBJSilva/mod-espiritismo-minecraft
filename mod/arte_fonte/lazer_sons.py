@@ -579,20 +579,6 @@ def clique():
     return s.acabar(x, .3, .1, .1)
 
 
-def pedra(i):
-    r = rng_de("pedra", i)
-    x = vazio(.3)
-    soma(x, curto(.07, lambda u, n: (np.sin(TAU * (1250 + 170 * i) * u) + .6 * np.sin(TAU * (2700 + 210 * i) * u)) * np.exp(-u * 95) + .4 * r.standard_normal(n) * np.exp(-u * 400)) * .5, .003)
-    soma(x, tambor(190, .1, r, .3) * .5, .004)
-    return s.acabar(x, .4, .12, .08)
-
-
-def acerto():
-    x = vazio(.6)
-    soma(x, tocar("sino", midi("A5"), .4, .6, rng_de("acerto")), 0)
-    return s.acabar(x, .6, .2, .15)
-
-
 # ================================================================ Catálogo: arquivo -> (função, grupo, canais, circular)
 CANC = {"cancao/" + n: (lambda n=n: cancao(n)[0], "musica", 2, False) for n in CANCOES}
 FESTAS = {"junina": f_junina, "natal": f_natal, "pascoa": f_pascoa, "rosh": f_rosh, "eid": f_eid, "diwali": f_diwali, "vesak": f_vesak, "iemanja": f_iemanja, "livro": f_livro, "aniversario": f_aniversario, "feira": f_feira}
@@ -603,11 +589,11 @@ TUDO = {**CANC, "filme/a_semente": (filme, "musica", 1, False), **{"festa/" + n:
         **{n: (f, "efeito", 1, False) for n, f in {"cidade/sino": sino_igreja, "cidade/apito": apito_fabrica, "cidade/galo": galo, "cidade/campainha": campainha, "cidade/gaivota1": lambda: gaivota(0), "cidade/gaivota2": lambda: gaivota(1),
            "bicho/latido1": lambda: latido(0), "bicho/latido2": lambda: latido(1), "bicho/latido3": lambda: latido(2), "bicho/ganido1": lambda: ganido(0), "bicho/ganido2": lambda: ganido(1), "bicho/miado1": lambda: miado(0),
            "bicho/miado2": lambda: miado(1), "bicho/miado3": lambda: miado(2), "jogo/chute1": lambda: chute(0), "jogo/chute2": lambda: chute(1), "jogo/chute3": lambda: chute(2), "jogo/apito": apito, "jogo/torcida": torcida,
-           "jogo/aplauso": aplauso, "jogo/clique": clique, "jogo/pedra1": lambda: pedra(0), "jogo/pedra2": lambda: pedra(1), "jogo/acerto": acerto}.items()}}
+           "jogo/aplauso": aplauso, "jogo/clique": clique}.items()}}
 LEGENDAS = {"cidade.sino": ("Sino ao longe", "Distant bell", 48), "cidade.apito": ("Apito da fábrica", "Factory whistle", 48), "cidade.galo": ("Galo canta", "Rooster crows", 32), "cidade.campainha": ("Campainha de bicicleta", "Bicycle bell", 20),
             "cidade.gaivota": ("Gaivotas", "Seagulls", 40), "bicho.latido": ("Cachorro late", "Dog barks", 20), "bicho.ganido": ("Cachorro gane baixinho", "Dog whines", 14), "bicho.miado": ("Gato mia", "Cat meows", 16),
             "bicho.ronronar": ("Gato ronrona", "Cat purrs", 6), "jogo.chute": ("Chute na bola", "Ball kicked", 20), "jogo.apito": ("Apito do juiz", "Referee whistle", 32), "jogo.torcida": ("Torcida comemora", "Crowd cheers", 32),
-            "jogo.aplauso": ("Aplausos", "Applause", 28), "jogo.clique": ("Clique da câmera", "Camera clicks", 10), "jogo.pedra": ("Pedra de dominó na mesa", "Domino tile on the table", 12), "jogo.acerto": ("Nota certa", "Right note", 8),
+            "jogo.aplauso": ("Aplausos", "Applause", 28), "jogo.clique": ("Clique da câmera", "Camera clicks", 10), 
             "cidade.passaros": ("Pássaros da manhã", "Morning birds", 16), "cidade.grilos": ("Grilos", "Crickets", 16), "cidade.burburinho": ("Conversa na feira", "Market chatter", 24), "cidade.fabrica": ("Máquinas ao longe", "Distant machinery", 40)}
 
 
