@@ -109,7 +109,7 @@ public class TelaConversa extends Screen {
 		int y = Math.max(4, height - altoFala - altoOps - 12);
 
 		painel(g, x, y, w, altoFala);
-		rosto(g, x + 6, y + 7, retrato, altoFala - 14, mx, my);
+		rosto(g, minecraft.level == null ? null : minecraft.level.getEntity(m.entidade()), x + 6, y + 7, retrato, altoFala - 14, mx, !completa());
 		g.text(font, m.nome(), tx, y + 8, OURO);
 		g.text(font, m.papel(), tx + font.width(m.nome()) + 6, y + 8, SUAVE);
 		confianca(g, x + w - 70, y + 9);
@@ -194,11 +194,12 @@ public class TelaConversa extends Screen {
 		g.fill(meio, y - 1, meio + 1, y + 6, 0xFFFFFFFF);
 	}
 
-	private void rosto(GuiGraphicsExtractor g, int x, int y, int w, int h, int mx, int my) {
+	/** Busto de {@code e} numa moldura; {@code falando} mexe a cabeça. */
+	static void rosto(GuiGraphicsExtractor g, @org.jspecify.annotations.Nullable Entity e, int x, int y, int w, int h, int mx, boolean falando) {
 		g.fillGradient(x, y, x + w, y + h, 0xFF6F93B8, 0xFF2C4260);
-		Entity e = minecraft.level == null ? null : minecraft.level.getEntity(m.entidade());
 		if (e != null) {
-			EntityRenderState s = minecraft.getEntityRenderDispatcher().getRenderer(e).createRenderState(e, 1F);
+			EntityRenderState s = Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(e).createRenderState(e, 1F);
+			net.mcreator.modespiritismominecraft.espiritismo.transito.client.FiguraRenderer.paraRetrato(s);
 			s.shadowPieces.clear();
 			s.outlineColor = 0;
 			s.nameTag = null;
@@ -208,7 +209,7 @@ public class TelaConversa extends Screen {
 			if (s instanceof LivingEntityRenderState v) {
 				v.bodyRot = 180F + gx * 14F + 12F;
 				v.yRot = gx * 18F;
-				v.xRot = completa() ? 0F : Mth.sin(Util.getMillis() / 110F) * 5F; // mexe a cabeça enquanto fala
+				v.xRot = falando ? Mth.sin(Util.getMillis() / 110F) * 5F : 0F; // mexe a cabeça enquanto fala
 			}
 			g.entity(s, h * 0.9F, new Vector3f(0F, e.getBbHeight() * 0.76F, 0F), new Quaternionf().rotateZ(Mth.PI), null, x, y, x + w, y + h);
 		}
