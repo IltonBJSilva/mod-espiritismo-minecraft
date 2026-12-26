@@ -366,8 +366,8 @@ public final class Moradia {
 
 	// ================================================================ Portas, blocos e baús
 
-	private static boolean isento(Player p) {
-		return p.isCreative() || p.isSpectator();
+	private static boolean isento(ServerPlayer p) {
+		return !p.gameMode.getGameModeForPlayer().isSurvival();
 	}
 
 	private static void refazer(ServerLevel l, BlockPos pos) {

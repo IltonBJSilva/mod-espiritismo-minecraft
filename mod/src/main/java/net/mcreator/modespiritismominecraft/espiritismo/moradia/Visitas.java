@@ -289,8 +289,9 @@ public final class Visitas {
 			if (v.t < 0)
 				return;
 			v.f = FiguraEntity.criar(l, fora.getBottomCenter(), 0, v.quem, FiguraEntity.Pose.EM_PE, false);
-			if (v.f == null) {
-				tirar(v);
+			if (v.f == null) { // a rua ainda não está ativa: espera um pouco
+				if (v.t > 200)
+					tirar(v);
 				return;
 			}
 			v.f.olhar(v.i.entrada().getCenter());

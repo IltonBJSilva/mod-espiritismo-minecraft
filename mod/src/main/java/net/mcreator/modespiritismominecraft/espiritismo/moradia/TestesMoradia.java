@@ -193,6 +193,7 @@ public final class TestesMoradia {
 		ServerLevel l = h.getLevel();
 		Imovel i = casinha(h);
 		l.setBlock(h.absolutePos(new BlockPos(5, 1, 6)), RegistroMoradia.SOFA.get().defaultBlockState(), 3);
+		var area = AreaTeste.carregar(l, i.placa().getX() - 6, i.placa().getZ() - 2, i.placa().getX() + 4, i.placa().getZ() + 8);
 		ServerPlayer p = jogador(h, new BlockPos(3, 1, 4));
 		Carteira.guardar(p, 2000);
 		Moradia.fechar(p, i, false);
@@ -200,20 +201,25 @@ public final class TestesMoradia {
 		String cedo = Visitas.convidar(p, q.id());
 		p.getData(RegistroConvivio.VINCULOS).de(q.id()).aproximar(30);
 		Visitas.convidar(p, q.id());
+		List<String> fases = new java.util.ArrayList<>();
 		h.onEachTick(() -> {
+			String f = Visitas.fase(p) + (l.isPositionEntityTicking(Decoracao.fora(i)) ? "" : " (lugar parado)") + (p.isRemoved() ? " (sem jogador)" : "");
+			if (fases.isEmpty() || !fases.getLast().equals(f))
+				fases.add(f);
 			if (Visitas.fase(p) == Visitas.Fase.NA_PORTA)
 				Moradia.porta(l, i.entrada(), true);
 		});
 		h.runAfterDelay(320, () -> {
 			try {
 				h.assertTrue(cedo.contains("próximos"), "só amigo aceita: " + cedo);
-				h.assertTrue(Visitas.fase(p) == Visitas.Fase.SENTADA, "devia estar na sala: " + Visitas.fase(p));
+				h.assertTrue(Visitas.fase(p) == Visitas.Fase.SENTADA, "devia estar na sala: " + fases);
 				h.assertTrue(Visitas.figura(p).blockPosition().equals(h.absolutePos(new BlockPos(5, 1, 6))), "sentou no sofá: " + Visitas.figura(p).position());
 				h.assertTrue(Decoracao.ler(l, i).comentarios(q, RandomSource.create(1)).stream().noneMatch(s -> s.contains("livro")), "não comenta o que não há");
 			} finally {
 				if (Visitas.figura(p) != null)
 					Visitas.figura(p).discard();
 				limpar(h, i, p);
+				AreaTeste.soltar(l, area);
 			}
 			h.succeed();
 		});
