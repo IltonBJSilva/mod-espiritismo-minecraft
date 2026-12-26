@@ -68,6 +68,20 @@ public final class Ensaio {
 		return n[0] + " móveis no lugar.";
 	}
 
+	/** Um piso claro no alto, acima dos prédios, com os móveis em fila: nada da cidade é trocado. */
+	public static void mostruario(ServerPlayer p) {
+		ServerLevel l = p.level();
+		BlockPos a = p.blockPosition();
+		int y = l.getMinY();
+		for (BlockPos q : BlockPos.betweenClosed(a.offset(-12, 0, -4), a.offset(12, 0, 10)))
+			y = Math.max(y, l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, q.getX(), q.getZ()));
+		BlockPos b = a.atY(Math.min(y + 6, l.getMaxY() - 8));
+		for (BlockPos q : BlockPos.betweenClosed(b.offset(-12, -1, -4), b.offset(12, -1, 10)))
+			l.setBlock(q, net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState(), 2);
+		p.teleportTo(l, b.getX() + 0.5, b.getY(), b.getZ() + 0.5, java.util.Set.of(), 0, 10, true);
+		vitrine(p);
+	}
+
 	/** Todos os móveis em fila, em frente ao jogador, para olhar de perto. */
 	public static void vitrine(ServerPlayer p) {
 		ServerLevel l = p.level();
