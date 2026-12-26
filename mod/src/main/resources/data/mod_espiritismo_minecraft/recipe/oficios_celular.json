@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "minecraft:iron_nugget",
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone",
+    "N": "minecraft:gold_nugget"
+  },
+  "pattern": [
+    "IGI",
+    "IRI",
+    "INI"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:celular"
+  }
+}

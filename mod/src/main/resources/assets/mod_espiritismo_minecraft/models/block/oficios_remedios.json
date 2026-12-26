@@ -1,0 +1,367 @@
+{
+  "parent": "minecraft:block/block",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        205,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.34,
+        0.34,
+        0.34
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.51,
+        0.51,
+        0.51
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        135,
+        0
+      ],
+      "scale": [
+        0.544,
+        0.544,
+        0.544
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "scale": [
+        0.544,
+        0.544,
+        0.544
+      ]
+    }
+  },
+  "textures": {
+    "caixinha_remedio": "mod_espiritismo_minecraft:block/modelos/caixinha_remedio",
+    "madeira": "mod_espiritismo_minecraft:block/modelos/madeira",
+    "etiqueta": "mod_espiritismo_minecraft:block/modelos/etiqueta",
+    "particle": "mod_espiritismo_minecraft:block/modelos/caixinha_remedio"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        1,
+        6
+      ],
+      "to": [
+        9.4,
+        8,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            8,
+            9.4,
+            15
+          ],
+          "texture": "#caixinha_remedio"
+        },
+        "south": {
+          "uv": [
+            3,
+            8,
+            9.4,
+            15
+          ],
+          "texture": "#caixinha_remedio"
+        },
+        "east": {
+          "uv": [
+            6,
+            8,
+            10,
+            15
+          ],
+          "texture": "#caixinha_remedio"
+        },
+        "west": {
+          "uv": [
+            6,
+            8,
+            10,
+            15
+          ],
+          "texture": "#caixinha_remedio"
+        },
+        "up": {
+          "uv": [
+            3,
+            6,
+            9.4,
+            10
+          ],
+          "texture": "#caixinha_remedio"
+        },
+        "down": {
+          "uv": [
+            3,
+            6,
+            9.4,
+            10
+          ],
+          "texture": "#caixinha_remedio"
+        }
+      }
+    },
+    {
+      "from": [
+        9.8,
+        1,
+        6.4
+      ],
+      "to": [
+        13,
+        6.4,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.8,
+            9.6,
+            13.0,
+            15.0
+          ],
+          "texture": "#madeira"
+        },
+        "south": {
+          "uv": [
+            9.8,
+            9.6,
+            13.0,
+            15.0
+          ],
+          "texture": "#madeira"
+        },
+        "east": {
+          "uv": [
+            6.4,
+            9.6,
+            9.6,
+            15.0
+          ],
+          "texture": "#madeira"
+        },
+        "west": {
+          "uv": [
+            6.4,
+            9.6,
+            9.6,
+            15.0
+          ],
+          "texture": "#madeira"
+        },
+        "up": {
+          "uv": [
+            9.8,
+            6.4,
+            13.0,
+            9.6
+          ],
+          "texture": "#madeira"
+        },
+        "down": {
+          "uv": [
+            9.8,
+            6.4,
+            13.0,
+            9.6
+          ],
+          "texture": "#madeira"
+        }
+      }
+    },
+    {
+      "from": [
+        10.2,
+        6.4,
+        6.8
+      ],
+      "to": [
+        12.6,
+        8,
+        9.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.2,
+            8,
+            12.6,
+            9.6
+          ],
+          "texture": "#etiqueta"
+        },
+        "south": {
+          "uv": [
+            10.2,
+            8,
+            12.6,
+            9.6
+          ],
+          "texture": "#etiqueta"
+        },
+        "east": {
+          "uv": [
+            6.8,
+            8,
+            9.2,
+            9.6
+          ],
+          "texture": "#etiqueta"
+        },
+        "west": {
+          "uv": [
+            6.8,
+            8,
+            9.2,
+            9.6
+          ],
+          "texture": "#etiqueta"
+        },
+        "up": {
+          "uv": [
+            10.2,
+            6.8,
+            12.6,
+            9.2
+          ],
+          "texture": "#etiqueta"
+        },
+        "down": {
+          "uv": [
+            10.2,
+            6.8,
+            12.6,
+            9.2
+          ],
+          "texture": "#etiqueta"
+        }
+      }
+    },
+    {
+      "from": [
+        9.7,
+        2.4,
+        6.3
+      ],
+      "to": [
+        13.1,
+        5,
+        9.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#etiqueta"
+        },
+        "south": {
+          "uv": [
+            9.7,
+            11,
+            13.1,
+            13.6
+          ],
+          "texture": "#etiqueta"
+        },
+        "east": {
+          "uv": [
+            6.3,
+            11,
+            9.7,
+            13.6
+          ],
+          "texture": "#etiqueta"
+        },
+        "west": {
+          "uv": [
+            6.3,
+            11,
+            9.7,
+            13.6
+          ],
+          "texture": "#etiqueta"
+        },
+        "up": {
+          "uv": [
+            9.7,
+            6.3,
+            13.1,
+            9.7
+          ],
+          "texture": "#etiqueta"
+        },
+        "down": {
+          "uv": [
+            9.7,
+            6.3,
+            13.1,
+            9.7
+          ],
+          "texture": "#etiqueta"
+        }
+      }
+    }
+  ]
+}

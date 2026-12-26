@@ -1,0 +1,561 @@
+{
+  "parent": "minecraft:block/block",
+  "display": {
+    "gui": {
+      "rotation": [
+        10,
+        160,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.12,
+        1.12,
+        1.12
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.448,
+        0.448,
+        0.448
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        60,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        1
+      ],
+      "scale": [
+        0.42,
+        0.42,
+        0.42
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        170,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        170,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "textures": {
+    "cel_corpo": "mod_espiritismo_minecraft:block/modelos/cel_corpo",
+    "cel_borda": "mod_espiritismo_minecraft:block/modelos/cel_borda",
+    "cel_tela": "mod_espiritismo_minecraft:block/modelos/cel_tela",
+    "lente_foto": "mod_espiritismo_minecraft:block/modelos/lente_foto",
+    "particle": "mod_espiritismo_minecraft:block/modelos/cel_corpo"
+  },
+  "elements": [
+    {
+      "from": [
+        4.4,
+        1,
+        7.3
+      ],
+      "to": [
+        11.6,
+        15,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.4,
+            1,
+            11.6,
+            15
+          ],
+          "texture": "#cel_corpo"
+        },
+        "south": {
+          "uv": [
+            4.4,
+            1,
+            11.6,
+            15
+          ],
+          "texture": "#cel_corpo"
+        },
+        "east": {
+          "uv": [
+            7.3,
+            1,
+            8.7,
+            15
+          ],
+          "texture": "#cel_corpo"
+        },
+        "west": {
+          "uv": [
+            7.3,
+            1,
+            8.7,
+            15
+          ],
+          "texture": "#cel_corpo"
+        },
+        "up": {
+          "uv": [
+            4.4,
+            7.3,
+            11.6,
+            8.7
+          ],
+          "texture": "#cel_corpo"
+        },
+        "down": {
+          "uv": [
+            4.4,
+            7.3,
+            11.6,
+            8.7
+          ],
+          "texture": "#cel_corpo"
+        }
+      }
+    },
+    {
+      "from": [
+        4.1,
+        1.4,
+        7.45
+      ],
+      "to": [
+        11.9,
+        14.6,
+        8.55
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.1,
+            1.4,
+            11.9,
+            14.6
+          ],
+          "texture": "#cel_borda"
+        },
+        "south": {
+          "uv": [
+            4.1,
+            1.4,
+            11.9,
+            14.6
+          ],
+          "texture": "#cel_borda"
+        },
+        "east": {
+          "uv": [
+            7.45,
+            1.4,
+            8.55,
+            14.6
+          ],
+          "texture": "#cel_borda"
+        },
+        "west": {
+          "uv": [
+            7.45,
+            1.4,
+            8.55,
+            14.6
+          ],
+          "texture": "#cel_borda"
+        },
+        "up": {
+          "uv": [
+            4.1,
+            7.45,
+            11.9,
+            8.55
+          ],
+          "texture": "#cel_borda"
+        },
+        "down": {
+          "uv": [
+            4.1,
+            7.45,
+            11.9,
+            8.55
+          ],
+          "texture": "#cel_borda"
+        }
+      }
+    },
+    {
+      "from": [
+        4.8,
+        1.9,
+        7.22
+      ],
+      "to": [
+        11.2,
+        14.1,
+        7.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cel_tela"
+        }
+      },
+      "light_emission": 12
+    },
+    {
+      "from": [
+        7,
+        14.35,
+        7.2
+      ],
+      "to": [
+        9,
+        14.6,
+        7.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            1.4,
+            9,
+            1.65
+          ],
+          "texture": "#cel_borda"
+        }
+      }
+    },
+    {
+      "from": [
+        9.4,
+        11.6,
+        8.7
+      ],
+      "to": [
+        11.2,
+        14.2,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.4,
+            1.8,
+            11.2,
+            4.4
+          ],
+          "texture": "#cel_borda"
+        },
+        "south": {
+          "uv": [
+            9.4,
+            1.8,
+            11.2,
+            4.4
+          ],
+          "texture": "#cel_borda"
+        },
+        "east": {
+          "uv": [
+            8.7,
+            1.8,
+            9.0,
+            4.4
+          ],
+          "texture": "#cel_borda"
+        },
+        "west": {
+          "uv": [
+            8.7,
+            1.8,
+            9.0,
+            4.4
+          ],
+          "texture": "#cel_borda"
+        },
+        "up": {
+          "uv": [
+            9.4,
+            8.7,
+            11.2,
+            9.0
+          ],
+          "texture": "#cel_borda"
+        },
+        "down": {
+          "uv": [
+            9.4,
+            8.7,
+            11.2,
+            9.0
+          ],
+          "texture": "#cel_borda"
+        }
+      }
+    },
+    {
+      "from": [
+        9.8,
+        13,
+        9
+      ],
+      "to": [
+        10.8,
+        13.9,
+        9.15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.8,
+            2.1,
+            10.8,
+            3.0
+          ],
+          "texture": "#lente_foto"
+        },
+        "south": {
+          "uv": [
+            9.8,
+            2.1,
+            10.8,
+            3.0
+          ],
+          "texture": "#lente_foto"
+        },
+        "east": {
+          "uv": [
+            9,
+            2.1,
+            9.15,
+            3.0
+          ],
+          "texture": "#lente_foto"
+        },
+        "west": {
+          "uv": [
+            9,
+            2.1,
+            9.15,
+            3.0
+          ],
+          "texture": "#lente_foto"
+        },
+        "up": {
+          "uv": [
+            9.8,
+            9,
+            10.8,
+            9.15
+          ],
+          "texture": "#lente_foto"
+        },
+        "down": {
+          "uv": [
+            9.8,
+            9,
+            10.8,
+            9.15
+          ],
+          "texture": "#lente_foto"
+        }
+      }
+    },
+    {
+      "from": [
+        9.8,
+        11.9,
+        9
+      ],
+      "to": [
+        10.8,
+        12.7,
+        9.15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.8,
+            3.3,
+            10.8,
+            4.1
+          ],
+          "texture": "#lente_foto"
+        },
+        "south": {
+          "uv": [
+            9.8,
+            3.3,
+            10.8,
+            4.1
+          ],
+          "texture": "#lente_foto"
+        },
+        "east": {
+          "uv": [
+            9,
+            3.3,
+            9.15,
+            4.1
+          ],
+          "texture": "#lente_foto"
+        },
+        "west": {
+          "uv": [
+            9,
+            3.3,
+            9.15,
+            4.1
+          ],
+          "texture": "#lente_foto"
+        },
+        "up": {
+          "uv": [
+            9.8,
+            9,
+            10.8,
+            9.15
+          ],
+          "texture": "#lente_foto"
+        },
+        "down": {
+          "uv": [
+            9.8,
+            9,
+            10.8,
+            9.15
+          ],
+          "texture": "#lente_foto"
+        }
+      }
+    },
+    {
+      "from": [
+        11.9,
+        9.4,
+        7.8
+      ],
+      "to": [
+        12.1,
+        11.4,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.9,
+            4.6,
+            12.1,
+            6.6
+          ],
+          "texture": "#cel_corpo"
+        },
+        "south": {
+          "uv": [
+            11.9,
+            4.6,
+            12.1,
+            6.6
+          ],
+          "texture": "#cel_corpo"
+        },
+        "east": {
+          "uv": [
+            7.8,
+            4.6,
+            8.2,
+            6.6
+          ],
+          "texture": "#cel_corpo"
+        },
+        "west": {
+          "uv": [
+            7.8,
+            4.6,
+            8.2,
+            6.6
+          ],
+          "texture": "#cel_corpo"
+        },
+        "up": {
+          "uv": [
+            11.9,
+            7.8,
+            12.1,
+            8.2
+          ],
+          "texture": "#cel_corpo"
+        },
+        "down": {
+          "uv": [
+            11.9,
+            7.8,
+            12.1,
+            8.2
+          ],
+          "texture": "#cel_corpo"
+        }
+      }
+    }
+  ]
+}

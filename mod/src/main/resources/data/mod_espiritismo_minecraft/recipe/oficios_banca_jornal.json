@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": "minecraft:green_wool",
+    "I": "minecraft:iron_ingot",
+    "X": "minecraft:paper",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "WWW",
+    "IXI",
+    "PPP"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:banca_jornal"
+  }
+}

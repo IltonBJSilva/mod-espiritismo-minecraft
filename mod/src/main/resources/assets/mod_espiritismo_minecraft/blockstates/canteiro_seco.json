@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mod_espiritismo_minecraft:block/oficios_canteiro_seco"
+    },
+    "facing=east": {
+      "model": "mod_espiritismo_minecraft:block/oficios_canteiro_seco",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mod_espiritismo_minecraft:block/oficios_canteiro_seco",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mod_espiritismo_minecraft:block/oficios_canteiro_seco",
+      "y": 270
+    }
+  }
+}

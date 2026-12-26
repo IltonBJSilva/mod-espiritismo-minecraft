@@ -1,0 +1,469 @@
+{
+  "parent": "minecraft:block/block",
+  "display": {
+    "gui": {
+      "rotation": [
+        14,
+        155,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        60,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        1
+      ],
+      "scale": [
+        0.42,
+        0.42,
+        0.42
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        170,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        170,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "textures": {
+    "capa_chamada": "mod_espiritismo_minecraft:block/modelos/capa_chamada",
+    "papel": "mod_espiritismo_minecraft:block/modelos/papel",
+    "etiqueta": "mod_espiritismo_minecraft:block/modelos/etiqueta",
+    "fita": "mod_espiritismo_minecraft:block/modelos/fita",
+    "particle": "mod_espiritismo_minecraft:block/modelos/capa_chamada"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        1.4,
+        6.6
+      ],
+      "to": [
+        13,
+        14.6,
+        7.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            1.4,
+            13,
+            14.6
+          ],
+          "texture": "#capa_chamada"
+        },
+        "south": {
+          "uv": [
+            3,
+            1.4,
+            13,
+            14.6
+          ],
+          "texture": "#capa_chamada"
+        },
+        "east": {
+          "uv": [
+            6.6,
+            1.4,
+            7.2,
+            14.6
+          ],
+          "texture": "#capa_chamada"
+        },
+        "west": {
+          "uv": [
+            6.6,
+            1.4,
+            7.2,
+            14.6
+          ],
+          "texture": "#capa_chamada"
+        },
+        "up": {
+          "uv": [
+            3,
+            6.6,
+            13,
+            7.2
+          ],
+          "texture": "#capa_chamada"
+        },
+        "down": {
+          "uv": [
+            3,
+            6.6,
+            13,
+            7.2
+          ],
+          "texture": "#capa_chamada"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        1.4,
+        9
+      ],
+      "to": [
+        13,
+        14.6,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            1.4,
+            13,
+            14.6
+          ],
+          "texture": "#capa_chamada"
+        },
+        "south": {
+          "uv": [
+            3,
+            1.4,
+            13,
+            14.6
+          ],
+          "texture": "#capa_chamada"
+        },
+        "east": {
+          "uv": [
+            9,
+            1.4,
+            9.6,
+            14.6
+          ],
+          "texture": "#capa_chamada"
+        },
+        "west": {
+          "uv": [
+            9,
+            1.4,
+            9.6,
+            14.6
+          ],
+          "texture": "#capa_chamada"
+        },
+        "up": {
+          "uv": [
+            3,
+            9,
+            13,
+            9.6
+          ],
+          "texture": "#capa_chamada"
+        },
+        "down": {
+          "uv": [
+            3,
+            9,
+            13,
+            9.6
+          ],
+          "texture": "#capa_chamada"
+        }
+      }
+    },
+    {
+      "from": [
+        12.6,
+        1.4,
+        6.6
+      ],
+      "to": [
+        13.4,
+        14.6,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.6,
+            1.4,
+            13.4,
+            14.6
+          ],
+          "texture": "#capa_chamada"
+        },
+        "south": {
+          "uv": [
+            12.6,
+            1.4,
+            13.4,
+            14.6
+          ],
+          "texture": "#capa_chamada"
+        },
+        "east": {
+          "uv": [
+            6.6,
+            1.4,
+            9.6,
+            14.6
+          ],
+          "texture": "#capa_chamada"
+        },
+        "west": {
+          "uv": [
+            6.6,
+            1.4,
+            9.6,
+            14.6
+          ],
+          "texture": "#capa_chamada"
+        },
+        "up": {
+          "uv": [
+            12.6,
+            6.6,
+            13.4,
+            9.6
+          ],
+          "texture": "#capa_chamada"
+        },
+        "down": {
+          "uv": [
+            12.6,
+            6.6,
+            13.4,
+            9.6
+          ],
+          "texture": "#capa_chamada"
+        }
+      }
+    },
+    {
+      "from": [
+        3.4,
+        1.8,
+        7.2
+      ],
+      "to": [
+        12.6,
+        14.2,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.4,
+            1.8,
+            12.6,
+            14.2
+          ],
+          "texture": "#papel"
+        },
+        "south": {
+          "uv": [
+            3.4,
+            1.8,
+            12.6,
+            14.2
+          ],
+          "texture": "#papel"
+        },
+        "east": {
+          "uv": [
+            7.2,
+            1.8,
+            9.0,
+            14.2
+          ],
+          "texture": "#papel"
+        },
+        "west": {
+          "uv": [
+            7.2,
+            1.8,
+            9.0,
+            14.2
+          ],
+          "texture": "#papel"
+        },
+        "up": {
+          "uv": [
+            3.4,
+            7.2,
+            12.6,
+            9.0
+          ],
+          "texture": "#papel"
+        },
+        "down": {
+          "uv": [
+            3.4,
+            7.2,
+            12.6,
+            9.0
+          ],
+          "texture": "#papel"
+        }
+      }
+    },
+    {
+      "from": [
+        4.6,
+        8.6,
+        6.45
+      ],
+      "to": [
+        11.4,
+        12.4,
+        6.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#etiqueta"
+        }
+      }
+    },
+    {
+      "from": [
+        4.4,
+        0.2,
+        7.8
+      ],
+      "to": [
+        5.2,
+        2,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.4,
+            14,
+            5.2,
+            15.8
+          ],
+          "texture": "#fita"
+        },
+        "south": {
+          "uv": [
+            4.4,
+            14,
+            5.2,
+            15.8
+          ],
+          "texture": "#fita"
+        },
+        "east": {
+          "uv": [
+            7.8,
+            14,
+            8.2,
+            15.8
+          ],
+          "texture": "#fita"
+        },
+        "west": {
+          "uv": [
+            7.8,
+            14,
+            8.2,
+            15.8
+          ],
+          "texture": "#fita"
+        },
+        "up": {
+          "uv": [
+            4.4,
+            7.8,
+            5.2,
+            8.2
+          ],
+          "texture": "#fita"
+        },
+        "down": {
+          "uv": [
+            4.4,
+            7.8,
+            5.2,
+            8.2
+          ],
+          "texture": "#fita"
+        }
+      }
+    }
+  ]
+}

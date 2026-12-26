@@ -1,0 +1,376 @@
+{
+  "parent": "minecraft:block/block",
+  "display": {
+    "gui": {
+      "rotation": [
+        18,
+        158,
+        4
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        60,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        1
+      ],
+      "scale": [
+        0.42,
+        0.42,
+        0.42
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        170,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        170,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "textures": {
+    "jornal_capa": "mod_espiritismo_minecraft:block/modelos/jornal_capa",
+    "papel_carta": "mod_espiritismo_minecraft:block/modelos/papel_carta",
+    "particle": "mod_espiritismo_minecraft:block/modelos/jornal_capa"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        1.5,
+        7
+      ],
+      "to": [
+        14,
+        14.5,
+        7.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#jornal_capa"
+        },
+        "south": {
+          "uv": [
+            2,
+            1.5,
+            14,
+            14.5
+          ],
+          "texture": "#papel_carta"
+        },
+        "east": {
+          "uv": [
+            7,
+            1.5,
+            7.5,
+            14.5
+          ],
+          "texture": "#papel_carta"
+        },
+        "west": {
+          "uv": [
+            7,
+            1.5,
+            7.5,
+            14.5
+          ],
+          "texture": "#papel_carta"
+        },
+        "up": {
+          "uv": [
+            2,
+            7,
+            14,
+            7.5
+          ],
+          "texture": "#papel_carta"
+        },
+        "down": {
+          "uv": [
+            2,
+            7,
+            14,
+            7.5
+          ],
+          "texture": "#papel_carta"
+        }
+      }
+    },
+    {
+      "from": [
+        2.2,
+        1.3,
+        7.5
+      ],
+      "to": [
+        14.2,
+        14.3,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.2,
+            1.7,
+            14.2,
+            14.7
+          ],
+          "texture": "#papel_carta"
+        },
+        "south": {
+          "uv": [
+            2.2,
+            1.7,
+            14.2,
+            14.7
+          ],
+          "texture": "#papel_carta"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            1.7,
+            8.0,
+            14.7
+          ],
+          "texture": "#papel_carta"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            1.7,
+            8.0,
+            14.7
+          ],
+          "texture": "#papel_carta"
+        },
+        "up": {
+          "uv": [
+            2.2,
+            7.5,
+            14.2,
+            8.0
+          ],
+          "texture": "#papel_carta"
+        },
+        "down": {
+          "uv": [
+            2.2,
+            7.5,
+            14.2,
+            8.0
+          ],
+          "texture": "#papel_carta"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        1.1,
+        8
+      ],
+      "to": [
+        14,
+        14.1,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            1.9,
+            14,
+            14.9
+          ],
+          "texture": "#papel_carta"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#jornal_capa"
+        },
+        "east": {
+          "uv": [
+            8,
+            1.9,
+            8.6,
+            14.9
+          ],
+          "texture": "#papel_carta"
+        },
+        "west": {
+          "uv": [
+            8,
+            1.9,
+            8.6,
+            14.9
+          ],
+          "texture": "#papel_carta"
+        },
+        "up": {
+          "uv": [
+            2,
+            8,
+            14,
+            8.6
+          ],
+          "texture": "#papel_carta"
+        },
+        "down": {
+          "uv": [
+            2,
+            8,
+            14,
+            8.6
+          ],
+          "texture": "#papel_carta"
+        }
+      }
+    },
+    {
+      "from": [
+        13.6,
+        1.3,
+        6.9
+      ],
+      "to": [
+        14.3,
+        14.4,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.6,
+            1.6,
+            14.3,
+            14.7
+          ],
+          "texture": "#papel_carta"
+        },
+        "south": {
+          "uv": [
+            13.6,
+            1.6,
+            14.3,
+            14.7
+          ],
+          "texture": "#papel_carta"
+        },
+        "east": {
+          "uv": [
+            6.9,
+            1.6,
+            8.7,
+            14.7
+          ],
+          "texture": "#papel_carta"
+        },
+        "west": {
+          "uv": [
+            6.9,
+            1.6,
+            8.7,
+            14.7
+          ],
+          "texture": "#papel_carta"
+        },
+        "up": {
+          "uv": [
+            13.6,
+            6.9,
+            14.3,
+            8.7
+          ],
+          "texture": "#papel_carta"
+        },
+        "down": {
+          "uv": [
+            13.6,
+            6.9,
+            14.3,
+            8.7
+          ],
+          "texture": "#papel_carta"
+        }
+      }
+    }
+  ]
+}
