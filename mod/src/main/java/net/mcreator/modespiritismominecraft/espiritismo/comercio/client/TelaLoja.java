@@ -135,7 +135,7 @@ public class TelaLoja extends Screen {
 
 		int x = px + 8;
 		for (int i = 0; i < ABAS.length; i++) {
-			if (loja == Loja.BANCO && i != 2 || i == 3 && v.servico().isEmpty())
+			if (loja == Loja.BANCO && i != 2 || i == 1 && v.compra().isEmpty() || i == 3 && v.servico().isEmpty())
 				continue;
 			int w = font.width(ABAS[i]) + 14, k = i;
 			botao(g, x, py + 31, w, 15, ABAS[i], aba == i ? 0xFF000000 | escura(cor, 0.55F) : 0xFF202C4A, true, () -> {
