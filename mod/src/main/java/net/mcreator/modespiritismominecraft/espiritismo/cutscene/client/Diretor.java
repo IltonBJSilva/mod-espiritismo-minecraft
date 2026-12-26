@@ -234,9 +234,10 @@ public final class Diretor {
 	public static void aoTick(ClientTickEvent.Post event) {
 		Minecraft mc = Minecraft.getInstance();
 		if (fase != Fase.NADA) {
-			if (mc.player != jogador || mc.level != mundo || jogador.isDeadOrDying() || mc.screen != tela)
+			if (mc.player != jogador || mc.level != mundo || jogador.isDeadOrDying() || mc.screen != tela) {
+				ModEspiritismoMinecraftMod.LOGGER.debug("Cena {} interrompida: tela {}, vivo {}", atual.cena(), mc.screen, !jogador.isDeadOrDying());
 				terminar(PacotesCutscene.FIM);
-			else {
+			} else {
 				mc.options.hideGui = true;
 				if (!jogador.isPassenger())
 					jogador.setDeltaMovement(0, Math.min(0, jogador.getDeltaMovement().y), 0);
@@ -248,6 +249,7 @@ public final class Diretor {
 		if (mc.screen == null && mc.getOverlay() == null && mc.player.isAlive())
 			comecar(mc);
 		else if (++espera > PACIENCIA) {
+			ModEspiritismoMinecraftMod.LOGGER.debug("Cena {} desistiu de esperar: tela {}, carregando {}, vivo {}", pendente.cena(), mc.screen, mc.getOverlay(), mc.player.isAlive());
 			avisar(pendente.sessao(), PacotesCutscene.OCUPADO);
 			pendente = null;
 		}

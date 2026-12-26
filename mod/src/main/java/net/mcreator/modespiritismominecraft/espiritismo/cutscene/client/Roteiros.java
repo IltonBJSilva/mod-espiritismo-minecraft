@@ -103,7 +103,7 @@ final class Roteiros {
 		// O lado com mais espaço fica para a câmera; quem cuida fica do outro.
 		double lado = Trajeto.livre(p.level, o.add(0, 1, 0), Vec3.directionFromRotation(0, y + 90), 6) >= Trajeto.livre(p.level, o.add(0, 1, 0), Vec3.directionFromRotation(0, y - 90), 6) ? 1 : -1;
 		Vec3 a = em(o, y, -lado * 1.05, chao, -0.35), b = em(o, y, -lado * 1.05, chao, 1.0);
-		AtorEntity cuida = p.ator(Palco.pele("populacao/narcisa"), a, Palco.rumo(a, o)), medico = p.ator(Palco.pele("populacao/clarencio"), b, Palco.rumo(b, o));
+		AtorEntity cuida = p.ator(Palco.pele("cidadaos/saude_f_0"), a, Palco.rumo(a, o)), medico = p.ator(Palco.pele("populacao/clarencio"), b, Palco.rumo(b, o));
 		cuida.gesto(Gesto.CUIDAR);
 		p.corInicio = Palco.BRANCO;
 		p.musica = Sons.MUSICA_POSTO_DE_SOCORRO;
@@ -112,7 +112,7 @@ final class Roteiros {
 		// Do travesseiro, quase pelos olhos de quem acorda.
 		p.tomada(4.6).camera(em(o, y, lado * 0.55, 0.75, -0.75), em(o, y, lado * 0.6, 0.85, -0.6)).olha(a.add(0, 1.5, 0), a.add(0, 1.6, 0)).fixa().lente(62, 54);
 		p.diz(1.2, 4.3, "Respire devagar. Já passou.");
-		p.luzes(0.5, 5, em(o, y, 0, 0.5, 0), 0.7, ParticleTypes.END_ROD, 1);
+		p.luzes(4.8, 8, em(o, y, 0, 0.5, 0), 0.7, ParticleTypes.END_ROD, 1);
 
 		p.tomada(5.2).camera(em(o, y, lado * 2.7, 1.5, 2.4), em(o, y, lado * 2.2, 1.35, 2)).olha(em(o, y, 0, 0.5, -0.1), em(o, y, 0, 0.8, 0)).lente(56, 50);
 		p.em(5.6, () -> {
@@ -225,46 +225,26 @@ final class Roteiros {
 		p.tomada(4.6).noVeiculo(v).camera(new Vec3(-4, 0.8, 12), new Vec3(-6, 1.4, 9)).olha(new Vec3(0, 0.3, 0)).lente(54, 60);
 	}
 
-	/** Da escadaria do salão até o globo da Terra, no alto da Governadoria. */
+	/** Por fora, até o alto da Governadoria; por dentro, diante do globo da Terra. */
 	private static void gabinete(Palco p) {
 		Vec3 c = p.pontos.get(1);
 		// O palácio está sempre alinhado ao norte (-Z): dá para falar em coordenadas do centro.
-		AtorEntity voce = p.voce(c.add(0, 3, 10.5), 180);
+		Vec3 meio = c.add(0, 26, 4.6);
+		AtorEntity voce = p.voce(c.add(-1, 26, 6.6), 180);
 		p.musica = Sons.MUSICA_NOSSO_LAR_DIA;
 
-		p.tomada(4.8).camera(c.add(3, 4.6, 14), c.add(2.4, 6.4, 11.5), c.add(1.8, 9, 8)).olha(c.add(0, 7, 3), c.add(0, 13, -3)).lente(62, 58).fixa();
-		p.em(0.2, () -> voce.ir(c.add(0, 17, -5.6), 2.7));
-		p.narra(1, 4.5, "Degrau por degrau, a cidade fica pequena.");
+		p.tomada(5).camera(c.add(12, 8, 66), c.add(8, 24, 58), c.add(3, 38, 46)).olha(c.add(0, 18, 0), c.add(0, 34, 0)).lente(62, 52);
+		p.titulo(0.9, 4.6, "Degrau por degrau", "o gabinete do Governador");
 
-		// Um dos dois lances curvos.
-		p.tomada(5).segue(voce, 1.2).camera(c.add(-1, 20, -3.4), c.add(-2.4, 23, -1), c.add(-2, 25, 1.6)).lente(66, 60).fixa();
-		p.em(4.9, () -> {
-			voce.setPos(curvo(c, 0));
-			voce.setOldPosAndRot();
-			voce.setYRot(90);
-		});
-		for (int i = 1; i <= 10; i++) {
-			Vec3 q = curvo(c, i / 10.0);
-			p.em(4.9 + (i - 1) * 0.48, () -> voce.ir(q, 3.1));
-		}
+		p.tomada(6).camera(c.add(3.4, 28.4, 8), c.add(1, 28, 8.4), c.add(-2.6, 28.8, 8)).olha(c.add(0, 29.6, 1), c.add(0, 33, 0)).lente(66, 74);
+		p.em(5.2, () -> voce.ir(meio, 1.3));
+		p.em(7.6, () -> voce.gesto(Gesto.OLHAR_ALTO));
+		p.som(6.4, Sons.LUGAR_DESCOBERTO, 0.6F, 1);
+		p.narra(6.2, 10.6, "Daqui se vê a Terra. Ela nunca esteve longe.");
 
-		Vec3 chega = c.add(0, 26, 4.6);
-		AtorEntity gov = p.ator(Palco.pele("populacao/governador"), c.add(1.9, 26, 2.6), 20);
-		p.tomada(6.4).camera(c.add(3.4, 28.4, 8), c.add(1, 28, 8.4), c.add(-2.6, 28.8, 8)).olha(c.add(0, 29.6, 1), c.add(0, 33, 0)).lente(66, 74);
-		p.em(9.7, () -> {
-			voce.setPos(c.add(-1, 26, 6.6));
-			voce.setOldPosAndRot();
-			voce.ir(chega, 1.3);
-		});
-		p.em(11.4, () -> gov.gesto(Gesto.ESTENDER));
-		p.em(12, () -> voce.gesto(Gesto.OLHAR_ALTO));
-		p.som(11, Sons.LUGAR_DESCOBERTO, 0.6F, 1);
-		p.diz(11.2, 15.6, "Daqui se vê a Terra. Olhe bem: ela nunca esteve longe.");
-	}
-
-	private static Vec3 curvo(Vec3 c, double t) {
-		double g = Math.toRadians(38 + 122 * t), r = 7.4;
-		return c.add(-Math.sin(g) * r, 17 + 9 * t, -Math.cos(g) * r);
+		p.tomada(4.6).camera(meio.add(1.6, 1.3, -2.6), meio.add(0.8, 1.5, -2.4)).olha(meio.add(0, 1.6, 0)).lente(56, 50);
+		p.em(12.4, () -> voce.gesto(Gesto.PRECE));
+		p.narra(11.6, 15, "Quem trabalha pela paz pensa primeiro em quem ficou.");
 	}
 
 	/** Névoa e silêncio; ninguém ali está fora da vista de quem procura. */
@@ -291,7 +271,7 @@ final class Roteiros {
 		});
 
 		p.tomada(6).camera(em(o, y, 1.1, 1.5, -2.6), em(o, y, 0.8, 1.7, -2)).olha(em(o, y, 0, 1.3, 6), em(o, y, 0, 1.5, 9)).lente(56, 44);
-		p.luzes(8.5, 15.5, longe, 1.1, ParticleTypes.END_ROD, 2);
+		p.luzes(7.8, 10.6, longe, 1.1, ParticleTypes.END_ROD, 2);
 		p.em(9.9, () -> luz.ir(perto, 1.5));
 		p.em(10.8, () -> voce.pose(Pose.EM_PE));
 		p.narra(11, 15.2, "Mas ninguém aqui foi esquecido.");
@@ -355,7 +335,7 @@ final class Roteiros {
 		AtorEntity voce = p.voce(o, y);
 		voce.poseInicial(Pose.AJOELHADO);
 		voce.gesto(Gesto.CABISBAIXO);
-		Vec3 q = p.perto(o, y + 40, 1.5);
+		Vec3 q = p.perto(o, y - 40, 1.5);
 		AtorEntity amigo = p.espirito("npc/mentor", q, Palco.rumo(q, o));
 		amigo.alfaJa(1);
 		amigo.gesto(Gesto.ESTENDER);
@@ -376,7 +356,7 @@ final class Roteiros {
 		p.em(7.6, () -> voce.gesto(Gesto.OLHAR_ALTO));
 		p.narra(5.6, 9.6, "O que você aprendeu ficou. O resto, a vida ensina de novo.");
 
-		p.tomada(5).camera(em(o, y, 1.4, 1.8, -2.8), em(o, y, 3, 5, -6), em(o, y, 5, 11, -11)).olha(em(o, y, 0, 2, 6), em(o, y, 0, 3, 14)).lente(58, 68).pivo = o.add(0, 1.6, 0);
+		p.tomada(5).camera(em(o, y, 1.4, 1.9, -2.8), em(o, y, 2.4, 3.4, -5), em(o, y, 3, 5.5, -8)).olha(em(o, y, 0, 2, 6), em(o, y, 0, 5.5, 20)).lente(58, 68).pivo = o.add(0, 1.6, 0);
 		Vec3 anda = p.perto(o, y, 6);
 		p.em(10.2, () -> {
 			voce.gesto(Gesto.NENHUM);

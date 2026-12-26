@@ -135,7 +135,7 @@ public final class Gatilhos {
 	static Ancoras.Dados familiar(ServerPlayer p) {
 		boolean avo = (p.getUUID().getLeastSignificantBits() & 1) == 0;
 		String pele = ModEspiritismoMinecraftMod.MODID + ":textures/";
-		return new Ancoras.Dados(List.of(), -1, (avo ? "Sua avó" : "Seu avô") + "|Você demorou. Que bom que demorou.", pele + (avo ? "populacao/dalva.png" : "cidadaos/morador_m_3.png"));
+		return new Ancoras.Dados(List.of(), -1, (avo ? "Sua avó" : "Seu avô") + "|Você demorou. Que bom que demorou.", pele + (avo ? "populacao/benedita.png" : "populacao/sebastiao.png"));
 	}
 
 	// ================================================================ Proteção

@@ -160,7 +160,10 @@ final class Palco {
 			em(t, () -> {
 				for (int i = 0; i < porVez; i++) {
 					double g = r.nextDouble() * Math.PI * 2, d = raio * Math.sqrt(r.nextDouble());
-					level.addParticle(que, true, true, onde.x + Math.cos(g) * d, onde.y + r.nextDouble() * 1.6, onde.z + Math.sin(g) * d, 0, 0.02 + r.nextDouble() * 0.03, 0);
+					Vec3 v = onde.add(Math.cos(g) * d, r.nextDouble() * 1.6, Math.sin(g) * d);
+					// Colada na câmera, uma luzinha viraria um borrão na tela inteira.
+					if (Minecraft.getInstance().getCameraEntity().getEyePosition().distanceToSqr(v) > 5)
+						level.addParticle(que, true, true, v.x, v.y, v.z, 0, 0.02 + r.nextDouble() * 0.03, 0);
 				}
 			});
 	}

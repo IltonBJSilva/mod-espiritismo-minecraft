@@ -14,7 +14,7 @@ public enum Cutscene {
 	CHEGADA("Nosso Lar", "A cidade vista pela primeira vez.", "Acontece ao sair para as ruas de Nosso Lar.", Planos.NOSSO_LAR),
 	REENCONTRO("O reencontro", "Alguém que a saudade nunca esqueceu.", "Acontece em Nosso Lar, depois do acolhimento.", Planos.NOSSO_LAR),
 	AEROBUS("Sobre os jardins", "A primeira viagem de aeróbus.", "Acontece na primeira viagem de aeróbus.", Planos.NOSSO_LAR),
-	GABINETE("Degrau por degrau", "A subida ao gabinete do Governador.", "Acontece no alto da Governadoria.", Planos.NOSSO_LAR),
+	GABINETE("Degrau por degrau", "No gabinete do Governador, diante da Terra.", "Acontece no alto da Governadoria.", Planos.NOSSO_LAR),
 	UMBRAL("A névoa", "A chegada ao Umbral, e uma luz ao longe.", "Acontece ao chegar ao Umbral.", Planos.UMBRAL),
 	SOCORRO("Mãos estendidas", "Os samaritanos levam você ao Posto de Socorro.", "Acontece ao aceitar o socorro no Umbral.", Planos.UMBRAL),
 	RENASCIMENTO("O véu", "Voltar à Terra para recomeçar.", "Acontece ao renascer na Terra.", Level.OVERWORLD),

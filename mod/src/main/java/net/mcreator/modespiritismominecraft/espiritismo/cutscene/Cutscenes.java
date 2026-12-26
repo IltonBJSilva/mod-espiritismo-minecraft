@@ -148,9 +148,9 @@ public final class Cutscenes {
 		return p.level().getServer().getTickCount();
 	}
 
-	/** Pode parar para assistir: vivo, de pé (ou sentado num veículo) e sem ninguém batendo nele. */
+	/** Pode parar para assistir: vivo, de pé (ou sentado num veículo), fora d'água e sem ninguém batendo nele. */
 	static boolean livre(ServerPlayer p) {
-		return p.isAlive() && !p.isSleeping() && !p.isSpectator() && p.containerMenu == p.inventoryMenu && (p.onGround() || p.isPassenger() || p.isInWater() || p.getAbilities().flying) && p.getHealth() > 0
+		return p.isAlive() && !p.isSleeping() && !p.isSpectator() && !p.isUnderWater() && p.containerMenu == p.inventoryMenu && (p.onGround() || p.isPassenger() || p.isInWater() || p.getAbilities().flying) && p.getHealth() > 0
 				&& (p.getLastDamageSource() == null || p.hurtTime == 0 && p.tickCount - p.getLastHurtByMobTimestamp() > 60);
 	}
 
