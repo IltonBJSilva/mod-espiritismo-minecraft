@@ -1,0 +1,50 @@
+{
+  "multipart": [
+    {
+      "apply": [
+        {
+          "model": "minecraft:block/fire_floor0"
+        },
+        {
+          "model": "minecraft:block/fire_floor1"
+        }
+      ]
+    },
+    {
+      "apply": [
+        {
+          "model": "minecraft:block/fire_floor0",
+          "y": 90
+        },
+        {
+          "model": "minecraft:block/fire_floor1",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "apply": [
+        {
+          "model": "minecraft:block/fire_floor0",
+          "y": 180
+        },
+        {
+          "model": "minecraft:block/fire_floor1",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "apply": [
+        {
+          "model": "minecraft:block/fire_floor0",
+          "y": 270
+        },
+        {
+          "model": "minecraft:block/fire_floor1",
+          "y": 270
+        }
+      ]
+    }
+  ]
+}

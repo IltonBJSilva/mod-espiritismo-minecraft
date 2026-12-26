@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:red_dye"
+  },
+  "pattern": [
+    " N ",
+    "IRI",
+    " I "
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:hidrante",
+    "count": 2
+  }
+}

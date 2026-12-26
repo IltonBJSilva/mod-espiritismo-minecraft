@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone",
+    "E": "minecraft:emerald"
+  },
+  "pattern": [
+    "IGI",
+    "IRI",
+    "IEI"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:caixa_eletronico"
+  }
+}

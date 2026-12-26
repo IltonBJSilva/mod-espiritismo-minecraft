@@ -21,5 +21,22 @@
   "block.mod_espiritismo_minecraft.suporte_soro": "IV Stand",
   "tooltip.mod_espiritismo_minecraft.suporte_soro": "For building a hospital room.",
   "block.mod_espiritismo_minecraft.cadeira_espera": "Waiting Chairs",
-  "tooltip.mod_espiritismo_minecraft.cadeira_espera": "For waiting rooms. Click to sit."
+  "tooltip.mod_espiritismo_minecraft.cadeira_espera": "For waiting rooms. Click to sit.",
+  "item.mod_espiritismo_minecraft.vintem": "Vintém Coin",
+  "tooltip.mod_espiritismo_minecraft.vintem": "City money. Click to put it in your wallet.",
+  "item.mod_espiritismo_minecraft.cedula_10": "10 Vintém Note",
+  "tooltip.mod_espiritismo_minecraft.cedula_10": "Click to put it in your wallet.",
+  "item.mod_espiritismo_minecraft.cedula_50": "50 Vintém Note",
+  "tooltip.mod_espiritismo_minecraft.cedula_50": "Click to put it in your wallet.",
+  "item.mod_espiritismo_minecraft.encomenda": "Parcel",
+  "tooltip.mod_espiritismo_minecraft.encomenda": "Take it to whoever is waiting and get paid.",
+  "block.mod_espiritismo_minecraft.caixa_registradora": "Cash Register",
+  "tooltip.mod_espiritismo_minecraft.caixa_registradora": "In a shop, click to buy, sell or take a job.",
+  "block.mod_espiritismo_minecraft.caixa_eletronico": "Cash Machine",
+  "tooltip.mod_espiritismo_minecraft.caixa_eletronico": "Balance, withdrawals and emerald exchange.",
+  "item.mod_espiritismo_minecraft.extintor": "Fire Extinguisher",
+  "tooltip.mod_espiritismo_minecraft.extintor": "Hold click aiming at the base of the flame. For big fires call the fire department.",
+  "block.mod_espiritismo_minecraft.hidrante": "Fire Hydrant",
+  "tooltip.mod_espiritismo_minecraft.hidrante": "Sidewalk decoration. Do not park in front of it.",
+  "block.mod_espiritismo_minecraft.chama_predio": "Flame"
 }

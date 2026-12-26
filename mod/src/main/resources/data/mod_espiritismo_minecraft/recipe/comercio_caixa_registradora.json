@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "NGN",
+    "IRI",
+    "III"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:caixa_registradora"
+  }
+}

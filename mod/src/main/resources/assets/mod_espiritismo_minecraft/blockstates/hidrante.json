@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mod_espiritismo_minecraft:block/comercio_hidrante"
+    },
+    "facing=east": {
+      "model": "mod_espiritismo_minecraft:block/comercio_hidrante",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mod_espiritismo_minecraft:block/comercio_hidrante",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mod_espiritismo_minecraft:block/comercio_hidrante",
+      "y": 270
+    }
+  }
+}

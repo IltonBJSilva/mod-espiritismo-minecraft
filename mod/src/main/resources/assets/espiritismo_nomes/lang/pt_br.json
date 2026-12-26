@@ -21,5 +21,22 @@
   "block.mod_espiritismo_minecraft.suporte_soro": "Suporte de Soro",
   "tooltip.mod_espiritismo_minecraft.suporte_soro": "Para montar um quarto de hospital.",
   "block.mod_espiritismo_minecraft.cadeira_espera": "Cadeiras de Espera",
-  "tooltip.mod_espiritismo_minecraft.cadeira_espera": "Para salas de espera. Clique para sentar."
+  "tooltip.mod_espiritismo_minecraft.cadeira_espera": "Para salas de espera. Clique para sentar.",
+  "item.mod_espiritismo_minecraft.vintem": "Vintém",
+  "tooltip.mod_espiritismo_minecraft.vintem": "Dinheiro da cidade. Clique para guardar na carteira.",
+  "item.mod_espiritismo_minecraft.cedula_10": "Cédula de 10 Vinténs",
+  "tooltip.mod_espiritismo_minecraft.cedula_10": "Clique para guardar na carteira.",
+  "item.mod_espiritismo_minecraft.cedula_50": "Cédula de 50 Vinténs",
+  "tooltip.mod_espiritismo_minecraft.cedula_50": "Clique para guardar na carteira.",
+  "item.mod_espiritismo_minecraft.encomenda": "Encomenda",
+  "tooltip.mod_espiritismo_minecraft.encomenda": "Leve até quem espera por ela e receba pelo serviço.",
+  "block.mod_espiritismo_minecraft.caixa_registradora": "Caixa Registradora",
+  "tooltip.mod_espiritismo_minecraft.caixa_registradora": "Numa loja, clique para comprar, vender ou pegar serviço.",
+  "block.mod_espiritismo_minecraft.caixa_eletronico": "Caixa Eletrônico",
+  "tooltip.mod_espiritismo_minecraft.caixa_eletronico": "Saldo, saque e câmbio de esmeraldas.",
+  "item.mod_espiritismo_minecraft.extintor": "Extintor",
+  "tooltip.mod_espiritismo_minecraft.extintor": "Segure o clique mirando a base da chama. Incêndio grande é com os bombeiros: 193.",
+  "block.mod_espiritismo_minecraft.hidrante": "Hidrante",
+  "tooltip.mod_espiritismo_minecraft.hidrante": "Enfeite para as calçadas. Não pare o carro na frente dele.",
+  "block.mod_espiritismo_minecraft.chama_predio": "Chama"
 }

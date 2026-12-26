@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:red_dye",
+    "W": "minecraft:water_bucket"
+  },
+  "pattern": [
+    "N ",
+    "IR",
+    "IW"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:extintor"
+  }
+}

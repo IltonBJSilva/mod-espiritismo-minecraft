@@ -1,0 +1,172 @@
+{
+  "parent": "minecraft:block/block",
+  "display": {
+    "gui": {
+      "rotation": [
+        18,
+        155,
+        6
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        60,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        1
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        170,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        170,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "textures": {
+    "face_10": "mod_espiritismo_minecraft:block/modelos/face_10",
+    "cedula_verde": "mod_espiritismo_minecraft:block/modelos/cedula_verde",
+    "particle": "mod_espiritismo_minecraft:block/modelos/face_10"
+  },
+  "elements": [
+    {
+      "from": [
+        0.6,
+        4.2,
+        7.4
+      ],
+      "to": [
+        14.4,
+        11.600000000000001,
+        7.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#face_10"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#face_10"
+        },
+        "east": {
+          "uv": [
+            7.4,
+            4.4,
+            7.9,
+            11.8
+          ],
+          "texture": "#cedula_verde"
+        },
+        "west": {
+          "uv": [
+            7.4,
+            4.4,
+            7.9,
+            11.8
+          ],
+          "texture": "#cedula_verde"
+        },
+        "up": {
+          "uv": [
+            0.6,
+            7.4,
+            14.4,
+            7.9
+          ],
+          "texture": "#cedula_verde"
+        },
+        "down": {
+          "uv": [
+            0.6,
+            7.4,
+            14.4,
+            7.9
+          ],
+          "texture": "#cedula_verde"
+        }
+      }
+    }
+  ]
+}
