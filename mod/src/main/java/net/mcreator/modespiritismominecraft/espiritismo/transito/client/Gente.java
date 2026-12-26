@@ -1,0 +1,47 @@
+package net.mcreator.modespiritismominecraft.espiritismo.transito.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
+
+import net.mcreator.modespiritismominecraft.ModEspiritismoMinecraftMod;
+
+/** Pessoas da cidade desenhadas com o modelo de jogador e as skins de textures/cidadaos. */
+final class Gente {
+	private final HumanoidModel<HumanoidRenderState> modelo;
+
+	Gente(EntityRendererProvider.Context c) {
+		modelo = new HumanoidModel<>(c.bakeLayer(ModelLayers.PLAYER));
+	}
+
+	static Identifier textura(String visual) {
+		return Identifier.fromNamespaceAndPath(ModEspiritismoMinecraftMod.MODID, "textures/cidadaos/" + (visual.isEmpty() ? "morador_m_0" : visual) + ".png");
+	}
+
+	/** Dentro do carro (pose já no espaço do modelo, frente para -z); os pés ficam em (x, y, z). */
+	void sentada(String visual, double x, double y, double z, float idade, boolean motorista, int luz, PoseStack pose, SubmitNodeCollector saida) {
+		HumanoidRenderState e = new HumanoidRenderState();
+		e.isPassenger = true;
+		e.ageInTicks = idade;
+		e.yRot = Mth.sin(idade * 0.021F) * (motorista ? 9F : 24F);
+		e.xRot = Mth.sin(idade * 0.034F) * 4F;
+		pose.pushPose();
+		pose.translate(x, y, z);
+		desenhar(e, visual, luz, pose, saida);
+		pose.popPose();
+	}
+
+	void desenhar(HumanoidRenderState e, String visual, int luz, PoseStack pose, SubmitNodeCollector saida) {
+		pose.scale(-0.9375F, -0.9375F, 0.9375F);
+		pose.translate(0F, -1.501F, 0F);
+		saida.submitModel(modelo, e, pose, RenderTypes.entityCutout(textura(visual)), luz, OverlayTexture.NO_OVERLAY, e.outlineColor, null);
+	}
+}

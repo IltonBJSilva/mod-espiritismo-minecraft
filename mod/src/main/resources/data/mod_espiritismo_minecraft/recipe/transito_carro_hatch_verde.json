@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "carro_hatch",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass",
+    "F": "minecraft:furnace",
+    "C": "minecraft:leather",
+    "D": "minecraft:green_dye"
+  },
+  "pattern": [
+    "IGI",
+    "IFI",
+    "CDC"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:carro_hatch_verde"
+  }
+}

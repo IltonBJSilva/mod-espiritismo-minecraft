@@ -27,5 +27,8 @@
   "subtitles.espiritismo_som.efeito.aerobus_cruzeiro": "Aerobus passes",
   "subtitles.espiritismo_som.efeito.aerobus_parada": "Aerobus stops",
   "subtitles.espiritismo_som.efeito.aerobus_aviso": "Station chime",
+  "subtitles.espiritismo_som.efeito.motor_carro": "Car passes",
+  "subtitles.espiritismo_som.efeito.buzina": "Car horn",
+  "subtitles.espiritismo_som.efeito.carro_partida": "Car starts",
   "key.mod_espiritismo_minecraft.musica_do_mod": "Mod music (on/off)"
 }

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "carro_seda",
+  "ingredients": [
+    "#mod_espiritismo_minecraft:carros_seda",
+    "minecraft:purple_dye"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:carro_seda_vinho"
+  }
+}

@@ -43,7 +43,8 @@ public final class Sons {
 	public static final DeferredHolder<SoundEvent, SoundEvent> PRECE = som("efeito.prece"), PASSE = som("efeito.passe"), AGUA_FLUIDIFICADA = som("efeito.agua_fluidificada"),
 			MISSAO_CONCLUIDA = som("efeito.missao_concluida"), LUGAR_DESCOBERTO = som("efeito.lugar_descoberto"), LIVRO_ABRIR = som("efeito.livro_abrir"), LIVRO_PAGINA = som("efeito.livro_pagina"),
 			CONVERSA = som("efeito.conversa"), CHEGADA_NOSSO_LAR = som("efeito.chegada_nosso_lar"), ESCUDO_PULSO = som("efeito.escudo_pulso"), AEROBUS_PARTIDA = som("efeito.aerobus_partida"),
-			AEROBUS_CRUZEIRO = som("efeito.aerobus_cruzeiro"), AEROBUS_PARADA = som("efeito.aerobus_parada"), AEROBUS_AVISO = som("efeito.aerobus_aviso");
+			AEROBUS_CRUZEIRO = som("efeito.aerobus_cruzeiro"), AEROBUS_PARADA = som("efeito.aerobus_parada"), AEROBUS_AVISO = som("efeito.aerobus_aviso"),
+			MOTOR_CARRO = som("efeito.motor_carro"), BUZINA = som("efeito.buzina"), CARRO_PARTIDA = som("efeito.carro_partida");
 
 	private Sons() {
 	}

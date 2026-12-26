@@ -770,6 +770,19 @@ def aerobus_cruzeiro():
     return x
 
 
+def motor_carro():
+    """Motor em marcha constante; o jogo sobe o tom com a velocidade."""
+    rng, n = rng_de("motor_carro"), 4 * SR
+    t = np.arange(n) / n
+    x = np.zeros((n, 1))
+    for k, g in ((1, .55), (2, .7), (3, .28), (4, .34), (6, .16), (8, .08)):  # explosões a 48 Hz e seus harmônicos
+        for j, v in ((0, 1), (-3, .25), (5, .18)):                            # vizinhas próximas: leve irregularidade
+            x[:, 0] += g * v * np.sin(TAU * (round(48 * 4 * k) + j) * t + rng.uniform(0, TAU))
+    x += .35 * ruido_ciclico(n, rng, lambda f: banda(f, 190, .7)) * (1 + .3 * np.sin(TAU * 96 * t))[:, None]
+    x += .10 * ruido_ciclico(n, rng, lambda f: banda(f, 900, .8))  # pneus e ar
+    return x
+
+
 # ==================================================================== Efeitos curtos
 
 def vazio(seg, canais=2):
@@ -954,6 +967,27 @@ def aerobus_aviso():
     return acabar(x, 1.6, .5, .8)
 
 
+def buzina():
+    """Buzina de dois tons, curta e sem estridência."""
+    n = int(.5 * SR)
+    t = np.arange(n) / SR
+    x = np.zeros((n, 2))
+    for f in (392., 494.):
+        for k, g in ((1, 1), (2, .5), (3, .34), (4, .15), (5, .08)):
+            x += (g * np.sin(TAU * f * k * t + k))[:, None]
+    x *= (np.minimum(1, t / .015) * np.minimum(1, np.maximum(0, .42 - t) / .06))[:, None]
+    return acabar(filtro(x, "low", 2600) * .4, .5, .12, .05)
+
+
+def carro_partida():
+    r = rng_de("carro_partida")
+    x = motor(1.5, 30, 62, r, lambda t: np.clip(t * 9, 0, 1) * np.clip((1 - t) * 2.2, 0, 1))
+    t = np.arange(int(.55 * SR)) / SR                             # motor de arranque
+    giro = np.sin(TAU * 118 * t) * (.55 + .45 * np.sin(TAU * 11 * t)) * np.minimum(1, (.55 - t) / .08)
+    soma(x, np.stack([giro, giro], 1) * .35, 0)
+    return acabar(x, .6, .15, .2)
+
+
 # ==================================================================== Catálogo
 
 ORIGINAL = "composição original do projeto"
@@ -995,8 +1029,11 @@ EFEITOS = {
     "aerobus_cruzeiro": ([aerobus_cruzeiro], "Aeróbus passa", "Aerobus passes", 24),
     "aerobus_parada": ([aerobus_parada], "Aeróbus para", "Aerobus stops", 32),
     "aerobus_aviso": ([aerobus_aviso], "Aviso de estação", "Station chime", 24),
+    "motor_carro": ([motor_carro], "Carro passa", "Car passes", 20),
+    "buzina": ([buzina], "Buzina", "Car horn", 32),
+    "carro_partida": ([carro_partida], "Carro dá partida", "Car starts", 16),
 }
-CIRCULARES = set(LACOS) | {"aerobus_cruzeiro"}
+CIRCULARES = set(LACOS) | {"aerobus_cruzeiro", "motor_carro"}
 LUFS = {"musica": -20.0, "ambiente": -27.0, "efeito": -21.0}
 PICO = -2.0  # dBFS antes do Vorbis (o codec pode passar um pouco)
 
@@ -1082,7 +1119,7 @@ def gerar(i):
     os.makedirs(os.path.dirname(ogg), exist_ok=True)
     os.makedirs(AMOSTRAS, exist_ok=True)
     # O vento quase não tem agudos: em qualidade menor, o erro do Vorbis na borda do laço viraria um "tic" audível.
-    q = "4" if grupo == "musica" else "10" if arq.endswith("vento_umbral") else "6" if circular else "3"
+    q = "4" if grupo == "musica" else "10" if arq.endswith(("vento_umbral", "motor_carro")) else "6" if circular else "3"
     ffmpeg([*ent, "-c:a", "libvorbis", "-q:a", q, "-map_metadata", "-1", "-flags", "+bitexact", "-fflags", "+bitexact", ogg], pcm)
     ffmpeg([*ent, "-c:a", "libmp3lame", "-b:a", "160k", mp3], pcm)
     return f"{arq}: {len(x) / SR:.1f}s, {os.path.getsize(ogg) // 1024} KB"

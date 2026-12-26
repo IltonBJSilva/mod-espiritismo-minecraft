@@ -1,0 +1,16 @@
+{
+  "entity.mod_espiritismo_minecraft.carro": "Carro",
+  "entity.mod_espiritismo_minecraft.carro_transito": "Carro da cidade",
+  "entity.mod_espiritismo_minecraft.pedestre": "Pedestre",
+  "tooltip.mod_espiritismo_minecraft.carro.1": "Clique no chão para colocar. Clique no carro para entrar (4 lugares).",
+  "tooltip.mod_espiritismo_minecraft.carro.2": "Frente acelera, trás freia e dá ré, lados viram, pulo buzina, agachar desce.",
+  "tooltip.mod_espiritismo_minecraft.carro.3": "Anda melhor no asfalto. Agachado, clique no seu carro vazio para guardar.",
+  "item.mod_espiritismo_minecraft.carro_hatch_vermelho": "Carro Compacto Vermelho",
+  "item.mod_espiritismo_minecraft.carro_hatch_azul": "Carro Compacto Azul",
+  "item.mod_espiritismo_minecraft.carro_hatch_branco": "Carro Compacto Branco",
+  "item.mod_espiritismo_minecraft.carro_hatch_verde": "Carro Compacto Verde",
+  "item.mod_espiritismo_minecraft.carro_seda_prata": "Carro Sedã Prata",
+  "item.mod_espiritismo_minecraft.carro_seda_preto": "Carro Sedã Preto",
+  "item.mod_espiritismo_minecraft.carro_seda_vinho": "Carro Sedã Vinho",
+  "item.mod_espiritismo_minecraft.carro_taxi": "Táxi"
+}

@@ -249,5 +249,31 @@
         "attenuation_distance": 24
       }
     ]
+  },
+  "efeito.motor_carro": {
+    "subtitle": "subtitles.espiritismo_som.efeito.motor_carro",
+    "sounds": [
+      {
+        "name": "espiritismo_som:efeito/motor_carro",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "efeito.buzina": {
+    "subtitle": "subtitles.espiritismo_som.efeito.buzina",
+    "sounds": [
+      {
+        "name": "espiritismo_som:efeito/buzina",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "efeito.carro_partida": {
+    "subtitle": "subtitles.espiritismo_som.efeito.carro_partida",
+    "sounds": [
+      {
+        "name": "espiritismo_som:efeito/carro_partida"
+      }
+    ]
   }
 }

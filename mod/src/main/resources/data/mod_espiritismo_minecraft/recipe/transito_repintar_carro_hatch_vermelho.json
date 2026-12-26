@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "carro_hatch",
+  "ingredients": [
+    "#mod_espiritismo_minecraft:carros_hatch",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:carro_hatch_vermelho"
+  }
+}
