@@ -10,7 +10,7 @@ public final class Visuais {
 
 	/** Quantas variantes de cada sexo existem por família (igual a VARIANTES em arte_fonte/pessoas.py). */
 	public static final Map<String, Integer> VARIANTES = Map.ofEntries(Map.entry("agricultor", 3), Map.entry("comerciante", 3), Map.entry("professor", 3), Map.entry("saude", 3),
-			Map.entry("bibliotecario", 3), Map.entry("hospedeiro", 3), Map.entry("artesao", 3), Map.entry("voluntario", 3), Map.entry("morador", 10), Map.entry("faminto", 2), Map.entry("policial", 2), Map.entry("bombeiro", 2));
+			Map.entry("bibliotecario", 3), Map.entry("hospedeiro", 3), Map.entry("artesao", 3), Map.entry("voluntario", 3), Map.entry("morador", 10), Map.entry("faminto", 2), Map.entry("policial", 2), Map.entry("bombeiro", 2), Map.entry("crianca", 5));
 
 	public static String familia(String papel, String nome) {
 		if (nome.contains("famint"))

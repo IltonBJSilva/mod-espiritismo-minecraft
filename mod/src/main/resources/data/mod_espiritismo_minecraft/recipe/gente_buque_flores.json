@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": "minecraft:poppy",
+    "D": "minecraft:oxeye_daisy",
+    "A": "minecraft:allium",
+    "P": "minecraft:paper"
+  },
+  "pattern": [
+    "RDA",
+    " P "
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:buque_flores"
+  }
+}

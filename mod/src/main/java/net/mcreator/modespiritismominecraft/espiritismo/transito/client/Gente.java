@@ -23,7 +23,7 @@ final class Gente {
 	}
 
 	static Identifier textura(String visual) {
-		return Identifier.fromNamespaceAndPath(ModEspiritismoMinecraftMod.MODID, "textures/cidadaos/" + (visual.isEmpty() ? "morador_m_0" : visual) + ".png");
+		return Identifier.fromNamespaceAndPath(ModEspiritismoMinecraftMod.MODID, "textures/cidadaos/" + (visual.isEmpty() ? "morador_m_0" : visual.indexOf(':') > 0 ? visual.substring(0, visual.indexOf(':')) : visual) + ".png");
 	}
 
 	/** Dentro do carro (pose já no espaço do modelo, frente para -z); os pés ficam em (x, y, z). */
@@ -39,7 +39,17 @@ final class Gente {
 		pose.popPose();
 	}
 
+	/** Criança: o tamanho vem na aparência ("crianca_f_2:56" = 56%). */
+	private static void tamanho(String visual, PoseStack pose) {
+		int i = visual.indexOf(':');
+		if (i > 0) {
+			float k = Integer.parseInt(visual.substring(i + 1)) / 100F;
+			pose.scale(k, k, k);
+		}
+	}
+
 	void desenhar(HumanoidRenderState e, String visual, int luz, PoseStack pose, SubmitNodeCollector saida) {
+		tamanho(visual, pose);
 		pose.scale(-0.9375F, -0.9375F, 0.9375F);
 		pose.translate(0F, -1.501F, 0F);
 		saida.submitModel(modelo, e, pose, RenderTypes.entityCutout(textura(visual)), luz, OverlayTexture.NO_OVERLAY, e.outlineColor, null);
@@ -47,6 +57,7 @@ final class Gente {
 
 	/** Um Espírito: luz própria, azul bem claro e translúcido. */
 	void espirito(HumanoidRenderState e, String visual, float alfa, PoseStack pose, SubmitNodeCollector saida) {
+		tamanho(visual, pose);
 		pose.scale(-0.9375F, -0.9375F, 0.9375F);
 		pose.translate(0F, -1.501F, 0F);
 		saida.order(1).submitModel(modelo, e, pose, RenderTypes.entityTranslucentEmissive(textura(visual)), 0xF000F0, OverlayTexture.NO_OVERLAY, net.minecraft.util.ARGB.color(Mth.clamp(alfa, 0.08F, 1F), 0xD6EEFF), null,

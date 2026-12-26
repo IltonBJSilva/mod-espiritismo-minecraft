@@ -88,6 +88,8 @@ public final class FiguraRenderer extends EntityRenderer<FiguraEntity, FiguraRen
 	public static void paraRetrato(net.minecraft.client.renderer.entity.state.EntityRenderState s) {
 		if (s instanceof Estado e && deitada(e))
 			e.pose = FiguraEntity.Pose.EM_PE;
+		if (s instanceof Estado e && e.visual.indexOf(':') > 0) // criança: o rosto enche a moldura
+			e.visual = e.visual.substring(0, e.visual.indexOf(':'));
 	}
 
 	private static boolean maca(Estado e) {
