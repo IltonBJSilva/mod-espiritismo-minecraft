@@ -55,6 +55,10 @@ public final class EventosNarrativa {
 			Mapa.abrir(ctx.getSource().getPlayerOrException());
 			return 1;
 		}));
+		d.register(Commands.literal("gps").executes(ctx -> {
+			net.mcreator.modespiritismominecraft.espiritismo.gps.Gps.abrir(ctx.getSource().getPlayerOrException());
+			return 1;
+		}));
 		d.register(Commands.literal("agenda").executes(ctx -> {
 			Agenda.mostrar(ctx.getSource().getPlayerOrException());
 			return 1;

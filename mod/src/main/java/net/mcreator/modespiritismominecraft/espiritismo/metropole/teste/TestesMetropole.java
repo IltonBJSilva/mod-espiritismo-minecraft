@@ -30,6 +30,7 @@ import net.mcreator.modespiritismominecraft.espiritismo.metropole.Malha;
 import net.mcreator.modespiritismominecraft.espiritismo.metropole.Metropoles;
 import net.mcreator.modespiritismominecraft.espiritismo.metropole.Perfil;
 import net.mcreator.modespiritismominecraft.espiritismo.metropole.RegistroMetropole;
+import net.mcreator.modespiritismominecraft.espiritismo.metropole.Semaforos;
 import net.mcreator.modespiritismominecraft.espiritismo.metropole.Trafego;
 import net.mcreator.modespiritismominecraft.espiritismo.metropole.Urbanismo;
 import net.mcreator.modespiritismominecraft.espiritismo.transito.Trecho;
@@ -58,6 +59,8 @@ public final class TestesMetropole {
 		});
 		TESTES.put("metro_geracao_real", TestesMetropole::geracao);
 		TESTES.put("metro_trafego", TestesMetropole::trafego);
+		TESTES.put("metro_semaforos", TestesMetropole::semaforos);
+		TESTES.put("metro_gps_rotas", TestesMetropole::gps);
 	}
 	private static final ResourceKey<net.minecraft.world.level.Level> TERRA = ResourceKey.create(Registries.DIMENSION, id("terra_teste"));
 
@@ -124,6 +127,43 @@ public final class TestesMetropole {
 			desenhar(m, R, "mapa_" + semente + ".png");
 		}
 		h.assertTrue(total >= 20 && metro >= 6 && rotas >= 10, "poucas cidades: " + total + ", metrópoles " + metro + ", estradas " + rotas);
+		h.succeed();
+	}
+
+	/** O GPS só manda por ruas de verdade, chega ao destino e não dá voltas; de uma cidade a outra, vai pela estrada. */
+	private static void gps(GameTestHelper h) {
+		long semente = 20261225L;
+		Malha m = Malha.de(RandomState.create(h.getLevel().getServer().registryAccess(), NoiseGeneratorSettings.OVERWORLD, semente), semente);
+		var area = net.mcreator.modespiritismominecraft.espiritismo.gps.Gps.area(m, 0, 0);
+		var ruas = new net.mcreator.modespiritismominecraft.espiritismo.gps.Ruas(area.cidades(), area.estradas());
+		h.assertTrue(!area.cidades().isEmpty() && !area.estradas().isEmpty(), "sem cidades ou estradas em volta");
+		RandomSource r = RandomSource.create(7);
+		long t = System.nanoTime();
+		int n = 0;
+		for (Malha.Cidade c : area.cidades()) {
+			Urbanismo u = Urbanismo.de(c);
+			for (int k = 0; k < 40; k++, n++) {
+				Urbanismo.Lote a = u.lotes.get(r.nextInt(u.lotes.size())), b = u.lotes.get(r.nextInt(u.lotes.size()));
+				double ax = u.mundoX(a.u() + a.a() / 2), az = u.mundoZ(a.v() + a.b() / 2), bx = u.mundoX(b.u() + b.a() / 2), bz = u.mundoZ(b.v() + b.b() / 2);
+				var o = ruas.rota(ax, az, bx, bz);
+				int f = o.x().length - 1;
+				h.assertTrue(Math.hypot(o.x()[0] - ax, o.z()[0] - az) < 0.1 && Math.hypot(o.x()[f] - bx, o.z()[f] - bz) < 0.1, "a rota não liga os dois pontos");
+				double direto = Math.abs(ax - bx) + Math.abs(az - bz), total = o.falta(o.onde(ax, az));
+				h.assertTrue(total <= direto + 4 * Urbanismo.QUADRA, "rota com voltas: " + total + " para " + direto);
+				if (f > 1)
+					for (int i = 1; i < f - 1; i++)
+						for (double p = 0; p <= 1; p += 0.125) {
+							int x = Mth.floor(Mth.lerp(p, o.x()[i], o.x()[i + 1])), z = Mth.floor(Mth.lerp(p, o.z()[i], o.z()[i + 1]));
+							byte chao = u.chao(u.u(x), u.v(z));
+							h.assertTrue(chao != Urbanismo.LOTE && chao != Urbanismo.FORA, "a rota sai da rua em " + x + ", " + z);
+						}
+			}
+		}
+		var e = area.estradas().getFirst();
+		Malha.Cidade a = area.cidades().get(e.a()), b = area.cidades().get(e.b());
+		var o = ruas.rota(a.x(), a.z(), b.x(), b.z());
+		h.assertTrue(java.util.Arrays.stream(o.nomes()).anyMatch(s -> s.startsWith("Estrada")), "de uma cidade a outra, a rota não usou a estrada");
+		ModEspiritismoMinecraftMod.LOGGER.info("[GPS][teste] {} rotas em {} ms", n + 1, (System.nanoTime() - t) / 1_000_000);
 		h.succeed();
 	}
 
@@ -303,6 +343,56 @@ public final class TestesMetropole {
 	// ================================================================ Trânsito
 
 	/** Segue milhares de trechos: tudo emendado, carro só no asfalto, gente só na calçada e na faixa, e a viagem chega a outra cidade. */
+	/** Nunca duas ruas abertas juntas, pedestre só com a rua fechada, e a ambulância sempre tem por onde chegar. */
+	private static void semaforos(GameTestHelper h) {
+		for (int m = 0; m < Semaforos.CICLO; m++) {
+			Semaforos.Luz x = Semaforos.luz(m, true), z = Semaforos.luz(m, false);
+			h.assertTrue(x == Semaforos.Luz.VERMELHO || z == Semaforos.Luz.VERMELHO, "duas ruas abertas em " + m);
+			for (boolean r : new boolean[]{true, false})
+				h.assertTrue(Semaforos.pedestre(m, r) == Semaforos.Sinal.PARE || Semaforos.luz(m, r) == Semaforos.Luz.VERMELHO, "pedestre com a rua aberta em " + m);
+			int k = Semaforos.ateMudar(m);
+			h.assertTrue(k > 0, "sem próxima mudança em " + m);
+			for (int d = 1; d < k; d++)
+				for (boolean r : new boolean[]{true, false})
+					h.assertTrue(Semaforos.luz(m + d, r) == Semaforos.luz(m, r) && Semaforos.pedestre(m + d, r) == Semaforos.pedestre(m, r), "mudou antes da hora em " + (m + d));
+		}
+		ServerLevel l = h.getLevel().getServer().getLevel(TERRA);
+		if (l == null) {
+			h.succeed();
+			return;
+		}
+		Malha.Cidade c = null;
+		for (int i = 0; c == null; i++)
+			c = Metropoles.malha(l).cidade(i % 5, i / 5);
+		Urbanismo u = Urbanismo.de(c);
+		int com = 0;
+		for (int i = 0; i <= u.n; i++)
+			for (int j = 0; j <= u.n; j++)
+				com += Semaforos.tem(u, i, j) ? 1 : 0;
+		h.assertTrue(com > 4, "poucos sinais: " + com);
+		Metropoles.piso(l, c);
+		Trafego v = new Trafego();
+		RandomSource r = RandomSource.create(9);
+		int rotas = 0;
+		for (int k = 0; k < 80; k++) {
+			Trecho t = v.sortear(l, new Vec3(c.x(), 70, c.z()), 0, 200, r, false);
+			if (t == null || !t.id().startsWith("c:"))
+				continue;
+			Trecho o = v.contraria(l, t);
+			h.assertTrue(o != null, "sem faixa contrária em " + t.id());
+			var rota = v.chegada(l, o, r);
+			if (rota.isEmpty())
+				continue;
+			rotas++;
+			for (int a = 1; a < rota.size(); a++) {
+				Vec3[] antes = rota.get(a - 1).pontos();
+				h.assertTrue(antes[antes.length - 1].distanceTo(rota.get(a).pontos()[0]) < 0.05, "rota aberta: " + rota.get(a - 1).id() + " -> " + rota.get(a).id());
+			}
+		}
+		h.assertTrue(rotas > 20, "ambulância sem caminho: " + rotas);
+		h.succeed();
+	}
+
 	private static void trafego(GameTestHelper h) {
 		ServerLevel l = h.getLevel().getServer().getLevel(TERRA);
 		if (l == null) {
