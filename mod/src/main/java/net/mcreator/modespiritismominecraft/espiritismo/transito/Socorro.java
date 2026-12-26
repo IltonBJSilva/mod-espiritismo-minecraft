@@ -24,6 +24,11 @@ final class Socorro {
 	 */
 	@Nullable
 	static CarroTransitoEntity enviar(ServerLevel l, Gerente g, Trecho destino, Vec3 alvo, ModeloCarro modelo) {
+		return enviar(l, g, destino, alvo, modelo.aparencia(0xFFFFFF, false));
+	}
+
+	@Nullable
+	private static CarroTransitoEntity enviar(ServerLevel l, Gerente g, Trecho destino, Vec3 alvo, int aparencia) {
 		List<Trecho> rota = g.vias.chegada(l, destino, l.getRandom());
 		for (int corte : new int[]{0, 24, 40}) {
 			Trecho inicio = rota.isEmpty() ? destino : rota.getFirst();
@@ -41,7 +46,7 @@ final class Socorro {
 					return t.id().equals(inicio.id()) ? rota.get(1) : t.id().equals(rota.get(1).id()) ? destino : g.vias.seguinte(l, t, r, calcada);
 				}
 			};
-			CarroTransitoEntity c = g.criarCarro(l, new Trecho(inicio.id(), Arrays.copyOfRange(q, corte, q.length), inicio.velocidade(), false), modelo.aparencia(0xFFFFFF, false), guiada);
+			CarroTransitoEntity c = g.criarCarro(l, new Trecho(inicio.id(), Arrays.copyOfRange(q, corte, q.length), inicio.velocidade(), false), aparencia, guiada);
 			if (c == null)
 				continue;
 			if (!c.pararEm(l, alvo, 200)) {
@@ -57,6 +62,11 @@ final class Socorro {
 	/** O mesmo, escolhendo sozinho a faixa de rua mais próxima de {@code alvo}. */
 	@Nullable
 	static CarroTransitoEntity enviar(ServerLevel l, Gerente g, Vec3 alvo, ModeloCarro modelo) {
+		return enviar(l, g, alvo, modelo, modelo.aparencia(0xFFFFFF, false));
+	}
+
+	@Nullable
+	static CarroTransitoEntity enviar(ServerLevel l, Gerente g, Vec3 alvo, ModeloCarro modelo, int aparencia) {
 		Trecho melhor = null;
 		double d = 12;
 		for (int i = 0; i < 60; i++) {
@@ -72,7 +82,7 @@ final class Socorro {
 				}
 			}
 		}
-		return melhor == null ? null : enviar(l, g, melhor, alvo, modelo);
+		return melhor == null ? null : enviar(l, g, melhor, alvo, aparencia);
 	}
 
 	/** Som e passagem livre nos sinais; chamar a cada tick enquanto o carro vem. */

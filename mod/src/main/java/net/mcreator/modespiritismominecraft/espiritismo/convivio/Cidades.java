@@ -72,6 +72,13 @@ public final class Cidades {
 		l.setData(RegistroConvivio.NOTICIAS, v);
 	}
 
+	/** Tudo o que aconteceu na região nos últimos dias, do mais novo ao mais antigo (jornal e celular). */
+	public static List<Noticia> noticias(ServerLevel l, Vec3 onde) {
+		List<Noticia> v = new ArrayList<>(l.getData(RegistroConvivio.NOTICIAS));
+		v.removeIf(n -> Math.abs(dia(l) - n.dia) > DIAS || Math.hypot(n.x - onde.x, n.z - onde.z) > ALCANCE);
+		return v.reversed();
+	}
+
 	/** O que se comenta por perto nos últimos dias, menos sobre as pessoas citadas (ninguém fofoca de si). */
 	@Nullable
 	public static String noticia(ServerLevel l, Vec3 onde, RandomSource r, Pessoa... menos) {
