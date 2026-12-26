@@ -33,7 +33,7 @@ import java.util.UUID;
 @EventBusSubscriber
 public final class MensagensTerra {
 	private static final String RECADO = "msgterra:", DIA = "msgterra_dia";
-	private static final String[] FRASES = {"Estou bem. Não se preocupe comigo.", "Agradeço por tudo o que vivemos.", "Siga em paz e viva a sua vida, sem pressa.", "Perdoe o que deixei por dizer. Eu também perdoei."};
+	public static final String[] FRASES = {"Estou bem. Não se preocupe comigo.", "Agradeço por tudo o que vivemos.", "Siga em paz e viva a sua vida, sem pressa.", "Perdoe o que deixei por dizer. Eu também perdoei."};
 	private static final String[] SONHOS = {"Sonhei com alguém que me dizia: \"Estou bem\". Acordei com o peito leve, sem saber explicar.", "Sonhei que alguém me agradecia. Acordei com vontade de agradecer também.",
 			"Tive um sonho calmo: uma voz conhecida me dizia para viver sem pressa. Abri a janela e fiz café.", "Sonhei com um pedido de perdão. Sabe aquela mágoa velha? Hoje cedo ela não estava mais lá."};
 
@@ -65,7 +65,7 @@ public final class MensagensTerra {
 
 	public static void abrir(ServerPlayer p) {
 		diz(p, ChatFormatting.AQUA, "— Mensagens à Terra —");
-		if (DadosNarrativa.valor(p, DIA, 0) == dia(p)) {
+		if (jaEnviouHoje(p)) {
 			diz(p, ChatFormatting.WHITE, "O seu recado de hoje já seguiu. Amanhã a mesa atende você de novo.");
 			return;
 		}
@@ -94,31 +94,50 @@ public final class MensagensTerra {
 		return 1;
 	}
 
-	/** Envia o recado {@code n} para "amigo:&lt;id&gt;", "jogador:&lt;uuid&gt;" ou "saudade". */
-	public static int enviar(ServerPlayer p, String quem, int n) {
-		if (!perto(p) || DadosNarrativa.valor(p, DIA, 0) == dia(p)) {
-			abrir(p);
-			return 0;
-		}
+	/** O recado de hoje já seguiu? (vale para as mesas do gabinete e para o globo de cristal) */
+	public static boolean jaEnviouHoje(ServerPlayer p) {
+		return DadosNarrativa.valor(p, DIA, 0) == dia(p);
+	}
+
+	/** Entrega o recado {@code n} a "amigo:&lt;id&gt;", "jogador:&lt;uuid&gt;" ou "saudade". Devolve null, ou por que não foi. */
+	@Nullable
+	public static String entregar(ServerPlayer p, String quem, int n) {
+		if (jaEnviouHoje(p))
+			return "O seu recado de hoje já seguiu. Amanhã há outro.";
+		String erro = "Essa pessoa não está ao alcance agora. Tente mais tarde.";
+		if (n < 0 || n >= FRASES.length)
+			return erro;
 		try {
 			if (quem.startsWith("amigo:")) {
 				long id = Long.parseLong(quem.substring(6));
 				if (!p.getData(RegistroConvivio.VINCULOS).amigos(10).contains(id))
-					return 0;
+					return erro;
 				DadosNarrativa.definir(p, RECADO + id, n + 1);
 			} else if (quem.startsWith("jogador:")) {
 				ServerPlayer o = p.level().getServer().getPlayerList().getPlayer(UUID.fromString(quem.substring(8)));
-				if (o == null) {
-					diz(p, ChatFormatting.WHITE, "Essa pessoa não está ao alcance agora. Tente mais tarde.");
-					return 0;
-				}
+				if (o == null)
+					return erro;
 				diz(o, ChatFormatting.LIGHT_PURPLE, "✦ Uma lembrança boa de " + p.getGameProfile().name() + ": \"" + FRASES[n] + "\"");
 			} else if (!quem.equals("saudade"))
-				return 0;
+				return erro;
 		} catch (IllegalArgumentException e) { // comando digitado à mão
-			return 0;
+			return erro;
 		}
 		DadosNarrativa.definir(p, DIA, dia(p));
+		return null;
+	}
+
+	/** Envia pelas mesas do gabinete e conta no chat. */
+	public static int enviar(ServerPlayer p, String quem, int n) {
+		if (!perto(p) || jaEnviouHoje(p)) {
+			abrir(p);
+			return 0;
+		}
+		String erro = entregar(p, quem, n);
+		if (erro != null) {
+			diz(p, ChatFormatting.WHITE, erro);
+			return 0;
+		}
 		diz(p, ChatFormatting.AQUA, "— Mensagens à Terra —");
 		diz(p, ChatFormatting.WHITE, "O globo pisca de leve, e o recado segue: \"" + FRASES[n] + "\"");
 		diz(p, ChatFormatting.WHITE, quem.startsWith("amigo:") ? "Quando você voltar à Terra e encontrar " + Pessoa.de(Long.parseLong(quem.substring(6))).nome() + ", pergunte como anda o sono." : "Alguém, lá embaixo, vai acordar com o coração mais leve.");
