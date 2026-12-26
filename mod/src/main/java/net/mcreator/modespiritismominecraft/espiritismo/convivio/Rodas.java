@@ -138,7 +138,12 @@ public final class Rodas {
 	}
 
 	public static void balao(Entity quem, String texto, int ticks, int tom) {
-		PacketDistributor.sendToPlayersTrackingEntity(quem, new PacotesConvivio.Balao(quem.getId(), texto, ticks, tom));
+		if (!(quem.level() instanceof net.minecraft.server.level.ServerLevel l))
+			return;
+		var b = new PacotesConvivio.Balao(quem.getId(), texto, ticks, tom);
+		for (var p : l.getChunkSource().chunkMap.getPlayersWatching(quem))
+			if (p.connection != null && p.connection.hasChannel(b)) // quem não tem o mod (ou um jogador de teste) não recebe balões
+				PacketDistributor.sendToPlayer(p, b);
 	}
 
 	private static void soltar(Roda r) {

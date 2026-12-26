@@ -33,17 +33,16 @@ public final class Conversas {
 	private static final class Sessao {
 		final Entity quem;
 		final Pessoa pessoa;
-		final String nome;
-		final Dialogo dialogo;
+		final String nome, papel;
 		Dialogo.Quadro quadro;
 		int passo;
 		long ate;
 
-		Sessao(Entity quem, Pessoa pessoa, String nome, Dialogo dialogo) {
+		Sessao(Entity quem, Pessoa pessoa, String nome, String papel) {
 			this.quem = quem;
 			this.pessoa = pessoa;
 			this.nome = nome;
-			this.dialogo = dialogo;
+			this.papel = papel;
 		}
 	}
 
@@ -98,11 +97,60 @@ public final class Conversas {
 				if (Moralidade.pronto(sp, "convivio_mal", 6000))
 					Moralidade.alterar(sp, -1, "Palavra que machuca");
 			}
+
+			@Override
+			public boolean darComida() {
+				for (int i = 0; i < sp.getInventory().getContainerSize(); i++) {
+					var item = sp.getInventory().getItem(i);
+					if (item.has(net.minecraft.core.component.DataComponents.FOOD) && !item.is(net.minecraft.world.item.Items.ROTTEN_FLESH) && !item.is(net.minecraft.world.item.Items.POISONOUS_POTATO)
+							&& !item.is(net.minecraft.world.item.Items.SPIDER_EYE)) {
+						item.shrink(1);
+						return true;
+					}
+				}
+				return false;
+			}
+
+			@Override
+			public String festa() {
+				return net.mcreator.modespiritismominecraft.espiritismo.cidade.Festas.marcar(sp);
+			}
+
+			@Override
+			public void conhecer(Pessoa o) {
+				todos.de(o.id()).aproximar(12);
+			}
+
+			@Override
+			public void presente() {
+				net.mcreator.modespiritismominecraft.espiritismo.cidade.Hospital.agradeceu(l, p.id(), sp.getUUID());
+				sp.getInventory().placeItemBackInInventory(new net.minecraft.world.item.ItemStack(net.mcreator.modespiritismominecraft.espiritismo.itens.RegistroMoveis.FLOR_GRATIDAO.get()));
+			}
 		};
-		Sessao s = new Sessao(e, p, e.hasCustomName() && p.funcao().isEmpty() ? e.getCustomName().getString() : p.nomeCompleto(), new Dialogo(p, todos.de(p.id()), momento(l, sp, e, p), efeitos, l.getRandom()));
+		Sessao s = new Sessao(e, p, e.hasCustomName() && p.funcao().isEmpty() ? e.getCustomName().getString() : p.nomeCompleto(), p.trabalho());
+		Dialogo d = new Dialogo(p, todos.de(p.id()), momento(l, sp, e, p), efeitos, l.getRandom()).comMotivo(f.motivo(sp));
 		ABERTAS.put(sp.getUUID(), s);
-		mostrar(sp, s, s.dialogo.abrir());
+		Dialogo.Quadro q = d.abrir();
+		String sonho = net.mcreator.modespiritismominecraft.espiritismo.colonia.MensagensTerra.sonho(sp, p.id());
+		mostrar(sp, s, sonho == null ? q : new Dialogo.Quadro(sonho + " Mas me diga: como vão as coisas?", q.motivo(), q.confianca(), q.opcoes()));
 		return true;
+	}
+
+	/** Conversa de uma cena (socorro, hospital, história): as falas vêm prontas de quem chama. Vale também para quem está em Espírito. */
+	public static void roteiro(ServerPlayer sp, Entity e, Pessoa p, String papel, java.util.function.Supplier<Dialogo.Quadro> inicio) {
+		if (ocupado(e)) {
+			Sessao s = ABERTAS.get(sp.getUUID());
+			if (s == null || s.quem != e) {
+				sp.sendOverlayMessage(Component.literal(p.nome() + " está conversando com outra pessoa."));
+				return;
+			}
+		}
+		encerrar(sp);
+		((Falante) e).parar(sp.position(), 70);
+		Sons.conversa(e);
+		Sessao s = new Sessao(e, p, p.nomeCompleto(), papel);
+		ABERTAS.put(sp.getUUID(), s);
+		mostrar(sp, s, inicio.get());
 	}
 
 	private static Dialogo.Momento momento(ServerLevel l, ServerPlayer sp, Entity e, Pessoa p) {
@@ -117,7 +165,7 @@ public final class Conversas {
 		s.passo = ++passos;
 		s.ate = sp.level().getGameTime() + PACIENCIA;
 		sp.setData(RegistroConvivio.VINCULOS, sp.getData(RegistroConvivio.VINCULOS));
-		PacketDistributor.sendToPlayer(sp, new PacotesConvivio.Mostrar(s.quem.getId(), s.passo, s.nome, s.pessoa.trabalho(), q.confianca(), q.fala(), q.motivo(),
+		PacketDistributor.sendToPlayer(sp, new PacotesConvivio.Mostrar(s.quem.getId(), s.passo, s.nome, s.papel, q.confianca(), q.fala(), q.motivo(),
 				q.opcoes().stream().map(o -> new PacotesConvivio.Escolha(o.atitude().ordinal(), o.texto(), o.chance())).toList()));
 		if (q.opcoes().isEmpty())
 			encerrar(sp);
@@ -157,7 +205,7 @@ public final class Conversas {
 				((Falante) s.quem).parar(sp.position(), 25);
 			else {
 				encerrar(sp);
-				PacketDistributor.sendToPlayer(sp, new PacotesConvivio.Mostrar(s.quem.getId(), 0, s.nome, s.pessoa.trabalho(), 0, "", "", List.of()));
+				PacketDistributor.sendToPlayer(sp, new PacotesConvivio.Mostrar(s.quem.getId(), 0, s.nome, s.papel, 0, "", "", List.of()));
 			}
 		}
 	}

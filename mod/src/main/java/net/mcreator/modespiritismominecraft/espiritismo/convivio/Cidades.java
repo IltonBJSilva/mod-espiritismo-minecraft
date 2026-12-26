@@ -48,6 +48,14 @@ public final class Cidades {
 		return Pessoa.de(id);
 	}
 
+	/** Esta pessoa mora na região de {@code onde}? */
+	public static boolean mora(ServerLevel l, Vec3 onde, long id) {
+		for (int n = 0; n < MORADORES; n++)
+			if (id(l, onde, n) == id)
+				return true;
+		return false;
+	}
+
 	/** Alguém que {@code p} conhece por ali (sempre a mesma pessoa, na mesma região). */
 	public static Pessoa conhecido(ServerLevel l, Vec3 onde, Pessoa p) {
 		int n = Pessoa.sorte(p.id(), 20, MORADORES);

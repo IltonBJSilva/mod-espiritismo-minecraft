@@ -27,6 +27,12 @@ public final class Vinculo {
 		return encontros;
 	}
 
+	/** Um fato fora da conversa que aproxima (ou afasta). */
+	public void aproximar(int d) {
+		mudar(d);
+		encontros = Math.max(1, encontros);
+	}
+
 	/** @return quanto mudou de verdade */
 	int mudar(int d) {
 		int antes = confianca;
@@ -72,6 +78,16 @@ public final class Vinculo {
 					mapa.remove(mapa.keySet().iterator().next());
 			}
 			return v;
+		}
+
+		/** Quem tem pelo menos esta confiança no jogador. */
+		public List<Long> amigos(int confianca) {
+			List<Long> l = new ArrayList<>();
+			mapa.forEach((id, v) -> {
+				if (v.confianca >= confianca)
+					l.add(id);
+			});
+			return l;
 		}
 
 		public int quantos() {

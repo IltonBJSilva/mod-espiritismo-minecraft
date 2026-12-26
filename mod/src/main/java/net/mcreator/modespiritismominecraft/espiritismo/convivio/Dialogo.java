@@ -27,6 +27,24 @@ public final class Dialogo {
 		void bomAto(String motivo);
 
 		void aspereza();
+
+		/** O jogador entrega comida que traz consigo; false se não tem. */
+		default boolean darComida() {
+			return false;
+		}
+
+		/** Aceitou ir à festa; devolve onde e quando será. */
+		default String festa() {
+			return "";
+		}
+
+		/** Passa a conhecer {@code o}, com um pouco da confiança de quem apresentou. */
+		default void conhecer(Pessoa o) {
+		}
+
+		/** Recebe uma flor de quem agradece. */
+		default void presente() {
+		}
 	}
 
 	/** @param chance 0 a 100, ou -1 sem teste */
@@ -64,6 +82,7 @@ public final class Dialogo {
 	private final Momento m;
 	private final Efeitos efeitos;
 	private final RandomSource r;
+	private @Nullable Motivo motivo;
 	private final Set<Atitude> tentadas = EnumSet.noneOf(Atitude.class);
 	private boolean trabalho, sobre, novidade, comoVai, perguntou, rude, desculpa, estranho;
 	private int assuntos;
@@ -74,6 +93,58 @@ public final class Dialogo {
 		this.m = m;
 		this.efeitos = efeitos;
 		this.r = r;
+	}
+
+	/** A pessoa veio até o jogador por este motivo. */
+	public Dialogo comMotivo(@Nullable Motivo m) {
+		motivo = m;
+		return this;
+	}
+
+	// ================================================================ Iniciativa
+
+	private Quadro chegada() {
+		Motivo x = motivo;
+		motivo = null;
+		List<Opcao> o = new ArrayList<>();
+		switch (x) {
+			case PEDIDO -> {
+				o.add(livre("Tenho comida aqui. Leve com você.", () -> {
+					if (!efeitos.darComida())
+						return centro(um("Você procurou em todos os bolsos! Valeu a intenção. Se achar um pão, me chama.", "Não tem nada aí, né? Tudo bem, obrigad{o|a} por olhar."), "Traga pão, sopa, maçã ou outra comida.");
+					efeitos.bomAto("Ajudou uma família com " + p.nome());
+					efeitos.noticia(p.nomeCompleto() + " e gente boa daqui juntaram comida para uma família do bairro.");
+					return centro(um("Nossa, na hora certa! Vou levar agora mesmo. E não digo que foi você, se preferir.", "Que alívio. Hoje tem jantar naquela casa."), "Confiança +" + v.mudar(9) + ". Caridade é fazer o bem sem humilhar quem recebe.");
+				}));
+				o.add(livre("Hoje não tenho, mas quero saber como eles estão.", () -> centro(um("Já ajuda. O mais velho arrumou serviço; falta só atravessar este mês.", "Estão firmes. Ninguém desiste quando se sente acompanhado."), "Confiança +" + v.mudar(4) + ".")));
+				o.add(livre("Agora não posso.", () -> centro(um("Sem problema. Eu vou pedindo de porta em porta.", "Tudo bem. Fica para outra."), "Dizer não com respeito não magoa ninguém.")));
+				return quadro(um("Tem uma família aqui perto que está sem ter o que jantar. Já consegui arroz. Você teria alguma comida?", "É que uns vizinhos estão passando aperto. Estou juntando o que cada um pode dar. Tem alguma coisa de comer aí?"), "", o);
+			}
+			case CONVITE -> {
+				o.add(livre("Vou, sim!", () -> centro(um("Que alegria! ", "Oba! Vou guardar um pedaço de bolo. ", "Isso! Pode levar quem quiser. ") + efeitos.festa(), "Confiança +" + v.mudar(5) + ".")));
+				o.add(livre("Obrigado pelo convite, mas hoje não dá.", () -> centro(um("Pena! Mas fica o convite para a próxima.", "Entendo. Guardo um pedaço de bolo em pensamento."), "")));
+				return quadro(um("Vai ter festa no parque, no fim da tarde! Cada um leva um prato, e tem música. Você vem?", "O pessoal do bairro vai se juntar no parque ao entardecer. É coisa simples: música, bolo e conversa. Vem com a gente?"), "", o);
+			}
+			case APRESENTAR -> {
+				Pessoa a = m.outro();
+				o.add(new Opcao(Atitude.GENTIL, "Prazer! Quem é gente boa para você já é para mim.", -1, () -> {
+					efeitos.conhecer(a);
+					return centro(diz("Eu não falei? {outro} gosta de {outroGosto}. Vocês vão se dar bem."), a.nomeCompleto() + " agora conhece você.");
+				}));
+				o.add(livre("Oi. Podemos conversar outra hora?", () -> centro(um("Claro, claro. A gente se cruza por aí.", "Sem pressa. A rua é a mesma."), "")));
+				return quadro(diz("Eu falo tanto de você em casa! {outroTodo} é {relacao} e queria te conhecer. Trabalha como {outroTrabalho}, mas não deixa isso te assustar."), "", o);
+			}
+			case GRATIDAO -> {
+				efeitos.presente();
+				o.add(new Opcao(Atitude.GENTIL, "O que importa é que você está bem.", -1, () -> centro(um("Estou! E olhando duas vezes antes de atravessar.", "Inteir{o|a}! O médico mandou caminhar todo dia. Olha eu aqui."), "Confiança +" + v.mudar(6) + ".")));
+				o.add(new Opcao(Atitude.SINCERA, "Quem cuidou de você foi a equipe. Eu só fiquei por perto.", -1, () -> centro(um("Eu sei. Já agradeci a eles também. Mas ficar por perto não é \"só\".", "Pois foi do seu \"só\" que eu me lembrei no hospital."), "Confiança +" + v.mudar(8) + ".")));
+				return quadro(um("Lembra de mim? Da batida! Tive alta. Você ficou comigo quando eu estava com medo, e disso eu não esqueço. Trouxe uma flor.", "Procurei você pela rua inteira! Já estou andando direito, viu? Aceita esta flor. É pouco, mas é de coração."),
+						p.nome() + " se recuperou e quis agradecer.", o);
+			}
+			default -> {
+				return centro(um("Vi você do outro lado da rua e pensei: não vou deixar passar!", "Eu ia para o outro lado, mas te vi e mudei o caminho.", "Só vim dar um oi. Faz bem ver um rosto amigo."), "Confiança +" + v.mudar(2) + ".");
+			}
+		}
 	}
 
 	// ================================================================ Tato
@@ -116,6 +187,8 @@ public final class Dialogo {
 		if (primeira || outroDia)
 			v.encontros++;
 		v.dia = m.dia();
+		if (motivo != null)
+			return chegada();
 		if (primeira) {
 			estranho = true;
 			return centro(um("{^ola}! Acho que ainda não nos conhecemos. Sou {nome}.", "Oi. {eu}, prazer. Você é daqui?", "{^ola}. Pois não? Ah, só conversar? Que raro. Eu sou {nome}.", "Opa, {ola}! {nome}, {trabalho}. E você, está de passagem?"), "");

@@ -11,4 +11,9 @@ public interface Falante {
 
 	/** Fica no lugar, de frente para {@code olhar}, por {@code ticks} (0 = pode seguir). */
 	void parar(Vec3 olhar, int ticks);
+
+	/** Por que veio falar com este jogador, ou null. */
+	default Motivo motivo(net.minecraft.world.entity.player.Player p) {
+		return null;
+	}
 }

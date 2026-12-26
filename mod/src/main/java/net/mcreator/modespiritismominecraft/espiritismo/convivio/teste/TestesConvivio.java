@@ -51,6 +51,8 @@ public final class TestesConvivio {
 		TESTES.put("convivio_conselho_e_memoria", TestesConvivio::conselho);
 		TESTES.put("convivio_tom_importa", TestesConvivio::tom);
 		TESTES.put("convivio_fichas_estaveis", TestesConvivio::fichas);
+		TESTES.put("convivio_iniciativa", TestesConvivio::iniciativa);
+		TESTES.put("cidade_hospital_e_alta", TestesConvivio::hospital);
 		TESTES.put("convivio_moradores_conversam", TestesConvivio::roda);
 	}
 
@@ -127,6 +129,50 @@ public final class TestesConvivio {
 			}
 		}
 		h.assertTrue(falas.size() > 4000, "pouca variedade: " + falas.size());
+		h.succeed();
+	}
+
+	/** Cada motivo de visita abre com assunto próprio, termina e aproxima. */
+	private static void iniciativa(GameTestHelper h) {
+		RandomSource r = RandomSource.create(5);
+		for (int i = 0; i < 400; i++)
+			for (var m : net.mcreator.modespiritismominecraft.espiritismo.convivio.Motivo.values()) {
+				Pessoa p = Pessoa.de(r.nextLong());
+				Vinculo v = new Vinculo();
+				v.aproximar(30);
+				h.assertTrue(v.confianca() == 30, "aproximar: " + v.confianca());
+				Dialogo.Quadro q = new Dialogo(p, v, momento(3, r), new Conta(), r).comMotivo(m).abrir();
+				for (int n = 0;; n++) {
+					texto(h, q.fala());
+					h.assertTrue(q.motivo().indexOf('{') < 0, "motivo: " + q.motivo());
+					if (q.opcoes().isEmpty())
+						break;
+					h.assertTrue(q.opcoes().size() <= 8 && n < 200, "opções demais ou conversa sem fim");
+					q.opcoes().forEach(o -> texto(h, o.texto()));
+					q = q.opcoes().get(n > 14 ? q.opcoes().size() - 1 : r.nextInt(q.opcoes().size())).fazer().get();
+				}
+			}
+		h.succeed();
+	}
+
+	/** Internar, ter alta, querer agradecer uma única vez e sobreviver a salvar. */
+	private static void hospital(GameTestHelper h) {
+		var l = h.getLevel();
+		var j = h.makeMockServerPlayerInLevel();
+		try {
+			Pessoa p = Cidades.sortear(l, j.position(), RandomSource.create(3), id -> false);
+			net.mcreator.modespiritismominecraft.espiritismo.cidade.Hospital.internar(l, j.position(), p, Set.of(j.getUUID()));
+			h.assertTrue(net.mcreator.modespiritismominecraft.espiritismo.cidade.Hospital.internado(l, p.id()), "não internou");
+			h.assertTrue(net.mcreator.modespiritismominecraft.espiritismo.cidade.Hospital.querAgradecer(l, j) == null, "agradeceu antes da alta");
+			net.mcreator.modespiritismominecraft.espiritismo.cidade.Hospital.darAlta(l);
+			h.assertTrue(!net.mcreator.modespiritismominecraft.espiritismo.cidade.Hospital.internado(l, p.id()), "não teve alta");
+			Pessoa q = net.mcreator.modespiritismominecraft.espiritismo.cidade.Hospital.querAgradecer(l, j);
+			h.assertTrue(q != null && q.id() == p.id(), "não quis agradecer");
+			net.mcreator.modespiritismominecraft.espiritismo.cidade.Hospital.agradeceu(l, p.id(), j.getUUID());
+			h.assertTrue(net.mcreator.modespiritismominecraft.espiritismo.cidade.Hospital.querAgradecer(l, j) == null, "agradeceu duas vezes");
+		} finally {
+			l.getServer().getPlayerList().remove(j);
+		}
 		h.succeed();
 	}
 
