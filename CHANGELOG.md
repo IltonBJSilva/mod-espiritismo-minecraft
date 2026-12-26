@@ -9,6 +9,7 @@ Todas as versões são *pré-lançamentos*: testadas por GameTests automáticos,
 - **Carros, táxi e ônibus em 3D**, trânsito pela mão direita e pedestres; dá para fabricar e dirigir o próprio carro
 - **Nosso Lar gigante**: cidade em estrela de seis pontas, com 1.805 edifícios, 36 estações, Mirante da Terra e a Terra em cubo no céu. **Em mundos antigos, tudo o que estiver a até 772 blocos do centro de Nosso Lar é substituído: copie o mundo antes**
 - **Aeróbus 3D** que voa entre as estações com moradores a bordo; dá para viajar dentro dele
+- **Estações de pouso do aeróbus** refeitas: círculo de pouso iluminado, plataforma coberta na altura da porta, escadas, bancos, pórtico com o nome e uma cor de vidro por linha; a central fica na praça da Governadoria
 - **Milhares de moradores** em Nosso Lar, cada um com nome, aparência, casa, rotina e respostas conforme o seu grau; gente atravessando as ruas em volta do jogador
 - **Sem aldeões**: moradores, voluntários e personagens com skins próprias; personagens dos livros e Galeria dos Pioneiros
 - **Umbral**: Posto Central em castelo, Casa Transitória e postos avançados, com escudo e ronda; Vale dos Suicidas opcional, com aviso e CVV 188

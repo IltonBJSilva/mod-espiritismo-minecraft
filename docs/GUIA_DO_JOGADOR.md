@@ -173,7 +173,9 @@ as medidas, os portões e as torres são adaptação.
 - **A Terra no céu:** aparece ao sul, em forma de cubo. A melhor vista é a do **Mirante da Terra**, perto do Portão Sul.
   `/ceu_nosso_lar terra` liga ou desliga.
 - **Aeróbus:** 36 estações em 6 linhas, com moradores a bordo. Clique no carro ou no atril da estação para viajar voando;
-  `[»]` faz a viagem rápida e Shift pede para descer na próxima estação.
+  `[»]` faz a viagem rápida e Shift pede para descer na próxima estação. Cada estação tem um atril no círculo de pouso e
+  outro na plataforma. A cor do vidro da cobertura mostra a linha: azul, Ministérios; verde, Parques; rosa, Bairros;
+  amarelo, Portões. A estação central fica na praça da Governadoria.
 - **Moradores:** milhares, cada um com nome, aparência, casa, rotina e respostas conforme o seu grau. Só os que estão perto
   de você ganham corpo, para o jogo não pesar.
 - **Agenda diária:** recepção (6h30), estudo em grupo (9h), mutirão nos jardins (11h30), refeições (14h), palestra

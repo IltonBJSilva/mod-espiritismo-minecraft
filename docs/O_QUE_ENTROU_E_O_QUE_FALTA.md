@@ -26,7 +26,7 @@ importante da Doutrina tenha um lugar no jogo e que nada nele contradiga Kardec.
 ### Plano espiritual
 
 - Nosso Lar em forma de estrela: Governadoria, seis Ministérios, residências, Bosque das Águas, Campo da Música, lago,
-  túnel de glicínias e 36 estações de aeróbus.
+  túnel de glicínias e 36 estações de pouso do aeróbus, com plataforma coberta e luzes.
 - Aeróbus em 3D, com moradores usando o tempo todo.
 - Milhares de moradores, cada um com nome, história, rotina e respostas conforme o próprio grau.
 - A Terra quadrada no céu, vista do Mirante.

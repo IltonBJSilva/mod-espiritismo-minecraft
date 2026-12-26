@@ -51,8 +51,12 @@ Leste-Oeste), com baldeação. `LayoutColonia.linhasAerobus()`, `circular(linha)
 **Corredores aéreos**: sobre o eixo de toda avenida, anel e lado da estrela ficam livres **4 blocos para cada lado**
 (9 de largura) **entre 4 e 30 blocos acima do chão** (`CORREDOR_MEIA_LARGURA`, `CORREDOR_Y0`, `CORREDOR_Y1`; eixos em
 `corredoresAerobus(passo)`). O teste `col_cidade_inteira_em_memoria` confere bloco a bloco. O teto da muralha fica em 16 e
-os portões em 22: quem cruzar a muralha deve voar acima de 24. Em volta de cada estação, um círculo de 9 blocos de raio
-também fica livre, porque o carro desce e gira ali.
+os portões em 22: quem cruzar a muralha deve voar acima de 24.
+
+**Estação de pouso** (19 × 17 blocos, traçado v5): círculo de pouso iluminado com o atril no centro; ao norte, plataforma
+coberta com o piso na altura da porta do carro, escadas dos dois lados, bancos e um segundo atril; ao sul, pórtico e dois
+abrigos. O vão do carro (|x| ≤ 7, |z| ≤ 2, acima do atril) fica sempre livre (`col_pecas_flores_validas`). O carro mede as
+peças altas em volta e só gira acima delas. A estação central fica na praça da Governadoria.
 
 **Carros**: entidade própria (`AerobusEntity`), poucos por vez, só perto de jogadores e nunca salva. Circulam sempre pelas
 linhas; em cada parada alguns moradores descem e outros sobem. O antigo carro de blocos sobre as estações é retirado.
