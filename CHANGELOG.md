@@ -2,7 +2,7 @@
 
 Todas as versões são *pré-lançamentos*: testadas por GameTests automáticos, ainda em fase de testes dentro do jogo.
 
-## Próxima versão (v1.1.0, em desenvolvimento)
+## v1.1.0 — Cidades grandes, Nosso Lar gigante e moradores que conversam
 - **Livro de Missões** (tecla **K** ou `/guia`): você o recebe ao entrar no survival; mostra o que fazer agora, lugares, receitas e quem procurar, e muda conforme as suas escolhas
 - **Cidades grandes na Terra**: metrópoles de 640 blocos com torres, prédios, hospital, escolas, livraria, creche, casa da sopa e centros espíritas. Só surgem em terreno novo; `/cidades` mostra as mais próximas
 - **Estradas entre as cidades**, com pontes, túneis, postes e placas
