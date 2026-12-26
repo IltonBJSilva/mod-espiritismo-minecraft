@@ -85,8 +85,13 @@ public final class TestesLazer {
 		h.succeed();
 	}
 
+	/** Terreno plano de 48 x 48, longe dos outros testes e já carregado. */
 	private static Lugar terreno(GameTestHelper h) {
-		return Lugar.solto(h.getLevel(), h.absolutePos(new BlockPos(0, 1, 0)), 48);
+		BlockPos o = h.absolutePos(BlockPos.ZERO).offset(3000, 0, 3000);
+		for (int x = 0; x <= 48; x += 16)
+			for (int z = 0; z <= 48; z += 16)
+				h.getLevel().getChunk(o.offset(x, 0, z));
+		return Lugar.solto(h.getLevel(), h.getLevel().getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, o), 48);
 	}
 
 	private static void gol(GameTestHelper h) {
