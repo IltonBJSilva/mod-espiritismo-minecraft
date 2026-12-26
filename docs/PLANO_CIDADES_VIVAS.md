@@ -212,3 +212,18 @@ Na ordem em que serão feitos (na **v1.2.0** entraram os itens 1, 2, 4 e 8 e, do
    socorro no Umbral, reencontros, renascimento), curtas e sempre puláveis.
 10. **Quatro vídeos no fim de tudo**: os dois trailers refeitos com cenas do jogo (horizontal e vertical) e mais dois em
    animação 3D cinematográfica, feita no Blender (horizontal e vertical), com música, emoção e drama, mostrando tudo.
+
+## Leva 4 (v1.4.0): primeira versão simples, para crescer aos poucos
+
+Entraram: cutscenes, tecnologias de Nosso Lar, famílias, humor, segredos e promessas, namoro e adoção, casas à venda e
+aluguel, móveis, visitas, ônibus com horário, veículos novos e Oficina, sete profissões, celular, jornal, voluntariado,
+projeto do bairro, futebol, bichos, modo foto, festas, cinema e roda de violão.
+
+Ficou para as próximas versões:
+
+- **Casa e comércio**: loja própria, banco comunitário, condomínio e preços por safra.
+- **Ruas**: metrô, obras, falta de luz, posto de combustível, viagem de ônibus entre cidades e moradores no ponto.
+- **Bairro**: prefeitura com serviços, abrigo e bazar.
+- **Lazer**: dominó, pipa e sarau; cidades com personalidade própria.
+- **Espírito e matéria**: noite em desdobramento e carta consoladora.
+- **Família**: cerimônia de casamento.
