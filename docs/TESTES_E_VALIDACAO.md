@@ -56,3 +56,14 @@ No jogo, confira para `livro`, `livro_1857` e `livro_1857_atril`:
 - [ ] atril: livro aberto inclinado para quem lê, com o aparador do lado do leitor;
 - [ ] item dropado: livro pequeno girando, sem faces faltando;
 - [ ] moldura (item frame): capa visível. É o ponto menos validado: ajuste `display.fixed` se precisar.
+
+## Ferramenta do Desenvolvedor (`dev_*`, 6 testes)
+
+| Teste | O que garante |
+|---|---|
+| `dev_catalogo_e_comandos` | Todo comando do menu existe e está completo; o pacote do menu vai e volta igual. |
+| `dev_so_operador` | Sem permissão nada roda, nem com o pacote enviado direto; zerar exige confirmação. |
+| `dev_conferencia_sem_problemas` | A conferência automática não acha problema no lado do servidor. |
+| `dev_cria_todas_as_entidades` | Cada NPC do menu nasce, e a limpeza remove todos. |
+| `dev_executa_as_abas` | As ações de Jogador, Itens, Telas, Sons e Conferir rodam sem erro. |
+| `dev_construir_e_desfazer` | Desfazer devolve o terreno bloco a bloco, inclusive um baú cheio. |

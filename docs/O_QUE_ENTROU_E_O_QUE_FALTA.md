@@ -47,6 +47,7 @@ importante da Doutrina tenha um lugar no jogo e que nada nele contradiga Kardec.
 - Livro de Missões entregue ao entrar no mundo, com passo a passo e "Experimentar tudo".
 - Mais de cem missões, seta de direção, mapa e lista de lugares.
 - Itens e móveis em 3D, músicas e sons próprios.
+- Ferramenta do Desenvolvedor: um item com menu para testar tudo (`/espiritismo_dev`, com trapaças ligadas).
 
 ## O que falta
 

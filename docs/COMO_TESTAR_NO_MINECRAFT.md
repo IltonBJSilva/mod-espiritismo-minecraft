@@ -1,6 +1,35 @@
 
 ---
 
+## Ferramenta do Desenvolvedor: o jeito mais rápido de testar tudo
+
+Crie o mundo com **Permitir trapaças** ligado. Digite `/espiritismo_dev` ou pegue a ferramenta na aba do mod, no criativo.
+Não há receita: no survival sem trapaças ela só mostra um aviso.
+
+- **Clique direito**: abre o menu. A busca no alto procura em todas as abas.
+- **Clique direito num NPC, carro ou aeróbus**: mostra o tipo, a posição, a vida e o perfil, sem conversar.
+- **Agachado, clique direito num bloco**: mostra o bloco, o bioma e o lugar do mod.
+
+![Menu da ferramenta](imagens/ferramenta_dev_menu.png)
+
+| Aba | O que faz |
+|---|---|
+| Ir para | Leva a qualquer lugar do mod e às 36 estações, trocando de plano. O **Passeio automático** visita um lugar a cada 8 segundos |
+| Jogador | Moralidade, energia, perturbação, caminho, mediunidade, estado espiritual, cura, tempos de espera e modo de jogo |
+| Missões | Etapas do tutorial, visitar ou esquecer lugares, recomeçar do zero e ir ao lugar de cada missão (✔ feita, • aberta, ✖ bloqueada) |
+| NPCs | Cria qualquer NPC, traz personagens, chama o aeróbus e remove o que foi criado por ela |
+| Itens | Um de cada, ou todos em caixas |
+| Construir | Ergue qualquer construção à sua frente, na Terra |
+| Telas | Abre cada tela do mod |
+| Eventos | Sonho, pesadelo, desencarne, reencarnação, prece, socorro, hora e tempo |
+| Sons | Toca cada som e música |
+| Conferir | **Conferir o mod inteiro** procura o que falta e grava um relatório; também há desempenho e **desfazer a última construção** |
+
+Atenção: ir a um lugar conta como visita nas missões. *Recomeçar do zero* e *Desencarnar* pedem um segundo clique.
+Desfazer vale só para a última construção e até fechar o mundo.
+
+---
+
 ## Roteiro rápido das versões 0.6 a 0.9
 
 > Jeito mais seguro de testar: baixe o `.jar` da release mais recente, coloque em `%appdata%\.minecraft\mods` e jogue pelo perfil do NeoForge 26.1.2 (sem abrir o MCreator). Crie um **mundo novo**.

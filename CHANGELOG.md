@@ -16,7 +16,8 @@ Todas as versões são *pré-lançamentos*: testadas por GameTests automáticos,
 - **Obsessores** se resolvem com diálogo, paciência e prece
 - Mediunidade, cidades procedurais, Mansão do Caminho e cinco locais novos na Terra
 - Itens e móveis em 3D, sons e músicas próprias
-- 224 testes automáticos
+- **Ferramenta do Desenvolvedor** (só com trapaças ligadas): item com um menu para testar tudo, indo a qualquer lugar, criando NPCs, itens e construções, mudando moral, caminho e missões, e conferindo o mod inteiro
+- 230 testes automáticos
 
 ## v1.0.0-beta — Revisão final integrada
 Primeira versão completa com todas as áreas integradas e revisadas.

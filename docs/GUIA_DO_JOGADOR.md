@@ -20,7 +20,7 @@ Atualizado em 25/12/2026.
 O Mod Espiritismo é um mod educativo para Minecraft Java 26.1.2 (NeoForge 26.1.2, Java 25) inspirado na Doutrina
 Espírita. Ele ensina pela exploração, pelas escolhas e pelas consequências, sem pregar. A última versão publicada é a
 **v1.0.0-beta**. A Fase 5 (mediunidade, conteúdo, Umbral 2.0, Nosso Lar monumental e integração) e a Fase 6 (cidades e
-Mansão do Caminho, moradores, aeróbus, sons, Nosso Lar gigante, cidades grandes e carros) já estão no código, mas ainda não saíram em release. Hoje há **224 testes automáticos (GameTests)
+Mansão do Caminho, moradores, aeróbus, sons, Nosso Lar gigante, cidades grandes e carros) já estão no código, mas ainda não saíram em release. Hoje há **230 testes automáticos (GameTests)
 passando**.
 
 **Compromissos de conteúdo**

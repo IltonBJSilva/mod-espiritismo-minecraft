@@ -32,6 +32,8 @@ seguro em …" com o motivo.
 | Comando | Argumentos | Efeito | Multiplayer | Fallback / erros |
 |---|---|---|---|---|
 | `/moralidade definir <0–100>` | valor | Define a própria moralidade. | Só quem executa. | Fora da faixa: o Brigadier recusa. |
+| `/espiritismo_dev` | — | Entrega a **Ferramenta do Desenvolvedor** e abre o menu de testes. | Só quem executa. | Sem trapaças, o item explica como ligá-las. |
+| `/espiritismo_dev conferir` | — | Confere o mod inteiro e grava `logs/espiritismo_diagnostico.txt`. | Informativo. | — |
 | `/espiritismo construir_centro` | — | Constrói o Centro Espírita perto do spawn. Quem estiver na área da obra é tirado de lá. | Afeta o mundo. | — |
 | `/espiritismo jornada <etapa>` | inteiro | Pula o tutorial para uma etapa. | Só quem executa. | — |
 | `/espiritismo resetar_classe` / `energia_cheia` | — | Remove a classe ou enche a energia e zera recargas. | Só quem executa. | — |
