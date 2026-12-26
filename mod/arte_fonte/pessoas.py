@@ -657,6 +657,29 @@ def cidadaos():
                 yield f"cidadaos/{papel}_{sexo}_{n}", k
 
 
+def uniforme(bombeiro):
+    """Farda de fantasia, sem brasão: quepe e distintivo dourado, ou capacete e faixas refletivas."""
+    def fn(im):
+        cap, aba = ("C8382C", "F0C64A") if bombeiro else ("26344E", "141A26")
+        pinta(im, "chapeu", lambda f, x, y, w, h: paleta(aba, 214) if f != "topo" and y == 2 else paleta(cap, luz(f, x, y, w, h, 220) - y * 6) if f == "topo" or f != "base" and y < 2 else None)
+        px(im, [(43, 9), (44, 9)], (240, 200, 90))
+        if bombeiro:
+            for c in ("corpo", "bd", "be", "pd", "pe"):
+                pinta(im, c, lambda f, x, y, w, h: ((236, 226, 120) if x % 2 else (250, 246, 206)) if f not in ("topo", "base") and y in ((4, 9) if c == "corpo" else (8,)) else None)
+        else:
+            px(im, [(25, 22), (26, 22), (25, 23)], (244, 206, 96))
+            pinta(im, "corpo", lambda f, x, y, w, h: (30, 32, 38) if f not in ("topo", "base") and y == 10 else None)
+    return fn
+
+
+def fardados():
+    for papel, a, b in (("policial", "8FB0D2", "2C3850"), ("bombeiro", "C9A45C", "B8924C")):
+        for sexo in "mf":
+            for n in range(2):
+                yield f"cidadaos/{papel}_{sexo}_{n}", dict(pele=PELE[("parda", "clara", "negra", "morena")[(n * 2 + (sexo == "f") + (papel == "bombeiro")) % 4]], sexo=sexo, rosto=(0, 2)[n] if sexo == "m" else (1, 4)[n],
+                                                           cabelo=(2, 5)[n], cor_cabelo=CAB[("preto", "castanho")[n]], roupa="camisa_0", a=a, b=b, fim=uniforme(papel == "bombeiro"))
+
+
 # ================================================================== Prévia: boneco montado com as duas camadas, frente e costas
 def boneco(sk, costas=False):
     o = Image.new("RGBA", (18, 34), (0, 0, 0, 0))
@@ -691,7 +714,7 @@ if __name__ == "__main__":
         im.save(p)
     for n, im in CAM.items():
         salva("pessoas/" + n, im)
-    prontos = [(n, compor(**k)) for n, k in FIXOS.items()] + [(n, compor(**k)) for n, k in cidadaos()]
+    prontos = [(n, compor(**k)) for n, k in FIXOS.items()] + [(n, compor(**k)) for n, k in (*cidadaos(), *fardados())]
     for n, im in prontos:
         salva(n, im)
     if len(sys.argv) > 1:

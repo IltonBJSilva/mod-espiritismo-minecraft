@@ -183,7 +183,7 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 			RandomSource r = RandomSource.create(entityData.get(GENTE));
 			ocupantes = new String[modelo().lugares()];
 			if (modelo() == ModeloCarro.POLICIA || modelo() == ModeloCarro.BOMBEIROS)
-				return ocupantes = new String[]{sinais(VAZIO) ? "" : "artesao_m_" + r.nextInt(2), "", "", ""};
+				return ocupantes = new String[]{sinais(VAZIO) ? "" : farda(r), modelo() == ModeloCarro.BOMBEIROS && !sinais(VAZIO) ? farda(r) : "", "", ""};
 			if (modelo() == ModeloCarro.PICAPE)
 				return ocupantes = new String[]{sinais(VAZIO) ? "" : pessoa(r), sinais(VAZIO) || r.nextInt(100) >= 35 ? "" : pessoa(r), "", ""};
 			if (modelo() == ModeloCarro.AMBULANCIA)
@@ -196,6 +196,10 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 				ocupantes[i] = i == 0 || r.nextInt(100) < (modelo() == ModeloCarro.ONIBUS ? 50 : i == 1 ? 35 : 15) ? pessoa(r) : "";
 		}
 		return ocupantes;
+	}
+
+	private String farda(RandomSource r) {
+		return (modelo() == ModeloCarro.POLICIA ? "policial" : "bombeiro") + (r.nextBoolean() ? "_f_" : "_m_") + r.nextInt(2);
 	}
 
 	static String pessoa(RandomSource r) {
