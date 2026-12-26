@@ -112,6 +112,7 @@ public final class Acoes {
 			sons();
 			conferir();
 			lares();
+			tecnologias();
 		}
 		return todas;
 	}
@@ -691,6 +692,63 @@ public final class Acoes {
 		a("lares:bolo", NPCS, "Bolo de boas-vindas", "O vizinho traz um bolo.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio.bolo(p)));
 		a("lares:semana", EVENTOS, "Vencer o aluguel", "Como se uma semana tivesse passado.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio.semana(p)));
 		a("lares:devolver", EVENTOS, "Entregar as chaves", "Desfaz a compra ou o aluguel da casa em que você está.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio.devolver(p)));
+	// ================================================================ Tecnologias de Nosso Lar
+
+	private static net.mcreator.modespiritismominecraft.espiritismo.colonia.AparelhosColonia.Posto aparelhoPerto(ServerPlayer p) {
+		return net.mcreator.modespiritismominecraft.espiritismo.colonia.AparelhosColonia.postos(p.level()).stream().min(java.util.Comparator.comparingDouble(x -> x.pos().distToCenterSqr(p.position()))).orElse(null);
+	}
+
+	private static void tecnologias() {
+		int[] n = new int[16];
+		for (var t : net.mcreator.modespiritismominecraft.espiritismo.tecnologia.Aparelho.values())
+			a("lar:" + t.id, IR, t.nome, "Em Nosso Lar: diante deste aparelho. Repita para ir ao próximo do mesmo tipo.", p -> {
+				var l = net.mcreator.modespiritismominecraft.espiritismo.colonia.AparelhosColonia.postos(p.level()).stream().filter(x -> x.tipo() == t).toList();
+				if (l.isEmpty()) {
+					erro(p, "Vá primeiro para Nosso Lar.");
+					return;
+				}
+				var x = l.get(n[t.ordinal()]++ % l.size());
+				var o = x.pos().relative(x.frente(), 3).getBottomCenter();
+				p.teleportTo(p.level(), o.x, o.y, o.z, java.util.Set.of(), x.frente().getOpposite().toYRot(), 0F, true);
+			});
+		a("lar:usar", TELAS, "Tela do aparelho mais próximo", "Em Nosso Lar, perto de um aparelho.", p -> {
+			var x = aparelhoPerto(p);
+			if (x == null || !x.pos().closerToCenterThan(p.position(), 7))
+				erro(p, "Nenhum aparelho por perto.");
+			else
+				net.mcreator.modespiritismominecraft.espiritismo.tecnologia.Tecnologia.abrir(p, x.pos());
+		});
+		a("lar:horas", JOGADOR, "Mais 3 horas de serviço", "Abre o globo e o treino de volitação.", p -> {
+			net.mcreator.modespiritismominecraft.espiritismo.narrativa.DadosNarrativa.somar(p, "lar_horas:LEITO", 3);
+			aviso(p, "Horas de serviço: " + net.mcreator.modespiritismominecraft.espiritismo.tecnologia.Horas.total(p));
+		});
+		a("lar:novo_dia", JOGADOR, "Repetir os serviços de hoje", "Zera as contas do dia e as esperas dos aparelhos de Nosso Lar.", p -> {
+			for (var s : net.mcreator.modespiritismominecraft.espiritismo.tecnologia.Horas.Servico.values())
+				net.mcreator.modespiritismominecraft.espiritismo.narrativa.DadosNarrativa.definir(p, "lar_hoje:" + s.name(), 0);
+			net.mcreator.modespiritismominecraft.espiritismo.narrativa.DadosNarrativa.definir(p, "msgterra_dia", 0);
+			net.mcreator.modespiritismominecraft.espiritismo.Moralidade.limparRecarga(p, "lar_repouso");
+			net.mcreator.modespiritismominecraft.espiritismo.Moralidade.limparRecarga(p, "lar_agua");
+			aviso(p, "Pronto: tudo pode ser feito de novo.");
+		});
+		a("lar:morador", NPCS, "Chamar morador ao aparelho", "Em Nosso Lar: alguém vem usar o aparelho mais próximo.", p -> {
+			var x = aparelhoPerto(p);
+			if (x == null || !net.mcreator.modespiritismominecraft.espiritismo.populacao.UsoAparelhos.chamar(p.level(), x, null))
+				erro(p, "Nenhum morador livre por perto.");
+			else
+				aviso(p, "Alguém vem usar: " + x.tipo().nome + ".");
+		});
+		a("lar:conferir", CONFERIR, "Aparelhos de Nosso Lar", "Diz se os aparelhos dos lugares carregados estão no lugar.", p -> {
+			int certos = 0, longe = 0;
+			var l = net.mcreator.modespiritismominecraft.espiritismo.colonia.AparelhosColonia.postos(p.level());
+			for (var x : l)
+				if (!p.level().isLoaded(x.pos()))
+					longe++;
+				else if (net.mcreator.modespiritismominecraft.espiritismo.tecnologia.AparelhoBlock.em(p.level(), x.pos()) == x.tipo())
+					certos++;
+				else
+					erro(p, "Falta " + x.tipo().nome + " em " + x.edificio() + " (" + x.pos().toShortString() + ").");
+			aviso(p, l.isEmpty() ? "Vá primeiro para Nosso Lar." : certos + " aparelhos no lugar; " + longe + " fora da área carregada.");
+		});
 	}
 
 	// ================================================================ Conferir
