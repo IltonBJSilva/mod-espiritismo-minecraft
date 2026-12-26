@@ -1,5 +1,26 @@
 # Mundo normal e cidades procedurais (Fase 6, §14)
 
+## Cidades grandes e estradas (pacote `metropole`)
+
+- **Mapa** (`Malha`): o mundo é dividido em regiões de 2048 blocos. Cada uma recebe no máximo uma cidade, no trecho mais
+  plano e seco: metrópole (640 blocos de lado) ou, se não couber, cidade (384). Tudo sai da semente e do ruído do terreno,
+  sem carregar chunk.
+- **Estradas**: ligam cada cidade às vizinhas do leste e do sul. O caminho é o de menor custo entre relevo, água e
+  cidades. `Perfil` define a altura (no máximo um bloco a cada seis), as pontes e os túneis.
+- **Planta** (`Urbanismo`): quarteirões de 48 blocos e ruas de 16 (10 de asfalto e duas calçadas de 3). O centro tem
+  torres e prédios públicos; os bairros ficam mais baixos para fora.
+- **Geração** (`Desenho`): duas *features* em todos os biomas da Terra. `cidade_terreno` nivela o chão e abre as
+  estradas antes das plantas; `cidade_predios` põe ruas, prédios e gente no fim.
+- **Outras estruturas**: vilas, templos e lugares do mod usam a colocação `fora_das_cidades`, que desiste das posições
+  ocupadas por cidade ou estrada.
+- **Trânsito** (`Trafego` e pacote `transito`): carros, ônibus e pedestres nascem perto do jogador, seguem as faixas e
+  nunca são salvos no mundo.
+- **Configuração**: `config/espiritismo_cidades.properties` (ligar cidades, ruas sem monstros) e
+  `config/espiritismo_transito.properties` (quantidade de carros e pedestres).
+- **Mundos antigos**: as cidades só aparecem em terreno ainda não explorado e podem ficar cortadas na divisa com o que já
+  existia. Para ver tudo, crie um mundo novo.
+- **Jogo**: `/cidades` lista as mais próximas; o Livro de Missões tem o capítulo "Cidades grandes".
+
 ## Estruturas do mundo normal (área "mundo")
 
 | ID | Tipo | Conjunto (structure_set) | Observação |

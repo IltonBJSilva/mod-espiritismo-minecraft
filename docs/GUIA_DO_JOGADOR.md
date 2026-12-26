@@ -20,7 +20,7 @@ Atualizado em 25/12/2026.
 O Mod Espiritismo é um mod educativo para Minecraft Java 26.1.2 (NeoForge 26.1.2, Java 25) inspirado na Doutrina
 Espírita. Ele ensina pela exploração, pelas escolhas e pelas consequências, sem pregar. A última versão publicada é a
 **v1.0.0-beta**. A Fase 5 (mediunidade, conteúdo, Umbral 2.0, Nosso Lar monumental e integração) e a Fase 6 (cidades e
-Mansão do Caminho, moradores, aeróbus, sons e a cidade gigante) já estão no código, mas ainda não saíram em release. Hoje há **185 testes automáticos (GameTests)
+Mansão do Caminho, moradores, aeróbus, sons, Nosso Lar gigante, cidades grandes e carros) já estão no código, mas ainda não saíram em release. Hoje há **224 testes automáticos (GameTests)
 passando**.
 
 **Compromissos de conteúdo**
@@ -136,6 +136,17 @@ O mod tem três planos, cada um numa dimensão própria: a **Terra** (o mundo no
 `/locate structure mod_espiritismo_minecraft:<id>`.
 
 ### Terra
+
+**Cidades grandes.** Procure prédios no horizonte ou use `/cidades`. As metrópoles têm 640 blocos de lado, com torres,
+prefeitura, hospital, escolas, biblioteca, parque e rodoviária. No meio delas ficam centros espíritas, livraria, Casa da
+Sopa, lar de idosos, creche e a sede da federação. O Livro de Missões tem um capítulo só para elas.
+
+**Estradas e carros.** Estradas asfaltadas ligam as cidades. Para ter um carro, combine ferro, vidro, fornalha, couro e um
+corante (a receita aparece no livro de receitas). Coloque-o no chão e clique para entrar; o pulo é a buzina. No asfalto ele
+anda bem mais rápido. Agachado, clique no carro vazio para guardá-lo.
+
+As cidades só nascem em terreno novo: em mundo antigo, viaje até uma área ainda não explorada.
+
 
 | Lugar (id) | O que tem | Para que serve |
 | --- | --- | --- |

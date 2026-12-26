@@ -16,6 +16,7 @@ seguro em …" com o motivo.
 | Comando | Argumentos | Efeito | Multiplayer | Erros/fallback |
 |---|---|---|---|---|
 | `/moralidade` | — | Mostra a própria moralidade (0–100) e a descrição. | Só a própria; não há ranking. | — |
+| `/cidades` | — | Lista as cinco cidades grandes mais próximas, com a direção da entrada. | Igual para todos. | "Não há cidade grande por perto" em mundo plano. |
 | `/centro` | — | Mostra as coordenadas do Centro Espírita do mundo (não teleporta). | Igual para todos. | "Ainda não há Centro" se não foi construído. |
 | `/espiritismo_prece` | — | Prece: alivia a perturbação. No Umbral, soma arrependimento (recarga de 30 s). | Por jogador. | Mensagem de recarga. |
 | `/espiritismo_socorro [pedir\|aceitar\|conversar\|tempo\|recusar]` | escolha opcional | Pede ajuda aos socorristas ou responde à oferta (sempre com consentimento). | Socorristas temporários só do jogador. | Sem oferta ativa: mensagem orientando. |

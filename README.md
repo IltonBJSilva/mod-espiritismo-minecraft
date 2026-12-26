@@ -16,7 +16,7 @@ Um mod espiritual e educativo para **Minecraft Java Edition**, inspirado na **Do
 3. Coloque o arquivo na pasta `mods` do Minecraft (`%appdata%\.minecraft\mods` no Windows).
 4. Abra o jogo pelo perfil do NeoForge e **crie um mundo novo** (as estruturas do mod aparecem em terreno ainda não gerado).
 
-> ⚠️ A versão atual é a **v1.0.0-beta**: todas as áreas integradas e revisadas, ainda em validação visual no jogo. Na próxima versão, em desenvolvimento, são **185 testes automáticos**. As versões são **pré-lançamentos**: passam nos testes automáticos, mas ainda estão em teste dentro do jogo. Faça backup dos seus mundos.
+> ⚠️ A versão atual é a **v1.0.0-beta**: todas as áreas integradas e revisadas, ainda em validação visual no jogo. Na próxima versão, em desenvolvimento, são **224 testes automáticos**. As versões são **pré-lançamentos**: passam nos testes automáticos, mas ainda estão em teste dentro do jogo. Faça backup dos seus mundos.
 
 ---
 
@@ -83,6 +83,7 @@ Ao entrar no mundo você recebe uma **Bússola Espiritual** e uma breve introdu�
 - **Vilas maiores** e **moradores famintos** como provas de caridade.
 
 ### 🌅 Plano espiritual
+- **Cidades grandes na Terra**: metrópoles com prédios, hospital, escolas, livraria e centros espíritas, ligadas por estradas com pontes, túneis, carros e ônibus. Ver [fotos](docs/imagens) e a [lista do que entrou e do que falta](docs/O_QUE_ENTROU_E_O_QUE_FALTA.md).
 - **Nosso Lar**: uma **cidade gigante em forma de estrela**, com 1.805 edifícios e a Terra em cubo no céu: muralha com portões, Governadoria com torre de luz, os seis Ministérios, Câmaras de Retificação, Hospital, Biblioteca, Escola, bosque, bairros e **aeróbus 3D** voando entre 36 estações com moradores a bordo. Nada pode ser quebrado ou destruído na colônia.
 - **Umbral**: região de sofrimento com **7 Postos de Socorro** protegidos por escudo e o **Vale dos Suicidas** (opcional, com aviso e CVV 188); os socorristas oferecem ajuda e o jogador escolhe aceitar, conversar, pedir tempo ou recusar (livre-arbítrio).
 - **Estados espirituais** e **perturbação** com opções de acessibilidade; quem está perturbado não ataca nem destrói, e quem precisa de cuidado não assume o socorro de outros.

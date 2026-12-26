@@ -4,6 +4,9 @@ Todas as versões são *pré-lançamentos*: testadas por GameTests automáticos,
 
 ## Próxima versão (v1.1.0, em desenvolvimento)
 - **Livro de Missões** (tecla **K** ou `/guia`): você o recebe ao entrar no survival; mostra o que fazer agora, lugares, receitas e quem procurar, e muda conforme as suas escolhas
+- **Cidades grandes na Terra**: metrópoles de 640 blocos com torres, prédios, hospital, escolas, livraria, creche, casa da sopa e centros espíritas. Só surgem em terreno novo; `/cidades` mostra as mais próximas
+- **Estradas entre as cidades**, com pontes, túneis, postes e placas
+- **Carros, táxi e ônibus em 3D**, trânsito pela mão direita e pedestres; dá para fabricar e dirigir o próprio carro
 - **Nosso Lar gigante**: cidade em estrela de seis pontas, com 1.805 edifícios, 36 estações, Mirante da Terra e a Terra em cubo no céu. **Em mundos antigos, tudo o que estiver a até 772 blocos do centro de Nosso Lar é substituído: copie o mundo antes**
 - **Aeróbus 3D** que voa entre as estações com moradores a bordo; dá para viajar dentro dele
 - **Milhares de moradores** em Nosso Lar, cada um com nome, aparência, casa, rotina e respostas conforme o seu grau; gente atravessando as ruas em volta do jogador
@@ -12,7 +15,7 @@ Todas as versões são *pré-lançamentos*: testadas por GameTests automáticos,
 - **Obsessores** se resolvem com diálogo, paciência e prece
 - Mediunidade, cidades procedurais, Mansão do Caminho e cinco locais novos na Terra
 - Itens e móveis em 3D, sons e músicas próprias
-- 185 testes automáticos
+- 224 testes automáticos
 
 ## v1.0.0-beta — Revisão final integrada
 Primeira versão completa com todas as áreas integradas e revisadas.
