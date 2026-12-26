@@ -822,10 +822,10 @@ def bonecos(lugares, alt):
 def desenhar(m, cor, W, H, olho, alvo, campo, taxi=False, gente=None, alt=0.0):
     """A prévia do aeróbus com a pintura já tingida e, se pedido, gente nos bancos."""
     pecas = [p for p in m.pecas if p.nome != "luminoso" or taxi]
-    base = m.camadas[1].copy()
+    base = m.camadas[1].astype(float)
     t = m.camadas[0][..., 3] > 0
     base[t] = m.camadas[0][t] * (*[((cor >> s) & 255) / 255 for s in (16, 8, 0)], 1)
-    camadas = [base, m.camadas[2], m.camadas[3]]
+    camadas = [base, m.camadas[2].astype(float), m.camadas[3].astype(float)]
     tem = {s: [v[0] or v[1], v[2], v[3]] for s, v in m.tem.items()}
     larg, alt_tex = m.larg, m.alt
     if gente:
