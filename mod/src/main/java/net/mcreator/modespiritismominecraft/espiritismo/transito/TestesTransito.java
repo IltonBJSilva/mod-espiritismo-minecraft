@@ -61,6 +61,9 @@ public final class TestesTransito {
 		TESTES.put("transito_para_diante_do_jogador", TestesTransito::paraJogador);
 		TESTES.put("transito_fila_sem_encostar", TestesTransito::fila);
 		TESTES.put("transito_cruzamento_sem_batida", TestesTransito::cruzamento);
+		TESTES.put("transito_sinal_fechado", TestesTransito::sinal);
+		TESTES.put("transito_batida_com_ambulancia", (h, p) -> batida(h, p, true));
+		TESTES.put("transito_batida_equipe_a_pe", (h, p) -> batida(h, p, false));
 		TESTES.put("transito_nunca_salvo", TestesTransito::naoSalvo);
 		TESTES.put("transito_limite_e_recolhimento", TestesTransito::limite);
 		TESTES.put("transito_pedestre_anda_e_responde", TestesTransito::pedestre);
@@ -533,6 +536,115 @@ public final class TestesTransito {
 			passou[1] |= p.z(c[1]) > 8;
 			p.certo(p.ticks < 600, "alguém não passou do cruzamento: " + p.x(c[0]) + " / " + p.z(c[1]));
 			return passou[0] && passou[1];
+		});
+	}
+
+	/** No vermelho o carro espera antes da faixa, o tempo que for; no verde, segue. A ambulância com sirene não espera. */
+	private static void sinal(GameTestHelper h, Pista p) {
+		int[] luz = {Vias.FECHADO};
+		Cruz ruas = new Cruz(p);
+		Vias comSinal = new Vias() {
+			@Override
+			public Trecho sortear(ServerLevel l, Vec3 perto, double min, double max, RandomSource r, boolean calcada) {
+				return null;
+			}
+
+			@Override
+			public Trecho seguinte(ServerLevel l, Trecho t, RandomSource r, boolean calcada) {
+				return ruas.seguinte(l, t, r, calcada);
+			}
+
+			@Override
+			public int sinal(ServerLevel l, Trecho t) {
+				return t.id().endsWith("0") ? luz[0] : LIVRE;
+			}
+		};
+		Gerente g = new Gerente(comSinal);
+		CarroTransitoEntity[] c = {null, null};
+		p.aCadaTick(() -> {
+			if (p.ticks == 1) {
+				c[0] = g.criarCarro(p.level, ruas.t("a0"), ModeloCarro.HATCH.aparencia(0xFFFFFF, false));
+				p.coisas.add(c[0]);
+			}
+			double ponta = p.x(c[0]) + c[0].modelo().meioComprimento;
+			if (p.ticks < 500)
+				p.certo(!c[0].isRemoved() && ponta < 40, "furou o sinal: " + ponta);
+			if (p.ticks == 499) {
+				p.certo(ponta > 36 && c[0].velocidade() == 0, "parou longe da faixa: " + ponta);
+				luz[0] = Vias.ABERTO;
+			}
+			if (p.ticks > 500 && c[1] == null && p.x(c[0]) > 60) {
+				luz[0] = Vias.FECHADO;
+				c[1] = g.criarCarro(p.level, ruas.t("a0"), ModeloCarro.AMBULANCIA.aparencia(0xFFFFFF, false));
+				c[1].sinais(CarroTransitoEntity.SIRENE, true);
+				p.coisas.add(c[1]);
+			}
+			p.certo(p.ticks < 1100, "alguém ficou preso no sinal");
+			return c[1] != null && p.x(c[1]) > 55;
+		});
+	}
+
+	/** O socorro inteiro: batida leve, ferido na calçada, equipe com a maca, internação, e os carros voltam a andar. */
+	private static void batida(GameTestHelper h, Pista p, boolean comAmbulancia) {
+		Reta rua = new Reta(p);
+		Vias duas = new Vias() { // "r" vai em +x; "v" volta em -x, na outra faixa
+			Trecho volta(int i) {
+				return reta(p, "v" + i, 108 - i * 12, -2.5, -1, 0, 12, 0.4, false);
+			}
+
+			@Override
+			public Trecho sortear(ServerLevel l, Vec3 perto, double min, double max, RandomSource r, boolean calcada) {
+				return null;
+			}
+
+			@Override
+			public Trecho seguinte(ServerLevel l, Trecho t, RandomSource r, boolean calcada) {
+				int i = t.id().charAt(1) - '0' + 1;
+				return t.id().charAt(0) != 'v' ? rua.seguinte(l, t, r, calcada) : i < Reta.N ? volta(i) : null;
+			}
+
+			@Override
+			public Trecho contraria(ServerLevel l, Trecho t) {
+				return comAmbulancia ? volta(1) : null;
+			}
+		};
+		Gerente g = new Gerente(duas);
+		Batidas.Ocorrencia[] o = {null};
+		Set<Batidas.Fase> fases = java.util.EnumSet.noneOf(Batidas.Fase.class);
+		boolean[] veio = {false};
+		double[] parou = {0};
+		p.aCadaTick(() -> {
+			if (p.ticks == 1) {
+				p.jogador(50, 16);
+				CarroTransitoEntity a = g.criarCarro(p.level, rua.t(4, false), ModeloCarro.SEDA.aparencia(0xFFFFFF, false)), b = g.criarCarro(p.level, rua.t(3, false), ModeloCarro.HATCH.aparencia(0xFFFFFF, false));
+				p.coisas.addAll(List.of(a, b));
+				o[0] = Batidas.comecar(p.level, g, a, b);
+			}
+			if (parou[0] != 0) {
+				p.certo(p.ticks < 2700, "os carros não voltaram a andar");
+				return o[0].b.isRemoved() || p.x(o[0].b) > parou[0] + 5;
+			}
+			boolean segue = Batidas.andar(o[0]);
+			p.coisas.addAll(o[0].todos());
+			fases.add(o[0].fase);
+			p.certo(Pessoas.plano(o[0].a.position(), o[0].b.position()) > o[0].a.modelo().meioComprimento + o[0].b.modelo().meioComprimento - 0.35, "um carro entrou no outro");
+			if (o[0].ambulancia != null) {
+				p.coisas.add(o[0].ambulancia);
+				if (o[0].ambulancia.chegou()) {
+					veio[0] = true;
+					p.certo(Pessoas.plano(o[0].ambulancia.position(), o[0].lugar) < 13, "a ambulância parou longe: " + Pessoas.plano(o[0].ambulancia.position(), o[0].lugar));
+				}
+			}
+			p.certo(p.ticks < 2400, "o socorro não terminou: " + o[0].fase + " há " + o[0].t);
+			if (segue)
+				return false;
+			if (parou[0] == 0) {
+				p.certo(fases.size() == Batidas.Fase.values().length && veio[0] == comAmbulancia, "etapas: " + fases + ", ambulância " + veio[0]);
+				p.certo(net.mcreator.modespiritismominecraft.espiritismo.cidade.Hospital.internado(p.level, o[0].quem.id()), "quem se feriu não foi para o hospital");
+				p.certo(o[0].todos().isEmpty(), "sobrou gente da cena");
+				parou[0] = p.x(o[0].b);
+			}
+			return false;
 		});
 	}
 

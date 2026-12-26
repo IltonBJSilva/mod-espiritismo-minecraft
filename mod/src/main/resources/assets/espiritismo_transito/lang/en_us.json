@@ -2,9 +2,9 @@
   "entity.mod_espiritismo_minecraft.carro": "Car",
   "entity.mod_espiritismo_minecraft.carro_transito": "City car",
   "entity.mod_espiritismo_minecraft.pedestre": "Pedestrian",
-  "tooltip.mod_espiritismo_minecraft.carro.1": "Use on the ground to place it. Use the car to get in (4 seats).",
-  "tooltip.mod_espiritismo_minecraft.carro.2": "Forward accelerates, back brakes and reverses, sides steer, jump honks, sneak gets out.",
-  "tooltip.mod_espiritismo_minecraft.carro.3": "Faster on asphalt. Sneak and use your empty car to pick it up.",
+  "tooltip.mod_espiritismo_minecraft.carro.1": "Use on the ground to place it. Use the vehicle to get on.",
+  "tooltip.mod_espiritismo_minecraft.carro.2": "Forward accelerates, back brakes and reverses, sides steer, jump honks or rings the bell, sneak gets out.",
+  "tooltip.mod_espiritismo_minecraft.carro.3": "Faster on asphalt. Sneak and use your empty vehicle to pick it up.",
   "item.mod_espiritismo_minecraft.carro_hatch_vermelho": "Red Compact Car",
   "item.mod_espiritismo_minecraft.carro_hatch_azul": "Blue Compact Car",
   "item.mod_espiritismo_minecraft.carro_hatch_branco": "White Compact Car",
@@ -12,5 +12,14 @@
   "item.mod_espiritismo_minecraft.carro_seda_prata": "Silver Sedan",
   "item.mod_espiritismo_minecraft.carro_seda_preto": "Black Sedan",
   "item.mod_espiritismo_minecraft.carro_seda_vinho": "Burgundy Sedan",
-  "item.mod_espiritismo_minecraft.carro_taxi": "Taxi"
+  "item.mod_espiritismo_minecraft.carro_taxi": "Taxi",
+  "item.mod_espiritismo_minecraft.carro_suv_grafite": "Graphite SUV",
+  "item.mod_espiritismo_minecraft.carro_suv_areia": "Sand SUV",
+  "item.mod_espiritismo_minecraft.carro_picape_vermelha": "Red Pickup",
+  "item.mod_espiritismo_minecraft.carro_picape_azul": "Blue Pickup",
+  "item.mod_espiritismo_minecraft.carro_bicicleta_vermelha": "Red Bicycle",
+  "item.mod_espiritismo_minecraft.carro_bicicleta_verde": "Green Bicycle",
+  "item.mod_espiritismo_minecraft.carro_bicicleta_azul": "Blue Bicycle",
+  "item.mod_espiritismo_minecraft.carro_patinete_amarelo": "Yellow Scooter",
+  "item.mod_espiritismo_minecraft.carro_patinete_turquesa": "Turquoise Scooter"
 }

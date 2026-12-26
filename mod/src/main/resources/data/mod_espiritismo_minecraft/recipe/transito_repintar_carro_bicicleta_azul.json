@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "carro_bicicleta",
+  "ingredients": [
+    "#mod_espiritismo_minecraft:carros_bicicleta",
+    "minecraft:light_blue_dye"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:carro_bicicleta_azul"
+  }
+}

@@ -27,9 +27,9 @@ final class Gente {
 	}
 
 	/** Dentro do carro (pose já no espaço do modelo, frente para -z); os pés ficam em (x, y, z). */
-	void sentada(String visual, double x, double y, double z, float idade, boolean motorista, int luz, PoseStack pose, SubmitNodeCollector saida) {
+	void sentada(String visual, double x, double y, double z, float idade, boolean motorista, boolean emPe, int luz, PoseStack pose, SubmitNodeCollector saida) {
 		HumanoidRenderState e = new HumanoidRenderState();
-		e.isPassenger = true;
+		e.isPassenger = !emPe;
 		e.ageInTicks = idade;
 		e.yRot = Mth.sin(idade * 0.021F) * (motorista ? 9F : 24F);
 		e.xRot = Mth.sin(idade * 0.034F) * 4F;
@@ -43,5 +43,13 @@ final class Gente {
 		pose.scale(-0.9375F, -0.9375F, 0.9375F);
 		pose.translate(0F, -1.501F, 0F);
 		saida.submitModel(modelo, e, pose, RenderTypes.entityCutout(textura(visual)), luz, OverlayTexture.NO_OVERLAY, e.outlineColor, null);
+	}
+
+	/** Um Espírito: luz própria, azul bem claro e translúcido. */
+	void espirito(HumanoidRenderState e, String visual, float alfa, PoseStack pose, SubmitNodeCollector saida) {
+		pose.scale(-0.9375F, -0.9375F, 0.9375F);
+		pose.translate(0F, -1.501F, 0F);
+		saida.order(1).submitModel(modelo, e, pose, RenderTypes.entityTranslucentEmissive(textura(visual)), 0xF000F0, OverlayTexture.NO_OVERLAY, net.minecraft.util.ARGB.color(Mth.clamp(alfa, 0.08F, 1F), 0xD6EEFF), null,
+				e.outlineColor, null);
 	}
 }

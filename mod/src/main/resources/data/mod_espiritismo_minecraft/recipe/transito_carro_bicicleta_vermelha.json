@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "carro_bicicleta",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:leather",
+    "D": "minecraft:red_dye"
+  },
+  "pattern": [
+    "I C",
+    "IDI",
+    "I I"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:carro_bicicleta_vermelha"
+  }
+}

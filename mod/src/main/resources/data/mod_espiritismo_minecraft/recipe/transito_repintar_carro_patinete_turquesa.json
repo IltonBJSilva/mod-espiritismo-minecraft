@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "carro_patinete",
+  "ingredients": [
+    "#mod_espiritismo_minecraft:carros_patinete",
+    "minecraft:cyan_dye"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:carro_patinete_turquesa"
+  }
+}

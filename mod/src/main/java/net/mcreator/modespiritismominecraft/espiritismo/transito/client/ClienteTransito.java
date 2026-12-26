@@ -79,7 +79,7 @@ public final class ClienteTransito {
 			y = carro.getY() + 0.5;
 			z = carro.getZ();
 			float vel = Math.min(1F, v.rodagem().velocidade());
-			boolean ligado = !(carro instanceof CarroEntity) || carro.isVehicle();
+			boolean ligado = !v.modelo().leve() && (!(carro instanceof CarroEntity) || carro.isVehicle());
 			volume += ((ligado ? 0.13F + 0.22F * vel : 0F) - volume) * 0.1F;
 			pitch = (v.modelo() == ModeloCarro.ONIBUS ? 0.6F : 0.75F) + 0.85F * vel;
 		}

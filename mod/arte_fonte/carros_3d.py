@@ -2,7 +2,7 @@
 
 Uso (na pasta do workspace):  python arte_fonte/carros_3d.py [previa.png]
 
-Aproveita as peças e a prévia de aerobus_textura.py. Escreve, para cada modelo (hatch, seda, onibus):
+Aproveita as peças e a prévia de aerobus_textura.py. Escreve, para cada modelo (hatch, seda, onibus, ambulancia):
   textures/entity/carros/<modelo>_pintura.png  lataria em tons claros, tingida pela cor do carro no jogo
   textures/entity/carros/<modelo>_casco.png    pneus, bancos, para-choques, molduras
   textures/entity/carros/<modelo>_vidro.png    vidros translúcidos
@@ -40,13 +40,23 @@ CORES = {
     "carro_seda_preto": ("seda", 0x33363B, "black", "Carro Sedã Preto", "Black Sedan"),
     "carro_seda_vinho": ("seda", 0x7A2C3B, "purple", "Carro Sedã Vinho", "Burgundy Sedan"),
     "carro_taxi": ("seda", 0xF0C23A, "yellow", "Táxi", "Taxi"),
+    "carro_suv_grafite": ("suv", 0x4A4F56, "gray", "Utilitário Grafite", "Graphite SUV"),
+    "carro_suv_areia": ("suv", 0xD8CDB4, "yellow", "Utilitário Areia", "Sand SUV"),
+    "carro_picape_vermelha": ("picape", 0xA83A30, "red", "Picape Vermelha", "Red Pickup"),
+    "carro_picape_azul": ("picape", 0x35618F, "blue", "Picape Azul", "Blue Pickup"),
+    "carro_bicicleta_vermelha": ("bicicleta", 0xD0402F, "red", "Bicicleta Vermelha", "Red Bicycle"),
+    "carro_bicicleta_verde": ("bicicleta", 0x3E9A63, "green", "Bicicleta Verde", "Green Bicycle"),
+    "carro_bicicleta_azul": ("bicicleta", 0x4B8FD0, "light_blue", "Bicicleta Azul", "Blue Bicycle"),
+    "carro_patinete_amarelo": ("patinete", 0xF0B93A, "yellow", "Patinete Amarelo", "Yellow Scooter"),
+    "carro_patinete_turquesa": ("patinete", 0x35A7A0, "cyan", "Patinete Turquesa", "Turquoise Scooter"),
 }
 
 PRETO, CROMO, BORRACHA = np.array((38, 40, 44.)), np.array((186, 192, 198.)), np.array((30, 30, 33.))
 BANCO, BANCO2 = np.array((96, 92, 92.)), np.array((74, 71, 72.))
 PIXEL = {"T": "111010010010010", "A": "010101111101101", "X": "101101010101101", "I": "111010010010111", "1": "010110010010111", "8": "111101111101111",
          "5": "111100110001110", "7": "111001010010010", "C": "111100100100111", "R": "110101110101101", "U": "101101101101111", "L": "100100100100111",
-         "E": "111100110100111", "N": "101111111111101", "O": "111101101101111"}
+         "E": "111100110100111", "M": "101111111101101", "B": "110101110101110", "S": "111100111001111", "9": "111101111001111", "2": "111001111100111", "N": "101111111111101", "O": "111101101101111",
+         "P": "111101111100100", "3": "111001011001111"}
 
 
 def escrita(texto, u, v):
@@ -111,6 +121,7 @@ class Modelo:
         self.nome, self.larg, self.alt = nome, larg, alt
         self.pecas, self.rodas = [], []
         self.pais = {}
+        self.escrito = nome == "policia"
 
     def peca(self, *a, pai=None, **k):
         p = a3.Peca(*a, **k)
@@ -141,20 +152,30 @@ class Modelo:
         """A mesma chapa nos dois lados: (x, y, z) embaixo/em cima na frente e embaixo/em cima atrás, do lado direito."""
         self.chapa(nome + "d", p0, p1, q0, q1, pintura, nome)
         e = lambda c: (-c[0], c[1], c[2])
-        self.chapa(nome + "e", e(p1), e(p0), e(q1), e(q0), pintura, nome, True)
+        if self.escrito:                     # com letras, cada lado tem a sua pintura
+            self.chapa(nome + "e", e(p1), e(p0), e(q1), e(q0), pintura, nome + "e")
+        else:
+            self.chapa(nome + "e", e(p1), e(p0), e(q1), e(q0), pintura, nome, True)
 
     def topo(self, nome, x0, y0, z0, x1, y1, z1, pintura):
         """Chapa que atravessa o carro, seguindo o perfil da frente para trás."""
         self.chapa(nome, (x0, y0, z0), (-x0, y0, z0), (x1, y1, z1), (-x1, y1, z1), pintura)
 
-    def roda(self, i, x, z, raio, larg):
+    def roda(self, i, x, z, raio, larg, raiada=False):
         """Pneu octogonal que gira: uma face redonda recortada e quatro barras para a banda de rodagem."""
-        self.rodas.append((x, raio, z))
+        self.rodas.append((i, x, raio, z))
         pai, o = f"roda{i}", (x, raio, z)
 
         def face(p, n, fora):
             d = np.hypot(p[1] - raio, p[2] - z)
             if d > raio or abs(n[0]) < .5:
+                return None, None, None
+            if raiada:                               # roda de bicicleta: aro fino, raios e o resto vazado
+                g = atan2(p[2] - z, p[1] - raio)
+                if d > raio * .86:
+                    return tom(BORRACHA, p, 2)
+                if d > raio * .76 or d < raio * .14 or abs((g % (pi / 4)) - pi / 8) * d < .28:
+                    return tom(CROMO, p)
                 return None, None, None
             if d > raio * .66:
                 return tom(BORRACHA * (1.25 if d < raio * .72 else 1), p, 2)
@@ -201,19 +222,34 @@ def lataria_lateral(eixos, arco, puxadores=(), base=None):
 def carro(nome):
     """Hatch e sedã: o mesmo desenho com perfis diferentes."""
     m = Modelo(nome, 256, 256)
-    seda = nome == "seda"
+    policia, picape, suv = nome == "policia", nome == "picape", nome == "suv"
+    seda = nome == "seda" or policia
     L, T = 15.5, 13.0                       # meia largura na cintura e no teto
     frente, tras = (-36, 36) if seda else (-33, 32)
     capo, vb, vt = frente + 1.5, -17, -6.5  # início do capô, base e topo do para-brisa
     teto, tetoy = (17 if seda else 21.5), 28.5
     luneta, lunetay = (27.5, 18.6) if seda else (30.5, 18.4)
+    porta = 11
+    if suv:
+        frente, tras, capo, teto, luneta, lunetay = -35, 34, -33.5, 28, 32.6, 18.8
+    if picape:
+        frente, tras, capo, teto, luneta, lunetay, porta = -36, 40, -34.5, 5.5, 8.4, 18, 9
     cint = 17.4
-    ez = (-22.5, 22) if seda else (-20.5, 19.5)
-    raio, arco = 5.5, 6.9
+    ez = (-22.5, 22) if seda else (-23, 27) if picape else (-22, 21.5) if suv else (-20.5, 19.5)
+    raio, arco = (5.5, 8) if picape or suv else (5.5, 6.9)
     eixos = [(z, raio) for z in ez]
     c = 13.6                                # meia largura do nariz (cantos chanfrados)
-    lat = lataria_lateral(eixos, arco, puxadores=((-14.5, 1), (3.6, 1)))
+    lat = lataria_lateral(eixos, arco, puxadores=((-14.5, 1),) if picape else ((-14.5, 1), (3.6, 1)))
     preto = liso(PRETO)
+    if policia:
+        azul, comum = np.array((36, 62, 118.)), lat
+
+        def lat(p, n, fora):
+            r = comum(p, n, fora)
+            if not fora or r[0] is None or r[0][3] != TINTA or not 7 < p[1] < 13.6:
+                return r
+            u = ((9 - p[2]) if p[0] > 0 else (p[2] + 9)) * 1.4
+            return tom((240, 242, 244) if escrita("POLICIA", u + 6, (13 - p[1]) * 1.15) else azul, p)
 
     def cara(p, n, fora):
         if not fora:
@@ -255,7 +291,7 @@ def carro(nome):
         return tinta(p, n) if fora else tom((206, 202, 194), p)
 
     def janelas(k):
-        return vidro(k, 1.3, colunas=(3.6,))
+        return vidro(k, 1.3, colunas=() if picape else (3.6,))
 
     # perfil, da frente para trás
     m.topo("frente0", c, 4, frente, c, 14.2, frente, cara)
@@ -263,19 +299,35 @@ def carro(nome):
     m.topo("capo1", 15.2, 15, capo + 2.5, L, cint, vb, capuz)
     m.topo("parabrisa", L - .4, cint, vb, T, tetoy, vt, por_cantos(lambda k: vidro(k, 1.2, tingida=False)))
     m.topo("teto", T, tetoy, vt, T, tetoy, teto, painel_teto)
+    if policia:
+        m.peca("barra", (-9, tetoy, -.5), (18, 1, 4), pintura=liso(PRETO))
+        for s in (-1, 1):
+            q, cor = "e" if s < 0 else "d", (206, 48, 40) if s < 0 else (52, 104, 206)
+            m.peca("cupula" + q, (s * 5 - 3.6, tetoy + 1, 0), (7.2, 2.4, 3), pintura=liso(cor, 6), slot="cupula" + q)
+            m.peca("giro" + q, (s * 5 - 3.8, tetoy + .8, -.2), (7.6, 2.8, 3.4), pintura=(lambda c: lambda p, n, f: (None, None, (*c, 255)))((255, 84, 66) if s < 0 else (92, 150, 255)), slot="giro" + q)
+    if suv:                                 # bagageiro no teto e estepe na tampa
+        for s in (-1, 1):
+            m.peca("trilho" + str(s), (s * 11 - .5, tetoy + .6, -4), (1, 1, 30), pintura=preto, slot="trilho")
+        for i in range(3):
+            m.peca(f"travessa{i}", (-11, tetoy + 1, 0 + i * 11), (22, .5, 1), pintura=preto, slot="travessa")
+        m.peca("estepe", (-5, 6.5, tras), (10, 10, 2.5), pintura=lambda p, n, f: (None, None, None) if np.hypot(p[0], p[1] - 11.5) > 5.1 and abs(n[2]) > .5 else tom(BORRACHA if np.hypot(p[0], p[1] - 11.5) > 3 else CROMO * .8, p))
     m.topo("luneta", T, tetoy, teto, L - .4, lunetay, luneta, por_cantos(lambda k: vidro(k, 1.4)))
     if seda:
         m.topo("mala", L, lunetay, luneta, 14.6, 17.6, tras, lambda p, n, f: tinta(p, n) if f else tinta(p, n, .55))
         m.topo("costas", 14.2, 17.6, tras, 14.2, 4, tras, costas)
+    elif picape:                            # caçamba aberta
+        m.topo("costas", 14.2, 17, tras, 14.2, 4, tras, costas)
+        m.peca("cacamba", (-14, 9, 9.4), (28, 1, 30), pintura=lambda p, n, f: tom(PRETO * (1.5 if int(p[0] + 40) % 4 else 1.1), p))
+        m.peca("fundo_cabine", (-14.6, 5, 8), (29.2, 12.6, 1.4), pintura=lambda p, n, f: tinta(p, n, .8))
     else:
         m.topo("costas0", L - .4, lunetay, luneta, 14.2, 15.8, tras, lambda p, n, f: tinta(p, n) if f else tinta(p, n, .55))
         m.topo("costas", 14.2, 15.8, tras, 14.2, 4, tras, costas)
     # laterais
-    fim = 17.6 if seda else 15.8
+    fim = 17.6 if seda else 17 if picape else 15.8
     m.lados("quinaf", (c, 4, frente), (c, 14.2, frente), (L, 4, frente + 4), (L, 15, frente + 4), lambda p, n, f: cara(p, n, f) if p[1] < 14.05 else tinta(p, n))
     m.lados("paralama", (L, 4, frente + 4), (L, 15, frente + 4), (L, 4, vb), (L, cint, vb), lat)
-    m.lados("portas", (L, 4, vb), (L, cint, vb), (L, 4, 11), (L, cint + .6, 11), lat)
-    m.lados("traseira", (L, 4, 11), (L, cint + .6, 11), (L, 4, tras - 3), (L, fim + (.9 if seda else 1.6), tras - 3), lat)
+    m.lados("portas", (L, 4, vb), (L, cint, vb), (L, 4, porta), (L, cint + .6, porta), lat)
+    m.lados("traseira", (L, 4, porta), (L, cint + .6, porta), (L, 4, tras - 3), (L, fim + (.9 if seda else 1.6), tras - 3), lat)
     m.lados("quinat", (L, 4, tras - 3), (L, fim + (.9 if seda else 1.6), tras - 3), (14.2, 4, tras), (14.2, fim, tras), costas)
     m.lados("cabine", (L, cint, vb), (T, tetoy, vt), (L, lunetay, luneta), (T, tetoy, teto), por_cantos(janelas))
     # assoalho e caixas de roda
@@ -298,9 +350,10 @@ def carro(nome):
         m.peca("apoio" + t, (-3, 13, .2), (6, 4, 1.6), (lado * 7.5, 5.5, 3), (.12, 0, 0), pintura=liso(BANCO2), slot="apoio")
         m.peca("retro" + t, (-1.5, 0, -1), (3, 2.6, 2), (lado * 16.8, 17.6, vb + 3), (0, 0, 0),
                pintura=lambda p, n, f: tom((190, 210, 220), p) if n[2] > .5 else tinta(p, n), slot="retro")
-    m.peca("bancot", (-13.5, 4.4, 9), (27, 1.8, 10), pintura=liso(BANCO))
-    m.peca("encostot", (-13.5, 0, 0), (27, 12.5, 2), (0, 5.5, 19), (.10, 0, 0), pintura=liso(BANCO))
-    if seda:   # só aparece no táxi
+    if not picape:
+        m.peca("bancot", (-13.5, 4.4, 9), (27, 1.8, 10), pintura=liso(BANCO))
+        m.peca("encostot", (-13.5, 0, 0), (27, 12.5, 2), (0, 5.5, 19), (.10, 0, 0), pintura=liso(BANCO))
+    if seda and not policia:   # só aparece no táxi
         def letreiro(p, n, fora):
             if abs(n[2]) > .5:
                 u = (p[0] if n[2] > .5 else -p[0]) * 2 + 8
@@ -312,6 +365,75 @@ def carro(nome):
         m.peca("luminoso", (-5, tetoy, 0), (10, 4.2, 3), pintura=letreiro)
     for i, (s, z) in enumerate(((-1, ez[0]), (1, ez[0]), (-1, ez[1]), (1, ez[1]))):
         m.roda(i, s * 13.7, z, raio, 3.5)
+    alertas(m, 13.6, frente - .2, tras + .2, 13.8)
+    if suv or picape:
+        levantar(m, ALTO)
+    return m
+
+
+ALTO = 1.8  # quanto o utilitário e a picape são mais altos do chão
+
+
+def levantar(m, dy):
+    """Sobe a carroceria e aumenta as rodas; cada peça continua sendo pintada como se estivesse na altura original."""
+    pais = m.pais
+    rodas, m.rodas = m.rodas, []
+    m.pecas = [p for p in m.pecas if not pais[p.nome]]
+    for p in m.pecas:
+        p.pos = (p.pos[0], p.pos[1] + dy, p.pos[2])
+        p.pintura = (lambda f: lambda q, n, fora: f(np.asarray(q, float) - (0, dy, 0), n, fora))(p.pintura)
+    for i, x, raio, z in rodas:
+        m.roda(i, x, z, raio + dy, 4)
+
+
+def tubo(m, nome, a, b, e, pintura, slot=None, pai=None):
+    """Cano reto de {a} até {b} (mesmo x nas pontas)."""
+    dy, dz = b[1] - a[1], b[2] - a[2]
+    m.peca(nome, (-e / 2, 0, -e / 2), (e, a3.meio(np.hypot(dy, dz)), e), a, (atan2(dz, dy), 0, 0), pintura=pintura, slot=slot or nome, pai=pai)
+
+
+def bicicleta():
+    m = Modelo("bicicleta", 128, 128)
+    pinta, preto, cromo = (lambda p, n, f: tinta(p, n)), liso(PRETO), liso(CROMO)
+    m.roda(0, 0, -9.5, 5.5, 1, True)
+    m.roda(2, 0, 9, 5.5, 1, True)
+    for s in (-.9, .9):
+        tubo(m, f"garfo{s}", (s, 5.5, -9.5), (s, 13.5, -6.5), .5, pinta, "garfo")
+        tubo(m, f"baixo{s}", (s, 5.5, 9), (s, 5, 1), .5, pinta, "baixo")
+        tubo(m, f"tirante{s}", (s, 5.5, 9), (s, 13, 3.4), .5, pinta, "tirante")
+    tubo(m, "direcao", (0, 11.5, -7.2), (0, 17.5, -5), 1, pinta)
+    tubo(m, "cano_cima", (0, 13.4, -6.4), (0, 13, 3.4), 1, pinta)
+    tubo(m, "cano_baixo", (0, 12, -7), (0, 5, 1), 1, pinta)
+    tubo(m, "cano_selim", (0, 5, 1), (0, 14.6, 3.9), 1, pinta)
+    m.peca("guidao", (-5.5, 17.2, -5.6), (11, 1, 1), pintura=lambda p, n, f: tom(PRETO if abs(p[0]) > 3.4 else CROMO, p))
+    m.peca("selim", (-1.75, 14.6, 1.4), (3.5, 1.2, 5.5), pintura=preto)
+    m.peca("farol", (-1, 14.6, -8.4), (2, 2, 1.5), pintura=lambda p, n, f: ((255, 250, 226, 255), None, (255, 246, 210, 255)) if n[2] < -.5 else tom(PRETO, p))
+    m.peca("coroa", (1, 3.4, -.6), (.5, 3.2, 3.2), pintura=cromo)
+    for i, s in enumerate((-1, 1)):
+        m.peca(f"pe_de_vela{i}", (s * 1.8 - .25, 5 - (4 if s > 0 else 0), .75), (.5, 4, .5), pintura=cromo, slot="pe_de_vela")
+        m.peca(f"pedal{i}", (s * 2.9 - 1, .9 if s > 0 else 8.8, .1), (2, .5, 1.8), pintura=preto, slot="pedal")
+    # Cesta na frente e bagageiro atrás
+    vime = lambda p, n, f: tom((178, 134, 84), p, 6) if int(p[1] * 2) % 2 or int((p[0] + p[2] + 40) * 1.0) % 2 else tom((138, 98, 58), p, 5)
+    for nome, a, tam in (("cesta_f", (-3.5, 12, -14), (7, 4.5, .5)), ("cesta_t", (-3.5, 12, -9.4), (7, 4.5, .5)), ("cesta_e", (-3.5, 12, -13.5), (.5, 4.5, 4)), ("cesta_d", (3, 12, -13.5), (.5, 4.5, 4)),
+                         ("cesta_b", (-3.5, 12, -13.5), (7, .5, 4))):
+        m.peca(nome, a, tam, pintura=vime)
+    m.peca("bagageiro", (-2, 11.6, 5.4), (4, .5, 7), pintura=preto)
+    m.peca("refletor", (-.75, 9.6, 14.2), (1.5, 1.5, .5), pintura=lambda p, n, f: ((214, 52, 44, 255), None, (190, 34, 28, 210)))
+    return m
+
+
+def patinete():
+    m = Modelo("patinete", 128, 128)
+    pinta, preto = (lambda p, n, f: tinta(p, n)), liso(PRETO)
+    m.roda(0, 0, -9.5, 2.5, 1.5)
+    m.roda(2, 0, 9, 2.5, 1.5)
+    m.peca("prancha", (-2.75, 2.4, -6), (5.5, 1.2, 13), pintura=lambda p, n, f: tom(PRETO * (1.5 if int(p[2] * 2 + 60) % 3 else 1.1), p) if n[1] > .5 else tinta(p, n))
+    tubo(m, "pescoco", (0, 3, -6), (0, 6.5, -8.6), 1.5, pinta)
+    tubo(m, "haste", (0, 2.5, -9.5), (0, 19, -6.8), 1, pinta)
+    m.peca("paralama", (-1.25, 5, 6.6), (2.5, .5, 5), pintura=pinta)
+    m.peca("guidao", (-5, 18.6, -7.4), (10, 1, 1), pintura=lambda p, n, f: tom(PRETO if abs(p[0]) > 2.6 else CROMO, p))
+    m.peca("visor", (-1, 19.6, -7.6), (2, .5, 1.5), pintura=lambda p, n, f: ((150, 220, 230, 255), None, (120, 200, 215, 220)) if n[1] > .5 else tom(PRETO, p))
+    m.peca("farol", (-.75, 15, -8.8), (1.5, 1.5, 1), pintura=lambda p, n, f: ((255, 250, 226, 255), None, (255, 246, 210, 255)) if n[2] < -.5 else tom(PRETO, p))
     return m
 
 
@@ -422,11 +544,144 @@ def onibus():
         m.peca("retro" + ("e" if s < 0 else "d"), (s * 20.5 - 1.5, 28, -63), (3, 7, 1.5), pintura=liso(PRETO), slot="retro")
     for i, (s, z) in enumerate(((-1, ez[0]), (1, ez[0]), (-1, ez[1]), (1, ez[1]))):
         m.roda(i, s * 16.8, z, raio, 4)
+    alertas(m, 16.6, -64.2, 64.2, 15)
     return m
 
 
 # As mesmas posições de transito/ModeloCarro.java (o primeiro é o motorista).
 BANCOS_ONIBUS = [(-11, -46), (-12, -22), (12, -22), (-12, -6), (12, -6), (-12, 10), (-12, 26), (12, 26), (-12, 50), (12, 50)]
+
+
+def alertas(m, larg, frente, tras, y):
+    """Pisca-alerta dos quatro cantos: só existe na camada de luz e só aparece quando o carro para numa batida."""
+    for i, (s, z) in enumerate(((-1, frente), (1, frente), (-1, tras), (1, tras))):
+        m.peca(f"pisca{i}", (s * larg - 1.6, y, z - .8), (3.2, 2, 1.6), pintura=lambda p, n, f: (None, None, (255, 158, 40, 255)), slot="pisca")
+
+
+def ambulancia(bombeiros=False):
+    """Furgão de socorro: branco, com faixa laranja e verde-água e a palavra AMBULÂNCIA (sem emblema protegido); ou o carro vermelho dos bombeiros."""
+    m = Modelo("bombeiros" if bombeiros else "ambulancia", 512, 256)
+    palavra, numero = ("BOMBEIROS", "193") if bombeiros else ("AMBULANCIA", "192")
+    X, Y0, Y1, Z = 17, 4, 40, 46
+    ez, raio, arco = (-31, 28), 6, 7.6
+    branco, laranja, agua = np.array((244, 245, 242.)), np.array((226, 104, 44.)), np.array((44, 142, 146.))
+    letra, letra2 = laranja * .92, agua * .9
+    if bombeiros:
+        branco, laranja, agua = np.array((196, 40, 34.)), np.array((240, 240, 236.)), np.array((240, 190, 60.))
+        letra = letra2 = np.array((250, 246, 236.))
+
+    def faixas(p):
+        y = p[1]
+        return laranja if 11 < y < 15.4 else agua if 16.2 < y < 17.4 else branco
+
+    def lado(p, n, fora):
+        y, z = p[1], p[2]
+        for e in ez:
+            d = np.hypot(z - e, y - raio)
+            if d < arco:
+                return None, None, None
+            if d < arco + .8 and fora:
+                return tom(PRETO, p)
+        topo = 19.5 + (z + 38) * 1.35                         # a janela acompanha o para-brisa
+        if 20.6 < y < 32 and z < -18 and y < topo - 1.6 and z > -36:
+            if y < 21.4 or y > 31.2 or z > -18.8 or y > topo - 2.6 or abs(z + 29) < .4:
+                return tom(PRETO, p)
+            return reflexo(p, fora)
+        if not fora:
+            return tom(branco * .82, p)
+        if y < 6.4:
+            return tom(PRETO, p)
+        if abs(z + 16.6) < .25 or abs(z + 35.4) < .25 and y < 20 or (p[0] > 0 and abs(z - 14) < .25 and y < 37):
+            return tom(faixas(p) * .72, p)                    # portas
+        if (-22 < z < -18.6 or p[0] > 0 and 9.6 < z < 13) and 18.2 < y < 19.2:
+            return tom(PRETO * 1.4, p)
+        if z > -15:
+            if escrita(palavra, (35 - z) if p[0] > 0 else (z + 5), 32.6 - y):
+                return tom(letra, p)
+            if escrita(numero, ((44 - z) if p[0] > 0 else (z - 33)) * 1.2, (24.6 - y) * 1.2):
+                return tom(letra2, p)
+        return tom(faixas(p), p)
+
+    def cara(p, n, fora):
+        x, y = abs(p[0]), p[1]
+        if not fora:
+            return tom(branco * .8, p)
+        if 11 < y < 14.6 and 9.6 < x < 15.4:
+            return (255, 253, 240, 255), None, (255, 250, 226, 255)
+        if y < 6.6 or (10.4 < y < 15.2 and x > 9):
+            return tom(PRETO, p)
+        if 11 < y < 14.4 and x < 8:
+            return tom(CROMO if abs(y % 1 - .25) < .25 else PRETO, p)
+        if 7 < y < 9.6 and x < 4.5:
+            return tom((40, 44, 60) if escrita("1857", (4.5 - p[0]) * 2 - 1.5, (9.6 - y) * 2) else (232, 232, 226), p, 1)
+        return tom(branco, p)
+
+    def costas(p, n, fora):
+        x, y = abs(p[0]), p[1]
+        if not fora:
+            return tom(branco * .8, p)
+        if 10 < y < 20 and x > 13.6:
+            return (214, 52, 44, 255), None, (190, 34, 28, 210)
+        if 24 < y < 35 and 2 < x < 12.6:
+            return tom(PRETO, p) if x < 2.8 or x > 11.8 or y < 24.8 or y > 34.2 else reflexo(p, fora)
+        if x < .3:
+            return tom(PRETO, p)
+        if y < 6.4 or (15 < y < 16.4 and 1.2 < x < 4.4):
+            return tom(PRETO, p)
+        return tom(faixas(p), p)
+
+    def testa(p, n, fora):
+        if fora and escrita(palavra, (9.9 - p[0]) * 2, (38.2 - p[1]) * 1.5):
+            return tom(letra, p)
+        return tom(branco if fora else branco * .85, p)
+
+    claro = lambda p, n, f: tom(branco if f else branco * .85, p)
+    m.topo("frente0", X - 1.6, Y0, -Z, X - 1.6, 17, -Z, cara)
+    m.topo("capo", X - 1.6, 17, -Z, X - .4, 19.5, -38, claro)
+    m.topo("parabrisa", X - .4, 19.5, -38, X - 1.2, 33, -28, por_cantos(lambda k: vidro(k, 1.2, tingida=False)))
+    m.topo("testa", X - 1.2, 33, -28, X - .8, Y1, -22, testa)
+    m.topo("costas", X - .4, Y1, Z, X - .4, Y0, Z, costas)
+    cortes = [(-Z + 2, 17.5), (-38, 19.5), (-28, 33), (-22, Y1), (12, Y1), (Z, Y1)]
+    m.lados("quinaf", (X - 1.6, Y0, -Z), (X - 1.6, 17, -Z), (X, Y0, -Z + 2), (X, 17.5, -Z + 2), cara)
+    for i, ((z0, y0), (z1, y1)) in enumerate(zip(cortes, cortes[1:])):
+        m.chapa(f"ladod{i}", (X, Y0, z0), (X, y0, z0), (X, Y0, z1), (X, y1, z1), lado, f"ladod{i}")
+        m.chapa(f"ladoe{i}", (-X, y0, z0), (-X, Y0, z0), (-X, y1, z1), (-X, Y0, z1), lado, f"ladoe{i}")
+    for i, (z0, z1) in enumerate(((-22, 12), (12, Z))):
+        m.topo(f"teto{i}", X - .4, Y1, z0, X - .4, Y1, z1, claro)
+        m.peca(f"piso{i}", (-16, 6, -44 + i * 45), (32, 1, 45), pintura=liso((104, 106, 110)), slot="piso")
+    for i, z in enumerate(ez):
+        m.peca(f"poco{i}", (-12.6, 6.5, z - 8), (25.2, 6.5, 16), pintura=liso(PRETO), slot="poco")
+    m.peca("divisoria", (-16, 7, -13), (32, 32, 1), pintura=lambda p, n, f: reflexo(p, True) if abs(p[0]) < 6 and 24 < p[1] < 33 else tom(branco * .9, p))
+    m.peca("painel", (-15.6, 11, -38), (31.2, 7.6, 7), pintura=liso(BANCO2 * .8))
+    m.peca("volante", (-3.4, -3.4, -.5), (6.8, 6.8, 1), (-8, 20.4, -29.5), (-.6, 0, 0),
+           pintura=lambda p, n, f: tom(PRETO, p) if np.hypot(p[0] + 8, (p[1] - 20.4) / np.cos(.6)) > 2.4 or abs(p[0] + 8) < .5 else (None, None, None))
+    for lado_ in (-1, 1):
+        t = "e" if lado_ < 0 else "d"
+        m.peca("assento" + t, (lado_ * 8 - 5.5, 9.6, -27), (11, 1.8, 10), pintura=liso(BANCO), slot="assento")
+        m.peca("encosto" + t, (-5.5, 0, 0), (11, 14, 2), (lado_ * 8, 10.8, -17.4), (.10, 0, 0), pintura=liso(BANCO), slot="encosto")
+        m.peca("retro" + t, (lado_ * 18.6 - 1.5, 21, -35), (3, 6.4, 1.6), pintura=liso(PRETO), slot="retro")
+    # Leito e armário vistos pelas janelas de trás
+    m.peca("leito", (-5, 14, -6), (10, 3, 40), pintura=liso((236, 240, 242)))
+    m.peca("leito_pe", (-3.5, 7, -2), (7, 7, 32), pintura=liso(CROMO * .8))
+    m.peca("armario", (-16, 22, -8), (6, 14, 40), pintura=lambda p, n, f: tom(agua if abs(p[2] % 10 - 5) < .3 or abs(p[1] - 29) < .3 else branco, p))
+    # Giroflex: base branca, duas cúpulas e a luz, que pisca de um lado e de outro com a sirene ligada
+    m.peca("barra", (-12, Y1, -19), (24, 1.2, 5), pintura=liso(PRETO))
+    for s in (-1, 1):
+        t = "e" if s < 0 else "d"
+        cor = (206, 48, 40) if s < 0 else (52, 104, 206)
+        m.peca("cupula" + t, (s * 7 - 4.6, Y1 + 1.2, -18.6), (9.2, 3.2, 4.2), pintura=liso(cor, 6), slot="cupula" + t)
+        m.peca("giro" + t, (s * 7 - 4.8, Y1 + 1, -18.8), (9.6, 3.6, 4.6), pintura=(lambda c: lambda p, n, f: (None, None, (*c, 255)))((255, 84, 66) if s < 0 else (92, 150, 255)), slot="giro" + t)
+    if bombeiros:                           # escada no teto e mangueira enrolada de cada lado
+        for s in (-1, 1):
+            m.peca(f"escada{s}", (s * 5 - .75, Y1 + 2.4, -11), (1.5, 2, 56), pintura=liso(CROMO), slot="escada")
+        for i in range(9):
+            m.peca(f"degrau{i}", (-4.25, Y1 + 3, -8 + i * 6), (8.5, 1, 1), pintura=liso(CROMO * .85), slot="degrau")
+        for i, z in enumerate((-10, 40)):
+            m.peca(f"suporte{i}", (-7, Y1, z), (14, 2.4, 2), pintura=liso(PRETO), slot="suporte")
+    alertas(m, 15.2, -46.2, 46.2, 15.2)
+    for i, (s, z) in enumerate(((-1, ez[0]), (1, ez[0]), (-1, ez[1]), (1, ez[1]))):
+        m.roda(i, s * 15, z, raio, 4)
+    return m
 
 
 # ------------------------------------------------------------------ Texturas
@@ -458,7 +713,7 @@ def java(modelos):
     corpo = []
     for m in modelos:
         for c, camada in enumerate(CAMADAS):
-            r = [f"\t\tPartDefinition roda{i} = roda(r, {i}, {num(x)}, {num(y)}, {num(z)});" for i, (x, y, z) in enumerate(m.rodas)]
+            r = [f"\t\tPartDefinition roda{i} = roda(r, {i}, {num(x)}, {num(y)}, {num(z)});" for i, x, y, z in m.rodas]
             for p in m.pecas:
                 if not m.tem[p.slot][c]:
                     continue
@@ -490,24 +745,39 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 public final class CarroModel extends EntityModel<CarroRenderer.Estado> {
 	private final ModelPart[] rodas = new ModelPart[4];
 	private final ModelPart luminoso;
+	private final ModelPart[] piscas = new ModelPart[4], giros = new ModelPart[2];
 
 	public CarroModel(ModelPart raiz) {
 		super(raiz);
 		for (int i = 0; i < 4; i++)
-			rodas[i] = raiz.getChild("roda" + i);
+			rodas[i] = raiz.hasChild("roda" + i) ? raiz.getChild("roda" + i) : null;
 		luminoso = raiz.hasChild("luminoso") ? raiz.getChild("luminoso") : null;
+		for (int i = 0; i < 4; i++)
+			piscas[i] = raiz.hasChild("pisca" + i) ? raiz.getChild("pisca" + i) : null;
+		for (int i = 0; i < 2; i++)
+			giros[i] = raiz.hasChild(i == 0 ? "giroe" : "girod") ? raiz.getChild(i == 0 ? "giroe" : "girod") : null;
 	}
 
 	@Override
 	public void setupAnim(CarroRenderer.Estado e) {
 		super.setupAnim(e);
 		for (int i = 0; i < 4; i++) {
+			if (rodas[i] == null)
+				continue; // bicicleta e patinete têm só a 0 e a 2
 			rodas[i].xRot = e.giroRodas;
 			if (i < 2)
 				rodas[i].yRot = e.volante;
 		}
 		if (luminoso != null)
 			luminoso.visible = e.taxi;
+		int t = (int) e.ageInTicks;
+		for (ModelPart p : piscas)
+			if (p != null)
+				p.visible = e.pisca && t % 14 < 8;
+		// Dois lampejos de um lado, dois do outro.
+		for (int i = 0; i < 2; i++)
+			if (giros[i] != null)
+				giros[i].visible = e.sirene && t / 8 % 2 == i && t % 4 < 3;
 	}
 
 	private static PartDefinition roda(PartDefinition r, int i, float x, float y, float z) {
@@ -571,15 +841,22 @@ def desenhar(m, cor, W, H, olho, alvo, campo, taxi=False, gente=None, alt=0.0):
 
 
 def previa(ms, saida):
-    h, s, o = ms
+    h, s, o, b, u, pk, bi, pa, po, bo = ms
     gc = [(-7.5, -2)]
     vistas = [("hatch, frente", h, 0xC23B32, (-58, 44, -84), (0, 12, 0), 40, False, gc, 0), ("hatch, traseira", h, 0x3E74B8, (62, 46, 84), (0, 12, 0), 40, False, None, 0),
               ("sedã, lado", s, 0xB4BBC1, (-104, 20, -6), (0, 13, 0), 42, False, gc, 0), ("táxi", s, 0xF0C23A, (66, 34, -84), (0, 14, 0), 42, True, gc, 0),
               ("táxi por trás", s, 0xF0C23A, (-46, 58, 92), (0, 12, 0), 42, True, None, 0), ("dentro, banco do motorista", h, 0xC23B32, (-7.5, 21.5, -1), (-5, 17, -40), 85, False, None, 0),
               ("ônibus, porta", o, 0x3F7F8C, (120, 60, -150), (0, 22, 0), 42, False, [BANCOS_ONIBUS[0]], 7.5), ("ônibus, traseira", o, 0xB9533C, (-130, 60, 150), (0, 22, 0), 42, False, None, 0),
-              ("frente do ônibus", o, 0x3F7F8C, (0, 30, -170), (0, 24, 0), 32, False, [BANCOS_ONIBUS[0]], 7.5)]
+              ("frente do ônibus", o, 0x3F7F8C, (0, 30, -170), (0, 24, 0), 32, False, [BANCOS_ONIBUS[0]], 7.5),
+              ("ambulância", b, 0xFFFFFF, (84, 44, -112), (0, 18, 0), 42, False, [(-8, -22)], 5.3), ("ambulância, lado e trás", b, 0xFFFFFF, (-110, 46, 96), (0, 18, 0), 42, False, None, 0),
+              ("ambulância de frente", b, 0xFFFFFF, (0, 28, -130), (0, 20, 0), 34, False, [(-8, -22)], 5.3),
+              ("utilitário", u, 0xD8CDB4, (-64, 46, -88), (0, 14, 0), 42, False, gc, 1.8), ("utilitário, trás", u, 0x4A4F56, (66, 46, 88), (0, 14, 0), 42, False, None, 0),
+              ("picape", pk, 0xA83A30, (-66, 40, -92), (0, 14, 0), 42, False, gc, 1.8), ("picape, trás", pk, 0x35618F, (70, 62, 92), (0, 12, 0), 42, False, None, 0),
+              ("bicicleta", bi, 0xD0402F, (-40, 20, -20), (0, 9, 0), 40, False, None, 0), ("bicicleta, trás", bi, 0x3E9A63, (30, 26, 32), (0, 9, 0), 40, False, None, 0),
+              ("patinete", pa, 0xF0B93A, (-36, 20, -24), (0, 9, 0), 40, False, None, 0), ("polícia", po, 0xF2F4F6, (-66, 40, -88), (0, 14, 0), 42, False, gc, 0),
+              ("polícia, lado", po, 0xF2F4F6, (104, 20, 6), (0, 13, 0), 42, False, None, 0), ("bombeiros", bo, 0xFFFFFF, (84, 54, -112), (0, 18, 0), 42, False, None, 0), ("bombeiros, lado e trás", bo, 0xFFFFFF, (-110, 70, 96), (0, 18, 0), 42, False, None, 0)]
     W, H = 600, 380
-    folha = Image.new("RGB", (W * 3, (H + 22) * 3), (40, 48, 56))
+    folha = Image.new("RGB", (W * 3, (H + 22) * ceil(len(vistas) / 3)), (40, 48, 56))
     d, fonte = ImageDraw.Draw(folha), ImageFont.truetype("arial.ttf", 14)
     for i, (nome, m, cor, olho, alvo, campo, taxi, gente, alt) in enumerate(vistas):
         x, y = i % 3 * W, i // 3 * (H + 22)
@@ -599,18 +876,18 @@ def itens(ms):
     por = {m.nome: m for m in ms}
     ns = "mod_espiritismo_minecraft:"
     pt = {"entity.mod_espiritismo_minecraft.carro": "Carro", "entity.mod_espiritismo_minecraft.carro_transito": "Carro da cidade", "entity.mod_espiritismo_minecraft.pedestre": "Pedestre",
-          "tooltip.mod_espiritismo_minecraft.carro.1": "Clique no chão para colocar. Clique no carro para entrar (4 lugares).",
-          "tooltip.mod_espiritismo_minecraft.carro.2": "Frente acelera, trás freia e dá ré, lados viram, pulo buzina, agachar desce.",
-          "tooltip.mod_espiritismo_minecraft.carro.3": "Anda melhor no asfalto. Agachado, clique no seu carro vazio para guardar."}
+          "tooltip.mod_espiritismo_minecraft.carro.1": "Clique no chão para colocar. Clique no veículo para subir.",
+          "tooltip.mod_espiritismo_minecraft.carro.2": "Frente acelera, trás freia e dá ré, lados viram, pulo toca a buzina ou a campainha, agachar desce.",
+          "tooltip.mod_espiritismo_minecraft.carro.3": "Anda melhor no asfalto. Agachado, clique no seu veículo vazio para guardar."}
     en = {"entity.mod_espiritismo_minecraft.carro": "Car", "entity.mod_espiritismo_minecraft.carro_transito": "City car", "entity.mod_espiritismo_minecraft.pedestre": "Pedestrian",
-          "tooltip.mod_espiritismo_minecraft.carro.1": "Use on the ground to place it. Use the car to get in (4 seats).",
-          "tooltip.mod_espiritismo_minecraft.carro.2": "Forward accelerates, back brakes and reverses, sides steer, jump honks, sneak gets out.",
-          "tooltip.mod_espiritismo_minecraft.carro.3": "Faster on asphalt. Sneak and use your empty car to pick it up."}
+          "tooltip.mod_espiritismo_minecraft.carro.1": "Use on the ground to place it. Use the vehicle to get on.",
+          "tooltip.mod_espiritismo_minecraft.carro.2": "Forward accelerates, back brakes and reverses, sides steer, jump honks or rings the bell, sneak gets out.",
+          "tooltip.mod_espiritismo_minecraft.carro.3": "Faster on asphalt. Sneak and use your empty vehicle to pick it up."}
     a3.PECAS[:] = []
     G = 256
     for item, (modelo, cor, corante, npt, nen) in CORES.items():
         m = por[modelo]
-        vista = ((-70, 46, -80), (0, 13, 0), 40)
+        vista = ((-26, 20, -28), (0, 9, 0), 40) if modelo in ("bicicleta", "patinete") else ((-70, 46, -80), (0, 13, 0), 40)
         img = np.asarray(desenhar(m, cor, G, G, *vista, taxi=item == "carro_taxi"), float)
         a3.PECAS[:] = []
         fundo = np.asarray(a3.ver([np.zeros((1, 1, 4))] * 3, {}, G, G, *vista), float)
@@ -628,16 +905,19 @@ def itens(ms):
         Image.fromarray(b, "RGBA").save(os.path.join(ATIVOS, "textures", "item", "transito", item + ".png"), optimize=True)
         escrever(os.path.join(ATIVOS, "items", item + ".json"), {"model": {"type": "minecraft:model", "model": ns + "item/transito_" + item}})
         escrever(os.path.join(ATIVOS, "models", "item", "transito_" + item + ".json"), {"parent": "minecraft:item/generated", "textures": {"layer0": ns + "item/transito/" + item}})
-        topo = "IGI" if modelo == "hatch" else "GGI"
+        topo = {"hatch": "IGI", "seda": "GGI", "suv": "GGG", "picape": "IGG"}.get(modelo)
+        chave, forma = {"I": "minecraft:iron_ingot", "G": "minecraft:glass", "F": "minecraft:furnace", "C": "minecraft:leather", "D": f"minecraft:{corante}_dye"}, [topo, "IFI", "CDC"]
+        if modelo == "bicicleta":
+            chave, forma = {"I": "minecraft:iron_ingot", "C": "minecraft:leather", "D": f"minecraft:{corante}_dye"}, ["I C", "IDI", "I I"]
+        if modelo == "patinete":
+            chave, forma = {"I": "minecraft:iron_ingot", "R": "minecraft:redstone", "D": f"minecraft:{corante}_dye"}, ["I  ", "ID ", "IRI"]
         escrever(os.path.join(DADOS, "recipe", "transito_" + item + ".json"), {
-            "type": "minecraft:crafting_shaped", "category": "misc", "group": "carro_" + modelo,
-            "key": {"I": "minecraft:iron_ingot", "G": "minecraft:glass", "F": "minecraft:furnace", "C": "minecraft:leather", "D": f"minecraft:{corante}_dye"},
-            "pattern": [topo, "IFI", "CDC"], "result": {"id": ns + item}})
+            "type": "minecraft:crafting_shaped", "category": "misc", "group": "carro_" + modelo, "key": chave, "pattern": forma, "result": {"id": ns + item}})
         escrever(os.path.join(DADOS, "recipe", "transito_repintar_" + item + ".json"), {
             "type": "minecraft:crafting_shapeless", "category": "misc", "group": "carro_" + modelo,
             "ingredients": [f"#{ns}carros_{modelo}", f"minecraft:{corante}_dye"], "result": {"id": ns + item}})
         pt["item.mod_espiritismo_minecraft." + item], en["item.mod_espiritismo_minecraft." + item] = npt, nen
-    for modelo in ("hatch", "seda"):
+    for modelo in dict.fromkeys(v[0] for v in CORES.values()):
         escrever(os.path.join(DADOS, "tags", "item", f"carros_{modelo}.json"), {"values": [ns + k for k, v in CORES.items() if v[0] == modelo]})
     lang = os.path.join(RAIZ, "resources", "assets", "espiritismo_transito", "lang")
     escrever(os.path.join(lang, "pt_br.json"), pt)
@@ -646,7 +926,7 @@ def itens(ms):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    ms = [carro("hatch"), carro("seda"), onibus()]
+    ms = [carro("hatch"), carro("seda"), onibus(), ambulancia(), carro("suv"), carro("picape"), bicicleta(), patinete(), carro("policia"), ambulancia(True)]
     os.makedirs(TEX, exist_ok=True)
     for m in ms:
         preparar(m)

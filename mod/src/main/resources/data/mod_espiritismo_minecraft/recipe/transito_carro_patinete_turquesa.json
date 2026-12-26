@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "carro_patinete",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone",
+    "D": "minecraft:cyan_dye"
+  },
+  "pattern": [
+    "I  ",
+    "ID ",
+    "IRI"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:carro_patinete_turquesa"
+  }
+}

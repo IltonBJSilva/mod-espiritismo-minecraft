@@ -41,7 +41,7 @@ public final class CarroRenderer extends EntityRenderer<Entity, CarroRenderer.Es
 
 	public static final class Estado extends EntityRenderState {
 		ModeloCarro modelo = ModeloCarro.HATCH;
-		public boolean taxi;
+		public boolean taxi, pisca, sirene;
 		public float giroRodas, volante;
 		float yaw, ladeira, tranco;
 		int cor;
@@ -82,6 +82,13 @@ public final class CarroRenderer extends EntityRenderer<Entity, CarroRenderer.Es
 		camadas(e, ModeloCarro.HATCH, List.of(CarroModel::hatch_pintura, CarroModel::hatch_casco, CarroModel::hatch_vidro, CarroModel::hatch_luz));
 		camadas(e, ModeloCarro.SEDA, List.of(CarroModel::seda_pintura, CarroModel::seda_casco, CarroModel::seda_vidro, CarroModel::seda_luz));
 		camadas(e, ModeloCarro.ONIBUS, List.of(CarroModel::onibus_pintura, CarroModel::onibus_casco, CarroModel::onibus_vidro, CarroModel::onibus_luz));
+		camadas(e, ModeloCarro.AMBULANCIA, List.of(CarroModel::ambulancia_pintura, CarroModel::ambulancia_casco, CarroModel::ambulancia_vidro, CarroModel::ambulancia_luz));
+		camadas(e, ModeloCarro.SUV, List.of(CarroModel::suv_pintura, CarroModel::suv_casco, CarroModel::suv_vidro, CarroModel::suv_luz));
+		camadas(e, ModeloCarro.PICAPE, List.of(CarroModel::picape_pintura, CarroModel::picape_casco, CarroModel::picape_vidro, CarroModel::picape_luz));
+		camadas(e, ModeloCarro.BICICLETA, List.of(CarroModel::bicicleta_pintura, CarroModel::bicicleta_casco, CarroModel::bicicleta_vidro, CarroModel::bicicleta_luz));
+		camadas(e, ModeloCarro.PATINETE, List.of(CarroModel::patinete_pintura, CarroModel::patinete_casco, CarroModel::patinete_vidro, CarroModel::patinete_luz));
+		camadas(e, ModeloCarro.POLICIA, List.of(CarroModel::policia_pintura, CarroModel::policia_casco, CarroModel::policia_vidro, CarroModel::policia_luz));
+		camadas(e, ModeloCarro.BOMBEIROS, List.of(CarroModel::bombeiros_pintura, CarroModel::bombeiros_casco, CarroModel::bombeiros_vidro, CarroModel::bombeiros_luz));
 	}
 
 	@SubscribeEvent
@@ -89,6 +96,7 @@ public final class CarroRenderer extends EntityRenderer<Entity, CarroRenderer.Es
 		e.registerEntityRenderer(RegistroTransito.CARRO.get(), CarroRenderer::new);
 		e.registerEntityRenderer(RegistroTransito.CARRO_TRANSITO.get(), CarroRenderer::new);
 		e.registerEntityRenderer(RegistroTransito.PEDESTRE.get(), PedestreRenderer::new);
+		e.registerEntityRenderer(net.mcreator.modespiritismominecraft.espiritismo.cidade.RegistroCidade.FIGURA.get(), FiguraRenderer::new);
 	}
 
 	@Override
@@ -109,6 +117,8 @@ public final class CarroRenderer extends EntityRenderer<Entity, CarroRenderer.Es
 		e.giroRodas = v.rodagem().giro(parcial);
 		e.volante = v.rodagem().volante(parcial);
 		e.ocupantes = v.ocupantes();
+		e.pisca = carro instanceof net.mcreator.modespiritismominecraft.espiritismo.transito.CarroTransitoEntity t && t.pisca();
+		e.sirene = carro instanceof net.mcreator.modespiritismominecraft.espiritismo.transito.CarroTransitoEntity t && t.sirene();
 		e.tranco = 0;
 		if (carro instanceof CarroEntity c && c.getHurtTime() - parcial > 0) {
 			float t = c.getHurtTime() - parcial;
@@ -127,7 +137,7 @@ public final class CarroRenderer extends EntityRenderer<Entity, CarroRenderer.Es
 		for (int i = 0; i < e.ocupantes.length; i++)
 			if (!e.ocupantes[i].isEmpty()) {
 				Vec3 a = e.modelo.assento(i, 180F);
-				gente.sentada(e.ocupantes[i], a.x, a.y - 0.6, a.z, e.ageInTicks + i * 97, i == 0, dentro, pose, saida);
+				gente.sentada(e.ocupantes[i], a.x, a.y - 0.6, a.z, e.ageInTicks + i * 97, i == 0, e.modelo == ModeloCarro.PATINETE, dentro, pose, saida);
 			}
 		Partes p = partes.get(e.modelo);
 		saida.submitModel(p.modelo[0], e, pose, RenderTypes.entityCutout(p.textura[0]), e.lightCoords, OverlayTexture.NO_OVERLAY, e.cor, null, e.outlineColor, null);

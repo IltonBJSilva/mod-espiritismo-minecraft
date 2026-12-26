@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "carro_suv",
+  "ingredients": [
+    "#mod_espiritismo_minecraft:carros_suv",
+    "minecraft:gray_dye"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:carro_suv_grafite"
+  }
+}

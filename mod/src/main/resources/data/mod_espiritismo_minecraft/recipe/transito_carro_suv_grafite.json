@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "carro_suv",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass",
+    "F": "minecraft:furnace",
+    "C": "minecraft:leather",
+    "D": "minecraft:gray_dye"
+  },
+  "pattern": [
+    "GGG",
+    "IFI",
+    "CDC"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:carro_suv_grafite"
+  }
+}

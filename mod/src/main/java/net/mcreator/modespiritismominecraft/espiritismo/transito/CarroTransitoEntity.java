@@ -37,6 +37,9 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 	private static final EntityDataAccessor<Integer> APARENCIA = SynchedEntityData.defineId(CarroTransitoEntity.class, EntityDataSerializers.INT);
 	/** Semente de quem vai dentro. */
 	private static final EntityDataAccessor<Integer> GENTE = SynchedEntityData.defineId(CarroTransitoEntity.class, EntityDataSerializers.INT);
+	/** Soma de {@link #PISCA}, {@link #SIRENE} e {@link #VAZIO}. */
+	private static final EntityDataAccessor<Integer> SINAIS = SynchedEntityData.defineId(CarroTransitoEntity.class, EntityDataSerializers.INT);
+	static final int PISCA = 1, SIRENE = 2, VAZIO = 4;
 	private static final double ACELERA = 0.014, FREIO = 0.05, FOLGA = 1.1;
 	/** Ticks parado até ignorar outros carros da cidade (nó no trânsito) e até desistir da viagem. */
 	static final int DESFAZ = 200, DESISTE = 1200, DESISTE_BLOCO = 240;
@@ -50,6 +53,12 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 	private int parado, ignora;
 	private boolean bloco, atravessa;
 	private @Nullable Entity obstaculo;
+	/** Parado por uma batida até alguém soltar. */
+	private boolean preso, noSinal;
+	/** Carro que este motorista não viu frear. */
+	private @Nullable CarroTransitoEntity distraido;
+	/** Onde a ambulância deve parar (distância no percurso), ou -1. */
+	private double parada = -1;
 
 	// ---------------------------------------------------------------- Cliente
 	private final InterpolationHandler interpolacao = new InterpolationHandler(this, 3);
@@ -63,16 +72,72 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 	}
 
 	/** Prepara o carro (antes de entrar no mundo), com a traseira no começo do trecho. */
-	void iniciar(Gerente g, Trecho t, int aparencia) {
+	void iniciar(Gerente g, Trecho t, int aparencia, Vias vias) {
 		gerente = g;
 		entityData.set(APARENCIA, aparencia);
 		entityData.set(GENTE, random.nextInt());
-		caminho = new Percurso(g.vias, t, false);
+		caminho = new Percurso(vias, t, false);
 		s = modelo().meioComprimento;
 		velocidade = t.velocidade() * 0.6;
 		caminho.garantir((ServerLevel) level(), s + 24, random);
 		aplicar();
 		setOldPosAndRot();
+	}
+
+	// ---------------------------------------------------------------- Batidas e socorro (ver Batidas)
+
+	boolean sinais(int bits) {
+		return (entityData.get(SINAIS) & bits) != 0;
+	}
+
+	void sinais(int bits, boolean liga) {
+		int v = entityData.get(SINAIS);
+		entityData.set(SINAIS, liga ? v | bits : v & ~bits);
+	}
+
+	void prender(boolean sim) {
+		preso = sim;
+		velocidade = 0;
+		parado = 0;
+	}
+
+	void distrair(@Nullable CarroTransitoEntity de) {
+		distraido = de;
+	}
+
+	/** Para com o meio do carro no ponto do percurso mais perto de {@code p}; false se o caminho não passa por lá. */
+	boolean pararEm(ServerLevel level, Vec3 p, double alcance) {
+		caminho.garantir(level, s + alcance, random);
+		double melhor = 6;
+		for (double d = s + 2; d < Math.min(caminho.fim(), s + alcance); d += 0.5) {
+			double e = Pessoas.plano(caminho.ponto(d), p);
+			if (e < melhor) {
+				melhor = e;
+				parada = d;
+			}
+		}
+		return melhor < 6;
+	}
+
+	boolean chegou() {
+		return parada >= 0 && velocidade == 0 && s >= parada - 0.6;
+	}
+
+	void seguirViagem() {
+		parada = -1;
+		parado = 0;
+	}
+
+	Vec3 rumo() {
+		return CarroEntity.rumo(getYRot());
+	}
+
+	public boolean pisca() {
+		return sinais(PISCA);
+	}
+
+	public boolean sirene() {
+		return sinais(SIRENE);
 	}
 
 	private void aplicar() {
@@ -117,6 +182,16 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 		if (ocupantes == null) {
 			RandomSource r = RandomSource.create(entityData.get(GENTE));
 			ocupantes = new String[modelo().lugares()];
+			if (modelo() == ModeloCarro.POLICIA || modelo() == ModeloCarro.BOMBEIROS)
+				return ocupantes = new String[]{sinais(VAZIO) ? "" : "artesao_m_" + r.nextInt(2), "", "", ""};
+			if (modelo() == ModeloCarro.PICAPE)
+				return ocupantes = new String[]{sinais(VAZIO) ? "" : pessoa(r), sinais(VAZIO) || r.nextInt(100) >= 35 ? "" : pessoa(r), "", ""};
+			if (modelo() == ModeloCarro.AMBULANCIA)
+				return ocupantes = new String[]{sinais(VAZIO) ? "" : "saude_m_" + r.nextInt(3), ""};
+			if (sinais(VAZIO)) {
+				java.util.Arrays.fill(ocupantes, "");
+				return ocupantes;
+			}
 			for (int i = 0; i < ocupantes.length; i++)
 				ocupantes[i] = i == 0 || r.nextInt(100) < (modelo() == ModeloCarro.ONIBUS ? 50 : i == 1 ? 35 : 15) ? pessoa(r) : "";
 		}
@@ -135,7 +210,7 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 		if (level().isClientSide()) {
 			interpolacao.interpolate();
 			boolean onibus = modelo() == ModeloCarro.ONIBUS;
-			rodagem.atualizar(this, onibus ? 5.2 : 2.6, (onibus ? 7.5 : 5.5) / 16);
+			rodagem.atualizar(this, onibus ? 5.2 : modelo().leve() ? 1.2 : 2.6, (onibus || modelo() == ModeloCarro.SUV || modelo() == ModeloCarro.PICAPE ? 7.4 : modelo() == ModeloCarro.PATINETE ? 2.5 : 5.5) / 16);
 			return;
 		}
 		ServerLevel level = (ServerLevel) level();
@@ -149,7 +224,11 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 			discard();
 			return;
 		}
-		double alvo = Math.min(caminho.trecho(s).velocidade(), caminho.trecho(ponta + 1).velocidade());
+		if (preso)
+			return;
+		double alvo = Math.min(caminho.trecho(s).velocidade(), caminho.trecho(ponta + 1).velocidade()) * (sirene() ? 1.4 : modelo().leve() ? 0.62 : 1);
+		if (parada >= 0)
+			alvo = Math.min(alvo, Pessoas.segura(parada - s, FREIO));
 		alvo = Math.min(alvo, Pessoas.segura(espacoLivre(level), FREIO));
 		alvo = Math.min(alvo, Pessoas.segura(espacoCruzamento(level), FREIO));
 		velocidade = alvo > velocidade ? Math.min(alvo, velocidade + ACELERA) : Math.max(alvo, velocidade - FREIO * 2.2);
@@ -171,13 +250,20 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 	}
 
 	private void esperar(ServerLevel level) {
+		if (noSinal || parada >= 0) { // sinal fechado ou socorro em andamento: tem paciência
+			parado = Math.min(parado, 1);
+			return;
+		}
 		parado++;
 		if (parado % DESFAZ == 0) {
 			ignora = 80;
 			atravessa = emNo();
 		}
 		if (obstaculo instanceof Player && parado % 160 == 80)
-			Sons.junto(this, Sons.BUZINA, SoundSource.NEUTRAL, 0.3F, 0.95F + random.nextFloat() * 0.1F);
+			if (modelo().leve())
+				playSound(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BELL.value(), 0.5F, 1.6F);
+			else
+				Sons.junto(this, Sons.BUZINA, SoundSource.NEUTRAL, 0.3F, 0.95F + random.nextFloat() * 0.1F);
 		if (parado > (bloco ? DESISTE_BLOCO : DESISTE))
 			discard();
 	}
@@ -213,7 +299,7 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 		AABB busca = new AABB(x0, p[0].y - 1, z0, x1, p[0].y + m.altura, z1).inflate(4.5, 0.5, 4.5);
 		for (Entity e : level.getEntities(this, busca, e -> !e.isPassenger() && (e instanceof Veiculo || Pessoas.para(e)))) {
 			boolean carro = e instanceof Veiculo;
-			if (atravessa && ignora > 0 && e instanceof CarroTransitoEntity)
+			if (e == distraido || atravessa && ignora > 0 && e instanceof CarroTransitoEntity)
 				continue;
 			ModeloCarro mc = carro ? ((Veiculo) e).modelo() : null;
 			Vec3 r = carro ? CarroEntity.rumo(e.getYRot()) : null;
@@ -224,6 +310,8 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 				for (int i = 0; i < n; i++)
 					if (Pessoas.plano(p[i], c) < m.meiaLargura + raio) {
 						double d = de + i * 0.6 - m.meioComprimento - FOLGA + 0.6;
+						if (e instanceof CarroTransitoEntity outro && outro.preso)
+							d -= 2.6; // deixa espaço para o socorro
 						if (d < livre) {
 							livre = d;
 							obstaculo = e;
@@ -245,6 +333,7 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 	/** Antes de um cruzamento: espera se outro carro já está passando por onde este vai passar. */
 	private double espacoCruzamento(ServerLevel level) {
 		double ponta = s + modelo().meioComprimento;
+		noSinal = false;
 		if (reservaAte >= 0 && ponta <= reservaAte)
 			return 1e9;
 		double de = caminho.cruzamento(ponta, ponta + velocidade * velocidade / (2 * FREIO) + 2.5);
@@ -252,6 +341,14 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 			return 1e9;
 		caminho.garantir(level, de + 30, random);
 		double ate = caminho.fimDoCruzamento(de), livre = Math.max(0, de - ponta - 0.4);
+		int sinal = gerente.vias.sinal(level, caminho.trecho(de - 0.1));
+		if (sirene())
+			sinal = Vias.LIVRE;
+		// No amarelo só passa quem já não consegue parar.
+		if (sinal == Vias.FECHADO || sinal == Vias.AMARELO && livre >= velocidade * velocidade / (2 * FREIO) - 0.2) {
+			noSinal = true;
+			return livre;
+		}
 		if (ignora > 0 || tickCount % 3 == 0 && cruzamentoLivre(de, ate)) {
 			reservaDe = de;
 			reservaAte = ate;
@@ -281,7 +378,7 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 	@Override
 	public InteractionResult interact(Player player, InteractionHand hand, Vec3 onde) {
 		if (!level().isClientSide() && hand == InteractionHand.MAIN_HAND)
-			player.sendOverlayMessage(Component.literal(modelo() == ModeloCarro.ONIBUS ? "O motorista cumprimenta e segue a linha." : "O motorista acena e segue viagem.").withStyle(ChatFormatting.GRAY));
+			player.sendOverlayMessage(Component.literal(modelo() == ModeloCarro.AMBULANCIA ? "A equipe acena: abrir caminho para a ambulância salva vidas." : modelo() == ModeloCarro.ONIBUS ? "O motorista cumprimenta e segue a linha." : modelo().leve() ? "Quem passa toca a campainha e sorri." : modelo().servico() ? "A equipe está em serviço." : "O motorista acena e segue viagem.").withStyle(ChatFormatting.GRAY));
 		return InteractionResult.SUCCESS;
 	}
 
@@ -317,6 +414,7 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 	protected void defineSynchedData(SynchedEntityData.Builder b) {
 		b.define(APARENCIA, 0);
 		b.define(GENTE, 0);
+		b.define(SINAIS, 0);
 	}
 
 	// ================================================================ Nunca salvo, nunca ferido

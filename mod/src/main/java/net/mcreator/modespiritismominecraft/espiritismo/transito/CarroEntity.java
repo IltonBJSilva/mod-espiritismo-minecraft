@@ -155,7 +155,7 @@ public class CarroEntity extends VehicleEntity implements Veiculo {
 		if (level() instanceof ServerLevel sl)
 			servidor(sl);
 		else
-			rodagem.atualizar(this, 2.6, 5.5 / 16);
+			rodagem.atualizar(this, modelo().leve() ? 1.2 : 2.6, (modelo() == ModeloCarro.PATINETE ? 2.5 : modelo().leve() ? 5.5 : modelo() == ModeloCarro.HATCH || modelo() == ModeloCarro.SEDA ? 5.5 : 7.3) / 16);
 	}
 
 	private void servidor(ServerLevel level) {
@@ -177,7 +177,10 @@ public class CarroEntity extends VehicleEntity implements Veiculo {
 
 	public void buzinar() {
 		buzina = 14;
-		Sons.junto(this, Sons.BUZINA, SoundSource.NEUTRAL, 0.7F, variante().modelo == ModeloCarro.HATCH ? 1.08F : 0.95F);
+		if (modelo().leve()) // campainha
+			playSound(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BELL.value(), 0.8F, 1.6F);
+		else
+			Sons.junto(this, Sons.BUZINA, SoundSource.NEUTRAL, 0.7F, modelo() == ModeloCarro.HATCH ? 1.08F : 0.95F);
 	}
 
 	private void andar() {
@@ -191,7 +194,7 @@ public class CarroEntity extends VehicleEntity implements Veiculo {
 		volante += Mth.clamp(quer - volante, -0.16F, 0.16F);
 		float v = velocidade;
 		if (noChao || afogado) {
-			float max = afogado ? 0F : asfalto ? MAX_ASFALTO : MAX_FORA;
+			float max = afogado ? 0F : (asfalto ? MAX_ASFALTO : modelo().leve() ? 0.75F : MAX_FORA) * modelo().ritmo();
 			if (frente && !tras)
 				v = v < 0 ? Math.min(0, v + FREIA) : v < max ? Math.min(max, v + ACELERA * (1.15F - 0.65F * v / MAX_ASFALTO)) : v;
 			else if (tras && !frente)
@@ -208,7 +211,7 @@ public class CarroEntity extends VehicleEntity implements Veiculo {
 
 		float yaw = getYRot();
 		if (noChao && Math.abs(v) > 0.004F && Math.abs(volante) > 0.01F) {
-			float raio = 3.8F + 9F * Math.abs(v);
+			float raio = (modelo().leve() ? 1.4F : 3.8F) + 9F * Math.abs(v);
 			float novo = yaw + volante * v / raio * Mth.RAD_TO_DEG;
 			// Junto da parede o carro não gira para dentro dela.
 			if (!pontaLivre(position(), yaw, 1) || pontaLivre(position(), novo, 1))
@@ -244,8 +247,9 @@ public class CarroEntity extends VehicleEntity implements Veiculo {
 
 	/** Há espaço para a frente (ou a traseira) do carro? O que tem até um bloco de altura ele sobe. */
 	private boolean pontaLivre(Vec3 p, float yaw, double sinal) {
-		Vec3 c = p.add(rumo(yaw).scale(sinal * (modelo().meioComprimento - 0.75)));
-		return level().noCollision(this, new AABB(c.x - 0.72, c.y + 1.05, c.z - 0.72, c.x + 0.72, c.y + 1.6, c.z + 0.72));
+		double l = modelo().leve() ? 0.3 : 0.72;
+		Vec3 c = p.add(rumo(yaw).scale(sinal * (modelo().meioComprimento - l - 0.03)));
+		return level().noCollision(this, new AABB(c.x - l, c.y + 1.05, c.z - l, c.x + l, c.y + 1.6, c.z + l));
 	}
 
 	/** Acompanha a ladeira com o corpo do carro (só aparência). */
@@ -314,7 +318,7 @@ public class CarroEntity extends VehicleEntity implements Veiculo {
 
 	private void guardar(Player p) {
 		if (dono != null && !dono.equals(p.getUUID()) && !p.getAbilities().instabuild) {
-			p.sendOverlayMessage(Component.literal("Este carro é de outra pessoa.").withStyle(ChatFormatting.GRAY));
+			p.sendOverlayMessage(Component.literal(modelo().leve() ? "Isto é de outra pessoa." : "Este carro é de outra pessoa.").withStyle(ChatFormatting.GRAY));
 			return;
 		}
 		if (isVehicle()) {
@@ -325,7 +329,7 @@ public class CarroEntity extends VehicleEntity implements Veiculo {
 		discard();
 		if (!p.getInventory().add(item))
 			p.drop(item, false);
-		p.sendOverlayMessage(Component.literal("Carro guardado.").withStyle(ChatFormatting.AQUA));
+		p.sendOverlayMessage(Component.literal("Guardado: " + item.getHoverName().getString() + ".").withStyle(ChatFormatting.AQUA));
 	}
 
 	@Override
@@ -361,7 +365,7 @@ public class CarroEntity extends VehicleEntity implements Veiculo {
 		if (level().isClientSide()) {
 			e.setYRot(getYRot());
 			e.setYHeadRot(getYRot());
-		} else
+		} else if (!modelo().leve())
 			Sons.junto(this, Sons.CARRO_PARTIDA, SoundSource.NEUTRAL, 0.5F, 1F);
 	}
 
@@ -433,7 +437,20 @@ public class CarroEntity extends VehicleEntity implements Veiculo {
 
 	@Override
 	protected AABB makeBoundingBox(Vec3 p) {
-		return ModeloCarro.HATCH.caixa(p); // hatch e sedã têm a mesma largura e altura
+		return modelo().caixa(p);
+	}
+
+	@Override
+	public void onSyncedDataUpdated(EntityDataAccessor<?> chave) {
+		super.onSyncedDataUpdated(chave);
+		if (VARIANTE.equals(chave))
+			setPos(position());
+	}
+
+	/** No patinete se anda em pé. */
+	@Override
+	public boolean shouldRiderSit() {
+		return modelo() != ModeloCarro.PATINETE;
 	}
 
 	@Override

@@ -2,9 +2,9 @@
   "entity.mod_espiritismo_minecraft.carro": "Carro",
   "entity.mod_espiritismo_minecraft.carro_transito": "Carro da cidade",
   "entity.mod_espiritismo_minecraft.pedestre": "Pedestre",
-  "tooltip.mod_espiritismo_minecraft.carro.1": "Clique no chão para colocar. Clique no carro para entrar (4 lugares).",
-  "tooltip.mod_espiritismo_minecraft.carro.2": "Frente acelera, trás freia e dá ré, lados viram, pulo buzina, agachar desce.",
-  "tooltip.mod_espiritismo_minecraft.carro.3": "Anda melhor no asfalto. Agachado, clique no seu carro vazio para guardar.",
+  "tooltip.mod_espiritismo_minecraft.carro.1": "Clique no chão para colocar. Clique no veículo para subir.",
+  "tooltip.mod_espiritismo_minecraft.carro.2": "Frente acelera, trás freia e dá ré, lados viram, pulo toca a buzina ou a campainha, agachar desce.",
+  "tooltip.mod_espiritismo_minecraft.carro.3": "Anda melhor no asfalto. Agachado, clique no seu veículo vazio para guardar.",
   "item.mod_espiritismo_minecraft.carro_hatch_vermelho": "Carro Compacto Vermelho",
   "item.mod_espiritismo_minecraft.carro_hatch_azul": "Carro Compacto Azul",
   "item.mod_espiritismo_minecraft.carro_hatch_branco": "Carro Compacto Branco",
@@ -12,5 +12,14 @@
   "item.mod_espiritismo_minecraft.carro_seda_prata": "Carro Sedã Prata",
   "item.mod_espiritismo_minecraft.carro_seda_preto": "Carro Sedã Preto",
   "item.mod_espiritismo_minecraft.carro_seda_vinho": "Carro Sedã Vinho",
-  "item.mod_espiritismo_minecraft.carro_taxi": "Táxi"
+  "item.mod_espiritismo_minecraft.carro_taxi": "Táxi",
+  "item.mod_espiritismo_minecraft.carro_suv_grafite": "Utilitário Grafite",
+  "item.mod_espiritismo_minecraft.carro_suv_areia": "Utilitário Areia",
+  "item.mod_espiritismo_minecraft.carro_picape_vermelha": "Picape Vermelha",
+  "item.mod_espiritismo_minecraft.carro_picape_azul": "Picape Azul",
+  "item.mod_espiritismo_minecraft.carro_bicicleta_vermelha": "Bicicleta Vermelha",
+  "item.mod_espiritismo_minecraft.carro_bicicleta_verde": "Bicicleta Verde",
+  "item.mod_espiritismo_minecraft.carro_bicicleta_azul": "Bicicleta Azul",
+  "item.mod_espiritismo_minecraft.carro_patinete_amarelo": "Patinete Amarelo",
+  "item.mod_espiritismo_minecraft.carro_patinete_turquesa": "Patinete Turquesa"
 }

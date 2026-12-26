@@ -20,6 +20,8 @@ final class Pessoas {
 	static boolean para(Entity e) {
 		if (e instanceof PedestreEntity)
 			return true;
+		if (e instanceof net.mcreator.modespiritismominecraft.espiritismo.cidade.FiguraEntity f)
+			return !f.espirito(); // os carros não param por quem não veem
 		return e instanceof LivingEntity v && v.isAlive() && !(e instanceof Enemy) && !(e instanceof ArmorStand) && !(e instanceof Player p && p.isSpectator());
 	}
 
