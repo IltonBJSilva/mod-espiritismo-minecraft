@@ -305,45 +305,13 @@ public final class Batidas {
 		Trecho destino = g.vias.contraria(o.l, o.b.trecho());
 		if (destino == null)
 			return;
-		List<Trecho> rota = g.vias.chegada(o.l, destino, o.l.getRandom());
-		for (int corte : new int[]{0, 24, 40}) {
-			Trecho inicio = rota.isEmpty() ? destino : rota.getFirst();
-			Vec3[] q = inicio.pontos();
-			if (rota.isEmpty() && corte > 0 || q.length - corte < 12)
-				break;
-			Vias guiada = rota.isEmpty() ? g.vias : new Vias() {
-				@Override
-				public Trecho sortear(ServerLevel l, Vec3 perto, double min, double max, RandomSource r, boolean calcada) {
-					return g.vias.sortear(l, perto, min, max, r, calcada);
-				}
-
-				@Override
-				public Trecho seguinte(ServerLevel l, Trecho t, RandomSource r, boolean calcada) {
-					return t.id().equals(inicio.id()) ? rota.get(1) : t.id().equals(rota.get(1).id()) ? destino : g.vias.seguinte(l, t, r, calcada);
-				}
-			};
-			CarroTransitoEntity c = g.criarCarro(o.l, new Trecho(inicio.id(), java.util.Arrays.copyOfRange(q, corte, q.length), inicio.velocidade(), false), ModeloCarro.AMBULANCIA.aparencia(0xFFFFFF, false), guiada);
-			if (c == null)
-				continue;
-			// Para um pouco depois do ferido, com as portas de trás na direção dele.
-			Vec3 alvo = o.lugar.subtract(o.rumo.scale(ModeloCarro.AMBULANCIA.meioComprimento + 1)).subtract(o.direita.scale(9.3));
-			if (!c.pararEm(o.l, alvo, 200)) {
-				c.discard();
-				continue;
-			}
-			c.sinais(CarroTransitoEntity.SIRENE, true);
-			o.ambulancia = c;
-			return;
-		}
+		// Para um pouco depois do ferido, com as portas de trás na direção dele.
+		Vec3 alvo = o.lugar.subtract(o.rumo.scale(ModeloCarro.AMBULANCIA.meioComprimento + 1)).subtract(o.direita.scale(9.3));
+		o.ambulancia = Socorro.enviar(o.l, g, destino, alvo, ModeloCarro.AMBULANCIA);
 	}
 
 	private static void sirene(Ocorrencia o) {
-		if (o.ambulancia == null || o.ambulancia.isRemoved())
-			return;
-		if (o.t % 58 == 1)
-			Sons.junto(o.ambulancia, Sons.SIRENE, SoundSource.NEUTRAL, 0.9F, 1F);
-		if (o.t % 10 == 0)
-			o.g.vias.abrir(o.l, o.ambulancia.trecho());
+		Socorro.sirene(o.l, o.g, o.ambulancia, o.t, 1F);
 	}
 
 	private static void espera(Ocorrencia o) {

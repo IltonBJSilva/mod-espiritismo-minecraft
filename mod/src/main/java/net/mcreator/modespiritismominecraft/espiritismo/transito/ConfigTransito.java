@@ -56,7 +56,7 @@ public final class ConfigTransito {
 		p.setProperty("carros_por_jogador", "10");
 		p.setProperty("pedestres_por_jogador", "14");
 		p.setProperty("conversas_por_jogador", "3");
-		for (String k : new String[]{"semaforos", "batidas", "iniciativa"})
+		for (String k : new String[]{"semaforos", "batidas", "iniciativa", "incendios", "protecao"})
 			p.setProperty(k, "1");
 		return p;
 	}
@@ -90,6 +90,16 @@ public final class ConfigTransito {
 	/** Quem confia no jogador vem falar com ele. */
 	public static boolean iniciativa() {
 		return inteiro("iniciativa", 1) > 0;
+	}
+
+	/** Incêndios de vez em quando, com bombeiros (ninguém se fere). */
+	public static boolean incendios() {
+		return inteiro("incendios", 1) > 0;
+	}
+
+	/** Casas e ruas difíceis de quebrar; quem insiste recebe a visita da polícia. */
+	public static boolean protecao() {
+		return inteiro("protecao", 1) > 0;
 	}
 
 	/** Quantas conversas entre moradores acontecem ao mesmo tempo perto de cada jogador. */
