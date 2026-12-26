@@ -2,6 +2,13 @@
 
 Todas as versões são *pré-lançamentos*: testadas por GameTests automáticos, ainda em fase de testes dentro do jogo.
 
+## v1.4.1 — Novidades num clique
+- **Aba Novidades** na Ferramenta do Desenvolvedor: 32 botões com o que entrou na 1.4.0. Cada um leva ao lugar certo e já começa a novidade
+- Atalhos que faltavam: começar o treino de volitação, adotar cachorro ou gato, modo foto, álbum, subir de nível na profissão e passar um dia
+- Corrigido: o bicho recém-adotado aparecia como "Bicho" na tela e podia perder o nome ao fechá-la
+- Festas, futebol, cinema, roda de violão e família: o atalho leva até perto e vira você para a cena
+- Móveis em exposição num piso acima dos prédios, sem trocar nada da cidade
+
 ## v1.4.0 — Vida completa: família, casa, trabalho, lazer e cutscenes
 Primeira versão destas novidades, ainda simples: cada parte vai crescer nas próximas.
 - **Cutscenes**: dez cenas curtas nos momentos fortes (nova vida, despertar, Nosso Lar, reencontro, aeróbus, gabinete, Umbral, socorro, renascimento e primeira cidade). Pule segurando Espaço ou com Esc; reveja com `/cenas`

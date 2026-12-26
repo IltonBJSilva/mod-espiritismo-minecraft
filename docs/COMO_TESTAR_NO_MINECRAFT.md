@@ -14,6 +14,7 @@ Não há receita: no survival sem trapaças ela só mostra um aviso.
 
 | Aba | O que faz |
 |---|---|
+| **Novidades** | Tudo o que entrou na versão mais nova. Cada botão leva ao lugar certo, na Terra ou em Nosso Lar, e já começa a novidade |
 | Ir para | Leva a qualquer lugar do mod e às 36 estações, trocando de plano. O **Passeio automático** visita um lugar a cada 8 segundos |
 | Jogador | Moralidade, energia, perturbação, caminho, mediunidade, estado espiritual, cura, tempos de espera e modo de jogo |
 | Missões | Etapas do tutorial, visitar ou esquecer lugares, recomeçar do zero e ir ao lugar de cada missão (✔ feita, • aberta, ✖ bloqueada) |

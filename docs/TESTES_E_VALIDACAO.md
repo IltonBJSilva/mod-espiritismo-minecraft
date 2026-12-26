@@ -61,7 +61,7 @@ No jogo, confira para `livro`, `livro_1857` e `livro_1857_atril`:
 
 | Teste | O que garante |
 |---|---|
-| `dev_catalogo_e_comandos` | Todo comando do menu existe e está completo; o pacote do menu vai e volta igual. |
+| `dev_catalogo_e_comandos` | Todo comando do menu existe e está completo; o pacote do menu vai e volta igual; cada botão da aba Novidades chama ações que existem. |
 | `dev_so_operador` | Sem permissão nada roda, nem com o pacote enviado direto; zerar exige confirmação. |
 | `dev_conferencia_sem_problemas` | A conferência automática não acha problema no lado do servidor. |
 | `dev_cria_todas_as_entidades` | Cada NPC do menu nasce, e a limpeza remove todos. |
