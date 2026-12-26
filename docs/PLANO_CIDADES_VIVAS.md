@@ -2,8 +2,8 @@
 
 Pedido de 26/12/2026: cidades onde as pessoas conversam entre si, negociam, vivem conflitos e respondem de acordo com o
 que o jogador diz; lojas, casas e carros à venda; mais modelos de carro; vida de cidade (roleplay) e coisas que só um
-Espírito vê. **As levas 1 e 2 estão prontas** (pacotes `convivio` e
-`cidade`, mais `Semaforos` e `Batidas`); as outras ainda não começaram.
+Espírito vê. **As levas 1, 2 e 3 estão prontas** (pacotes `convivio`,
+`cidade` e `comercio`, mais `Semaforos` e `Batidas`); as outras ainda não começaram.
 
 ## É possível gerar conversas de forma procedural?
 
@@ -20,6 +20,8 @@ respostas prontas, como em *Baldur's Gate*, e não digita texto livre.
 - **Leva 1**: pessoas com ficha própria, balões, conversas entre moradores e diálogo com escolhas e memória.
 - **Leva 2**: semáforos com botão de pedestre, batida leve com socorro completo e hospital, moradores que tomam a
   iniciativa, festa no parque e a primeira história de três lados ("A lata azul").
+- **Leva 3** (v1.3.0): vintém, lojas, entregas, compra de veículos, polícia, bombeiros e casas protegidas (pacote `comercio`,
+  mais `ProtecaoCidade`, `Policia` e `Bombeiros`).
 - Os carros sempre param para as pessoas.
 - 3 formas de veículo (hatch, sedã e ônibus) e 8 carros para o jogador.
 - Moradores com aparência, casa, trabalho e sono.

@@ -205,6 +205,35 @@ Além do carro e do táxi, há **SUV, picape** (com dois lugares na caçamba), *
 em várias cores. Bicicleta e patinete são mais lentos, mas fazem curvas fechadas; o pulo toca a campainha. Os moradores
 também andam neles pela cidade.
 
+#### Dinheiro: o vintém
+
+O saldo aparece no canto da tela. Você ganha vendendo nas lojas, fazendo entregas ou trocando esmeraldas (1 vale 10; comprar
+uma custa 12). Clicar com moedas ou cédulas na mão guarda tudo na carteira. `/carteira` mostra o saldo e
+`/carteira dar <jogador> <valor>` passa dinheiro a alguém.
+
+Dinheiro não compra moralidade, passe, prece nem atendimento espiritual: "Dai gratuitamente o que gratuitamente recebestes"
+(O Evangelho segundo o Espiritismo, cap. XXVI).
+
+#### Lojas, entregas e veículos
+
+Clique na **placa** da loja, na **caixa registradora** ou em **quem atende**. Para só conversar com essa pessoa, clique agachado.
+Preços e estoque mudam todo dia, e o sinal de % marca a oferta. Vender muito da mesma coisa no mesmo dia rende cada vez menos.
+
+- **Serviço**: nas cidades grandes, a loja pede uma entrega. O GPS mostra o caminho e alguém espera na porta. Chegar no prazo dá
+  gorjeta. São até 8 por dia.
+- **Veículos**: fale com quem trabalha na **Oficina** (o GPS acha por "oficina"). Há patinete, bicicleta, hatch, sedã, picape e SUV.
+
+#### Casas protegidas e polícia
+
+Nas cidades da Terra, quebrar casa ou rua é lento e não dá o bloco. No primeiro bloco vem um aviso; no quarto, os vizinhos ligam
+para o 190 e a viatura chega. Dá para pagar o conserto, prometer refazer com as próprias mãos em meio dia de jogo ou negar. No fim,
+tudo volta ao lugar. Se faltar dinheiro, metade dos próximos ganhos paga o resto. O que você mesmo construiu sai à vontade.
+
+#### Incêndio
+
+De vez em quando sai fumaça de um prédio. A família já está na calçada: fale com ela para pedir o extintor, segure o clique mirando
+na base da chama e deixe o resto com os bombeiros. Na vida real: sair, avisar, ligar 193 e não voltar.
+
 #### Mensagens à Terra
 
 No alto da Governadoria, subindo a escadaria do palácio, ficam duas mesas de comunicação. Por elas você manda, uma vez por
@@ -353,6 +382,9 @@ poder.
 | Livro de Mensagens de Consolo | Botão direito / clicar num morador | 8 mensagens originais com referência; ler para um paciente |
 | Violão | Botão direito | Toca a *Ode à Alegria*; conta na atividade de música |
 | Lanterna de Sinalização | No Umbral | Pede ajuda e avisa os outros jogadores, com a direção |
+| Vintém e cédulas de 10 e 50 | Botão direito | Guarda na carteira |
+| Extintor | Segurar mirando na chama | Apaga o fogo de um incêndio |
+| Caixa Registradora e Caixa Eletrônico (blocos) | Clicar | Loja mais próxima; saque, depósito e troca de esmeraldas |
 | Quadro de Avisos (bloco) | Clicar | Mostra a agenda do dia |
 | Caixa de Doações (bloco) | Colocar doações | Campanha coletiva do servidor (meta de 12), sem nomes nem ranking |
 | Estante Espírita (bloco) e Catálogo (item) | Clicar | Abrem a Biblioteca |
@@ -398,6 +430,7 @@ um lugar seguro, ninguém é movido.
 | Comando | O que faz |
 | --- | --- |
 | `/moralidade` | Mostra a sua moralidade (sem ranking) |
+| `/carteira` · `/carteira dar <jogador> <valor>` | Mostra o seu dinheiro; passa vinténs a alguém |
 | `/centro` | Coordenadas do Centro Espírita do tutorial |
 | `/espiritismo_prece` | Prece (igual à tecla B) |
 | `/espiritismo_socorro [pedir\|aceitar\|conversar\|tempo\|recusar]` | Pede ajuda ou responde à oferta dos socorristas |
