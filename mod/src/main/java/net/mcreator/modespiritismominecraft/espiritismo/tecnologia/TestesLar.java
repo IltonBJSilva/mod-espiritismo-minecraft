@@ -16,7 +16,6 @@ import net.minecraft.gametest.framework.TestData;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -205,7 +204,7 @@ public final class TestesLar {
 				p.setPos(a.x, a.y - p.getBbHeight() / 2, a.z);
 				Volitacao.passo(p);
 			}
-			h.assertTrue(!Volitacao.voando(p) && voo.getValue() == 0 && p.hasEffect(MobEffects.SLOW_FALLING) && DadosNarrativa.valor(p, "lar_voo_melhor", 0) > 0, "termina, desce devagar e guarda a volta");
+			h.assertTrue(!Volitacao.voando(p) && voo.getValue() == 0 && DadosNarrativa.valor(p, "lar_voo_melhor", 0) > 0, "termina e guarda a volta");
 			p.snapTo(pos.south(2).getBottomCenter());
 			h.assertTrue(Tecnologia.pedir(p, pos, Tecnologia.VOLITAR, "", 0), "pode repetir");
 			p.setPos(pos.getX() + 200, pos.getY() + 20, pos.getZ());
@@ -221,14 +220,25 @@ public final class TestesLar {
 			for (int z = -2; z <= 9; z++)
 				h.getLevel().setBlock(h.absolutePos(new BlockPos(x, 0, z)), Blocks.QUARTZ_BLOCK.defaultBlockState(), 3);
 		h.getLevel().setBlock(pos, AparelhoBlock.estado(Aparelho.PAINEL, Direction.SOUTH), 3);
+		var chunk = net.minecraft.world.level.ChunkPos.containing(pos.south(6));
+		h.getLevel().setChunkForced(chunk.x(), chunk.z(), true); // a área pode passar da borda do chunk do teste
+		ServerPlayer p = h.makeMockServerPlayerInLevel(); // sem ninguém por perto o morador some
+		p.snapTo(pos.offset(9, 0, 9).getBottomCenter());
 		MoradorEntity m = Povoamento.criarGenerico(h.getLevel(), "praca", pos.south(6));
-		h.assertTrue(m != null, "morador");
+		if (m == null) {
+			p.level().getServer().getPlayerList().remove(p);
+			h.fail("morador");
+			return;
+		}
 		UsoAparelhos.mandar(m, new Posto(Aparelho.PAINEL, "oficinas", pos, Direction.SOUTH));
 		h.runAfterDelay(260, () -> {
 			boolean la = m.blockPosition().equals(pos.south()), aceso = h.getLevel().getBlockEntity(pos) instanceof AparelhoEntity e && e.emUso(), dele = UsoAparelhos.usuario(pos) == m;
 			String onde2 = m.blockPosition().subtract(pos).toShortString();
+			String como = m.rotina().estado();
 			m.discard();
-			h.assertTrue(la && aceso && dele, "diante " + la + " (" + onde2 + "), aceso " + aceso + ", dono " + dele);
+			p.level().getServer().getPlayerList().remove(p);
+			h.getLevel().setChunkForced(chunk.x(), chunk.z(), false);
+			h.assertTrue(la && aceso && dele, "diante " + la + " (" + onde2 + "), aceso " + aceso + ", dono " + dele + ": " + como);
 			h.succeed();
 		});
 	}

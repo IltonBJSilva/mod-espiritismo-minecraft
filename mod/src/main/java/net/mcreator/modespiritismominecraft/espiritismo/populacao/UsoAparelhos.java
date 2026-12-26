@@ -47,7 +47,7 @@ public final class UsoAparelhos {
 	}
 
 	private static boolean ocupadoPorJogador(ServerLevel l, Posto a) {
-		return l.getNearestPlayer(a.pos().getX() + .5, a.pos().getY(), a.pos().getZ() + .5, 3, false) != null;
+		return l.getNearestPlayer(a.diante().getX() + .5, a.pos().getY(), a.diante().getZ() + .5, 1.6, false) != null;
 	}
 
 	/** Chama o morador livre mais próximo; se não há nenhum e o jogador está longe da cena, alguém já está lá. */
@@ -83,7 +83,7 @@ public final class UsoAparelhos {
 			if (ocupadoPorJogador(l, a))
 				return false; // o jogador chegou primeiro
 			if (m.getNavigation().isDone()) {
-				if (vez % 8 == 7 && m.position().distanceToSqr(lugar) > 9)
+				if (vez > 24 && m.position().distanceToSqr(lugar) > 9)
 					return false;
 				m.getNavigation().moveTo(lugar.x, lugar.y, lugar.z, .65);
 			}

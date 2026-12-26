@@ -117,6 +117,7 @@ public class RotinaCidadaoGoal extends Goal {
 			afazer = mom.afazer();
 		}
 		aparelho = a;
+		vez = 0;
 		passeio = true;
 		roda = null;
 		guia = null;
