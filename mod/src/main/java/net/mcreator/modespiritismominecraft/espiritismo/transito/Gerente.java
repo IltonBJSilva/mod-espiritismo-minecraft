@@ -6,6 +6,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
+import net.mcreator.modespiritismominecraft.espiritismo.convivio.Cidades;
+
 import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -67,7 +69,12 @@ final class Gerente {
 
 	PedestreEntity criarPedestre(ServerLevel level, Trecho t) {
 		PedestreEntity p = new PedestreEntity(RegistroTransito.PEDESTRE.get(), level);
-		p.iniciar(this, t);
+		p.iniciar(this, t, Cidades.sortear(level, t.pontos()[0], level.getRandom(), id -> {
+			for (PedestreEntity o : pedestres)
+				if (!o.isRemoved() && o.pessoa() != null && o.pessoa().id() == id)
+					return true;
+			return false;
+		}));
 		if (!level.isPositionEntityTicking(p.blockPosition()) || !level.addFreshEntity(p))
 			return null;
 		pedestres.add(p);

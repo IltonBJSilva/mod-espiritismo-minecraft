@@ -84,6 +84,7 @@ Ao entrar no mundo você recebe uma **Bússola Espiritual** e uma breve introdu�
 
 ### 🌅 Plano espiritual
 - **Telas de entrada próprias**: menu com Nosso Lar ao fundo, mundos em cartões com foto, criação de mundo simples e carregamento com dicas. Ver [foto](docs/imagens/48_menu_inicial.jpg).
+- **Pessoas que conversam**: moradores com nome, trabalho, jeito e problemas; falam entre si com balões e com você em diálogos com escolhas, e lembram do que foi dito. Ver [balões](docs/imagens/52_moradores_conversando.jpg) e [conversa](docs/imagens/53_conversa_com_escolhas.jpg).
 - **Cidades grandes na Terra**: metrópoles com prédios, hospital, escolas, livraria e centros espíritas, ligadas por estradas com pontes, túneis, carros e ônibus. Ver [fotos](docs/imagens) e a [lista do que entrou e do que falta](docs/O_QUE_ENTROU_E_O_QUE_FALTA.md).
 - **Nosso Lar**: uma **cidade gigante em forma de estrela**, com 1.805 edifícios e a Terra em cubo no céu: muralha com portões, Governadoria com torre de luz, os seis Ministérios, Câmaras de Retificação, Hospital, Biblioteca, Escola, bosque, bairros e **aeróbus 3D** voando entre 36 estações com moradores a bordo. Nada pode ser quebrado ou destruído na colônia.
 - **Umbral**: região de sofrimento com **7 Postos de Socorro** protegidos por escudo e o **Vale dos Suicidas** (opcional, com aviso e CVV 188); os socorristas oferecem ajuda e o jogador escolhe aceitar, conversar, pedir tempo ou recusar (livre-arbítrio).

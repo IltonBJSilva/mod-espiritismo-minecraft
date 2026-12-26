@@ -7,6 +7,8 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityDimensions;
@@ -14,10 +16,17 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.entity.npc.villager.VillagerProfession;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.Vec3;
 
+import net.mcreator.modespiritismominecraft.espiritismo.Jornada;
+import net.mcreator.modespiritismominecraft.espiritismo.convivio.Conversas;
+import net.mcreator.modespiritismominecraft.espiritismo.convivio.Falante;
+import net.mcreator.modespiritismominecraft.espiritismo.convivio.Pessoa;
 import net.mcreator.modespiritismominecraft.espiritismo.mundo.RegistroMundo;
 
 /**
@@ -25,7 +34,7 @@ import net.mcreator.modespiritismominecraft.espiritismo.mundo.RegistroMundo;
  * rotina do {@link Villager} (casa, trabalho, sono, troca), por fora é uma pessoa: corpo, roupa, nome e sons próprios.
  * A skin depende do papel e do UUID, então a mesma pessoa tem sempre a mesma aparência.
  */
-public class CidadaoEntity extends Villager {
+public class CidadaoEntity extends Villager implements Falante {
 	private static final EntityDataAccessor<String> VISUAL = SynchedEntityData.defineId(CidadaoEntity.class, EntityDataSerializers.STRING);
 	private static final EntityDimensions CORPO = EntityDimensions.scalable(0.6F, 1.8F).withEyeHeight(1.62F);
 
@@ -52,8 +61,65 @@ public class CidadaoEntity extends Villager {
 	@Override
 	public void tick() {
 		super.tick();
-		if (!level().isClientSide() && visual().isEmpty())
+		if (level().isClientSide())
+			return;
+		if (visual().isEmpty())
 			vestir();
+		if (parado > 0) {
+			parado--;
+			getNavigation().stop();
+			getLookControl().setLookAt(olhar.x, olhar.y + 1.6, olhar.z, 30F, 30F);
+		}
+	}
+
+	// ---------------------------------------------------------------- Conversa
+
+	private int parado, calado = 100;
+	private Vec3 olhar = Vec3.ZERO;
+	private Pessoa pessoa;
+
+	/** Nos prédios da cidade, o nome da placa é o posto ("Porteiro"); fora deles, é um nome dado pelo jogador. */
+	private String funcao() {
+		return hasCustomName() && getData(RegistroMundo.PAPEL).startsWith("cidade:") ? getCustomName().getString().toLowerCase(java.util.Locale.ROOT) : "";
+	}
+
+	@Override
+	public Pessoa pessoa() {
+		if (visual().isEmpty())
+			return null;
+		if (pessoa == null || !pessoa.visual().equals(visual()))
+			pessoa = Pessoa.de(getUUID().getMostSignificantBits() ^ getUUID().getLeastSignificantBits(), visual()).naFuncao(funcao());
+		return pessoa;
+	}
+
+	@Override
+	public boolean livre() {
+		return isAlive() && !isBaby() && !isSleeping() && !isTrading() && parado == 0 && tickCount > calado && !visual().isEmpty() && !Jornada.faminto(this);
+	}
+
+	@Override
+	public void parar(Vec3 olhar, int ticks) {
+		this.olhar = olhar;
+		parado = ticks;
+		if (ticks > 0)
+			calado = tickCount + ticks + 900;
+	}
+
+	/** Agachado e de mãos vazias (ou com quem não vende nada), o clique abre uma conversa em vez da troca. */
+	@Override
+	public InteractionResult mobInteract(Player player, InteractionHand hand) {
+		if (!conversaCom(player, hand))
+			return super.mobInteract(player, hand);
+		if (!level().isClientSide())
+			Conversas.abrir(player, this);
+		return InteractionResult.SUCCESS;
+	}
+
+	private boolean conversaCom(Player player, InteractionHand hand) {
+		if (hand != InteractionHand.MAIN_HAND || !player.getItemInHand(hand).isEmpty() || !isAlive() || isBaby() || isSleeping() || isTrading() || Jornada.faminto(this))
+			return false;
+		var oficio = getVillagerData().profession();
+		return player.isSecondaryUseActive() || oficio.is(VillagerProfession.NONE) || oficio.is(VillagerProfession.NITWIT);
 	}
 
 	@Override

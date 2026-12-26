@@ -18,7 +18,9 @@ Todas as versões são *pré-lançamentos*: testadas por GameTests automáticos,
 - Itens e móveis em 3D, sons e músicas próprias
 - **Telas de entrada novas**: menu inicial com Nosso Lar ao fundo, "Continuar" o último mundo, luzes que seguem o mouse e citações de Kardec com a fonte; mundos em cartões com foto; criação de mundo em uma tela só; carregamento com barra, etapas e dicas. O link "Usar o menu comum" volta ao original
 - **Ferramenta do Desenvolvedor** (só com trapaças ligadas): item com um menu para testar tudo, indo a qualquer lugar, criando NPCs, itens e construções, mudando moral, caminho e missões, e conferindo o mod inteiro
-- 230 testes automáticos
+- **Cidades vivas, parte 1**: cada pedestre e morador da Terra tem nome, idade aparente, trabalho, jeito, sonho e um problema. Eles param na rua para conversar entre si, com balões, e às vezes se desentendem ou fazem as pazes
+- **Conversas com escolhas**: você responde com carinho, sinceridade, curiosidade, uma ideia prática, silêncio ou aspereza. A pessoa reage conforme o jeito dela e a confiança em você, lembra do que foi dito e conta, em outro dia, se o conselho deu certo. As boas notícias correm pela cidade
+- 236 testes automáticos
 
 ## v1.0.0-beta — Revisão final integrada
 Primeira versão completa com todas as áreas integradas e revisadas.

@@ -16,7 +16,13 @@
 - **Trânsito** (`Trafego` e pacote `transito`): carros, ônibus e pedestres nascem perto do jogador, seguem as faixas e
   nunca são salvos no mundo.
 - **Configuração**: `config/espiritismo_cidades.properties` (ligar cidades, ruas sem monstros) e
-  `config/espiritismo_transito.properties` (quantidade de carros e pedestres).
+  `config/espiritismo_transito.properties` (quantidade de carros, de pedestres e de conversas na rua;
+  `conversas_por_jogador=0` desliga os balões).
+- **Convivência** (pacote `convivio`): a ficha (`Pessoa`) sai inteira de um número, sem nada salvo. Os pedestres vêm de
+  um grupo de 140 pessoas por região de 1.024 blocos, então dá para reencontrar alguém. O que cada pessoa guarda do
+  jogador (`Vinculo`) fica no jogador, até 300 pessoas. `Dialogo` é a conversa com escolhas, `Papo` gera a conversa entre
+  dois moradores, `Rodas` junta quem está perto e `Cidades` guarda as notícias dos últimos 8 dias. O servidor confere
+  cada resposta.
 - **Mundos antigos**: as cidades só aparecem em terreno ainda não explorado e podem ficar cortadas na divisa com o que já
   existia. Para ver tudo, crie um mundo novo.
 - **Jogo**: `/cidades` lista as mais próximas; o Livro de Missões tem o capítulo "Cidades grandes".

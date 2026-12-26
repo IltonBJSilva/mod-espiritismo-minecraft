@@ -78,10 +78,14 @@ public final class EventosMundo {
 		}
 		if (event.getHand() != InteractionHand.MAIN_HAND || (mao.has(DataComponents.FOOD) && player.isShiftKeyDown()))
 			return;
+		if (mao.isEmpty() && player.isShiftKeyDown())
+			return; // agachado e de mãos vazias: conversa com escolhas (CidadaoEntity)
 		String fala = falaCidade(papel, player.level().getGameTime());
 		if (fala != null && Moralidade.pronto(player, "fala_cidade", 100)) {
 			String nome = v.hasCustomName() ? v.getCustomName().getString() : "Morador";
 			player.sendSystemMessage(Component.literal("[" + nome + "] ").withStyle(ChatFormatting.GOLD).append(Component.literal(fala).withStyle(ChatFormatting.WHITE)));
+			if (Moralidade.pronto(player, "dica_conversa", 48000))
+				player.sendSystemMessage(Component.literal("Para conversar de verdade, agache e clique de mãos vazias.").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
 		}
 	}
 

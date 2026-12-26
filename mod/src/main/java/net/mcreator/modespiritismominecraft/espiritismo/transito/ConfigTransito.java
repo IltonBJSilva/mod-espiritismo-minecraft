@@ -55,6 +55,7 @@ public final class ConfigTransito {
 		Properties p = new Properties();
 		p.setProperty("carros_por_jogador", "10");
 		p.setProperty("pedestres_por_jogador", "14");
+		p.setProperty("conversas_por_jogador", "3");
 		return p;
 	}
 
@@ -72,5 +73,10 @@ public final class ConfigTransito {
 
 	public static int pedestresPorJogador() {
 		return inteiro("pedestres_por_jogador", 60);
+	}
+
+	/** Quantas conversas entre moradores acontecem ao mesmo tempo perto de cada jogador. */
+	public static int conversasPorJogador() {
+		return inteiro("conversas_por_jogador", 10);
 	}
 }

@@ -1,6 +1,5 @@
 package net.mcreator.modespiritismominecraft.espiritismo.transito;
 
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -20,13 +19,16 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
-import net.mcreator.modespiritismominecraft.espiritismo.som.Sons;
+import net.mcreator.modespiritismominecraft.espiritismo.convivio.Conversas;
+import net.mcreator.modespiritismominecraft.espiritismo.convivio.Falante;
+import net.mcreator.modespiritismominecraft.espiritismo.convivio.Pessoa;
+import net.mcreator.modespiritismominecraft.espiritismo.convivio.Rodas;
 
 /**
  * Quem passa pela calçada: segue {@link Vias}, para e responde a quem fala com ele. Sem inteligência de mob, sem
  * colisão, sem dano e NUNCA salvo ({@link Gerente}).
  */
-public class PedestreEntity extends Entity {
+public class PedestreEntity extends Entity implements Falante {
 	private static final EntityDataAccessor<String> VISUAL = SynchedEntityData.defineId(PedestreEntity.class, EntityDataSerializers.STRING);
 
 	// ---------------------------------------------------------------- Servidor
@@ -35,8 +37,11 @@ public class PedestreEntity extends Entity {
 	private double s, passo;
 	/** Lugar na largura da calçada (blocos à direita da linha) e para onde está indo. */
 	private double lado, ladoAlvo;
-	private int pausa, espera, impedido, frase = -1;
+	private int pausa, espera, impedido;
 	private boolean atravessa;
+	private Pessoa pessoa;
+	/** Tick em que volta a ter vontade de conversar. */
+	private int calado = 60;
 
 	// ---------------------------------------------------------------- Cliente
 	private final InterpolationHandler interpolacao = new InterpolationHandler(this, 3);
@@ -48,9 +53,10 @@ public class PedestreEntity extends Entity {
 		setNoGravity(true);
 	}
 
-	void iniciar(Gerente g, Trecho t) {
+	void iniciar(Gerente g, Trecho t, Pessoa quem) {
 		gerente = g;
-		entityData.set(VISUAL, CarroTransitoEntity.pessoa(random));
+		pessoa = quem;
+		entityData.set(VISUAL, quem.visual());
 		caminho = new Percurso(g.vias, t, true);
 		passo = 0.85 + random.nextDouble() * 0.3;
 		lado = ladoAlvo = random.nextDouble() * 1.8 - 0.9;
@@ -107,7 +113,7 @@ public class PedestreEntity extends Entity {
 		}
 		if (esperaCarro() || alguemNaFrente(level))
 			return;
-		if (random.nextInt(1800) == 0) { // para um instante, olhando em volta
+		if (tickCount > 100 && random.nextInt(1800) == 0) { // para um instante, olhando em volta
 			pausa = 40 + random.nextInt(60);
 			setYRot(getYRot() + random.nextInt(120) - 60);
 			return;
@@ -166,14 +172,32 @@ public class PedestreEntity extends Entity {
 			return InteractionResult.SUCCESS;
 		if (hand != InteractionHand.MAIN_HAND || caminho == null)
 			return InteractionResult.PASS;
-		if (!caminho.trecho(s).cruzamento()) { // no meio da rua, responde andando
-			pausa = 70;
-			virar(player.position().subtract(position()), 1F);
-		}
-		frase = frase < 0 ? random.nextInt(Frases.TODAS.size()) : (frase + 1) % Frases.TODAS.size();
-		player.sendOverlayMessage(Component.literal("“" + Frases.TODAS.get(frase) + "”"));
-		Sons.conversa(this);
+		if (caminho.trecho(s).cruzamento()) // no meio da rua, responde andando
+			Rodas.balao(this, "Agora não, estou atravessando!", 60, 0);
+		else
+			Conversas.abrir(player, this);
 		return InteractionResult.SUCCESS_SERVER;
+	}
+
+	// ---------------------------------------------------------------- Conversa
+
+	@Override
+	public Pessoa pessoa() {
+		return pessoa;
+	}
+
+	@Override
+	public boolean livre() {
+		return caminho != null && pausa == 0 && tickCount > calado && !caminho.trecho(s).cruzamento();
+	}
+
+	@Override
+	public void parar(Vec3 olhar, int ticks) {
+		pausa = ticks;
+		if (ticks > 0) {
+			calado = tickCount + ticks + 600;
+			virar(olhar.subtract(position()), 1F);
+		}
 	}
 
 	// ================================================================ Corpo

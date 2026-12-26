@@ -2,7 +2,8 @@
 
 Pedido de 26/12/2026: cidades onde as pessoas conversam entre si, negociam, vivem conflitos e respondem de acordo com o
 que o jogador diz; lojas, casas e carros à venda; mais modelos de carro; vida de cidade (roleplay) e coisas que só um
-Espírito vê. **Nada deste documento está pronto ainda**; ele serve para escolher a ordem.
+Espírito vê. **A leva 1 está pronta** (pacote `convivio`); as outras ainda não
+começaram.
 
 ## É possível gerar conversas de forma procedural?
 
@@ -16,7 +17,8 @@ respostas prontas, como em *Baldur's Gate*, e não digita texto livre.
 ## Já existe
 
 - Metrópoles, cidades menores e estradas; trânsito com carros, táxi, ônibus e pedestres na calçada.
-- Pedestres que respondem com uma de 26 frases fixas. Os carros sempre param para as pessoas.
+- **Leva 1**: pessoas com ficha própria, balões, conversas entre moradores e diálogo com escolhas e memória.
+- Os carros sempre param para as pessoas.
 - 3 formas de veículo (hatch, sedã e ônibus) e 8 carros para o jogador.
 - Moradores com aparência, casa, trabalho e sono.
 
@@ -102,14 +104,29 @@ respostas prontas, como em *Baldur's Gate*, e não digita texto livre.
 
 | Leva | O que entra | Por que nesta ordem |
 | --- | --- | --- |
-| 1 | Fichas, balões, conversas entre moradores e diálogo com escolhas e memória | É a base de todo o resto |
+| 1 (feita) | Fichas, balões, conversas entre moradores e diálogo com escolhas e memória | É a base de todo o resto |
 | 2 | Conflitos, boas notícias e batidas leves; a camada que só o Espírito vê | Usa as fichas e já dá a cara única do mod |
 | 3 | Dinheiro, lojas, concessionária e 6 carros novos | Dá motivo para andar pela cidade |
 | 4 | Imóveis, móveis, eventos e empregos | Depende do dinheiro |
 | 5 | Mais veículos, semáforos, celular e serviços públicos | Acabamento |
 
-## Decisões que são do autor do mod
+## Decisões do autor (26/12/2026)
 
-1. **Batidas podem ferir moradores?** Sugestão: sim, com resgate e hospital, sem morte gerada ao acaso.
-2. **Dinheiro**: usar esmeraldas ou criar uma moeda? Sugestão: moeda própria na carteira, com câmbio por esmeraldas.
-3. **Cidades antigas**: os imóveis valem só em cidades novas? Sugestão: valer também nas que já existem, sem refazer prédio.
+1. **Batidas podem ferir moradores**, com ambulância e hospital; sem sangue e sem morte ao acaso.
+2. **Moeda própria do mod**, com sistema completo (carteira, preços, salários e câmbio por esmeraldas). Nunca compra
+   evolução espiritual.
+3. **Pessoas e acontecimentos surgem de forma aleatória.**
+4. Mais itens, blocos, semáforos e modelos 3D bonitos em todas as levas.
+
+Ainda em aberto: se os imóveis à venda valem também nas cidades que já existem (sugestão: sim, sem refazer prédio).
+
+## Mais ideias para melhorar
+
+1. **Moradores com objetivos**: cada um quer algo na semana (juntar dinheiro, fazer as pazes, passar na prova) e age para isso.
+2. **Reação ao que acontece**: abrir guarda-chuva na chuva, correr para ver a batida, ajudar quem caiu, sair da frente do carro.
+3. **Cidade que muda com você**: caridade e conversa melhoram o clima do bairro; abandono piora.
+4. **Som de cidade**: feira, buzina distante, sino, pássaros de manhã e grilos à noite.
+5. **Jornal do dia** na banca, com o que aconteceu de verdade naquele mundo.
+6. **Datas**: feira no fim de semana, festa junina, Natal solidário, aniversário dos moradores.
+7. **Interiores com vida**: gente sentada no café, na sala de aula e na sala de espera.
+8. **Diário de pessoas**: quem você conheceu, o que contou e o que ficou por resolver.

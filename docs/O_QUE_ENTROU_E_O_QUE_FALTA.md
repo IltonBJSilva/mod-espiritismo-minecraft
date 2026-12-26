@@ -18,7 +18,9 @@ importante da Doutrina tenha um lugar no jogo e que nada nele contradiga Kardec.
   postes e placas com nome e distância.
 - Carros, táxi e ônibus em 3D. O trânsito anda pela mão direita, para no cruzamento e viaja de uma cidade a outra. O
   jogador pode fabricar e dirigir o próprio carro.
-- Pedestres na calçada, que atravessam na faixa e conversam.
+- Pedestres na calçada, que atravessam na faixa e conversam entre si com balões.
+- Conversas com escolhas: cada morador tem nome, trabalho, jeito e um problema, confia ou não em você e lembra do que foi
+  dito.
 - Nomes de ruas, boas-vindas ao chegar e o comando `/cidades`.
 - Centros espíritas de três tamanhos, casa de Allan Kardec, casa de Chico Xavier, casa de Pedro Leopoldo, Mansão do
   Caminho, auditório de palestras, Colégio Allan Kardec, consultório dos pobres, horta comunitária e Gruta da Prece.

@@ -30,6 +30,18 @@ Desfazer vale só para a última construção e até fechar o mundo.
 
 ---
 
+## Conversas nas cidades
+
+1. Vá a uma cidade grande (`/cidades` mostra onde) e pare numa calçada. Em pouco tempo, pessoas que se cruzam param e
+   conversam com balões.
+2. Clique com o botão direito num pedestre. Responda com o mouse ou com as teclas **1 a 9**. Os cinco pontos ao lado da
+   resposta mostram a chance de ela ser bem recebida.
+3. Com moradores de vilas e cidades que negociam, **agache e clique de mãos vazias** para conversar em vez de trocar.
+4. Dê um conselho, espere o dia seguinte e procure a mesma pessoa: ela conta se deu certo.
+5. Na Ferramenta do Desenvolvedor, aba dos NPCs: "Fazer dois moradores conversarem", "Conversar com o morador mais
+   próximo" e "Fazer os moradores me esquecerem".
+6. Desencarnado, tente falar com alguém: a pessoa não percebe você.
+
 ## Roteiro rápido das versões 0.6 a 0.9
 
 > Jeito mais seguro de testar: baixe o `.jar` da release mais recente, coloque em `%appdata%\.minecraft\mods` e jogue pelo perfil do NeoForge 26.1.2 (sem abrir o MCreator). Crie um **mundo novo**.

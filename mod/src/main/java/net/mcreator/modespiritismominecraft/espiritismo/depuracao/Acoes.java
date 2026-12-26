@@ -389,6 +389,21 @@ public final class Acoes {
 			if (Diagnostico.doMod(id) && !SEM_OVO.contains(id.getPath()))
 				a("npc:" + id, NPCS, titulo(id.getPath()), "Cria um à sua frente (" + id + ").", p -> criar(p, t));
 		}
+		a("convivio:conversa", NPCS, "Fazer dois moradores conversarem", "Escolhe duas pessoas livres perto de você, na cidade.", p -> {
+			if (!net.mcreator.modespiritismominecraft.espiritismo.convivio.Rodas.juntar(p.level(), p, true))
+				erro(p, "Não há duas pessoas livres e próximas aqui. Vá a uma rua com pedestres.");
+		});
+		a("convivio:falar", NPCS, "Conversar com o morador mais próximo", "Abre a conversa com escolhas.", p -> {
+			Entity e = p.level().getEntities(p, p.getBoundingBox().inflate(7), x -> x instanceof net.mcreator.modespiritismominecraft.espiritismo.convivio.Falante f && f.pessoa() != null).stream()
+					.min(java.util.Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
+			if (e == null || !net.mcreator.modespiritismominecraft.espiritismo.convivio.Conversas.abrir(p, e))
+				erro(p, "Ninguém por perto para conversar.");
+		});
+		a("convivio:esquecer", NPCS, "Fazer os moradores me esquecerem", "Zera a confiança e as lembranças das pessoas das cidades.", p -> {
+			var t = p.getData(net.mcreator.modespiritismominecraft.espiritismo.convivio.RegistroConvivio.VINCULOS);
+			aviso(p, t.quantos() + " pessoas esqueceram você.");
+			t.esquecer();
+		});
 		a("aerobus", NPCS, "Chamar o aeróbus", "Em Nosso Lar: um aeróbus desce na estação mais próxima.", p -> {
 			ServerLevel l = p.level();
 			if (l.dimension() != Planos.NOSSO_LAR) {

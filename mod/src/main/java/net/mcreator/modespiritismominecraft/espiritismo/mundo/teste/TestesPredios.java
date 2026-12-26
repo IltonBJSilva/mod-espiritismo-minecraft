@@ -212,6 +212,7 @@ public final class TestesPredios {
 				level.setBlock(o.offset(x, -1, z), Blocks.STONE.defaultBlockState(), 2 | 16);
 		PecaEspirita peca = new PecaEspirita(m, e, o.getX(), o.getY(), o.getZ(), lado, true, semente, "Porto das Flores");
 		BoundingBox b = peca.getBoundingBox();
+		esvaziar(level, b); // sobras de outro teste no ar contariam como diferença
 		peca.construir(level, new BoundingBox(b.minX() - 2, level.getMinY(), b.minZ() - 2, b.maxX() + 2, level.getMaxY(), b.maxZ() + 2));
 		Map<BlockPos, BlockState> inteiro = foto(level, b);
 		int gente = gente(level, b);

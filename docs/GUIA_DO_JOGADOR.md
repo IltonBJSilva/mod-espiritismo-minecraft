@@ -166,6 +166,15 @@ As cidades só nascem em terreno novo: em mundo antigo, viaje até uma área ain
 | Povoado, cidade pequena, cidade média (`#cidades`) | Cidades procedurais de 4×4 a 8×8 lotes: casas, praça com coreto, centro espírita de bairro, escola, posto de saúde ou hospital, mercado, biblioteca, hortas | Exploração, caridade, moradores com falas. O estilo muda com o bioma |
 | Vilas grandes (`vila_grande` e variantes por bioma) | Vilas maiores com moradores famintos (coluna de fumaça) | Provas de caridade |
 
+#### Conversar com as pessoas da cidade
+
+Clique num pedestre para conversar (com quem vende algo, agache e clique de mãos vazias). Cada pessoa tem um jeito: quem
+é de poucas palavras se abre com calma e silêncio; quem fala sem rodeio prefere a verdade. Os pontos ao lado de cada
+resposta mostram a chance de ela ser bem recebida, e a barra no alto mostra a confiança em você.
+
+Quando alguém contar um problema, ouvir antes de aconselhar costuma ajudar. O resultado aparece em outro dia, e quem
+decide é a pessoa. Se a conversa azedou por sua causa, dá para pedir desculpa.
+
 ### Nosso Lar
 
 Cidade enorme em forma de estrela de seis pontas, com 1.805 edifícios e 1.400 blocos de um portão ao outro (uns cinco

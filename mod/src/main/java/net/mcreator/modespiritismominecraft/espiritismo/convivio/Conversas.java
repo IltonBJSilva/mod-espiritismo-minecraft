@@ -1,0 +1,175 @@
+package net.mcreator.modespiritismominecraft.espiritismo.convivio;
+
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+
+import net.mcreator.modespiritismominecraft.espiritismo.Moralidade;
+import net.mcreator.modespiritismominecraft.espiritismo.estado.Estados;
+import net.mcreator.modespiritismominecraft.espiritismo.som.Sons;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/** Conversas abertas entre jogadores e moradores: uma por jogador, sempre conferidas no servidor. */
+@EventBusSubscriber
+public final class Conversas {
+	/** Mais longe que isto, a conversa acaba. */
+	private static final double ALCANCE = 7;
+	/** O morador espera a resposta por no máximo este tempo. */
+	private static final int PACIENCIA = 2400;
+
+	private static final class Sessao {
+		final Entity quem;
+		final Pessoa pessoa;
+		final String nome;
+		final Dialogo dialogo;
+		Dialogo.Quadro quadro;
+		int passo;
+		long ate;
+
+		Sessao(Entity quem, Pessoa pessoa, String nome, Dialogo dialogo) {
+			this.quem = quem;
+			this.pessoa = pessoa;
+			this.nome = nome;
+			this.dialogo = dialogo;
+		}
+	}
+
+	private static final Map<UUID, Sessao> ABERTAS = new HashMap<>();
+	private static int passos;
+
+	private Conversas() {
+	}
+
+	public static boolean ocupado(Entity e) {
+		for (Sessao s : ABERTAS.values())
+			if (s.quem == e)
+				return true;
+		return false;
+	}
+
+	/** Começa a conversar com {@code e} (que é um {@link Falante}). Devolve false se não dá. */
+	public static boolean abrir(Player jogador, Entity e) {
+		if (!(e instanceof Falante f) || !(e.level() instanceof ServerLevel l) || f.pessoa() == null)
+			return false;
+		if (!Estados.encarnado(jogador)) {
+			// Quem está na carne não ouve um Espírito; no máximo sente alguma coisa.
+			jogador.sendOverlayMessage(Component.literal(f.pessoa().nome() + " não percebe você. Só ajeita a gola, como quem sentiu um vento.").withStyle(ChatFormatting.LIGHT_PURPLE));
+			return false;
+		}
+		f.parar(jogador.position(), 70);
+		Sons.conversa(e);
+		if (!(jogador instanceof ServerPlayer sp))
+			return true;
+		if (ocupado(e) && (ABERTAS.get(sp.getUUID()) == null || ABERTAS.get(sp.getUUID()).quem != e)) {
+			sp.sendOverlayMessage(Component.literal(f.pessoa().nome() + " está conversando com outra pessoa."));
+			return true;
+		}
+		Rodas.interromper(e);
+		encerrar(sp);
+		Pessoa p = f.pessoa();
+		Vinculo.Todos todos = sp.getData(RegistroConvivio.VINCULOS);
+		Dialogo.Efeitos efeitos = new Dialogo.Efeitos() {
+			@Override
+			public void noticia(String texto) {
+				Cidades.noticiar(l, e.position(), texto);
+			}
+
+			@Override
+			public void bomAto(String motivo) {
+				if (Moralidade.pronto(sp, "convivio_bem", 6000))
+					Moralidade.ganhoRotina(sp, 1, motivo);
+			}
+
+			@Override
+			public void aspereza() {
+				if (Moralidade.pronto(sp, "convivio_mal", 6000))
+					Moralidade.alterar(sp, -1, "Palavra que machuca");
+			}
+		};
+		Sessao s = new Sessao(e, p, e.hasCustomName() && p.funcao().isEmpty() ? e.getCustomName().getString() : p.nomeCompleto(), new Dialogo(p, todos.de(p.id()), momento(l, sp, e, p), efeitos, l.getRandom()));
+		ABERTAS.put(sp.getUUID(), s);
+		mostrar(sp, s, s.dialogo.abrir());
+		return true;
+	}
+
+	private static Dialogo.Momento momento(ServerLevel l, ServerPlayer sp, Entity e, Pessoa p) {
+		long hora = Math.floorMod(l.getOverworldClockTime(), 24000L);
+		String ola = hora < 6000 || hora >= 23000 ? "bom dia" : hora < 12000 ? "boa tarde" : "boa noite";
+		return new Dialogo.Momento(Cidades.dia(l), ola, hora >= 12500 && hora < 23000, l.isRaining(), net.mcreator.modespiritismominecraft.espiritismo.populacao.PopulacaoApi.leu(sp, "o_livro_dos_espiritos"), Moralidade.get(sp),
+				Cidades.conhecido(l, e.position(), p), Cidades.noticia(l, e.position(), l.getRandom(), p));
+	}
+
+	private static void mostrar(ServerPlayer sp, Sessao s, Dialogo.Quadro q) {
+		s.quadro = q;
+		s.passo = ++passos;
+		s.ate = sp.level().getGameTime() + PACIENCIA;
+		sp.setData(RegistroConvivio.VINCULOS, sp.getData(RegistroConvivio.VINCULOS));
+		PacketDistributor.sendToPlayer(sp, new PacotesConvivio.Mostrar(s.quem.getId(), s.passo, s.nome, s.pessoa.trabalho(), q.confianca(), q.fala(), q.motivo(),
+				q.opcoes().stream().map(o -> new PacotesConvivio.Escolha(o.atitude().ordinal(), o.texto(), o.chance())).toList()));
+		if (q.opcoes().isEmpty())
+			encerrar(sp);
+	}
+
+	static void responder(ServerPlayer sp, int passo, int opcao) {
+		Sessao s = ABERTAS.get(sp.getUUID());
+		if (s == null || s.passo != passo)
+			return; // resposta repetida ou de uma conversa que já acabou
+		if (opcao < 0 || opcao >= s.quadro.opcoes().size() || !vale(sp, s)) {
+			encerrar(sp);
+			return;
+		}
+		Sons.conversa(s.quem);
+		mostrar(sp, s, s.quadro.opcoes().get(opcao).fazer().get());
+	}
+
+	private static boolean vale(ServerPlayer sp, Sessao s) {
+		return s.quem.isAlive() && s.quem.level() == sp.level() && sp.isAlive() && s.quem.distanceTo(sp) <= ALCANCE && sp.level().getGameTime() <= s.ate;
+	}
+
+	private static void encerrar(ServerPlayer sp) {
+		Sessao s = ABERTAS.remove(sp.getUUID());
+		if (s != null && s.quem instanceof Falante f && !s.quem.isRemoved())
+			f.parar(sp.position(), 25); // um instante antes de seguir caminho
+	}
+
+	/** Chamado a cada 10 ticks por {@link Rodas}: segura quem conversa e encerra o que perdeu o sentido. */
+	static void manter(ServerLevel l) {
+		if (ABERTAS.isEmpty())
+			return;
+		for (ServerPlayer sp : List.copyOf(l.players())) {
+			Sessao s = ABERTAS.get(sp.getUUID());
+			if (s == null)
+				continue;
+			if (vale(sp, s))
+				((Falante) s.quem).parar(sp.position(), 25);
+			else {
+				encerrar(sp);
+				PacketDistributor.sendToPlayer(sp, new PacotesConvivio.Mostrar(s.quem.getId(), 0, s.nome, s.pessoa.trabalho(), 0, "", "", List.of()));
+			}
+		}
+	}
+
+	@SubscribeEvent
+	public static void aoSair(PlayerEvent.PlayerLoggedOutEvent event) {
+		if (event.getEntity() instanceof ServerPlayer sp)
+			encerrar(sp);
+	}
+
+	@SubscribeEvent
+	public static void aoParar(ServerStoppedEvent event) {
+		ABERTAS.clear();
+	}
+}
