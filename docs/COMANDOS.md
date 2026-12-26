@@ -17,6 +17,9 @@ seguro em …" com o motivo.
 |---|---|---|---|---|
 | `/moralidade` | — | Mostra a própria moralidade (0–100) e a descrição. | Só a própria; não há ranking. | — |
 | `/cidades` | — | Lista as cinco cidades grandes mais próximas, com a direção da entrada. | Igual para todos. | "Não há cidade grande por perto" em mundo plano. |
+| `/imoveis [procurar]` | — | Abre a tela da sua casa ou a imobiliária. | Posse por jogador, guardada no mundo. | Sem cidade grande por perto: mensagem. |
+| `/cenas` | — | Álbum das cutscenes, para rever ou desligar. | Cada um vê só as suas. | — |
+| `/lazer` | — | Mural do parque: jogos, bichos e festas. | Igual para todos. | — |
 | `/carteira [dar <jogador> <valor>]` | jogador e valor opcionais | Mostra o saldo em vinténs ou passa dinheiro a outro jogador. | Saldo por jogador, visível só para ele. | Saldo insuficiente: mensagem. |
 | `/centro` | — | Mostra as coordenadas do Centro Espírita do mundo (não teleporta). | Igual para todos. | "Ainda não há Centro" se não foi construído. |
 | `/espiritismo_prece` | — | Prece: alivia a perturbação. No Umbral, soma arrependimento (recarga de 30 s). | Por jogador. | Mensagem de recarga. |

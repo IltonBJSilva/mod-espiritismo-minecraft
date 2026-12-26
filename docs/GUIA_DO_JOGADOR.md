@@ -97,6 +97,12 @@ com você: conhecimento, memória dos personagens e conquistas. Itens materiais 
 | H | Pedir ajuda (socorristas ou mensageiro) |
 | O | Intensidade dos efeitos de perturbação: completo, reduzido ou desligado |
 | J | Diário do Umbral |
+| K | Livro de Missões |
+| M / N | GPS da Terra / minimapa |
+| U | Celular |
+| Z | Diário de pessoas |
+| Y | Modo foto |
+| R | Painel do veículo |
 | Botão direito na Bússola | Aponta o Centro mais próximo; agachado, os locais especiais |
 
 ### Dicas para começar
@@ -204,6 +210,40 @@ desliga. Objetivos de missões na Terra usam a mesma rota. Em Nosso Lar e no Umb
 Além do carro e do táxi, há **SUV, picape** (com dois lugares na caçamba), **bicicleta** e **patinete**, todos fabricáveis e
 em várias cores. Bicicleta e patinete são mais lentos, mas fazem curvas fechadas; o pulo toca a campainha. Os moradores
 também andam neles pela cidade.
+
+#### Cutscenes
+
+Tocam uma vez, no momento certo. **Segure Espaço** (ou aperte Esc) para pular. `/cenas` ou o botão "Cenas" do Livro de Missões abre o
+álbum para rever; ali também se desligam as cenas novas.
+
+#### Família, amizade e o Diário de pessoas (tecla Z)
+
+Cada morador tem casa, parentes e um humor que muda com o dia. Na conversa, "Queria falar de outra coisa" abre família, planos, segredos,
+promessas e, com pessoas adultas que também queiram, namoro. Promessa feita é lembrada; segredo contado tem consequência. O diário guarda
+quem você conheceu, o que contou e o caminho até a casa.
+
+#### Casa própria
+
+Procure as placas "À venda / Aluga" ou use `/imoveis procurar`. A chave abre a porta e, no ar, a tela da casa. Lá dentro você constrói à
+vontade. O aluguel vence a cada 7 dias de jogo e pode ser adiado ou dividido: ninguém é despejado. Móveis se compram na "Casa Nova Móveis"
+ou se fabricam. Convide amigos com confiança 20 ou mais.
+
+#### Ônibus e Oficina
+
+Clique na placa do ponto para ver os horários e escolher onde descer; clique no ônibus parado para subir. A passagem custa 3 vinténs, e quem
+não tem viaja de graça. Shift pede parada. No veículo próprio: **R** painel, setas do teclado para farol, seta e rádio, pulo para buzina.
+A Oficina lava, conserta, pinta e empresta veículo para uma volta de teste.
+
+#### Trabalho e celular (tecla U)
+
+Na **agência de empregos**, perto da prefeitura, você recebe um celular sem custo e escolhe entre taxista, docente, socorrista, paisagista,
+chef de cozinha, jornalista e assistente social. O turno tem 3 tarefas. O voluntariado não paga em dinheiro. O celular tem mapa, contatos,
+táxi, carteira, notícias, emprego, bairro, identidade, câmera e emergência (190, 192 e 193).
+
+#### Parque: futebol, bichos, fotos e festas
+
+No parque das cidades grandes há futebol, animais perdidos para adotar ou devolver à família, cinema, roda de violão e o mural com o
+calendário (`/lazer`). A tecla **Y** abre o modo foto, com filtros e álbum; as imagens ficam no seu computador, em `espiritismo_album`.
 
 #### Dinheiro: o vintém
 
@@ -430,6 +470,8 @@ um lugar seguro, ninguém é movido.
 | Comando | O que faz |
 | --- | --- |
 | `/moralidade` | Mostra a sua moralidade (sem ranking) |
+| `/imoveis` · `/imoveis procurar` | A sua casa; casas, apartamentos e salas livres |
+| `/cenas` · `/lazer` | Álbum das cutscenes; mural do parque e festas |
 | `/carteira` · `/carteira dar <jogador> <valor>` | Mostra o seu dinheiro; passa vinténs a alguém |
 | `/centro` | Coordenadas do Centro Espírita do tutorial |
 | `/espiritismo_prece` | Prece (igual à tecla B) |
