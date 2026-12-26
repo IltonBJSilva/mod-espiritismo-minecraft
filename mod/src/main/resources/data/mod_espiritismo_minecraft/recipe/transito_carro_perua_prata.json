@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "carro_perua",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass",
+    "F": "minecraft:furnace",
+    "C": "minecraft:leather",
+    "D": "minecraft:light_gray_dye"
+  },
+  "pattern": [
+    null,
+    "IFI",
+    "CDC"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:carro_perua_prata"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "carro_antigo",
+  "ingredients": [
+    "#mod_espiritismo_minecraft:carros_antigo",
+    "minecraft:white_dye"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:carro_antigo_creme"
+  }
+}

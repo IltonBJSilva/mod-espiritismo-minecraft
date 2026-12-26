@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "carro_caminhao",
+  "ingredients": [
+    "#mod_espiritismo_minecraft:carros_caminhao",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:carro_caminhao_azul"
+  }
+}
