@@ -55,7 +55,7 @@ final class Vizinhanca {
 	@Nullable FiguraEntity doente, gerador, velas, eletricista;
 	@Nullable PecaRuaEntity elevador;
 	private @Nullable PecaRuaEntity armario, caminhao, motor, motorHospital;
-	private @Nullable Vec3 corredor;
+	private @Nullable Vec3 corredor, saida;
 	private boolean equipe, voltou;
 	private int t;
 
@@ -183,6 +183,7 @@ final class Vizinhanca {
 			if (elevador == null)
 				return;
 			corredor = meio.getBottomCenter();
+			saida = c2.getBottomCenter().add(fora.scale(0.2));
 			elevador.quem = alguem(false);
 			elevador.papel(this::preso);
 			chama(Peca.LAMPIAO, p.posicaoLocal(9, 1, 7).getBottomCenter());
@@ -481,7 +482,7 @@ final class Vizinhanca {
 		Pessoa q = elevador.quem;
 		FiguraEntity f = pessoa(q, elevador.position(), corredor);
 		if (f != null) {
-			f.ir(corredor, 0.05);
+			f.ir(saida, 0.05);
 			Rodas.balao(f, p == null ? "A luz voltou e a porta abriu! Ufa." : "Nunca vou esquecer essa voz do outro lado da porta.", 140, 2);
 			f.papel(x -> Rodas.balao(f, "Vou de escada por uns dias. Faz bem para o coração!", 100, 0));
 		}

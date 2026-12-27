@@ -39,6 +39,7 @@ final class ImprevistosPecas {
 		m.put("rua_transformador", List.of(ImprevistosPecas::rua_transformador_pintura, ImprevistosPecas::rua_transformador_casco, ImprevistosPecas::rua_transformador_vidro, ImprevistosPecas::rua_transformador_luz));
 		m.put("rua_cesto", List.of(ImprevistosPecas::rua_cesto_pintura, ImprevistosPecas::rua_cesto_casco, ImprevistosPecas::rua_cesto_vidro, ImprevistosPecas::rua_cesto_luz));
 		m.put("rua_termica", List.of(ImprevistosPecas::rua_termica_pintura, ImprevistosPecas::rua_termica_casco, ImprevistosPecas::rua_termica_vidro, ImprevistosPecas::rua_termica_luz));
+		m.put("caminhao_luz", List.of(ImprevistosPecas::caminhao_luz_pintura, ImprevistosPecas::caminhao_luz_casco, ImprevistosPecas::caminhao_luz_vidro, ImprevistosPecas::caminhao_luz_luz));
 		m.put("rua_elevador", List.of(ImprevistosPecas::rua_elevador_pintura, ImprevistosPecas::rua_elevador_casco, ImprevistosPecas::rua_elevador_vidro, ImprevistosPecas::rua_elevador_luz));
 		m.put("rua_elevador_aberto", List.of(ImprevistosPecas::rua_elevador_aberto_pintura, ImprevistosPecas::rua_elevador_aberto_casco, ImprevistosPecas::rua_elevador_aberto_vidro, ImprevistosPecas::rua_elevador_aberto_luz));
 		return m;
@@ -710,6 +711,118 @@ final class ImprevistosPecas {
 		MeshDefinition m = new MeshDefinition();
 		PartDefinition r = m.getRoot();
 		return LayerDefinition.create(m, 64, 64);
+	}
+
+	private static LayerDefinition caminhao_luz_pintura() {
+		MeshDefinition m = new MeshDefinition();
+		PartDefinition r = m.getRoot();
+		CarroModel.p(r, "frente0", 282, 179, false, -15.5F, -1F, -9.5F, 31F, 1F, 19F, 0F, 12.5F, -60F, -1.5708F, 0F, 0F);
+		CarroModel.p(r, "testa", 241, 205, false, -15.25F, -1F, -3.25F, 30.5F, 1F, 6.5F, 0F, 39.5F, -56.7F, -0.9736F, 0F, 0F);
+		CarroModel.p(r, "teto", 172, 179, false, -16F, -1F, -11.5F, 32F, 1F, 23F, 0F, 42F, -43.5F, 0F, 0F, 0F);
+		CarroModel.p(r, "fundo", 0, 47, false, -16F, -1F, -19.5F, 32F, 1F, 39F, 0F, 22.5F, -32F, 1.5708F, 0F, 0F);
+		CarroModel.p(r, "quinafd", 446, 205, false, -9.5F, -1F, -1.5F, 19F, 1F, 3F, 16.2F, 12.5F, -59F, -0.6747F, 0F, -1.5708F);
+		CarroModel.p(r, "quinafe", 446, 205, true, -9.5F, -1F, -1.5F, 19F, 1F, 3F, -16.2F, 12.5F, -59F, -0.6747F, 0F, 1.5708F);
+		CarroModel.p(r, "colunad", 408, 205, false, -7.75F, -1F, -1.75F, 15.5F, 1F, 3.5F, 16.1F, 29.5F, -58.4F, -0.7843F, 0.0466F, -1.5242F);
+		CarroModel.p(r, "colunae", 408, 205, true, -7.75F, -1F, -1.75F, 15.5F, 1F, 3.5F, -16.1F, 29.5F, -58.4F, -0.7843F, -0.0466F, 1.5242F);
+		CarroModel.p(r, "ladod", 313, 149, false, -17F, -1F, -13F, 34F, 1F, 26F, 17F, 20F, -45F, 0F, 0F, -1.5708F);
+		CarroModel.p(r, "ladoe", 313, 149, true, -17F, -1F, -13F, 34F, 1F, 26F, -17F, 20F, -45F, 0F, 0F, 1.5708F);
+		CarroModel.p(r, "lado_cimad", 110, 179, false, -3F, -1F, -12.5F, 6F, 1F, 25F, 16.04F, 39.5F, -44.48F, -0.0194F, 0.0075F, -1.2042F);
+		CarroModel.p(r, "lado_cimae", 110, 179, true, -3F, -1F, -12.5F, 6F, 1F, 25F, -16.04F, 39.5F, -44.48F, -0.0194F, -0.0075F, 1.2042F);
+		CarroModel.p(r, "quebra_sol", 341, 205, false, -14.6F, 37F, -62F, 29.2F, 1F, 4F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "baud0", 142, 47, false, -21.5F, -1F, -15F, 43F, 1F, 30F, 18.5F, 33.5F, -14F, 0F, 0F, -1.5708F);
+		CarroModel.p(r, "baue0", 288, 47, false, -21.5F, -1F, -15F, 43F, 1F, 30F, -18.5F, 33.5F, -14F, 0F, 0F, 1.5708F);
+		CarroModel.p(r, "baud1", 0, 87, false, -21.5F, -1F, -15F, 43F, 1F, 30F, 18.5F, 33.5F, 16F, 0F, 0F, -1.5708F);
+		CarroModel.p(r, "baue1", 146, 87, false, -21.5F, -1F, -15F, 43F, 1F, 30F, -18.5F, 33.5F, 16F, 0F, 0F, 1.5708F);
+		CarroModel.p(r, "baud2", 268, 118, false, -21.5F, -1F, -14.5F, 43F, 1F, 29F, 18.5F, 33.5F, 45.5F, 0F, 0F, -1.5708F);
+		CarroModel.p(r, "baue2", 0, 149, false, -21.5F, -1F, -14.5F, 43F, 1F, 29F, -18.5F, 33.5F, 45.5F, 0F, 0F, 1.5708F);
+		return LayerDefinition.create(m, 512, 256);
+	}
+
+	private static LayerDefinition caminhao_luz_casco() {
+		MeshDefinition m = new MeshDefinition();
+		PartDefinition r = m.getRoot();
+		CarroModel.p(r, "frente0", 282, 179, false, -15.5F, -1F, -9.5F, 31F, 1F, 19F, 0F, 12.5F, -60F, -1.5708F, 0F, 0F);
+		CarroModel.p(r, "parabrisa", 0, 205, false, -15.5F, -1F, -7.75F, 31F, 1F, 15.5F, 0F, 29.5F, -59.2F, -1.4645F, 0F, 0F);
+		CarroModel.p(r, "quinafd", 446, 205, false, -9.5F, -1F, -1.5F, 19F, 1F, 3F, 16.2F, 12.5F, -59F, -0.6747F, 0F, -1.5708F);
+		CarroModel.p(r, "quinafe", 446, 205, true, -9.5F, -1F, -1.5F, 19F, 1F, 3F, -16.2F, 12.5F, -59F, -0.6747F, 0F, 1.5708F);
+		CarroModel.p(r, "ladod", 313, 149, false, -17F, -1F, -13F, 34F, 1F, 26F, 17F, 20F, -45F, 0F, 0F, -1.5708F);
+		CarroModel.p(r, "ladoe", 313, 149, true, -17F, -1F, -13F, 34F, 1F, 26F, -17F, 20F, -45F, 0F, 0F, 1.5708F);
+		CarroModel.p(r, "pisoc", 0, 179, false, -15F, 8F, -58F, 30F, 1F, 25F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "painel", 119, 205, false, -15F, 14F, -57.6F, 30F, 7.6F, 5F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "volante", 315, 205, false, -3.4F, -3.4F, -0.5F, 6.8F, 6.8F, 1F, -8F, 23F, -50F, -0.8F, 0F, 0F);
+		CarroModel.p(r, "assentoe", 189, 205, false, -13.5F, 12F, -45F, 11F, 1.8F, 9F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "encostoe", 93, 205, false, -5.5F, 0F, 0F, 11F, 14F, 1.6F, -8F, 13.4F, -36F, 0.06F, 0F, 0F);
+		CarroModel.p(r, "assentod", 189, 205, false, 2.5F, 12F, -45F, 11F, 1.8F, 9F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "encostod", 93, 205, false, -5.5F, 0F, 0F, 11F, 14F, 1.6F, 8F, 13.4F, -36F, 0.06F, 0F, 0F);
+		CarroModel.p(r, "retroe", 331, 205, false, -20.5F, 24F, -59F, 3F, 6.4F, 1.6F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "retrod", 331, 205, false, 17.5F, 24F, -59F, 3F, 6.4F, 1.6F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "longarina-1", 0, 0, false, -9.5F, 8F, -34F, 3F, 3F, 44F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "longarinat-1", 0, 0, false, -9.5F, 8F, 14F, 3F, 3F, 44F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "tanque-1", 382, 179, false, -16.5F, 5F, -14F, 7F, 6F, 14F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "barro-1", 229, 205, false, -17.1F, 3F, 46F, 5F, 8F, 1F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "longarina1", 0, 0, false, 6.5F, 8F, -34F, 3F, 3F, 44F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "longarinat1", 0, 0, false, 6.5F, 8F, 14F, 3F, 3F, 44F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "tanque1", 382, 179, false, 9.5F, 5F, -14F, 7F, 6F, 14F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "barro1", 229, 205, false, 12.1F, 3F, 46F, 5F, 8F, 1F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "r0_face", 276, 149, false, -2.25F, -7F, -7F, 4.5F, 14F, 14F, -14.6F, 7F, -47F, 0F, 0F, 0F);
+		CarroModel.p(r, "r0_b0", 424, 179, false, -2.2F, -6.97F, -3F, 4.4F, 13.94F, 6F, -14.6F, 7F, -47F, 0F, 0F, 0F);
+		CarroModel.p(r, "r0_b1", 424, 179, false, -2.2F, -6.97F, -3F, 4.4F, 13.94F, 6F, -14.6F, 7F, -47F, 0.7854F, 0F, 0F);
+		CarroModel.p(r, "r0_b2", 424, 179, false, -2.2F, -6.97F, -3F, 4.4F, 13.94F, 6F, -14.6F, 7F, -47F, 1.5708F, 0F, 0F);
+		CarroModel.p(r, "r0_b3", 424, 179, false, -2.2F, -6.97F, -3F, 4.4F, 13.94F, 6F, -14.6F, 7F, -47F, 2.3562F, 0F, 0F);
+		CarroModel.p(r, "r1_face", 276, 149, false, -2.25F, -7F, -7F, 4.5F, 14F, 14F, 14.6F, 7F, -47F, 0F, 0F, 0F);
+		CarroModel.p(r, "r1_b0", 424, 179, false, -2.2F, -6.97F, -3F, 4.4F, 13.94F, 6F, 14.6F, 7F, -47F, 0F, 0F, 0F);
+		CarroModel.p(r, "r1_b1", 424, 179, false, -2.2F, -6.97F, -3F, 4.4F, 13.94F, 6F, 14.6F, 7F, -47F, 0.7854F, 0F, 0F);
+		CarroModel.p(r, "r1_b2", 424, 179, false, -2.2F, -6.97F, -3F, 4.4F, 13.94F, 6F, 14.6F, 7F, -47F, 1.5708F, 0F, 0F);
+		CarroModel.p(r, "r1_b3", 424, 179, false, -2.2F, -6.97F, -3F, 4.4F, 13.94F, 6F, 14.6F, 7F, -47F, 2.3562F, 0F, 0F);
+		CarroModel.p(r, "r2_face", 276, 149, false, -2.25F, -7F, -7F, 4.5F, 14F, 14F, -14.6F, 7F, 36F, 0F, 0F, 0F);
+		CarroModel.p(r, "r2_b0", 424, 179, false, -2.2F, -6.97F, -3F, 4.4F, 13.94F, 6F, -14.6F, 7F, 36F, 0F, 0F, 0F);
+		CarroModel.p(r, "r2_b1", 424, 179, false, -2.2F, -6.97F, -3F, 4.4F, 13.94F, 6F, -14.6F, 7F, 36F, 0.7854F, 0F, 0F);
+		CarroModel.p(r, "r2_b2", 424, 179, false, -2.2F, -6.97F, -3F, 4.4F, 13.94F, 6F, -14.6F, 7F, 36F, 1.5708F, 0F, 0F);
+		CarroModel.p(r, "r2_b3", 424, 179, false, -2.2F, -6.97F, -3F, 4.4F, 13.94F, 6F, -14.6F, 7F, 36F, 2.3562F, 0F, 0F);
+		CarroModel.p(r, "r3_face", 276, 149, false, -2.25F, -7F, -7F, 4.5F, 14F, 14F, 14.6F, 7F, 36F, 0F, 0F, 0F);
+		CarroModel.p(r, "r3_b0", 424, 179, false, -2.2F, -6.97F, -3F, 4.4F, 13.94F, 6F, 14.6F, 7F, 36F, 0F, 0F, 0F);
+		CarroModel.p(r, "r3_b1", 424, 179, false, -2.2F, -6.97F, -3F, 4.4F, 13.94F, 6F, 14.6F, 7F, 36F, 0.7854F, 0F, 0F);
+		CarroModel.p(r, "r3_b2", 424, 179, false, -2.2F, -6.97F, -3F, 4.4F, 13.94F, 6F, 14.6F, 7F, 36F, 1.5708F, 0F, 0F);
+		CarroModel.p(r, "r3_b3", 424, 179, false, -2.2F, -6.97F, -3F, 4.4F, 13.94F, 6F, 14.6F, 7F, 36F, 2.3562F, 0F, 0F);
+		CarroModel.p(r, "baud0", 142, 47, false, -21.5F, -1F, -15F, 43F, 1F, 30F, 18.5F, 33.5F, -14F, 0F, 0F, -1.5708F);
+		CarroModel.p(r, "baue0", 288, 47, false, -21.5F, -1F, -15F, 43F, 1F, 30F, -18.5F, 33.5F, -14F, 0F, 0F, 1.5708F);
+		CarroModel.p(r, "bauteto0", 292, 87, false, -18.5F, -1F, -15F, 37F, 1F, 30F, 0F, 55F, -14F, 0F, 0F, 0F);
+		CarroModel.p(r, "baupiso0", 0, 118, false, -18.5F, 11F, -29F, 37F, 1F, 30F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "baud1", 0, 87, false, -21.5F, -1F, -15F, 43F, 1F, 30F, 18.5F, 33.5F, 16F, 0F, 0F, -1.5708F);
+		CarroModel.p(r, "baue1", 146, 87, false, -21.5F, -1F, -15F, 43F, 1F, 30F, -18.5F, 33.5F, 16F, 0F, 0F, 1.5708F);
+		CarroModel.p(r, "bauteto1", 134, 118, false, -18.5F, -1F, -15F, 37F, 1F, 30F, 0F, 55F, 16F, 0F, 0F, 0F);
+		CarroModel.p(r, "baupiso1", 0, 118, false, -18.5F, 11F, 1F, 37F, 1F, 30F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "baud2", 268, 118, false, -21.5F, -1F, -14.5F, 43F, 1F, 29F, 18.5F, 33.5F, 45.5F, 0F, 0F, -1.5708F);
+		CarroModel.p(r, "baue2", 0, 149, false, -21.5F, -1F, -14.5F, 43F, 1F, 29F, -18.5F, 33.5F, 45.5F, 0F, 0F, 1.5708F);
+		CarroModel.p(r, "bauteto2", 144, 149, false, -18.5F, -1F, -14.5F, 37F, 1F, 29F, 0F, 55F, 45.5F, 0F, 0F, 0F);
+		CarroModel.p(r, "baupiso2", 0, 118, false, -18.5F, 11F, 31F, 37F, 1F, 30F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "bau_frente", 94, 0, false, -18.5F, -1F, -21.5F, 37F, 1F, 43F, 0F, 33.5F, -29F, -1.5708F, 0F, 0F);
+		CarroModel.p(r, "bau_porta", 254, 0, false, -18.5F, -1F, -21.5F, 37F, 1F, 43F, 0F, 33.5F, 60F, 1.5708F, 0F, 0F);
+		return LayerDefinition.create(m, 512, 256);
+	}
+
+	private static LayerDefinition caminhao_luz_vidro() {
+		MeshDefinition m = new MeshDefinition();
+		PartDefinition r = m.getRoot();
+		CarroModel.p(r, "parabrisa", 0, 205, false, -15.5F, -1F, -7.75F, 31F, 1F, 15.5F, 0F, 29.5F, -59.2F, -1.4645F, 0F, 0F);
+		CarroModel.p(r, "fundo", 0, 47, false, -16F, -1F, -19.5F, 32F, 1F, 39F, 0F, 22.5F, -32F, 1.5708F, 0F, 0F);
+		CarroModel.p(r, "ladod", 313, 149, false, -17F, -1F, -13F, 34F, 1F, 26F, 17F, 20F, -45F, 0F, 0F, -1.5708F);
+		CarroModel.p(r, "ladoe", 313, 149, true, -17F, -1F, -13F, 34F, 1F, 26F, -17F, 20F, -45F, 0F, 0F, 1.5708F);
+		return LayerDefinition.create(m, 512, 256);
+	}
+
+	private static LayerDefinition caminhao_luz_luz() {
+		MeshDefinition m = new MeshDefinition();
+		PartDefinition r = m.getRoot();
+		CarroModel.p(r, "frente0", 282, 179, false, -15.5F, -1F, -9.5F, 31F, 1F, 19F, 0F, 12.5F, -60F, -1.5708F, 0F, 0F);
+		CarroModel.p(r, "quinafd", 446, 205, false, -9.5F, -1F, -1.5F, 19F, 1F, 3F, 16.2F, 12.5F, -59F, -0.6747F, 0F, -1.5708F);
+		CarroModel.p(r, "quinafe", 446, 205, true, -9.5F, -1F, -1.5F, 19F, 1F, 3F, -16.2F, 12.5F, -59F, -0.6747F, 0F, 1.5708F);
+		CarroModel.p(r, "bau_porta", 254, 0, false, -18.5F, -1F, -21.5F, 37F, 1F, 43F, 0F, 33.5F, 60F, 1.5708F, 0F, 0F);
+		CarroModel.p(r, "pisca0", 490, 205, false, -17F, 14F, -61F, 3.2F, 2F, 1.6F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "pisca1", 490, 205, false, 13.8F, 14F, -61F, 3.2F, 2F, 1.6F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "pisca2", 490, 205, false, -17F, 14F, 59.6F, 3.2F, 2F, 1.6F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "pisca3", 490, 205, false, 13.8F, 14F, 59.6F, 3.2F, 2F, 1.6F, 0F, 0F, 0F, 0F, 0F, 0F);
+		return LayerDefinition.create(m, 512, 256);
 	}
 
 	private static LayerDefinition rua_elevador_pintura() {

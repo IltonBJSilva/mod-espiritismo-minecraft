@@ -9,7 +9,7 @@ public enum Peca {
 	PARE_SIGA("rua_pare", 0.3, 0.3, 2.6), APOIO("rua_apoio", 0.9, 0.45, 1.3, true),
 	// ---- falta de luz
 	VELA("rua_vela", 0.16, 0.16, 0.55), LAMPIAO("rua_lampiao", 0.2, 0.2, 0.9), GERADOR("rua_gerador", 0.95, 0.5, 1.5, true), TRANSFORMADOR("rua_transformador", 0.8, 0.45, 1.95, true), CESTO("rua_cesto", 0.45, 0.45, 3.5),
-	TERMICA("rua_termica", 0.4, 0.28, 0.65), ELEVADOR("rua_elevador", 0.92, 0.16, 2.5), CAMINHAO("caminhao", 1.16, 3.75, 3.3, true);
+	TERMICA("rua_termica", 0.4, 0.28, 0.65), ELEVADOR("rua_elevador", 0.92, 0.16, 2.5), CAMINHAO("caminhao_luz", 1.16, 3.75, 3.3, true);
 
 	public final String modelo;
 	public final double largura, comprimento, altura;

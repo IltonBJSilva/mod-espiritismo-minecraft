@@ -108,7 +108,7 @@ public final class PecaRuaRenderer extends EntityRenderer<PecaRuaEntity, PecaRua
 				float t = Mth.clamp(e.desde / 95F, 0F, 1F);
 				if (e.estado > 0)
 					pose.translate(0F, 0F, e.estado == 1 ? 26F * (1F - t) * (1F - t) : -30F * t * t);
-				parte("caminhao", e, pose, saida);
+				parte("caminhao_luz", e, pose, saida);
 			}
 			case MARCA -> {
 				pose.translate(0F, 0.03F + 0.05F * Mth.sin(e.tempo * 0.15F), 0F);

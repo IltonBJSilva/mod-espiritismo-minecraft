@@ -352,6 +352,15 @@ def elevador(aberto):
     return m
 
 
+def caminhao_luz():
+    """O caminhão do mod com o letreiro da equipe da luz no lugar do de mudanças."""
+    import veiculos_3d as v3
+    v3.escrita = lambda texto, u, v: escrita("ENERGIA" if texto == "MUDANÇAS" else texto, u - 2, v)
+    m = v3.caminhao()
+    m.nome = "caminhao_luz"
+    return m
+
+
 def caixa_termica():
     m = Modelo("rua_termica", 64, 64)
     m.peca("corpo", (-6, 0, -4), (12, 7, 8), pintura=lambda p, n, f: tom(BRANCO if n[2] < -.5 and abs(p[0]) < 2.6 and 2 < p[1] < 5 else AZUL * 1.05, p))
@@ -361,7 +370,7 @@ def caixa_termica():
 
 
 MODELOS = [esteira, torre, lambda: seta_mecanica("rua_lanca", 44, 6, 7, AMARELO), lambda: seta_mecanica("rua_braco", 34, 5, 5.5, AMARELO), cacamba, rolo, passarela, monte, canos, marca,
-           lambda: disco("pare", "PARE", np.array((198, 44, 38.))), lambda: disco("siga", "SIGA", np.array((40, 140, 76.))), farol, carga, vela, lampiao, gerador, transformador, cesto, caixa_termica, lambda: elevador(False), lambda: elevador(True)]
+           lambda: disco("pare", "PARE", np.array((198, 44, 38.))), lambda: disco("siga", "SIGA", np.array((40, 140, 76.))), farol, carga, vela, lampiao, gerador, transformador, cesto, caixa_termica, caminhao_luz, lambda: elevador(False), lambda: elevador(True)]
 c3.PIXEL.update({"G": "111100101101111"})
 
 
