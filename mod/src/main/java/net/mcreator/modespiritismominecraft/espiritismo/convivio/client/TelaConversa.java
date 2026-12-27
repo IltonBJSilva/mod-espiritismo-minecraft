@@ -204,7 +204,7 @@ public class TelaConversa extends Screen {
 	}
 
 	/** Busto de {@code e} numa moldura; {@code falando} mexe a cabeça. */
-	static void rosto(GuiGraphicsExtractor g, @org.jspecify.annotations.Nullable Entity e, int x, int y, int w, int h, int mx, boolean falando) {
+	public static void rosto(GuiGraphicsExtractor g, @org.jspecify.annotations.Nullable Entity e, int x, int y, int w, int h, int mx, boolean falando) {
 		g.fillGradient(x, y, x + w, y + h, 0xFF6F93B8, 0xFF2C4260);
 		if (e != null) {
 			EntityRenderState s = Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(e).createRenderState(e, 1F);

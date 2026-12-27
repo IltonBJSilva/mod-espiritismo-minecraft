@@ -116,6 +116,7 @@ public final class Acoes {
 			net.mcreator.modespiritismominecraft.espiritismo.leis.AcoesLeis.todas(Acoes::a);
 			net.mcreator.modespiritismominecraft.espiritismo.imprevistos.AcoesImprevistos.todas(Acoes::a);
 			net.mcreator.modespiritismominecraft.espiritismo.bonus.AcoesBonus.todas(Acoes::a);
+			net.mcreator.modespiritismominecraft.espiritismo.reuniao.AcoesReuniao.todas(Acoes::a, p -> levar(p, Lugares.get("met_centro")));
 		}
 		return todas;
 	}

@@ -46,7 +46,10 @@ public final class Atendimentos {
 		Papel papel = t.papel();
 		String nome = papel.nome;
 		switch (papel) {
-			case DIRIGENTE -> Falas.falar(p, nome, proxima(p, "dirigente", Falas.DIRIGENTE));
+			case DIRIGENTE -> {
+				Falas.falar(p, nome, proxima(p, "dirigente", Falas.DIRIGENTE));
+				net.mcreator.modespiritismominecraft.espiritismo.reuniao.Reunioes.convidar(p, t);
+			}
 			case MEDIUM -> {
 				if (p.getRandom().nextInt(4) == 0 && Moralidade.pronto(p, "npc_consolo", 2400)) {
 					Falas.falar(p, nome, "Numa das nossas reuniões, um Espírito amigo, que não quis se identificar, deixou esta mensagem:");

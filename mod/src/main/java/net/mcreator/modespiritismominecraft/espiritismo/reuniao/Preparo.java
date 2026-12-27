@@ -17,7 +17,7 @@ import java.util.List;
 
 /**
  * Dias de reunião, histórico do jogador e o que cada função pede antes. O estudo vem antes da prática (O Livro dos Médiuns, it. 35 e cap. XXIX) e a
- * faculdade não se cria: sem mediunidade ostensiva, as outras três funções continuam abertas.
+ * faculdade não se cria: o preparo só educa a que a pessoa já tem. Sem ela, as outras três funções continuam abertas.
  */
 public final class Preparo {
 	/** 19h e 21h30 no relógio do mundo (0 = 6h). */
@@ -115,10 +115,7 @@ public final class Preparo {
 			if (pronto)
 				f.estudos.forEach(m -> BibliotecaApi.concluirModulo(p, m));
 		}
-		if (pronto) {
-			if (Mediunidade.faculdades(p).isEmpty())
-				Mediunidade.conceder(p, Faculdade.SENSIBILIDADE);
-		} else {
+		if (!pronto) {
 			Comunicante.TODOS.keySet().forEach(id -> caso(p, id, NUNCA));
 			Mensagem.TODAS.keySet().forEach(id -> DadosNarrativa.definir(p, VISTA + id, 0));
 		}
@@ -137,7 +134,7 @@ public final class Preparo {
 		for (String m : f.estudos)
 			l.add(new Requisito("Estudar: " + Trilhas.MODULOS.get(m).titulo(), BibliotecaApi.progresso(p).concluiu(m), m));
 		if (f == Funcao.MEDIUM) {
-			l.add(new Requisito("Ter mediunidade ostensiva", !Mediunidade.faculdades(p).isEmpty(), ""));
+			l.addFirst(new Requisito("Ter a faculdade da psicofonia", Mediunidade.tem(p, Faculdade.PSICOFONIA), ""));
 			l.add(new Requisito("Estar em equilíbrio", equilibrio(p), ""));
 		}
 		return l;
