@@ -1,0 +1,14 @@
+{
+  "block.mod_espiritismo_minecraft.guarda_corpo_metro": "Guarda-corpo",
+  "block.mod_espiritismo_minecraft.painel_metro": "Mapa do Metrô",
+  "block.mod_espiritismo_minecraft.painel_partidas": "Painel de Partidas",
+  "block.mod_espiritismo_minecraft.totem_metro": "Totem do Metrô",
+  "block.mod_espiritismo_minecraft.trilho_metro": "Trilho do Metrô",
+  "entity.mod_espiritismo_minecraft.rodoviario": "Ônibus de viagem",
+  "entity.mod_espiritismo_minecraft.trem_metro": "Metrô",
+  "tooltip.mod_espiritismo_minecraft.guarda_corpo_metro": "Encosta na borda do bloco.",
+  "tooltip.mod_espiritismo_minecraft.painel_metro": "Na estação, clique para ver a linha.",
+  "tooltip.mod_espiritismo_minecraft.painel_partidas": "Nas cidades, clique para viajar a outra cidade.",
+  "tooltip.mod_espiritismo_minecraft.totem_metro": "Marca a escada de uma estação.",
+  "tooltip.mod_espiritismo_minecraft.trilho_metro": "Dois lado a lado, espelhados, formam a via."
+}

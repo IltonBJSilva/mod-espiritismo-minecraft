@@ -1,0 +1,14 @@
+{
+  "block.mod_espiritismo_minecraft.guarda_corpo_metro": "Guard Rail",
+  "block.mod_espiritismo_minecraft.painel_metro": "Metro Map",
+  "block.mod_espiritismo_minecraft.painel_partidas": "Departures Board",
+  "block.mod_espiritismo_minecraft.totem_metro": "Metro Sign",
+  "block.mod_espiritismo_minecraft.trilho_metro": "Metro Track",
+  "entity.mod_espiritismo_minecraft.rodoviario": "Coach",
+  "entity.mod_espiritismo_minecraft.trem_metro": "Metro",
+  "tooltip.mod_espiritismo_minecraft.guarda_corpo_metro": "Hugs the edge of the block.",
+  "tooltip.mod_espiritismo_minecraft.painel_metro": "In a station, click to see the line.",
+  "tooltip.mod_espiritismo_minecraft.painel_partidas": "In cities, click to travel to another city.",
+  "tooltip.mod_espiritismo_minecraft.totem_metro": "Marks a station staircase.",
+  "tooltip.mod_espiritismo_minecraft.trilho_metro": "Two side by side, mirrored, make the track."
+}
