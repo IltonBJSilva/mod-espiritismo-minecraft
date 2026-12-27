@@ -88,7 +88,7 @@ public class TelaConversa extends Screen {
 	public void tick() {
 		Entity e = minecraft.level == null ? null : minecraft.level.getEntity(m.entidade());
 		boolean fim = m.escolhas().isEmpty() && Util.getMillis() - desde > 1400 + m.fala().length() * 45L;
-		if (e == null || fim)
+		if (e == null && m.entidade() >= 0 || fim) // -1: só uma voz, sem ninguém à vista
 			onClose();
 	}
 

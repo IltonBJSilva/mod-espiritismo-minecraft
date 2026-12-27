@@ -194,7 +194,7 @@ public final class Conversas {
 		Caderno.guardar(sp);
 		boolean vira = q.segundo() && s.outro != null;
 		Pessoa quem = vira ? ((Falante) s.outro).pessoa() : null;
-		PacotesGente.enviar(sp, new PacotesConvivio.Mostrar(vira ? s.outro.getId() : s.quem.getId(), s.passo, vira ? quem.nomeCompleto() : s.nome, vira ? quem.trabalho() : s.papel, q.confianca(), q.fala(), q.motivo(),
+		PacotesGente.enviar(sp, new PacotesConvivio.Mostrar(vira ? s.outro.getId() : net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Mediunidade.ve(sp, s.quem) ? s.quem.getId() : -1, s.passo, vira ? quem.nomeCompleto() : s.nome, vira ? quem.trabalho() : s.papel, q.confianca(), q.fala(), q.motivo(),
 				q.opcoes().stream().map(o -> new PacotesConvivio.Escolha(o.atitude().ordinal(), o.texto(), o.chance())).toList(), s.outro == null ? -1 : vira ? s.quem.getId() : s.outro.getId(),
 				s.humor == null ? "" : s.humor.rotulo, s.humor == null ? 0 : s.humor.cor));
 		if (q.opcoes().isEmpty())
