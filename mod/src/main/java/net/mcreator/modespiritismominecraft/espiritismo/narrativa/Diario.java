@@ -44,7 +44,7 @@ public final class Diario {
 	}
 
 	public static final String JORNADA = "Jornada", DESCOBERTAS = "Descobertas", PERSONAGENS = "Personagens", ESTUDOS = "Estudos", ESTADOS = "Estados vividos",
-			HISTORIAS = "Histórias", COMUNIDADE = "Comunidade", MENTOR = "Mentor", REFLEXOES = "Reflexões";
+			HISTORIAS = "Histórias", COMUNIDADE = "Comunidade", MENTOR = "Orientações", REFLEXOES = "Reflexões";
 
 	private static final Map<EstadoEspiritual, String[]> NOMES_ESTADOS = new EnumMap<>(EstadoEspiritual.class);
 
@@ -230,13 +230,21 @@ public final class Diario {
 
 		// ---------------------------------------------------------------- Mentor
 		l = new ArrayList<>();
-		l.add("#Orientações que você recebeu");
 		List<Mentoria.Orientacao> rec = Mentoria.recebidas(p);
-		if (rec.isEmpty())
-			l.add("~Nenhuma ainda. O mentor fala pouco e só quando há algo oportuno; você pode pedir orientação pelo botão abaixo.");
-		for (Mentoria.Orientacao o : rec)
-			l2(l, ">" + o.pergunta(), o.caminho(), "~Para estudar: " + o.referencia());
-		l.add("~O mentor do jogo pergunta e sugere; não manda. Textos originais do jogo, inspirados nas questões 489 a 521 de O Livro dos Espíritos.");
+		if (Mentoria.encarnado(p)) {
+			l.add("#Perguntas que você se fez");
+			if (rec.isEmpty())
+				l.add("~Nenhuma ainda. Use o botão abaixo para parar um pouco e pensar na vida.");
+			for (Mentoria.Orientacao o : rec)
+				l2(l, ">" + Mentoria.naVoz(p, o), "~Para estudar: " + o.referencia());
+		} else {
+			l.add("#Orientações que você recebeu");
+			if (rec.isEmpty())
+				l.add("~Nenhuma ainda. O mentor fala pouco e só quando há algo oportuno; você pode pedir orientação pelo botão abaixo.");
+			for (Mentoria.Orientacao o : rec)
+				l2(l, ">" + o.pergunta(), o.caminho(), "~Para estudar: " + o.referencia());
+			l.add("~O mentor do jogo pergunta e sugere; não manda. Textos originais do jogo, inspirados nas questões 489 a 521 de O Livro dos Espíritos.");
+		}
 		paginas.add(new Pagina(MENTOR, l));
 
 		// ---------------------------------------------------------------- Reflexões do jogador

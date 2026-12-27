@@ -11,6 +11,7 @@ import net.mcreator.modespiritismominecraft.espiritismo.biblioteca.BibliotecaApi
 import net.mcreator.modespiritismominecraft.espiritismo.dimensao.Planos;
 import net.mcreator.modespiritismominecraft.espiritismo.estado.EstadoEspiritual;
 import net.mcreator.modespiritismominecraft.espiritismo.estado.Estados;
+import net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Pensamentos;
 
 import javax.annotation.Nullable;
 
@@ -32,8 +33,8 @@ import java.util.function.Predicate;
  * <li>nada é ordem: as frases terminam em pergunta ou sugestão, e ignorá-las não tem consequência.</li>
  * </ul>
  * O mentor não tem nome próprio (não se inventam nomes de Espíritos): é o "Espírito protetor" de que tratam as
- * questões 489 a 521 de O Livro dos Espíritos. Para o encarnado, a orientação aparece como uma intuição; para o
- * desencarnado, como fala. Textos originais do jogo.
+ * questões 489 a 521 de O Livro dos Espíritos. O encarnado não sabe dele: a mesma ideia lhe vem em primeira pessoa, como
+ * qualquer outro pensamento ({@link Pensamentos}). Só o desencarnado o ouve. Textos originais do jogo.
  */
 public final class Mentoria {
 	private Mentoria() {
@@ -55,7 +56,7 @@ public final class Mentoria {
 		TODAS.put(id, new Orientacao(id, quando, pergunta, caminho, referencia));
 	}
 
-	private static boolean encarnado(Player p) {
+	static boolean encarnado(Player p) {
 		EstadoEspiritual e = Estados.get(p);
 		return e == EstadoEspiritual.ENCARNADO_ESTAVEL || e == EstadoEspiritual.ENCARNADO_PERTURBADO;
 	}
@@ -124,6 +125,20 @@ public final class Mentoria {
 				"A caridade material e a caridade moral: ESE, cap. XIII; LE, q. 886");
 	}
 
+	/** A mesma ideia como a pessoa encarnada a pensa: em primeira pessoa, sem ninguém falando com ela. */
+	private static final Map<String, String> EU = Map.ofEntries(Map.entry("boas_vindas", "Por onde será que eu começo?"), Map.entry("perturbado", "O que pesa mais em mim agora: o medo, a culpa ou o cansaço?"),
+			Map.entry("moral_baixa", "Se eu pudesse desfazer uma única coisa dos últimos dias, qual seria?"), Map.entry("sem_leitura", "Tenho tanta pergunta. Será que alguém já escreveu sobre isso?"),
+			Map.entry("ouvir", "Quando me contam uma dor, eu escuto ou já vou respondendo?"), Map.entry("conversa_dificil", "Aquela conversa não saiu como eu queria. Ainda dá para voltar lá."),
+			Map.entry("merito_alheio", "Fiz companhia. O passo foi a pessoa que deu."), Map.entry("saber_e_ser", "Li bastante. O que disso já virou atitude?"),
+			Map.entry("moral_alta", "Ando em paz. O que eu faço com essa tranquilidade?"), Map.entry("caridade_cotidiana", "Quem aqui perto precisa de algo que eu posso dar sem ninguém saber?"));
+	private static final List<String> EU_REFLEXOES = List.of("O que eu fiz de bom hoje? E quem ficou esperando por mim?", "O que eu fiz hoje só porque era certo?", "Quanto me custa não perdoar?",
+			"Entre o que eu sei e o que eu faço, vai uma boa distância.", "O que merece mais do meu tempo agora?", "Quem me ajudou e eu nem agradeci?");
+
+	/** Como esta pessoa recebeu a orientação. */
+	public static String naVoz(Player p, Orientacao o) {
+		return encarnado(p) ? EU.getOrDefault(o.id(), "O que é que eu quero, de verdade?") : o.texto();
+	}
+
 	/** Perguntas para reflexão quando não há orientação pendente (o jogador pediu). Paráfrases, com referência. */
 	public static final List<String> REFLEXOES = List.of(
 			"Ao fim do dia, vale perguntar a si mesmo: o que fiz de bem, e a quem deixei de atender? (Exame de consciência sugerido em LE, q. 919.)",
@@ -152,18 +167,21 @@ public final class Mentoria {
 		return l;
 	}
 
-	private static void dizer(Player p, String texto, String referencia) {
+	private static void dizer(Player p, String texto, String eu, String referencia) {
+		if (encarnado(p)) {
+			Pensamentos.mostrar(p, eu); // a referência fica no Diário
+			return;
+		}
 		String nota = "Orientação original do jogo, não uma mensagem mediúnica real.\nVocê é livre para segui-la ou não.\nPara estudar: " + referencia;
-		boolean enc = encarnado(p);
-		MutableComponent nome = Component.literal(enc ? "(uma intuição serena) " : "<Mentor> ")
-				.withStyle(s -> s.withColor(ChatFormatting.AQUA).withItalic(enc).withHoverEvent(new HoverEvent.ShowText(Component.literal(nota))));
+		MutableComponent nome = Component.literal("<Mentor> ")
+				.withStyle(s -> s.withColor(ChatFormatting.AQUA).withHoverEvent(new HoverEvent.ShowText(Component.literal(nota))));
 		p.sendSystemMessage(nome.append(Component.literal(texto).withStyle(ChatFormatting.WHITE)));
 		p.sendSystemMessage(Component.literal("  Para estudar: " + referencia).withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC));
 	}
 
 	private static void entregar(Player p, Orientacao o) {
 		DadosNarrativa.registrarOrientacao(p, o.id());
-		dizer(p, o.texto(), o.referencia());
+		dizer(p, o.texto(), naVoz(p, o), o.referencia());
 	}
 
 	/**
@@ -193,7 +211,7 @@ public final class Mentoria {
 	/** O jogador pediu orientação (/mentor, Diário, NPC mentor). Devolve false se pediu de novo cedo demais. */
 	public static boolean consultar(Player p) {
 		if (!Moralidade.pronto(p, "mentoria_pedido", INTERVALO_PEDIDO)) {
-			p.sendOverlayMessage(Component.literal("O mentor acabou de falar. Dê um tempo ao que ouviu.").withStyle(ChatFormatting.GRAY));
+			p.sendOverlayMessage(Component.literal(encarnado(p) ? "Você acabou de parar para pensar. Dê um tempo a essa ideia." : "O mentor acabou de falar. Dê um tempo ao que ouviu.").withStyle(ChatFormatting.GRAY));
 			return false;
 		}
 		Orientacao o = proxima(p);
@@ -204,7 +222,7 @@ public final class Mentoria {
 		int ultimo = (int) DadosNarrativa.valor(p, "mentor_reflexao", -1);
 		int i = (ultimo + 1) % REFLEXOES.size();
 		DadosNarrativa.definir(p, "mentor_reflexao", i);
-		dizer(p, REFLEXOES.get(i), "anote sua resposta no Diário de Jornada, se quiser");
+		dizer(p, REFLEXOES.get(i), EU_REFLEXOES.get(i), "anote sua resposta no Diário de Jornada, se quiser");
 		return true;
 	}
 

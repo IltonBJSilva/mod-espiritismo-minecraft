@@ -104,7 +104,7 @@ public class TelaDiario extends Screen {
 			Button apagar = botao("Apagar a última", tx + tw - 88, by, 88, b -> enviar(PacotesNarrativa.APAGAR_REFLEXAO, "", contarReflexoes() - 1));
 			apagar.active = contarReflexoes() > 0;
 		} else if (mentor)
-			botao("Pedir orientação ao mentor", tx, by, 170, b -> enviar(PacotesNarrativa.MENTOR, "", 0));
+			botao(net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Mediunidade.emEspirito(minecraft.player) ? "Pedir orientação ao mentor" : "Parar e refletir", tx, by, 170, b -> enviar(PacotesNarrativa.MENTOR, "", 0));
 	}
 
 	private int contarReflexoes() {

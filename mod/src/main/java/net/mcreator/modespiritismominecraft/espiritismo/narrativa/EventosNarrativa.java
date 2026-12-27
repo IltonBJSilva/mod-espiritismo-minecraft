@@ -70,13 +70,18 @@ public final class EventosNarrativa {
 			p.sendSystemMessage(Component.literal(desligou ? "Avisos da agenda desligados. (Use /agenda para ver a programação.)" : "Avisos da agenda ligados.").withStyle(ChatFormatting.GRAY));
 			return 1;
 		})));
+		d.register(Commands.literal("refletir").executes(ctx -> {
+			Mentoria.consultar(ctx.getSource().getPlayerOrException());
+			return 1;
+		}));
 		d.register(Commands.literal("mentor").executes(ctx -> {
 			Mentoria.consultar(ctx.getSource().getPlayerOrException());
 			return 1;
 		}).then(Commands.literal("silencio").executes(ctx -> {
 			ServerPlayer p = ctx.getSource().getPlayerOrException();
 			boolean calado = Mentoria.alternarSilencio(p);
-			p.sendSystemMessage(Component.literal(calado ? "O mentor só falará quando você pedir (/mentor)." : "O mentor voltará a falar quando houver algo oportuno.").withStyle(ChatFormatting.GRAY));
+			p.sendSystemMessage(Component.literal(Mentoria.encarnado(p) ? calado ? "Agora você só para e reflete quando quiser (/refletir)." : "Você volta a parar e refletir de vez em quando."
+					: calado ? "O mentor só falará quando você pedir (/mentor)." : "O mentor voltará a falar quando houver algo oportuno.").withStyle(ChatFormatting.GRAY));
 			return 1;
 		})));
 		d.register(Commands.literal("historia").then(Commands.literal("escolher")

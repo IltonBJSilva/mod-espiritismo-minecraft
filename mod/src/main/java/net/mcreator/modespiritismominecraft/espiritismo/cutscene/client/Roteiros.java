@@ -46,24 +46,18 @@ final class Roteiros {
 		Vec3 o = p.eu;
 		float y = p.aberto(o, 32);
 		AtorEntity voce = p.voce(o, y);
-		Vec3 tras = p.perto(o, y + 150, 1.7);
-		AtorEntity amigo = p.espirito("npc/mentor", tras, Palco.rumo(tras, o));
-		p.musica = Sons.MUSICA_ABERTURA;
+		p.musica = Sons.MUSICA_ABERTURA; // quem está na carne não vê ninguém ao seu lado: nem aqui
 
 		p.tomada(5.5).camera(em(o, y, 14, 24, -20), em(o, y, 9, 13, -15), em(o, y, 5, 5, -9)).olha(em(o, y, 0, 6, 26), em(o, y, 0, 2, 4)).lente(66, 58).pivo = o.add(0, 2, 0);
 		p.titulo(1, 5, "Uma nova vida", "na Terra, outra vez");
 
 		p.tomada(6).camera(em(o, y, -2.6, 1.5, 3.4), em(o, y, -0.4, 1.7, 3.1), em(o, y, 1.4, 1.9, 3)).olha(em(o, y, 0, 1.45, 0), em(o, y, 0.2, 1.5, -0.4)).lente(56, 48);
 		p.narra(6, 8.3, "Antes do primeiro passo, houve uma promessa.");
-		p.narra(8.6, 11.3, "Você não se lembra dela. Quem ama você, sim.");
-		p.em(6.6, () -> amigo.alfa(1));
-		p.em(8.6, () -> amigo.gesto(Gesto.ESTENDER));
-		p.luzes(6.6, 11, tras, 0.7, ParticleTypes.END_ROD, 1);
+		p.narra(8.6, 11.3, "Você não se lembra dela, mas ela mora nas suas escolhas.");
 		p.som(6.6, Sons.PRECE, 0.4F, 1);
 
 		p.tomada(5).camera(em(o, y, 1.6, 2, -3.4), em(o, y, 2.6, 3.4, -5.6)).olha(em(o, y, 0, 1.9, 3), em(o, y, 0, 3.5, 12)).lente(56, 64);
 		p.em(12, () -> voce.gesto(Gesto.OLHAR_ALTO));
-		p.em(13, () -> amigo.alfa(0));
 		p.em(14, () -> voce.gesto(Gesto.NENHUM));
 		Vec3 longe = p.perto(o, y, 5);
 		p.em(14.2, () -> voce.ir(longe, 1.7));
