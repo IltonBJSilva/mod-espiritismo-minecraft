@@ -4,7 +4,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -55,7 +54,7 @@ public class TrabalhadorEntity extends PathfinderMob {
 		this.goalSelector.addGoal(1, new FloatGoal(this));
 		this.goalSelector.addGoal(2, new AtencaoRespeitosaGoal(this, 3.5));
 		this.goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(this, 0.5));
-		this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 8F));
+		this.goalSelector.addGoal(4, new net.mcreator.modespiritismominecraft.espiritismo.npc.OlharQuemNotaGoal(this, 8F));
 		this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
 	}
 

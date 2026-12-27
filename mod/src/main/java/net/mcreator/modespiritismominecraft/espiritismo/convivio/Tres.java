@@ -84,7 +84,7 @@ final class Tres {
 			}));
 		int c = Mth.clamp(18 + (ouviuA ? 28 : 0) + (ouviuB ? 28 : 0) + (antigo ? 10 : 0) + (va.confianca + vb.confianca) / 8 + (a.jeito() == Jeito.ESTOURADO ? -8 : 0) + (b.jeito() == Jeito.ESTOURADO ? -8 : 0), 5, 95);
 		o.add(new Opcao(Atitude.SINCERA, ouviuA && ouviuB ? "O que eu ouvi foi isto: " + k.comum + "." : "Calma. Vocês dois se gostam, não vale a pena.", c, () -> sp.getRandom().nextInt(100) < c ? paz() : falhou()));
-		if (!antigo && Mediunidade.tem(sp, Faculdade.VIDENCIA))
+		if (!antigo && Mediunidade.tem(sp, Faculdade.SENSIBILIDADE))
 			o.add(op(Atitude.SILENCIO, "(Sentir o que há entre os dois)", () -> {
 				antigo = true;
 				return mesa("Que foi? Você ficou em silêncio de repente...", "Um laço antigo, de afeto e de mágoa. Não há culpado à vista, só uma chance nova. Dizer mais do que isso seria acusar.", false);

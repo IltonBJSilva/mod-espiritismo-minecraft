@@ -18,7 +18,6 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.player.Player;
@@ -78,7 +77,7 @@ public class PersonagemEntity extends PathfinderMob {
 	protected void registerGoals() {
 		goalSelector.addGoal(0, new FloatGoal(this));
 		goalSelector.addGoal(1, new AtencaoRespeitosaGoal(this, 3.5));
-		goalSelector.addGoal(2, new LookAtPlayerGoal(this, Player.class, 6F));
+		goalSelector.addGoal(2, new net.mcreator.modespiritismominecraft.espiritismo.npc.OlharQuemNotaGoal(this, 6F));
 		goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(this, 0.4, 0.01F));
 		goalSelector.addGoal(4, new RandomLookAroundGoal(this));
 	}

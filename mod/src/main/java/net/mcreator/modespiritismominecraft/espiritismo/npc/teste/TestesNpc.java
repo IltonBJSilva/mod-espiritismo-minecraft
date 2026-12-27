@@ -161,6 +161,8 @@ public final class TestesNpc {
 	/** A prece só abre a conversa: é preciso escutar, esperar e estar mudando também. */
 	private static void dialogo(GameTestHelper helper) {
 		Player p = jogador(helper, new Vec3(0.5, 1, 1.5));
+		// Quem não vê nem ouve segue por outro caminho, só com a prece (perc_prece_ajuda_sem_que_se_saiba).
+		p.setData(net.mcreator.modespiritismominecraft.espiritismo.mediunidade.RegistroMediunidade.FACULDADES, net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Faculdade.VIDENCIA.bit());
 		EspiritoEntity o = helper.spawn(NpcApi.OBSESSOR.get(), new Vec3(0.5, 2, 0.5));
 		for (int i = 0; i < 5; i++)
 			helper.assertTrue(Espiritos.aproximar(o, p), "a prece chega até ele");

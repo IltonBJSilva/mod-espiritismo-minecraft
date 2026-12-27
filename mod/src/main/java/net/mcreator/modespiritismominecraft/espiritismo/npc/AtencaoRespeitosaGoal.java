@@ -4,6 +4,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.PathfinderMob;
 
+import net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Mediunidade;
+
 import javax.annotation.Nullable;
 
 import java.util.EnumSet;
@@ -29,7 +31,7 @@ public class AtencaoRespeitosaGoal extends Goal {
 	@Override
 	public boolean canUse() {
 		alvo = mob.level().getNearestPlayer(mob, raio);
-		return alvo != null && !alvo.isSpectator() && mob.hasLineOfSight(alvo);
+		return alvo != null && !alvo.isSpectator() && Mediunidade.notado(mob, alvo) && mob.hasLineOfSight(alvo);
 	}
 
 	@Override

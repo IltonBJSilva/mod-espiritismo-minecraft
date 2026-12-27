@@ -74,7 +74,7 @@ public final class Ambientes {
 	}
 
 	public static boolean percebe(Player p) {
-		return Estados.noPlanoEspiritual(p) || Mediunidade.tem(p, Faculdade.VIDENCIA);
+		return Mediunidade.emEspirito(p) || Mediunidade.verTodos(p) || Mediunidade.tem(p, Faculdade.VIDENCIA);
 	}
 
 	/** A casa em que {@code onde} está (ou na porta dela), ou null. */

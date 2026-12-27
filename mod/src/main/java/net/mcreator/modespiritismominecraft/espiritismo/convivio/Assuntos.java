@@ -257,10 +257,10 @@ final class Assuntos implements Dialogo.Extras {
 
 	// ================================================================ Desavença antiga
 
-	/** Uma antipatia sem motivo conhecido. Quem percebe a camada espiritual sente que é antiga, e nada além disso. */
+	/** Uma antipatia sem motivo conhecido. Quem tem a sensibilidade sente que é antiga, e nada além disso. */
 	private Quadro antiga(Dialogo d) {
 		Pessoa x = d.m.outro();
-		boolean percebe = Mediunidade.tem(sp, Faculdade.VIDENCIA);
+		boolean percebe = Mediunidade.tem(sp, Faculdade.SENSIBILIDADE); // sentir não é ver: a vidência não dá isto
 		List<Opcao> o = new ArrayList<>();
 		o.add(d.tom(Atitude.PRATICA, "Tente só um bom dia. Sem assunto, sem cobrança.", () -> paz(d, x, "Um bom dia. Isso eu consigo. Amanhã eu conto como foi.", ""), () -> menu(d, "Já tentei. Saiu mais \"dia\" do que \"bom\".", mudou(v.mudar(1)))));
 		if (percebe)

@@ -318,7 +318,7 @@ public final class Programa {
 			if (nomes.size() >= 6 || s.isEmpty() || !s.chars().allMatch(Character::isDigit) || s.length() > 9)
 				continue;
 			Entity e = p.level().getEntity(Integer.parseInt(s));
-			if (e == null || e.distanceTo(p) > 48 || e instanceof FiguraEntity f && f.espirito() && !Estados.encarnado(p))
+			if (e == null || e.distanceTo(p) > 48 || net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Mediunidade.ehEspirito(e))
 				continue;
 			if (e instanceof Falante f && f.pessoa() != null)
 				nomes.add(f.pessoa().nomeCompleto());

@@ -8,7 +8,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
-import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -224,7 +223,7 @@ public class MoradorEntity extends PathfinderMob {
 		this.goalSelector.addGoal(2, new OpenDoorGoal(this, true));
 		this.goalSelector.addGoal(2, new RotinaGoal(this));
 		this.goalSelector.addGoal(2, rotina = new RotinaCidadaoGoal(this));
-		this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 6F));
+		this.goalSelector.addGoal(3, new net.mcreator.modespiritismominecraft.espiritismo.npc.OlharQuemNotaGoal(this, 6F));
 		this.goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 0.4, 0.02F));
 		this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
 	}

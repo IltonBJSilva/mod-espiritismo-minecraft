@@ -67,8 +67,8 @@ public final class Conversas {
 		if (!(e instanceof Falante f) || !(e.level() instanceof ServerLevel l) || f.pessoa() == null)
 			return false;
 		if (!Estados.encarnado(jogador)) {
-			// Quem está na carne não ouve um Espírito; no máximo sente alguma coisa.
-			jogador.sendOverlayMessage(Component.literal(f.pessoa().nome() + " não percebe você. Só ajeita a gola, como quem sentiu um vento.").withStyle(ChatFormatting.LIGHT_PURPLE));
+			// Quem está na carne e não é médium não vê, não ouve e não sente um Espírito.
+			jogador.sendOverlayMessage(Component.literal(f.pessoa().nome() + " não percebe você e segue o que estava fazendo.").withStyle(ChatFormatting.LIGHT_PURPLE));
 			return false;
 		}
 		f.parar(jogador.position(), 70);
