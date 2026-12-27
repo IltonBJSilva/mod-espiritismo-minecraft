@@ -199,18 +199,17 @@ public final class TestesMediunidade {
 		helper.assertValueEqual(Mediunidade.percepcao(EnumSet.of(Faculdade.VIDENCIA), 0, false, false, 40), Mediunidade.Percepcao.NENHUMA, "vidência tem alcance");
 		helper.assertTrue(Faculdade.VIDENCIA.alcance(100) > Faculdade.VIDENCIA.alcance(0), "desenvolvimento amplia o alcance");
 		helper.assertValueEqual(Mediunidade.percepcao(EnumSet.of(Faculdade.AUDIENCIA), 0, false, false, 5), Mediunidade.Percepcao.OUVE, "audiência ouve, não vê");
-		helper.assertValueEqual(Mediunidade.percepcao(EnumSet.of(Faculdade.INTUICAO), 0, false, false, 5), Mediunidade.Percepcao.PRESSENTE, "intuição pressente");
+		helper.assertValueEqual(Mediunidade.percepcao(EnumSet.of(Faculdade.INTUICAO), 0, false, false, 5), Mediunidade.Percepcao.NENHUMA, "a intuição não denuncia Espírito nenhum");
 		helper.assertValueEqual(Mediunidade.percepcao(EnumSet.of(Faculdade.SENSIBILIDADE), 0, false, false, 5), Mediunidade.Percepcao.PRESSENTE, "sensibilidade pressente");
 		helper.assertValueEqual(Mediunidade.percepcao(EnumSet.of(Faculdade.PSICOGRAFIA), 0, false, false, 5), Mediunidade.Percepcao.NENHUMA, "psicografia é contextual");
 		helper.assertValueEqual(Mediunidade.percepcao(nada, 0, true, false, 5), Mediunidade.Percepcao.VE, "no plano espiritual todos veem");
-		helper.assertValueEqual(Mediunidade.percepcao(nada, 0, false, true, 5), Mediunidade.Percepcao.VE, "manifestação ostensiva é vista por todos");
+		helper.assertValueEqual(Mediunidade.percepcao(nada, 0, false, true, 5), Mediunidade.Percepcao.NENHUMA, "nenhuma manifestação aparece a quem não é médium");
 		helper.assertValueEqual(Mediunidade.percepcao(EnumSet.of(Faculdade.VIDENCIA, Faculdade.AUDIENCIA), 0, false, false, 14), Mediunidade.Percepcao.OUVE,
 				"fora do alcance da vidência, a audiência ainda ouve");
 		helper.succeed();
 	}
 
 	private static void percepcaoEntidade(GameTestHelper helper) {
-		// makeMockPlayer = sobrevivência (o mock de ServerPlayer é sempre criativo, e o criativo vê tudo por conveniência)
 		Player comum = sobrevivencia(helper, 1, 1);
 		Player vidente = sobrevivencia(helper, 2, 1);
 		{
@@ -223,9 +222,6 @@ public final class TestesMediunidade {
 			helper.assertTrue(Mediunidade.percebe(comum, comum), "entidades comuns (o próprio jogador) são sempre vistas");
 			var trabalhador = helper.spawn(NpcApi.DIRIGENTE.get(), new Vec3(3.5, 1, 1.5));
 			helper.assertTrue(Mediunidade.percebe(comum, trabalhador), "encarnados (trabalhadores) são vistos por todos");
-			o.definirManifesto(true);
-			helper.assertTrue(Mediunidade.percebe(comum, o), "manifestação ostensiva");
-			o.definirManifesto(false);
 			// Desdobrado no sono: vive o plano espiritual e percebe
 			Estados.forcar(comum, EM_VISITA_ASSISTIDA, "teste");
 			helper.assertTrue(Mediunidade.percebe(comum, o), "no desdobramento, percebe");
