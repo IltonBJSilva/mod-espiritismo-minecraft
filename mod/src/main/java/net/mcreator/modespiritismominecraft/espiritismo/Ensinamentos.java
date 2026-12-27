@@ -40,7 +40,7 @@ public final class Ensinamentos {
 	public static final List<String> CHICO = List.of(
 			"Os amigos espirituais pedem que você não desanime. Siga fazendo o bem.",
 			"Quando a moralidade está baixa, Espíritos imperfeitos encontram as portas abertas. Ore, vigie os pensamentos e faça o bem: é assim que as portas se fecham.",
-			"Se escolheu ser médium, use a Psicografia com humildade: nem todo espírito que se comunica é sério.",
+			"Quem escreve como médium precisa de estudo e humildade: nem toda mensagem recebida é séria.",
 			"Há moradores precisando de ajuda. Negociar com honestidade também é caridade.",
 			"Descanse quando a energia espiritual acabar. Ela volta mais rápido para quem vive no bem.");
 

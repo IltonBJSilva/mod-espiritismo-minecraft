@@ -7,7 +7,7 @@ import net.minecraft.ChatFormatting;
 
 import net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Mediunidade;
 import net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Faculdade;
-import net.mcreator.modespiritismominecraft.espiritismo.estado.Estados;
+import net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Pensamentos;
 
 import javax.annotation.Nullable;
 
@@ -31,27 +31,45 @@ public final class Falas {
 		player.sendSystemMessage(Component.literal("<" + nome + "> ").withStyle(corNome).append(Component.literal(fala).withStyle(ChatFormatting.WHITE)));
 	}
 
+	/** Quem vê ou ouve este Espírito sabe que ele está ali. */
+	public static boolean identifica(Player player, @Nullable EspiritoEntity fonte) {
+		return fonte != null && (Mediunidade.ve(player, fonte) || Mediunidade.ouve(player, fonte));
+	}
+
+	/** O que a vidência mostra quando o Espírito fala: lábios que se movem sem som. */
+	public static String gesto(EspiritoEntity.Tipo tipo) {
+		return switch (tipo) {
+			case MENTOR -> "Ele sorri, move os lábios sem som e leva a mão ao peito.";
+			case SOCORRISTA -> "Ele move os lábios sem som e estende a mão, com calma.";
+			case OBSESSOR -> "Ele move os lábios sem som, com o rosto fechado e os punhos cerrados.";
+			case SOFREDOR -> "Ele move os lábios sem som. Abraça o próprio corpo, como quem sente frio.";
+			case ZOMBETEIRO -> "Ele move os lábios sem som, faz caretas e aponta para todo lado.";
+		};
+	}
+
 	/**
-	 * Fala de um Espírito, conforme a PERCEPÇÃO de quem recebe (PROMPT V3 §8): quem vê ou ouve o Espírito recebe a fala
-	 * com o nome de quem fala; quem não tem essa percepção recebe a mesma ideia como um PENSAMENTO — a influência dos
-	 * Espíritos sobre os pensamentos é de todos (LE, q. 459), e só o médium ostensivo a identifica. Com intuição, um
-	 * pensamento estranho vem acompanhado de um alerta discreto (discernimento — LM, 2ª parte, cap. XXIV).
+	 * Fala de um Espírito, conforme a faculdade de quem está perto: quem OUVE recebe as palavras (e só sabe de quem são se
+	 * também vê); quem só VÊ recebe os gestos. Os outros não recebem nada, nem sabem que houve uma fala: a influência
+	 * fica para o próximo pensamento, que parece da própria pessoa (LE, q. 459; ver {@code mediunidade.Pensamentos}).
 	 *
 	 * @param fonte o Espírito que fala (para a distância/percepção), ou null para usar só as faculdades do jogador
 	 */
 	public static void falarEspirito(Player player, @Nullable EspiritoEntity fonte, EspiritoEntity.Tipo tipo, String fala) {
-		Mediunidade.Percepcao per = fonte != null ? Mediunidade.percepcao(player, fonte)
-				: Estados.noPlanoEspiritual(player) || Mediunidade.tem(player, Faculdade.VIDENCIA) || Mediunidade.tem(player, Faculdade.AUDIENCIA) ? Mediunidade.Percepcao.OUVE : Mediunidade.Percepcao.NENHUMA;
-		if (per == Mediunidade.Percepcao.VE || per == Mediunidade.Percepcao.OUVE) {
-			falar(player, tipo.nome, fala, tipo.cor);
-			return;
-		}
-		boolean bom = tipo == EspiritoEntity.Tipo.MENTOR || tipo == EspiritoEntity.Tipo.SOCORRISTA;
-		Component texto = Component.literal(bom ? "Um bom pensamento lhe ocorre: " : "Um pensamento lhe passa pela mente: ").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC)
-				.append(Component.literal(fala).withStyle(ChatFormatting.WHITE, ChatFormatting.ITALIC));
-		player.sendSystemMessage(texto);
-		if (!bom && tipo != EspiritoEntity.Tipo.SOFREDOR && Mediunidade.tem(player, Faculdade.INTUICAO))
-			player.sendOverlayMessage(Component.literal("Sua intuição alerta: essa ideia não parece sua. Examine-a com calma.").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC));
+		boolean livre = Mediunidade.emEspirito(player) || Mediunidade.verTodos(player);
+		boolean ve = fonte != null ? Mediunidade.ve(player, fonte) : livre || Mediunidade.tem(player, Faculdade.VIDENCIA);
+		boolean ouve = fonte != null ? Mediunidade.ouve(player, fonte) : livre || Mediunidade.tem(player, Faculdade.AUDIENCIA);
+		if (ouve)
+			falar(player, ve ? tipo.nome : "Uma voz", fala, ve ? tipo.cor : ChatFormatting.GRAY);
+		else if (ve)
+			narrar(player, gesto(tipo));
+		if (!Mediunidade.emEspirito(player))
+			switch (tipo) {
+				case MENTOR, SOCORRISTA -> Pensamentos.influenciar(player, Pensamentos.Rumo.BOM);
+				case OBSESSOR -> Pensamentos.influenciar(player, Pensamentos.Rumo.MAU);
+				case ZOMBETEIRO -> Pensamentos.influenciar(player, Pensamentos.Rumo.BOBO);
+				case SOFREDOR -> {
+				}
+			}
 	}
 
 	public static void narrar(Player player, String texto) {

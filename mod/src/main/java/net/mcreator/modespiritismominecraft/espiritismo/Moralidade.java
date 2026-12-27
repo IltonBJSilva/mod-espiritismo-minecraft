@@ -178,6 +178,7 @@ public final class Moralidade {
 	public static void alterar(Player player, int delta, String motivo) {
 		if (delta == 0 || player.level().isClientSide())
 			return;
+		net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Pensamentos.agiu(player, delta);
 		int antes = get(player);
 		set(player, antes + delta);
 		int depois = get(player);
@@ -190,9 +191,9 @@ public final class Moralidade {
 
 		if (antes < ALTA && depois >= ALTA) {
 			Jornada.conquista(player, "elevado");
-			player.sendSystemMessage(Component.literal("Você sente uma presença benfeitora ao seu lado. Sua moralidade está elevada.").withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC));
+			player.sendSystemMessage(Component.literal("Você anda em paz com a própria consciência. Sua moralidade está elevada.").withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC));
 		} else if (antes > BAIXA && depois <= BAIXA)
-			player.sendSystemMessage(Component.literal("Um peso sombrio envolve seus pensamentos... Espíritos imperfeitos se aproximam.").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
+			player.sendSystemMessage(Component.literal("Você anda irritado consigo e com os outros. Sua moralidade está baixa.").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
 	}
 
 	/**

@@ -81,7 +81,7 @@ public final class Prece {
 		for (Holder<MobEffect> ef : EFEITOS_OBSESSAO)
 			if (player.hasEffect(ef)) {
 				player.removeEffect(ef);
-				player.sendOverlayMessage(Component.literal("A prece dissipa a influência negativa.").withStyle(ChatFormatting.AQUA));
+				player.sendOverlayMessage(Component.literal("Você respira fundo. A cabeça fica mais leve.").withStyle(ChatFormatting.AQUA));
 				break;
 			}
 		player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1, false, false, true));
@@ -89,21 +89,20 @@ public final class Prece {
 		net.mcreator.modespiritismominecraft.espiritismo.som.Sons.prece(player);
 
 		// Esclarece Espíritos imperfeitos/sofredores próximos.
-		int ajudados = 0;
 		// "Paciente não ajuda paciente": quem precisa de cuidado ora por si; só obsessores (que o perturbam) ainda podem ouvir.
 		boolean podeAjudar = net.mcreator.modespiritismominecraft.espiritismo.estado.Estados.podeSocorrer(player);
 		for (EspiritoEntity e : level.getEntitiesOfClass(EspiritoEntity.class, player.getBoundingBox().inflate(RAIO), e -> e.tipo().esclarecivel())) {
 			if (!podeAjudar && e.tipo() != EspiritoEntity.Tipo.OBSESSOR)
 				continue;
 			boolean aceita = e.tipo() == EspiritoEntity.Tipo.SOFREDOR || player.getRandom().nextInt(100) < chance(player);
-			if (aceita && Espiritos.aproximar(e, player))
-				ajudados++;
-			else if (!aceita)
+			if (aceita)
+				Espiritos.aproximar(e, player);
+			else if (Falas.identifica(player, e))
 				Falas.falarEspirito(player, e, e.tipo(), "Hunf... palavras bonitas não me convencem. Ainda.");
 		}
 		Moralidade.ganhoRotina(player, 1, "Orou com sinceridade");
-		if (ajudados == 0)
-			player.sendSystemMessage(Component.literal("Uma sensação de paz o envolve.").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+		// Sempre a mesma frase, haja ou não um Espírito por perto.
+		player.sendSystemMessage(Component.literal("Uma sensação de paz envolve você.").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
 		for (Consumer<Player> gancho : AO_ORAR) {
 			try {
 				gancho.accept(player);

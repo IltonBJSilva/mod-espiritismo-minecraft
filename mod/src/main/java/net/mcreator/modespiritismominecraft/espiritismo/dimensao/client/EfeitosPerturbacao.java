@@ -165,7 +165,8 @@ public final class EfeitosPerturbacao {
 		if (p == null || mc.level == null || mc.isPaused())
 			return;
 		float in = intensidade(p);
-		if (in <= 0.3F) {
+		// Na Terra, a mente inquieta não tem vozes: isso é do plano espiritual.
+		if (in <= 0.3F || !net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Mediunidade.emEspirito(p)) {
 			proximoSussurro = Math.max(proximoSussurro, 100);
 			return;
 		}

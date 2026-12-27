@@ -13,6 +13,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.ChatFormatting;
 
+import net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Faculdade;
+import net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Mediunidade;
+
 import net.mcreator.modespiritismominecraft.entity.AllanKardecEntity;
 
 import java.util.List;
@@ -121,7 +124,9 @@ public final class Habilidades {
 		RandomSource r = player.getRandom();
 		ServerLevel level = (ServerLevel) player.level();
 		level.playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0F, 0.8F);
-		player.sendSystemMessage(Component.literal("✎ Psicografia").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.BOLD));
+		// A classe é um trabalho, não uma faculdade: quem não escreve estuda as mensagens que outros médiuns receberam.
+		boolean escreve = Mediunidade.tem(player, Faculdade.PSICOGRAFIA) || Mediunidade.emEspirito(player);
+		player.sendSystemMessage(Component.literal(escreve ? "✎ Psicografia" : "✎ Estudo do caderno do Centro").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.BOLD));
 
 		if (sucesso(player)) {
 			List<Monster> perigos = level.getEntitiesOfClass(Monster.class, new AABB(player.blockPosition()).inflate(32));
@@ -132,10 +137,14 @@ public final class Habilidades {
 				Monster m = perigos.stream().min((a, b) -> Double.compare(a.distanceToSqr(player), b.distanceToSqr(player))).get();
 				alerta = "Cuidado: " + perigos.size() + " presença(s) hostil(is) por perto, a mais próxima ao " + direcao(player, m.getX(), m.getZ()) + ".";
 			}
-			player.sendSystemMessage(Component.literal("Um Espírito benfeitor escreve: “" + Ensinamentos.aleatorio(MENSAGENS_BENFEITORAS, r) + "”").withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC));
+			player.sendSystemMessage(Component.literal((escreve ? "Um Espírito benfeitor escreve: “" : "Mensagem recebida por outro médium: “") + Ensinamentos.aleatorio(MENSAGENS_BENFEITORAS, r) + "”").withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC));
 			player.sendSystemMessage(Component.literal(alerta).withStyle(ChatFormatting.YELLOW));
 		} else {
 			// Falha: um Espírito leviano interfere (doc: "Espíritos Levianos ... procuram enganar").
+			if (!escreve) {
+				player.sendSystemMessage(Component.literal("O grupo guardou esta como exemplo do que não aceitar: “" + Ensinamentos.aleatorio(MENSAGENS_LEVIANAS, r) + "”").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC));
+				return;
+			}
 			player.sendSystemMessage(Component.literal("Um Espírito leviano interfere: “" + Ensinamentos.aleatorio(MENSAGENS_LEVIANAS, r) + "”").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC));
 			if (Moralidade.get(player) <= Moralidade.BAIXA) {
 				player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 160, 0));

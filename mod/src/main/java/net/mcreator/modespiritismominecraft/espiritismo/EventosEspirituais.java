@@ -183,7 +183,7 @@ public final class EventosEspirituais {
 
 			level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 1.0F, 1.0F);
 			net.mcreator.modespiritismominecraft.espiritismo.som.Sons.aguaFluidificada(level, player.blockPosition());
-			player.sendSystemMessage(Component.literal(nocivos.isEmpty() ? "Uma sensação de paz percorre seu corpo." : "Os fluidos benéficos trazem alívio. Para afastar de vez as más influências: prece e reforma íntima.")
+			player.sendSystemMessage(Component.literal(nocivos.isEmpty() ? "Uma sensação de paz percorre seu corpo." : "A água traz alívio. Para a paz durar: prece, descanso e atitudes novas.")
 					.withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC));
 			Moralidade.alterarEnergia(player, 25);
 			if (pronto(player, "agua", 2400))
@@ -524,18 +524,18 @@ public final class EventosEspirituais {
 			return;
 		int moral = Moralidade.get(player);
 		if (moral >= Moralidade.ALTA) {
-			// Alta moralidade: assistência dos bons Espíritos (regeneração leve)
+			// Alta moralidade: consciência tranquila, corpo que se refaz (regeneração leve)
 			if (player.getHealth() < player.getMaxHealth())
 				player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0, true, false, true));
 		} else if (moral <= Moralidade.BAIXA && player.getRandom().nextFloat() < (Moralidade.classe(player) == ClasseEspiritual.TRABALHADOR ? 0.07F : 0.15F)) {
-			// Trabalhador Espiritual: "Resiliência" — metade da chance de obsessão.
-			// Baixa moralidade: influências obsessivas (doc: Obsessões Espirituais)
+			// Trabalhador Espiritual: "Resiliência" — metade da chance.
+			// Baixa moralidade: a pessoa se cansa. O que há por trás (doc: Obsessões Espirituais) ela não fica sabendo.
 			switch (player.getRandom().nextInt(3)) {
 				case 0 -> player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 160, 0));
 				case 1 -> player.addEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE, 200, 0));
-				default -> player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0));
+				default -> player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 160, 0));
 			}
-			player.sendOverlayMessage(Component.literal("Você ouve sussurros perturbadores...").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
+			net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Pensamentos.mostrar(player, "Que cansaço. Nada rende hoje.");
 		}
 	}
 

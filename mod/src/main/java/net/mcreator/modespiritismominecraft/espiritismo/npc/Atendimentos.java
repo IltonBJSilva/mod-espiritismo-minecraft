@@ -113,27 +113,32 @@ public final class Atendimentos {
 	public static void conversar(Player p, EspiritoEntity e) {
 		Tipo tipo = e.tipo();
 		switch (tipo) {
-			case MENTOR -> Falas.falar(p, tipo.nome, Falas.aleatorio(Falas.MENTOR, p.getRandom()), tipo.cor);
+			case MENTOR -> Falas.falarEspirito(p, e, tipo, Falas.aleatorio(Falas.MENTOR, p.getRandom()));
 			case OBSESSOR -> {
 				if (e.confianca() > 0) {
 					Espiritos.dialogar(p, e);
 					return;
 				}
-				Falas.falar(p, tipo.nome, Falas.aleatorio(Falas.OBSESSOR_CONVERSA, p.getRandom()), tipo.cor);
-				Falas.narrar(p, Falas.DICA_OBSESSOR);
+				Falas.falarEspirito(p, e, tipo, Falas.aleatorio(Falas.OBSESSOR_CONVERSA, p.getRandom()));
+				dica(p, e, Falas.DICA_OBSESSOR);
 			}
 			case SOFREDOR -> {
-				Falas.falar(p, tipo.nome, e.emResgate() ? "Eles vieram... vieram me buscar..." : Falas.aleatorio(Falas.SOFREDOR, p.getRandom()), tipo.cor);
+				Falas.falarEspirito(p, e, tipo, e.emResgate() ? "Eles vieram... vieram me buscar..." : Falas.aleatorio(Falas.SOFREDOR, p.getRandom()));
 				if (!e.emResgate())
-					Falas.narrar(p, Falas.DICA_SOFREDOR);
+					dica(p, e, Falas.DICA_SOFREDOR);
 			}
 			case ZOMBETEIRO -> {
-				Falas.falar(p, tipo.nome, Falas.aleatorio(Falas.ZOMBETEIRO_DICAS, p.getRandom()), tipo.cor);
-				Falas.narrar(p, Falas.DICA_ZOMBETEIRO);
+				Falas.falarEspirito(p, e, tipo, Falas.aleatorio(Falas.ZOMBETEIRO_DICAS, p.getRandom()));
+				dica(p, e, Falas.DICA_ZOMBETEIRO);
 				e.prolongar(200); // atenção alimenta a zombaria
 			}
-			case SOCORRISTA -> Falas.falar(p, tipo.nome, Falas.aleatorio(Falas.SOCORRISTA, p.getRandom()), tipo.cor);
+			case SOCORRISTA -> Falas.falarEspirito(p, e, tipo, Falas.aleatorio(Falas.SOCORRISTA, p.getRandom()));
 		}
+	}
+
+	/** Só pelas palavras se sabe com quem se fala; a vidência sozinha não diz se o Espírito é sério (LM, cap. XXIV). */
+	private static void dica(Player p, EspiritoEntity e, String texto) {
+		Falas.narrar(p, net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Mediunidade.ouve(p, e) ? texto : "Ver não basta para saber o que alguém quer. Uma prece sincera (tecla B) ajuda, seja quem for.");
 	}
 
 	// ---------------------------------------------------------------- Passe

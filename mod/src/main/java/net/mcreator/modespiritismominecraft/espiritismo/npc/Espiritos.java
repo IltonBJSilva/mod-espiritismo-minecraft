@@ -2,11 +2,7 @@ package net.mcreator.modespiritismominecraft.espiritismo.npc;
 
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.effect.MobEffects;
@@ -16,10 +12,13 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.chat.Component;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.ChatFormatting;
 
+import net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Mediunidade;
+import net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Pensamentos;
+import net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Sinais;
+import net.mcreator.modespiritismominecraft.espiritismo.dimensao.Perturbacao;
 import net.mcreator.modespiritismominecraft.espiritismo.Moralidade;
 
 import javax.annotation.Nullable;
@@ -78,29 +77,31 @@ public final class Espiritos {
 			return false;
 		// "Paciente não ajuda paciente": amparar um sofredor exige estar bem.
 		if (quem != null && e.tipo() == EspiritoEntity.Tipo.SOFREDOR && !net.mcreator.modespiritismominecraft.espiritismo.estado.Estados.podeSocorrer(quem)) {
-			quem.sendSystemMessage(net.minecraft.network.chat.Component.literal(net.mcreator.modespiritismominecraft.espiritismo.estado.Estados.MSG_PRECISA_CUIDADO).withStyle(net.minecraft.ChatFormatting.AQUA));
+			if (Falas.identifica(quem, e))
+				quem.sendSystemMessage(net.minecraft.network.chat.Component.literal(net.mcreator.modespiritismominecraft.espiritismo.estado.Estados.MSG_PRECISA_CUIDADO).withStyle(net.minecraft.ChatFormatting.AQUA));
 			return false;
 		}
 		switch (e.tipo()) {
 			case OBSESSOR -> {
 				EspiritoEntity sofredor = criar(level, Tipo.SOFREDOR, e.position(), null, -1);
-				level.sendParticles(ParticleTypes.LARGE_SMOKE, e.getX(), e.getY() + 1, e.getZ(), 15, 0.3, 0.6, 0.3, 0.02);
+				boolean sabe = quem != null && Falas.identifica(quem, e);
+				Sinais.luz(e, ParticleTypes.LARGE_SMOKE, 15, 0.3, 0.6, 0.3, 0.02);
 				e.discard();
 				if (sofredor == null)
 					return false;
 				sofredor.iniciarResgate();
-				if (quem != null) {
+				if (sabe) {
 					Falas.falarEspirito(quem, sofredor, Tipo.SOFREDOR, "Eu só lhe quis mal, e você ficou para me ouvir... Estou tão cansado.");
 					Falas.narrar(quem, "Ouvido com paciência, ele reconhece o próprio sofrimento. Ele também é um irmão que precisa de ajuda, e um socorrista vem buscá-lo.");
-					Moralidade.ganhoRotina(quem, 5, "Ajudou um obsessor a se esclarecer");
 				}
+				bem(quem, sabe, 5, "Ajudou um obsessor a se esclarecer");
 				return true;
 			}
 			case ZOMBETEIRO -> {
-				if (quem != null) {
+				boolean sabe = quem != null && Falas.identifica(quem, e);
+				if (sabe)
 					Falas.falarEspirito(quem, e, Tipo.ZOMBETEIRO, "Está bem, está bem! Já entendi... vou procurar algo útil para fazer.");
-					Moralidade.ganhoRotina(quem, 2, "Respondeu à zombaria com uma prece");
-				}
+				bem(quem, sabe, 2, "Respondeu à zombaria com uma prece");
 				e.sumir(level);
 				return true;
 			}
@@ -108,16 +109,26 @@ public final class Espiritos {
 				if (e.emResgate())
 					return false;
 				e.iniciarResgate();
-				if (quem != null) {
+				boolean sabe = quem != null && Falas.identifica(quem, e);
+				if (sabe)
 					Falas.falarEspirito(quem, e, Tipo.SOFREDOR, "Que alívio... sinto um calor bom. Obrigado...");
-					Moralidade.ganhoRotina(quem, 3, "Orou por um Espírito sofredor");
-				}
+				bem(quem, sabe, 3, "Orou por um Espírito sofredor");
 				return true;
 			}
 			default -> {
 				return false;
 			}
 		}
+	}
+
+	/** O bem feito a um Espírito conta do mesmo jeito. Quem não o percebe não fica sabendo: vale como caridade discreta. */
+	private static void bem(@Nullable Player quem, boolean sabe, int quanto, String motivo) {
+		if (quem == null)
+			return;
+		if (sabe)
+			Moralidade.ganhoRotina(quem, quanto, motivo);
+		else
+			Moralidade.caridadeOculta(quem, quanto);
 	}
 
 	/** Conversas necessárias depois que a prece abre a porta. */
@@ -127,7 +138,8 @@ public final class Espiritos {
 
 	/**
 	 * A prece e a palavra amiga chegam até o Espírito. Com o obsessor elas só abrem a conversa: esclarecer pede também
-	 * paciência, diálogo e mudança de quem sofre a influência (LM, cap. XXIII, itens 249 a 254).
+	 * paciência, diálogo e mudança de quem sofre a influência (LM, cap. XXIII, itens 249 a 254). Para quem não o percebe, orar
+	 * outras vezes e mudar a própria vida fazem o mesmo caminho, sem que a pessoa saiba.
 	 *
 	 * @return true se o Espírito foi tocado
 	 */
@@ -140,30 +152,41 @@ public final class Espiritos {
 			e.confianca(1);
 			e.expirarEm(12000);
 			e.prolongar(12000);
-			Falas.falarEspirito(quem, e, Tipo.OBSESSOR, "Você... ora por mim? Ninguém faz isso. O que quer comigo?");
-			Falas.narrar(quem, "A prece abriu uma porta, e ele parou de perturbar. Agora chegue perto e converse (botão direito): escutar com paciência também é caridade.");
-		} else
-			Falas.narrar(quem, "A prece o acalma. O que ele precisa agora é ser ouvido: converse com ele (botão direito).");
+			if (Falas.identifica(quem, e)) {
+				Falas.falarEspirito(quem, e, Tipo.OBSESSOR, "Você... ora por mim? Ninguém faz isso. O que quer comigo?");
+				Falas.narrar(quem, "A prece abriu uma porta, e ele parou de perturbar. " + (Mediunidade.ve(quem, e) ? "Agora chegue perto e converse (botão direito)" : "Agora chegue perto, agache e escute em silêncio")
+						+ ": escutar com paciência também é caridade.");
+			}
+		} else if (Falas.identifica(quem, e))
+			Falas.narrar(quem, "A prece o acalma. O que ele precisa agora é ser ouvido: " + (Mediunidade.ve(quem, e) ? "converse com ele (botão direito)." : "agache perto da voz e escute em silêncio."));
+		else
+			dialogar(quem, e);
 		return true;
 	}
 
 	/** Diálogo com o obsessor já tocado pela prece. Só se esclarece quem é ouvido, e o jogador também precisa mudar. */
 	static void dialogar(Player p, EspiritoEntity e) {
 		long agora = e.level().getGameTime();
+		boolean sabe = Falas.identifica(p, e);
 		if (agora < e.proximaConversa()) {
-			Falas.narrar(p, "Ele está em silêncio, pensando no que ouviu. Dê um tempo a ele.");
+			if (sabe)
+				Falas.narrar(p, "Ele está em silêncio, pensando no que ouviu. Dê um tempo a ele.");
 			return;
 		}
 		e.proximaConversa(agora + PAUSA_CONVERSA);
 		if (e.confianca() == 1) {
 			e.confianca(2);
-			Falas.falarEspirito(p, e, Tipo.OBSESSOR, "Fui ferido há muito tempo. A raiva foi tudo o que me sobrou, e eu a joguei em você.");
-			Falas.narrar(p, "Você escuta sem discutir e sem acusar. Espere um pouco e volte a conversar.");
+			if (sabe) {
+				Falas.falarEspirito(p, e, Tipo.OBSESSOR, "Fui ferido há muito tempo. A raiva foi tudo o que me sobrou, e eu a joguei em você.");
+				Falas.narrar(p, "Você escuta sem discutir e sem acusar. Espere um pouco e volte a conversar.");
+			}
 			return;
 		}
 		if (Moralidade.get(p) <= MORAL_OBSESSOR) {
-			Falas.falarEspirito(p, e, Tipo.OBSESSOR, "Você fala de paz, mas a sua vida ainda se parece com a minha...");
-			Falas.narrar(p, "Ele só acredita no exemplo. Pratique o bem até sua moralidade passar de " + MORAL_OBSESSOR + " e volte a falar com ele.");
+			if (sabe) {
+				Falas.falarEspirito(p, e, Tipo.OBSESSOR, "Você fala de paz, mas a sua vida ainda se parece com a minha...");
+				Falas.narrar(p, "Ele só acredita no exemplo. Pratique o bem até sua moralidade passar de " + MORAL_OBSESSOR + " e volte a falar com ele.");
+			}
 			return;
 		}
 		e.confianca(CONFIANCA_PLENA);
@@ -188,8 +211,7 @@ public final class Espiritos {
 				mentor(level, p, vidaBaixa ? 0 : 3);
 		}
 		if (moral <= MORAL_OBSESSOR && escuro && r.nextInt(12) == 0 && semEspirito(level, p, Tipo.OBSESSOR) && Moralidade.pronto(p, "npc_obsessor", RECARGA_OBSESSOR)) {
-			if (criar(level, Tipo.OBSESSOR, aoRedor(p, 8), p, 6000) != null)
-				p.sendOverlayMessage(Component.literal("Você sente uma presença pesada acompanhando seus passos...").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
+			criar(level, Tipo.OBSESSOR, aoRedor(p, 8), p, 6000);
 		}
 		if (moral < MORAL_ZOMBETEIRO && r.nextInt(80) == 0 && semEspirito(level, p, Tipo.ZOMBETEIRO) && Moralidade.pronto(p, "npc_zombeteiro", RECARGA_ZOMBETEIRO)) {
 			EspiritoEntity z = criar(level, Tipo.ZOMBETEIRO, aoRedor(p, 5), p, 2400);
@@ -210,72 +232,65 @@ public final class Espiritos {
 		return level.getEntitiesOfClass(EspiritoEntity.class, p.getBoundingBox().inflate(48), e -> e.tipo() == tipo && p.getUUID().equals(e.alvo())).isEmpty();
 	}
 
-	/** Faz o Espírito protetor aparecer por ~30 s, com uma orientação e regeneração leve. */
+	/**
+	 * O Espírito protetor se aproxima por ~30 s, com uma orientação e um pouco de ânimo. Só o percebe quem tem a faculdade
+	 * para isso: os outros, no máximo, terão um bom pensamento mais tarde.
+	 */
 	@Nullable
 	public static EspiritoEntity mentor(ServerLevel level, Player p, int fala) {
 		EspiritoEntity m = criar(level, Tipo.MENTOR, aoRedor(p, EspiritoEntity.DISTANCIA_RESPEITOSA + 0.5), p, 600);
 		if (m == null)
 			return null;
-		level.sendParticles(ParticleTypes.END_ROD, m.getX(), m.getY() + 1, m.getZ(), 30, 0.3, 0.8, 0.3, 0.02);
-		level.playSound(null, m.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1F, 1.4F);
+		Sinais.luz(m, ParticleTypes.END_ROD, 30, 0.3, 0.8, 0.3, 0.02);
+		Sinais.som(m, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1F, 1.4F);
 		String texto = fala >= 0 && fala < Falas.MENTOR.size() ? Falas.MENTOR.get(fala) : Falas.aleatorio(Falas.MENTOR, p.getRandom());
 		Falas.falarEspirito(p, m, Tipo.MENTOR, texto);
-		p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
+		if (Mediunidade.emEspirito(p))
+			p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
+		else
+			Moralidade.alterarEnergia(p, 5); // sem ícone nem brilho: só um pouco mais de ânimo
 		return m;
 	}
 
 	// ---------------------------------------------------------------- Comportamentos
 
-	/** Obsessor: sussurra e aplica efeitos leves; vai embora de dia ou se o jogador elevar os pensamentos. */
+	/**
+	 * Obsessor: tenta puxar os pensamentos para baixo e cansa um pouco; vai embora de dia ou se a pessoa elevar os
+	 * pensamentos. Só quem ouve Espíritos escuta o que ele diz.
+	 */
 	static void tickObsessor(EspiritoEntity e, ServerLevel level, Player p) {
 		if (e.confianca() > 0)
 			return; // tocado pela prece: espera a conversa e já não perturba
 		if (level.isBrightOutside() && level.dimension() == Level.OVERWORLD || Moralidade.get(p) > 50) {
-			p.sendOverlayMessage(Component.literal("A presença sombria se afasta, sem afinidade com seus pensamentos.").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
+			if (Falas.identifica(p, e))
+				p.sendOverlayMessage(Component.literal("Ele se afasta, sem afinidade com seus pensamentos.").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
 			e.sumir(level);
 			return;
 		}
 		if ((e.tickCount + e.getId()) % 200 != 0)
 			return;
-		p.sendOverlayMessage(Component.literal(Falas.aleatorio(Falas.OBSESSOR_SUSSURROS, e.getRandom())).withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
-		if (e.getRandom().nextInt(3) == 0)
+		if (Mediunidade.ouve(p, e))
+			p.sendOverlayMessage(Component.literal(Falas.aleatorio(Falas.OBSESSOR_SUSSURROS, e.getRandom())).withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
+		if (!Mediunidade.emEspirito(p)) {
+			Pensamentos.influenciar(p, Pensamentos.Rumo.MAU);
+			if (e.getRandom().nextInt(3) == 0) {
+				Moralidade.alterarEnergia(p, -3);
+				Perturbacao.agravar(p, 1, 15);
+			}
+		} else if (e.getRandom().nextInt(3) == 0)
 			p.addEffect(e.getRandom().nextBoolean() ? new MobEffectInstance(MobEffects.SLOWNESS, 100, 0) : new MobEffectInstance(MobEffects.DARKNESS, 60, 0));
 	}
 
 	private static final List<SoundEvent> SUSTOS = List.of(SoundEvents.CREEPER_PRIMED, SoundEvents.GHAST_AMBIENT, SoundEvents.VEX_AMBIENT, SoundEvents.WITCH_CELEBRATE);
 
-	/** Zombeteiro: falsas dicas, sustos e "brincadeiras" com itens comuns (nunca destrói nada). */
+	/** Zombeteiro: falsas dicas e sustos para quem o ouve. Nos outros, só ideias bobas que parecem próprias. */
 	static void tickZombeteiro(EspiritoEntity e, ServerLevel level, Player p) {
 		if ((e.tickCount + e.getId()) % 160 != 0)
 			return;
 		var r = e.getRandom();
-		switch (r.nextInt(3)) {
-			case 0 -> Falas.falarEspirito(p, e, Tipo.ZOMBETEIRO, Falas.aleatorio(Falas.ZOMBETEIRO_DICAS, r));
-			case 1 -> {
-				Vec3 atras = p.position().subtract(p.getLookAngle().scale(2));
-				level.playSound(null, atras.x, atras.y, atras.z, SUSTOS.get(r.nextInt(SUSTOS.size())), SoundSource.HOSTILE, 0.8F, 1.0F);
-			}
-			default -> jogarItem(level, p, e);
-		}
-	}
-
-	/** Tira 1 unidade de um item comum do inventário principal e o põe no chão, perto do jogador. */
-	private static void jogarItem(ServerLevel level, Player p, EspiritoEntity e) {
-		var inv = p.getInventory();
-		for (int tentativa = 0; tentativa < 6; tentativa++) {
-			int slot = 9 + e.getRandom().nextInt(27); // só a mochila (não a barra de atalhos nem armadura)
-			ItemStack s = inv.getItem(slot);
-			if (s.isEmpty() || s.isEnchanted() || s.getRarity() != Rarity.COMMON || s.isDamageableItem()
-					|| !(s.getItem() instanceof BlockItem || s.getMaxStackSize() > 1) || BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace().equals(RegistroNpc.MODID))
-				continue;
-			ItemStack um = s.split(1);
-			Vec3 pos = p.position().add(e.getRandom().nextDouble() * 4 - 2, 0.5, e.getRandom().nextDouble() * 4 - 2);
-			ItemEntity item = new ItemEntity(level, pos.x, pos.y, pos.z, um);
-			item.setPickUpDelay(20);
-			level.addFreshEntity(item);
-			Falas.falarEspirito(p, e, Tipo.ZOMBETEIRO, "Opa! Caiu alguma coisa sua ali. Hihihi!");
-			return;
-		}
-		Falas.falarEspirito(p, e, Tipo.ZOMBETEIRO, Falas.aleatorio(Falas.ZOMBETEIRO_DICAS, e.getRandom()));
+		if (r.nextInt(3) == 0)
+			Sinais.som(e, SUSTOS.get(r.nextInt(SUSTOS.size())), SoundSource.NEUTRAL, 0.8F, 1.0F);
+		else
+			Falas.falarEspirito(p, e, Tipo.ZOMBETEIRO, Falas.aleatorio(Falas.ZOMBETEIRO_DICAS, r));
 	}
 }
