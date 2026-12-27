@@ -113,6 +113,7 @@ public final class Acoes {
 			lares();
 			tecnologias();
 			net.mcreator.modespiritismominecraft.espiritismo.convivio.AcoesGente.todas(Acoes::a);
+			net.mcreator.modespiritismominecraft.espiritismo.leis.AcoesLeis.todas(Acoes::a);
 		}
 		return todas;
 	}
