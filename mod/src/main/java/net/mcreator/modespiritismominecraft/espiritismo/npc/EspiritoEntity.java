@@ -365,7 +365,8 @@ public class EspiritoEntity extends PathfinderMob {
 				else if (tickCount % 300 == 150)
 					for (Player perto : level.getEntitiesOfClass(Player.class, getBoundingBox().inflate(8))) {
 						if (Mediunidade.ouve(perto, this))
-							perto.sendOverlayMessage(Component.literal(Falas.aleatorio(Falas.SOFREDOR, getRandom())).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+							perto.sendOverlayMessage(Component.literal(Mediunidade.ve(perto, this) ? "" : "Uma voz: ").withStyle(ChatFormatting.GRAY)
+									.append(Component.literal("“" + Falas.aleatorio(Falas.SOFREDOR, getRandom()) + "”").withStyle(ChatFormatting.WHITE, ChatFormatting.ITALIC)));
 						else if (Mediunidade.ve(perto, this))
 							perto.sendOverlayMessage(Component.literal(Falas.gesto(tipo)).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
 					}
@@ -376,8 +377,7 @@ public class EspiritoEntity extends PathfinderMob {
 	}
 
 	/**
-	 * Partículas do Espírito: enviadas SÓ a quem o percebe visualmente (quem não percebe não descobre a posição por
-	 * elas). Sensitivos recebem, de vez em quando, uma impressão difusa (ver mediunidade.EventosMediunidade).
+	 * Partículas do Espírito: enviadas SÓ a quem o percebe visualmente (os outros não descobrem a posição por elas).
 	 */
 	private void particulas(ServerLevel level) {
 		if (tickCount % 10 == 0)

@@ -134,6 +134,11 @@ public final class Mentoria {
 	private static final List<String> EU_REFLEXOES = List.of("O que eu fiz de bom hoje? E quem ficou esperando por mim?", "O que eu fiz hoje só porque era certo?", "Quanto me custa não perdoar?",
 			"Entre o que eu sei e o que eu faço, vai uma boa distância.", "O que merece mais do meu tempo agora?", "Quem me ajudou e eu nem agradeci?");
 
+	/** Esta pergunta também cabe a quem está encarnado? */
+	static boolean daTerra(Orientacao o) {
+		return EU.containsKey(o.id());
+	}
+
 	/** Como esta pessoa recebeu a orientação. */
 	public static String naVoz(Player p, Orientacao o) {
 		return encarnado(p) ? EU.getOrDefault(o.id(), "O que é que eu quero, de verdade?") : o.texto();

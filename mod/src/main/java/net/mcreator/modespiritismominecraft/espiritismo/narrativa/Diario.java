@@ -232,6 +232,7 @@ public final class Diario {
 		l = new ArrayList<>();
 		List<Mentoria.Orientacao> rec = Mentoria.recebidas(p);
 		if (Mentoria.encarnado(p)) {
+			rec = rec.stream().filter(Mentoria::daTerra).toList(); // o que se ouviu do outro lado não se recorda aqui
 			l.add("#Perguntas que você se fez");
 			if (rec.isEmpty())
 				l.add("~Nenhuma ainda. Use o botão abaixo para parar um pouco e pensar na vida.");
