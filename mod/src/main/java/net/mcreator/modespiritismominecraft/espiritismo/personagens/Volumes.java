@@ -69,7 +69,7 @@ public final class Volumes {
 				"No jogo: Druso (Governadoria), Silas (Bosque) e Orzil (posto do Umbral).", "Que bem eu posso fazer hoje a respeito de um erro antigo?");
 		v("evolucao_em_dois_mundos", "Evolução em Dois Mundos", "1958", DUPLA,
 				"Livro de estudo, sem enredo. A 1ª parte trata do corpo espiritual e da caminhada da alma nos dois planos; a 2ª responde a vinte temas em perguntas curtas. Foi recebido por dois médiuns em cidades diferentes. (Nota ao Leitor)",
-				"A alma cresce devagar, por esforço próprio, e pode mudar de rumo todos os dias. Ninguém nasce para o mal. O passe não dispensa o médico. (I-19; II-14, II-15, II-18)",
+				"A alma cresce devagar, por esforço próprio, e pode mudar de rumo todos os dias. Ninguém nasce para o mal. O passe não dispensa o médico. (1ª parte, cap. 20; 2ª parte, caps. 14 e 18; o cuidado médico é orientação do mod)",
 				"Este livro não tem personagens. A biologia que ele cita é afirmação da obra, dos anos 1950: não use como ciência.", "Que pequena mudança de rumo cabe no dia de hoje?");
 		v("mecanismos_da_mediunidade", "Mecanismos da Mediunidade", "1960", DUPLA,
 				"Livro de estudo, sem enredo. Explica a mediunidade como encontro de pensamentos, com comparações de circuito, ímã e televisão, e trata de psicografia, vidência, passe, animismo, obsessão e prece. (caps. 1 a 26)",

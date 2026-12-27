@@ -67,7 +67,7 @@ final class MissoesLivros {
 		a = conversa(r, "aulus", "Quem escolhe as companhias", "nl_comunicacao", "mediunidade", a);
 		a = conversa(r, "druso", "Plantar outra coisa hoje", "nl_governadoria", "leis morais", a);
 		a = conversa(r, "silas", "E depois?", "nl_bosque", "caridade", a);
-		a = leitura(r, "evolucao_em_dois_mundos", "Estudar devagar", "A alma cresce por esforço próprio. A biologia do livro é afirmação da obra, não ciência.", "Evolução em Dois Mundos, 1ª parte, cap. 19; 2ª parte, cap. 15", "perispírito", a);
+		a = leitura(r, "evolucao_em_dois_mundos", "Estudar devagar", "A alma cresce por esforço próprio. A biologia do livro é afirmação da obra, não ciência.", "Evolução em Dois Mundos, 1ª parte, cap. 20; 2ª parte, cap. 18", "perispírito", a);
 		a = leitura(r, "mecanismos_da_mediunidade", "A estação do pensamento", "Sintonia: ligamo-nos a quem pensa de modo parecido. As comparações com a física têm limites.", "Mecanismos da Mediunidade, caps. 7 e 12", "mediunidade", a);
 		a = conversa(r, "irmao_felix", "Três portas", "nl_uniao", "leis morais", a);
 		a = conversa(r, "moreira", "Aprendiz de enfermeiro", "nl_hospital", "perturbação", a);

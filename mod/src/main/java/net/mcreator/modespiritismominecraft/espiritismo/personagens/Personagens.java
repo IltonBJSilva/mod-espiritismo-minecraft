@@ -196,7 +196,7 @@ public final class Personagens {
 						op("Trabalhar assim mesmo: o serviço não pode parar.", "A dedicação é bonita. Mas hoje ele ajudaria melhor sentado, acalmando-se, enquanto outro o substitui."),
 						op("Que se recolha um pouco, se acalme e só então decida.", "Isso. Reconhecer o próprio estado é parte do preparo, sem culpa."),
 						op("Que abandone a tarefa para sempre.", "Um dia ruim não apaga uma boa vontade. Descansar hoje não é desistir."))
-				.ensina("O passe pede serenidade, simplicidade e preparo de quem dá e de quem recebe; não substitui o médico.", "Missionários da Luz, cap. 19");
+				.ensina("O passe pede serenidade, simplicidade e preparo de quem dá e de quem recebe; não substitui o médico.", "Missionários da Luz, cap. 19 (o cuidado médico é orientação do mod)");
 
 		p("manasses", "Manassés", "missionarios_da_luz", "cap. 12").nl("auxilio", "Ministério do Auxílio").papel("Informações do Planejamento de Reencarnações")
 				.falas("Precisa de informação? É comigo. Aqui estudamos, com muito respeito, os planos de quem vai renascer.",
