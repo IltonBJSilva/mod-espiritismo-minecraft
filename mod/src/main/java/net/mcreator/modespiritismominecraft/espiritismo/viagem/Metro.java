@@ -447,6 +447,8 @@ public final class Metro {
 
 	/** Leva à plataforma mais próxima; "" se deu, senão o motivo. */
 	public static String irAoMetro(ServerPlayer p) {
+		if (Metropoles.malha(p.level()) == null)
+			Viagem.irAoTerminal(p);
 		Viva v = perto(p.level(), p.getX(), p.getZ(), true);
 		if (v == null) {
 			String e = construirPerto(p);

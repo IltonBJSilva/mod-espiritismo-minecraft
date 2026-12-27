@@ -443,8 +443,7 @@ public final class Viagem {
 	// ================================================================ Ferramenta do Desenvolvedor
 
 	/** O terminal da cidade em que se está ou da mais próxima (faz contas: só para a ferramenta). */
-	static @Nullable Terminal maisPerto(ServerPlayer p) {
-		ServerLevel l = p.level();
+	static @Nullable Terminal maisPerto(ServerPlayer p, ServerLevel l) {
 		Terminal t = Terminal.em(l, p.getX(), p.getZ());
 		if (t != null)
 			return t;
@@ -455,8 +454,9 @@ public final class Viagem {
 	}
 
 	public static boolean irAoTerminal(ServerPlayer p) {
-		Terminal t = maisPerto(p);
-		return t != null && TeleporteSeguro.teleportar(p, p.level(), t.plataforma(0), "Ferramenta do Desenvolvedor");
+		ServerLevel l = Metropoles.malha(p.level()) != null ? p.level() : p.level().getServer().overworld(); // dos outros planos, volta à Terra
+		Terminal t = maisPerto(p, l);
+		return t != null && TeleporteSeguro.teleportar(p, l, t.plataforma(0), "Ferramenta do Desenvolvedor");
 	}
 
 	/** Compra para a cidade mais próxima, se faltar passagem, e parte já. */
