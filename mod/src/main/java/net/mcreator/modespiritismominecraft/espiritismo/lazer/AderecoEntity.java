@@ -21,7 +21,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 
-/** Peça de decoração ou de jogo: um modelo 3D de {@code espiritismo_lazer}, com tamanho e letreiro. Nunca vira bloco. */
+/** Peça de decoração ou de jogo: um modelo 3D de {@code espiritismo_lazer} (ou de outro pacote, em "pacote:modelo"), com tamanho e letreiro. Nunca vira bloco. */
 public class AderecoEntity extends PecaSolta {
 	private static final EntityDataAccessor<String> MODELO = SynchedEntityData.defineId(AderecoEntity.class, EntityDataSerializers.STRING), TEXTO = SynchedEntityData.defineId(AderecoEntity.class, EntityDataSerializers.STRING);
 	private static final EntityDataAccessor<Float> ESCALA = SynchedEntityData.defineId(AderecoEntity.class, EntityDataSerializers.FLOAT);
@@ -49,7 +49,7 @@ public class AderecoEntity extends PecaSolta {
 	/** Pilha que se desenha com um modelo de {@code espiritismo_lazer}, sem precisar de item registrado. */
 	public static ItemStack pilha(String modelo) {
 		ItemStack s = new ItemStack(Items.STICK);
-		s.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath(RegistroLazer.NS, modelo));
+		s.set(DataComponents.ITEM_MODEL, modelo.indexOf(':') > 0 ? Identifier.parse(modelo) : Identifier.fromNamespaceAndPath(RegistroLazer.NS, modelo));
 		return s;
 	}
 
