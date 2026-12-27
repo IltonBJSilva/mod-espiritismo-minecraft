@@ -29,7 +29,7 @@ Fonte oficial: https://www.planalto.gov.br/ccivil_03/leis/l9610.htm (conferida e
 | Revista Espírita (`revista_espirita`) | Kardec (fundador e diretor) | 1858–1869 | DP | — | Resumo e guia de volumes |
 | Obras Póstumas (`obras_postumas`) | Kardec (coletânea póstuma) | 1890 | DP | — | Resumo |
 | Viagem Espírita em 1862 (`viagem_espirita_1862`) | Kardec | 1862 | DP | — | Resumo |
-| Depois da Morte (`depois_da_morte`) | Léon Denis († 1927) | 1890 | DP (original francês) | Traduções em português **não verificadas** | Só resumo |
+| Depois da Morte (`depois_da_morte`) | Léon Denis († 1927) | 1889 ou 1890 (as fontes divergem) | DP (original francês) | Traduções em português **não verificadas** | Só resumo |
 | Nosso Lar (`nosso_lar`) | André Luiz (Espírito), psicografia de Francisco Cândido Xavier († 30/06/2002) | FEB, 1944 | **Protegida** até 31/12/2072 | Direitos cedidos à FEB | Só sinopse e análise originais |
 | Os Mensageiros, Missionários da Luz, Obreiros da Vida Eterna, No Mundo Maior, Libertação, Nos Domínios da Mediunidade, Ação e Reação | André Luiz / Chico Xavier | 1944–1957 | **Protegidas** | FEB | Só sinopse de 1 a 2 frases, escrita pelo mod |
 | Há Dois Mil Anos, O Consolador, Paulo e Estêvão | Emmanuel / Chico Xavier | 1939–1942 | **Protegidas** | FEB | Só sinopse escrita pelo mod |
@@ -75,5 +75,5 @@ O mod não atribui frase a Chico Xavier, Divaldo Franco, Haroldo Dutra Dias, Emm
 
 ## 6. O que falta verificar
 
-- O ano de Nos Domínios da Mediunidade e a numeração oficial da coleção André Luiz, na ficha da FEB.
+- O ano da 1ª edição de *Depois da Morte* (1889 ou 1890) e de *O Consolador* (1940 ou 1941), e a numeração oficial da coleção André Luiz, na ficha da FEB.
 - Se o projeto quiser texto integral em português, achar uma digitalização da 1ª tradução de Guillon Ribeiro **sem revisões posteriores**, com origem documentada, e registrar aqui antes de incorporar.

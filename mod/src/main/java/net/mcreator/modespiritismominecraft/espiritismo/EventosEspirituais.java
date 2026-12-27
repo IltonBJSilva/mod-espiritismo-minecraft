@@ -464,7 +464,7 @@ public final class EventosEspirituais {
 				Moralidade.caridadeOculta(player, 1);
 			player.sendOverlayMessage(Component.literal("Ninguém viu. Mas o bem feito em silêncio não se perde.").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
 			if (pronto(player, "dica_caridade_discreta", 24000 * 7))
-				player.sendSystemMessage(Component.literal("“Que a vossa mão esquerda não saiba o que dá a vossa mão direita.” A verdadeira caridade é discreta e não espera retorno (O Evangelho segundo o Espiritismo, cap. XIII).")
+				player.sendSystemMessage(Component.literal("“Não saiba a vossa mão esquerda o que dê a vossa mão direita.” A verdadeira caridade é discreta e não espera retorno (O Evangelho segundo o Espiritismo, cap. XIII).")
 						.withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC));
 		}
 	}

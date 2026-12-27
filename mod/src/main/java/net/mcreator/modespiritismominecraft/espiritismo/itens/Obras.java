@@ -64,7 +64,7 @@ public final class Obras {
 				s("Psicografia", "Os médiuns escreventes ou psicógrafos transmitem comunicações pela escrita. Kardec distingue médiuns mecânicos, intuitivos e semimecânicos, conforme a parte consciente que o médium tem no que escreve. (LM, cap. XV)"),
 				s("O crivo da razão", "Paráfrase: toda comunicação deve ser examinada com bom senso. O Espírito Erasto ensina que é melhor rejeitar dez verdades do que aceitar uma única mentira, uma única teoria falsa. (LM, cap. XX, item 230)"),
 				s("Obsessão", "É o domínio que alguns Espíritos exercem sobre certas pessoas. Tem graus: obsessão simples, fascinação e subjugação. (LM, cap. XXIII)\n\nO remédio não é exorcismo: é a prece, a melhora moral de quem sofre e o esclarecimento do Espírito obsessor, que também precisa de ajuda."),
-				s("Mediunidade gratuita", "Paráfrase: a mediunidade não deve ser explorada por dinheiro. \"Dai de graça o que de graça recebestes\" (Mateus 10:8; ver O Evangelho segundo o Espiritismo, cap. XXVI e LM, cap. XXVIII)."),
+				s("Mediunidade gratuita", "Paráfrase: a mediunidade não deve ser explorada por dinheiro. \"Dai gratuitamente o que gratuitamente haveis recebido\" (Mateus 10:8; ver O Evangelho segundo o Espiritismo, cap. XXVI e LM, cap. XXVIII)."),
 				s("Reuniões sérias", "Paráfrase: as reuniões proveitosas são as de estudo, com recolhimento, propósito sério, união de pensamentos e direção cuidadosa; curiosidade e frivolidade atraem Espíritos levianos. (LM, cap. XXIX)"),
 				s("Água magnetizada", "Paráfrase: a vontade, como já mostrava o magnetismo, pode modificar as propriedades da água. É daí que vem a água fluidificada: ela recebe os fluidos de quem ora ou aplica o passe. (LM, 2ª parte, cap. VIII, item 131)"));
 
@@ -77,7 +77,7 @@ public final class Obras {
 				s("Fé raciocinada", "Paráfrase: a fé inabalável é aquela que pode olhar a razão de frente, em todas as épocas da Humanidade. (ESE, cap. XIX, item 7)"),
 				s("A prece", "Paráfrase: a prece vale pelo pensamento e pelo sentimento, não pelas palavras nem por fórmulas. Não há rituais: basta o coração sincero. (ESE, cap. XXVII; preces no cap. XXVIII)"),
 				s("Perdão", "Paráfrase: perdoar as ofensas, não uma vez, mas setenta vezes sete vezes, como ensinou Jesus; quem não perdoa não pode esperar perdão. (ESE, cap. X)"),
-				s("Beneficência discreta", "\"Que a vossa mão esquerda não saiba o que faz a vossa mão direita\" (Mateus 6:3).\n\nParáfrase: o bem feito sem ostentação é o que tem mérito. (ESE, cap. XIII)"));
+				s("Beneficência discreta", "\"Não saiba a vossa mão esquerda o que faz a vossa mão direita\" (Mateus 6:3).\n\nParáfrase: o bem feito sem ostentação é o que tem mérito. (ESE, cap. XIII)"));
 
 		obra("o_ceu_e_o_inferno", "Allan Kardec",
 				s("O Céu e o Inferno", "ou A Justiça Divina segundo o Espiritismo. Allan Kardec. Paris, 1865.\n\nExamina as ideias sobre a vida futura: céu, inferno, purgatório, anjos, demônios e penas."),

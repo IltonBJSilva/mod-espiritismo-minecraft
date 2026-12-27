@@ -230,7 +230,7 @@ public final class Catalogo {
 				.sec("fr", "Texto original (francês, 1860)", TipoTexto.TRECHO_ORIGINAL,
 						"Qu'est-ce que Dieu ? — Dieu est l'intelligence suprême, cause première de toutes choses. (q. 1)\n\n"
 								+ "Où est écrite la loi de Dieu ? — Dans la conscience. (q. 621)\n\n"
-								+ "Tradução do mod: \"Que é Deus? — Deus é a inteligência suprema, causa primeira de todas as coisas.\" / \"Onde está escrita a lei de Deus? — Na consciência.\"",
+								+ "Tradução do mod: Que é Deus? — Deus é a inteligência suprema, causa primeira de todas as coisas. / Onde está escrita a lei de Deus? — Na consciência.",
 						"LE, q. 1 e 621 (original francês, domínio público)")
 				.sec("mapa", "Mapa das questões (guia do mod)", TipoTexto.NOTA,
 						"Parte 1, Das causas primárias: q. 1 a 75.\nParte 2, Do mundo espírita: q. 76 a 613 (escala espírita q. 100 a 113; perispírito q. 93 a 95; "
@@ -268,7 +268,7 @@ public final class Catalogo {
 				.edicao("Paris, abril de 1864 (1ª ed. com o título Imitation de l'Évangile selon le Spiritisme).", "Citações curtas conferidas (ESE cap. VI, XV, XVII).")
 				.direitos(Direitos.ORIGINAL_DOMINIO_PUBLICO, NOTA_KARDEC)
 				.sec("fr", "Texto original (francês)", TipoTexto.TRECHO_ORIGINAL,
-						"Hors la charité point de salut.\n\nTradução do mod: \"Fora da caridade não há salvação.\"", "ESE, cap. XV (original francês, domínio público)")
+						"Hors la charité point de salut.\n\nTradução do mod: Fora da caridade não há salvação.", "ESE, cap. XV (original francês, domínio público)")
 				.contexto("Kardec escolheu a parte moral dos Evangelhos, que une as pessoas em vez de dividi-las em disputas teológicas, e a comentou com "
 						+ "mensagens dos Espíritos. É a obra usada no Evangelho no Lar.")
 				.refl("Por que \"fora da caridade\" e não \"fora de tal religião\"?", "Ajudar alguém em público para ser elogiado tem o mesmo valor que ajudar em silêncio?")
@@ -345,8 +345,8 @@ public final class Catalogo {
 				.fim();
 
 		// ------------------------------------------------------------ Continuadores
-		obra("depois_da_morte").t("Depois da Morte", "Léon Denis", SERIE_CONTINUADORES, "1890").assuntos("Vida futura", "Filosofia", "Imortalidade")
-				.edicao("Paris, 1890 (Après la mort).", "Resumo do mod. Traduções brasileiras podem ser protegidas: não reproduzidas.")
+		obra("depois_da_morte").t("Depois da Morte", "Léon Denis", SERIE_CONTINUADORES, "1889/1890").assuntos("Vida futura", "Filosofia", "Imortalidade")
+				.edicao("Paris, 1889 ou 1890 (Après la mort): as fontes divergem sobre o ano da 1ª edição.", "Resumo do mod. Traduções brasileiras podem ser protegidas: não reproduzidas.")
 				.direitos(Direitos.ORIGINAL_DOMINIO_PUBLICO,
 						"Léon Denis faleceu em 1927: original francês em domínio público. Traduções em português não foram verificadas e não são reproduzidas.")
 				.contexto("Léon Denis (1846–1927), conferencista francês, foi um dos principais continuadores de Kardec, chamado de \"apóstolo do Espiritismo\".")
@@ -398,7 +398,7 @@ public final class Catalogo {
 		// ------------------------------------------------------------ Emmanuel (Chico Xavier)
 		emmanuel("ha_dois_mil_anos", "Há Dois Mil Anos", "1939", "Romance histórico",
 				"Romance ambientado no Império Romano do tempo de Jesus; segundo a obra, narra uma existência passada do próprio Emmanuel como senador romano.");
-		emmanuel("o_consolador", "O Consolador", "1940", "Perguntas e respostas",
+		emmanuel("o_consolador", "O Consolador", "1940/1941", "Perguntas e respostas",
 				"Perguntas e respostas sobre ciência, filosofia e religião à luz do Espiritismo.");
 		emmanuel("paulo_e_estevao", "Paulo e Estêvão", "1942", "Romance histórico",
 				"Romance sobre Paulo de Tarso e Estêvão, o primeiro mártir cristão, mostrando a transformação de perseguidor em apóstolo.");

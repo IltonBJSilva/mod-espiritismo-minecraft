@@ -101,7 +101,7 @@ public final class Trilhas {
 				"Médium é quem sente a influência dos Espíritos. A faculdade é natural, não é privilégio nem poder, e deve ser exercida com estudo, moral e de graça.",
 				"LM, 2ª parte, cap. XIV, item 159; cap. XXVIII", "A mediunidade no jogo nunca é cobrada nem usada como arma.",
 				"Por que a gratuidade protege a mediunidade?", "o_livro_dos_mediuns",
-				"A mediunidade pode ser cobrada?", 1, "Não: \"Dai de graça o que de graça recebestes\" (Mt 10:8; ESE, cap. XXVI).", "Sim, por consulta", "Não, deve ser gratuita",
+				"A mediunidade pode ser cobrada?", 1, "Não: \"Dai gratuitamente o que gratuitamente haveis recebido\" (Mt 10:8; ESE, cap. XXVI).", "Sim, por consulta", "Não, deve ser gratuita",
 				"Só em casos graves");
 		m("fundamentos", "obsessao", "Obsessão e desobsessão",
 				"Você sente sussurros e cansaço quando sua moralidade está muito baixa.",

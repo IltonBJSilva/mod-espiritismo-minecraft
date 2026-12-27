@@ -126,7 +126,7 @@ final class ConteudoHistorias {
 						depoisDeTempo("Ainda estou aqui. Ninguém me expulsou do banco. Estranho. Volte depois: estou observando.",
 								"Observei o portão um tempão. Gente entra carregada e sai andando. Ninguém paga nada. Qual é o truque? O que vocês ganham com isso?",
 								op("Aqui ninguém cobra: quem recebeu de graça dá de graça.", 2, "De graça. Faz tempo que não ouço isso sem um porém.",
-										"(\"Dai de graça o que de graça recebestes\": Mateus 10:8, estudado em ESE, cap. XXVI.)"),
+										"(\"Dai gratuitamente o que gratuitamente haveis recebido\": Mateus 10:8, estudado em ESE, cap. XXVI.)"),
 								op("Ganhamos méritos para subir mais depressa.", -1, "Ah. Então eu sou o degrau de alguém. Pelo menos você foi sincero."),
 								op("Não sei o que os outros ganham. Eu só não quis deixar você sozinho.", 1, "Hum. Nisso eu consigo acreditar.")),
 						depoisDeTempo("Tem um ministro que conversa comigo de vez em quando. Não manda em mim; só conversa. Volte depois.",
