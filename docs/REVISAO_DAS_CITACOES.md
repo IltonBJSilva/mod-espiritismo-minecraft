@@ -589,7 +589,28 @@ Fonte da conferência: notas do projeto sobre a tradução em espanhol.
 | 1ª parte, caps. I a III | Memórias de um Suicida, narrado pelo Espírito Camilo Cândido Botelho e psicografado por Yvonne A. Pereira (FEB), 1ª parte, caps. I a III. Leia na… | Textos do Vale (TextosVale:40) | Duvidosa |  |
 | 1ª parte, cap. III | Memórias de um Suicida (Yvonne A. Pereira, FEB), 1ª parte, cap. III: o Hospital Maria de Nazaré. | Livro de Missões (Missoes:273); Regiões do Umbral (Regiao:19); Textos do Vale (TextosVale:47); doc. Jornadas (JORNADAS_E_MODELOS_3D:67) | Duvidosa |  |
 
-## 5. Como refazer a lista
+## 5. Citações novas da versão 1.5.0
+
+Entraram depois da contagem do resumo e **não estão nos totais acima**. São resumos do jogo, não trechos copiados. "Notas" quer
+dizer que a conferência foi feita nos resumos de leitura do projeto (`docs/leituras_kardec`), não na obra inteira.
+
+| Parte do jogo | Referências | Conferido em | Revisão humana |
+|---|---|---|---|
+| Reunião mediúnica: fases, funções e estudo | O Livro dos Médiuns, 2ª parte, cap. XX, it. 226; cap. XXIV, it. 256; cap. XXV, it. 279; cap. XXVI, it. 288 e 289; caps. XXIX e XXX, it. 331, 332, 334, 341, 346 e 347. O Evangelho segundo o Espiritismo, caps. XXVI e XXVII, it. 18 | Notas |  |
+| Reunião mediúnica: exame das mensagens | O Livro dos Médiuns, it. 230, 256, 261 a 267, 293, 295 e 303. O Evangelho segundo o Espiritismo, cap. XXVI | Notas |  |
+| Quem percebe os Espíritos | O Livro dos Médiuns, itens 164 a 171, 178 a 181, 184, 249 a 254 e 262; caps. VI, XXIII e XXIV | Notas |  |
+| Influência como pensamento | O Livro dos Espíritos, q. 459, 461 e 466 | Notas |  |
+| Bônus-hora | Nosso Lar, caps. 11, 13, 20 a 22, 45 e 47 a 49 | Notas de leitura do projeto |  |
+
+Leis morais e vidas passadas, conferidas no texto integral:
+
+- `leis/Lei.java`, `leis/Situacoes.java`: O Livro dos Espíritos, 582, 654, 658, 662, 682, 683, 685a, 711, 717, 734, 735, 767, 768, 779, 780a, 803, 806, 837, 838, 841, 875, 886 (e as faixas de cada lei, 649 a 919, na tela).
+- `vidas/Laco.java`: LE 205, 293, 386, 1000; O Evangelho segundo o Espiritismo, IV, 18; V, 11; XIV, 8.
+- `vidas/Reencontros.java`, `leis/client/TelaLeis.java`: LE 386, 392, 393. `vidas/client/TelaSonho.java`: LE 396.
+
+As funções de sustentação e esclarecimento vêm da prática espírita posterior a Kardec, e não dele.
+
+## 6. Como refazer a lista
 
 Se os textos do jogo mudarem, este comando mostra de novo todas as citações, com arquivo e linha:
 

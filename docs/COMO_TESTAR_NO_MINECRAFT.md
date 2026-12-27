@@ -31,6 +31,19 @@ Desfazer vale só para a última construção e até fechar o mundo.
 
 ---
 
+## Novidades da v1.5.0
+
+O jeito mais rápido é a aba **Novidades** da Ferramenta do Desenvolvedor. Para ver a regra da mediunidade, use na aba
+**Jogador**: "Percepção: nenhuma", "só vidência", "só audiência" e as outras, perto de um Espírito. "Ver todos os Espíritos
+(teste)" começa desligado.
+
+O que o robô não consegue julgar, e só jogando se vê:
+
+1. O ritmo das situações das leis morais, das obras e das faltas de luz em horas de jogo.
+2. Os dias passando de verdade entre a escolha e o efeito, e o renascimento pelo atril.
+3. Duas pessoas na mesma reunião, na mesma loja ou no mesmo trem.
+4. Obra com a rua toda fechada, bairro inteiro sem luz e ônibus passando pelo desvio.
+
 ## Conversas nas cidades
 
 1. Vá a uma cidade grande (`/cidades` mostra onde) e pare numa calçada. Em pouco tempo, pessoas que se cruzam param e

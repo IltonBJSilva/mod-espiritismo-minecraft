@@ -1,6 +1,6 @@
 # O que entrou e o que falta
 
-Situação do Mod Espiritismo em 25/12/2026, na versão 1.1.0 em desenvolvimento.
+Situação do Mod Espiritismo em 27/12/2026, na versão 1.5.0.
 
 Um aviso honesto sobre o "100%": nenhum jogo representa o Espiritismo por inteiro. Só as cinco obras básicas somam mais
 de duas mil páginas, e a coleção *A Vida no Mundo Espiritual* tem treze livros. O que dá para buscar é outra coisa: que cada parte
@@ -32,9 +32,11 @@ importante da Doutrina tenha um lugar no jogo e que nada nele contradiga Kardec.
 - Nomes de ruas, boas-vindas ao chegar e o comando `/cidades`.
 - Centros espíritas de três tamanhos, casa de Allan Kardec, casa de Chico Xavier, casa de Pedro Leopoldo, Mansão do
   Caminho, auditório de palestras, Colégio Allan Kardec, consultório dos pobres, horta comunitária e Gruta da Prece.
+- Loja própria, ônibus entre cidades, metrô, obras na rua e falta de luz.
 
 ### Plano espiritual
 
+- Bônus-hora: serviço nos Ministérios, descanso, ficha e pedidos.
 - Nosso Lar em forma de estrela: Governadoria, seis Ministérios, residências, Bosque das Águas, Campo da Música, lago,
   túnel de glicínias e 36 estações de pouso do aeróbus, com plataforma coberta e luzes.
 - Aeróbus em 3D, com moradores usando o tempo todo.
@@ -45,6 +47,10 @@ importante da Doutrina tenha um lugar no jogo e que nada nele contradiga Kardec.
 
 ### Doutrina e prática
 
+- Percepção dos Espíritos só por quem tem a faculdade certa, conforme *O Livro dos Médiuns*.
+- Reunião mediúnica completa, com psicofonia e exame das mensagens.
+- As dez leis morais em situações de escolha.
+- Reencontro com pessoas de vidas anteriores e reparo de erros antigos.
 - Lei de causa e efeito, com escolhas que mudam o caminho e as missões.
 - Três caminhos de serviço: médium, doutrinador e trabalhador.
 - Prece, passe, água fluidificada, Evangelho no Lar, palestras, psicografia e conversa com Espíritos em sofrimento.
@@ -65,19 +71,13 @@ Em ordem de importância para representar bem a Doutrina.
 
 ### 1. Essencial
 
-- **Reunião mediúnica completa.** Hoje há psicografia e conversa com Espíritos, mas não a reunião com prece de abertura,
-  dirigente, médiuns, esclarecedor, análise da mensagem e encerramento. *O Livro dos Médiuns*.
-- **Psicofonia e mais tipos de mediunidade**, com estudo antes do uso e exame das mensagens. *O Livro dos Médiuns*, 2ª
-  parte.
-- **Leis morais jogáveis.** As dez leis aparecem em textos e missões. Falta que cada uma tenha uma situação de escolha no
-  dia a dia. *O Livro dos Espíritos*, 3ª parte.
-- **Reencarnação com continuidade.** A escolha da próxima prova já existe. Falta reencontrar pessoas de vidas anteriores e
-  reparar um erro antigo. *O Livro dos Espíritos*, q. 258 a 273.
-- **Família espiritual.** Laços que continuam entre a Terra e Nosso Lar. *O Evangelho segundo o Espiritismo*, cap. XIV.
+- **Revisão das citações** por alguém que conheça bem as obras. A lista está pronta em `REVISAO_DAS_CITACOES.md`.
+- **Família espiritual.** Laços que continuam entre a Terra e Nosso Lar. *O Evangelho segundo o Espiritismo*, cap. XIV. Os
+  reencontros já trazem uma parte.
+- **Mais tipos de mediunidade** e psicografia com textos conforme o contexto. *O Livro dos Médiuns*, 2ª parte.
 
 ### 2. Importante
 
-- **Bônus-hora como sistema**, com trabalho, descanso e uso na colônia. *Nosso Lar*.
 - **Vida diária em Nosso Lar**: alimentação pelos caldos e pela água (hoje só nos postos do Umbral) e volitação como
   aprendizado.
 - **Situações de *O Céu e o Inferno*.** Encontros com Espíritos felizes, medianos, sofredores e arrependidos, que contam a
@@ -93,9 +93,7 @@ Em ordem de importância para representar bem a Doutrina.
 - Paris de 1857 como cidade histórica, com as mesas girantes e o lançamento de *O Livro dos Espíritos*.
 - Obras de Kardec em texto integral, que já estão em domínio público, e volumes da *Revista Espírita*.
 - Interior de Nosso Lar mais próximo dos filmes: luz azul no hospital, Câmaras em galeria e morros no horizonte.
-- Telas com identidade visual própria e minimapa.
-- Semáforos, ultrapassagem e linhas de ônibus em que o jogador possa embarcar.
-- Revisão das citações por alguém que conheça bem as obras, de preferência de um centro ligado à federação do estado.
+- Ultrapassagem no trânsito.
 - Teste com dois ou mais jogadores e em computador mais fraco.
 
 ## O que depende de você

@@ -1,6 +1,11 @@
 
 ---
 
+## Estado na v1.5.0
+- **358 GameTests**, em três servidores paralelos. Prefixos novos: `perc_`, `reu_`, `leis_`, `bonus_`, `viagem_`, `obras_`, `luz_` e os da loja própria.
+- Partes novas também jogadas por um robô, com fotos conferidas.
+- Não testado com duas janelas do jogo. As citações ainda não passaram por revisão humana.
+
 ## Estado na v1.0.0-beta
 - **66 GameTests obrigatórios passando** (`./gradlew -I testes/gametest.init.gradle runGameTestServer`, ~45 s).
 - **Teste pesado opcional** `col_cidade_flores_sobrevivem`: constrói a cidade inteira de Nosso Lar (~300 mil ticks) e confere que nenhuma das ~9.300 plantas vira item. Só roda com `-Despiritismo.testesPesados=true` (adicione ao `jvmArgument` do run `gameTestServer` em `testes/gametest.init.gradle`). A verificação leve do mesmo bug roda sempre em `col_essenciais_rapidas_sem_itens`.

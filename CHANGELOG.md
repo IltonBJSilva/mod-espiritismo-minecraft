@@ -2,6 +2,23 @@
 
 Todas as versões são *pré-lançamentos*: testadas por GameTests automáticos, ainda em fase de testes dentro do jogo.
 
+## v1.5.0 — Reunião mediúnica, leis morais, vidas passadas, metrô e loja própria
+**Muda para quem já joga:** ao renascer pelo atril, amizades, namoro, casamento e dívidas da vida anterior terminam e viram laços, que podem voltar como reencontros.
+
+- **Quem percebe os Espíritos**, conforme *O Livro dos Médiuns* (2ª parte, cap. XIV): só o vidente vê, só o audiente ouve, só o sensitivo sente. Quem não é médium não percebe nada, nem no modo criativo, e a influência chega como um pensamento qualquer. O mod inteiro foi conferido por essa regra
+- **Reunião mediúnica completa**: prece, estudo, comunicações, exame das mensagens e encerramento, com quatro funções de igual valor. Terças e quintas às 19h, ou conversando com o Dirigente. Também com `/reuniao`
+- **Psicofonia**: o Espírito fala pela pessoa médium, com consentimento e controle. Há um novo perfil de nascimento para ela
+- **Dez leis morais** (*O Livro dos Espíritos*, 3ª parte) como situações do dia a dia, com escolhas, efeito dias depois e chance de reparar. Tecla **I** ou `/leis`
+- **Vidas passadas**: pessoas de outra vida voltam com outro nome, idade e papel. Na Terra só se sente simpatia ou estranheza; no plano espiritual se entendem os laços. Aba **Vidas** ou `/vidas`
+- **Bônus-hora em Nosso Lar**: sete serviços nos Ministérios, turno com descanso, ficha e pedidos (concerto, lar, enfeites, carta à Terra e auxílio a alguém)
+- **Loja própria**: escolher o ponto, o nome, o ramo, o estoque e os preços; fregueses, pechincha, fiado, dilemas, até dois funcionários e livro-caixa. `/minhaloja`
+- **Ônibus entre cidades**, com painel de partidas, paisagem na janela e conversa, e **metrô** nas cidades grandes, também nas que já existem
+- **Obras na rua** com desvio e **falta de luz** com vizinhos que se ajudam. Tudo só na tela: o mundo salvo não é alterado. Frequência em `config/espiritismo_imprevistos.properties`
+- **Citações conferidas** com os textos das obras: frases entre aspas iguais às da tradução e capítulos corrigidos. A lista para revisão humana, ainda por fazer, está em `docs/REVISAO_DAS_CITACOES.md`
+- Corrigido: a luz dos faróis no chão aparecia preta; girar a roda do mouse no topo da lista do GPS fechava o jogo; o braço dos passageiros atravessava a lataria do ônibus
+- Aba **Novidades** da Ferramenta do Desenvolvedor refeita para esta versão
+- 358 testes automáticos
+
 ## v1.4.1 — Novidades num clique
 - **Aba Novidades** na Ferramenta do Desenvolvedor: 32 botões com o que entrou na 1.4.0. Cada um leva ao lugar certo e já começa a novidade
 - Atalhos que faltavam: começar o treino de volitação, adotar cachorro ou gato, modo foto, álbum, subir de nível na profissão e passar um dia

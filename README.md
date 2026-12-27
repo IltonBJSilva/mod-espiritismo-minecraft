@@ -16,7 +16,7 @@ Um mod espiritual e educativo para **Minecraft Java Edition**, inspirado na **Do
 3. Coloque o arquivo na pasta `mods` do Minecraft (`%appdata%\.minecraft\mods` no Windows).
 4. Abra o jogo pelo perfil do NeoForge e **crie um mundo novo** (as estruturas do mod aparecem em terreno ainda não gerado).
 
-> ⚠️ A versão atual é a **v1.4.1**, com **284 testes automáticos**. As versões são **pré-lançamentos**: passam nos testes automáticos, mas ainda estão em teste dentro do jogo. Faça backup dos seus mundos.
+> ⚠️ A versão atual é a **v1.5.0**, com **358 testes automáticos**. As versões são **pré-lançamentos**: passam nos testes automáticos, mas ainda estão em teste dentro do jogo. Faça backup dos seus mundos.
 
 ---
 
@@ -39,6 +39,7 @@ Ao entrar no mundo você recebe uma **Bússola Espiritual** e uma breve introdu�
 | **V** | Habilidade da sua classe (Psicografia, Evangelização ou Prece Sincera) |
 | **B** | Prece |
 | **H** | Pedir ajuda (socorristas / mensageiro) |
+| **I** | As dez leis morais e as suas vidas |
 | **O** | Intensidade dos efeitos de perturbação (acessibilidade) |
 | Botão direito na Bússola | Aponta o Centro Espírita mais próximo (agachado: locais especiais) |
 
@@ -51,6 +52,9 @@ Ao entrar no mundo você recebe uma **Bússola Espiritual** e uma breve introdu�
 | `/centro` | todos | Mostra onde fica o Centro Espírita do tutorial |
 | `/biblioteca` | todos | Abre a Biblioteca Espírita |
 | `/guia` | todos | Abre o Livro de Missões |
+| `/reuniao` | todos (perto do Dirigente) | Convite da reunião mediúnica |
+| `/leis` · `/vidas` | todos | O que você viveu em cada lei moral e os laços das suas vidas |
+| `/minhaloja` | todos | A sua loja; `/minhaloja pontos` mostra os pontos livres |
 | `/aerobus` | todos (em Nosso Lar) | Destinos do aeróbus a partir de uma estação |
 | `/ceu_nosso_lar <terra\|feixe>` | todos | Liga ou desliga a Terra no céu ou o feixe da Governadoria |
 | `/evangelho_no_lar` | todos | Começa o Evangelho no Lar (convida quem está perto) |
@@ -67,7 +71,9 @@ Ao entrar no mundo você recebe uma **Bússola Espiritual** e uma breve introdu�
 - **Caridade discreta**: ajudar não mostra "+moralidade" na hora — as boas ações são reveladas no plano espiritual (*"não saiba a vossa mão esquerda o que faz a vossa mão direita"*, ESE cap. XIII).
 - **Energia Espiritual**, **classes** e **habilidades**; **prece** que esclarece Espíritos perturbadores.
 - **Livro de Missões**: missões, lugares, receitas e sugestões que mudam conforme as suas escolhas.
-- **Mediunidade**: cada jogador percebe os Espíritos de um jeito.
+- **Mediunidade** conforme Kardec: só o vidente vê, só o audiente ouve, só o sensitivo sente; quem não é médium não percebe Espírito nenhum.
+- **Reunião mediúnica completa**, com psicofonia e exame das mensagens.
+- **Dez leis morais** em situações do dia a dia e **reencontro com pessoas de vidas passadas**.
 - **37 conquistas** na árvore *Jornada Espiritual*.
 
 ### 👥 Personagens
@@ -92,9 +98,12 @@ Ao entrar no mundo você recebe uma **Bússola Espiritual** e uma breve introdu�
 - **Polícia e bombeiros**: casas protegidas contra quebra-quebra, com [visita e conserto](docs/imagens/68_visita_da_policia.jpg), e [incêndios sem feridos](docs/imagens/69_bombeiros.jpg).
 - **Vida na cidade**: moradores com [família](docs/imagens/70_familia.jpg), [diário de pessoas](docs/imagens/71_diario_de_pessoas.jpg), casa própria com móveis, sete profissões, [celular](docs/imagens/80_celular.jpg), [jornal do dia](docs/imagens/81_jornal.jpg) e [projeto do bairro](docs/imagens/82_projeto_do_bairro.jpg).
 - **Ruas**: [ônibus com horário](docs/imagens/79_onibus.jpg), oito veículos novos e [Oficina](docs/imagens/78_oficina.jpg) com pintura e conserto.
+- **Loja própria**, com fregueses, equipe e livro-caixa.
+- **Transporte**: ônibus entre cidades e metrô. **Imprevistos**: obras na rua e falta de luz.
 - **Lazer**: [futebol no parque](docs/imagens/72_futebol.jpg), [cachorro e gato](docs/imagens/73_bichos.jpg), modo foto, cinema ao ar livre e nove [festas](docs/imagens/74_festa_junina.jpg) de várias religiões e culturas.
 - **Cutscenes** curtas e puláveis nos momentos fortes, como a [chegada a Nosso Lar](docs/imagens/75_cutscene_nosso_lar.jpg).
 - **Oito tecnologias em Nosso Lar**: [globo de cristal](docs/imagens/76_globo_de_cristal.jpg), leito de luz, [treino de volitação](docs/imagens/77_volitacao.jpg) e outras.
+- **Bônus-hora**: serviço nos Ministérios de Nosso Lar, com descanso, ficha e pedidos.
 - **Palácio da Governadoria** com [escadaria](docs/imagens/62_escadaria_da_governadoria.jpg), [gabinete](docs/imagens/61_gabinete_do_governador.jpg) e [mensagens à Terra](docs/imagens/63_mensagens_a_terra.jpg).
 - **Cidades grandes na Terra**: metrópoles com prédios, hospital, escolas, livraria e centros espíritas, ligadas por estradas com pontes, túneis, carros e ônibus. Ver [fotos](docs/imagens) e a [lista do que entrou e do que falta](docs/O_QUE_ENTROU_E_O_QUE_FALTA.md).
 - **Nosso Lar**: uma **cidade gigante em forma de estrela**, com 1.805 edifícios e a Terra em cubo no céu: muralha com portões, Governadoria com torre de luz, os seis Ministérios, Câmaras de Retificação, Hospital, Biblioteca, Escola, bosque, bairros e **aeróbus 3D** voando entre 36 estações com moradores a bordo. Nada pode ser quebrado ou destruído na colônia.
@@ -128,8 +137,9 @@ O histórico completo está no **[CHANGELOG](./CHANGELOG.md)**.
 - [x] Livro de Missões, moradores, modelos 3D, sons, postos do Umbral e **Nosso Lar gigante** *(próxima versão)*
 - [x] Cidades vivas: conversas, GPS, trânsito, dinheiro, lojas, polícia e bombeiros *(v1.1.0 a v1.3.0)*
 - [x] Família, casa própria, profissões, celular, ônibus, lazer, cutscenes e tecnologias em Nosso Lar *(v1.4.0)*
+- [x] Reunião mediúnica, leis morais, vidas passadas, bônus-hora, loja própria, metrô, ônibus entre cidades, obras e falta de luz *(v1.5.0)*
 - [ ] Validação visual completa no jogo e versão 1.0 estável
-- [ ] Próximas ideias: mundos da escala espírita visitáveis, reuniões mediúnicas, psicografia com textos, família espiritual, minimapa
+- [ ] Próximas ideias: mundos da escala espírita visitáveis, psicografia com textos conforme o contexto, família espiritual
 
 ---
 
@@ -190,6 +200,7 @@ Este projeto é **não oficial** e não possui vínculo com Mojang, Microsoft, n
 - 🏙️ [Plano das cidades vivas](./docs/PLANO_CIDADES_VIVAS.md) (o que já entrou e o que vem)
 - 🎮 [Guia do jogador](./docs/GUIA_DO_JOGADOR.md) · [Desenho de Nosso Lar](./docs/NOSSO_LAR_LEVEL_DESIGN.md) · [Fontes do plano espiritual](./docs/FONTES_PLANO_ESPIRITUAL.md)
 - 🔎 [Auditoria do estado atual](./docs/AUDITORIA_ESTADO_ATUAL.md) · [Como testar no Minecraft](./docs/COMO_TESTAR_NO_MINECRAFT.md) · [Testes e validação](./docs/TESTES_E_VALIDACAO.md)
+- 📜 [Lista das citações para revisão](./docs/REVISAO_DAS_CITACOES.md)
 - 📘 [Documentação inicial do mod (PDF)](./Documenta%C3%A7%C3%A3o%20inicial%20Mod%20Espiritismo%20Minecraft.pdf)
 - 🧰 [Notion com materiais de apoio](https://www.notion.so/Links-de-videos-para-auxiliar-na-constru-o-do-mod-162945cea4d180f5a106d6ca438f0244?pvs=21)
 

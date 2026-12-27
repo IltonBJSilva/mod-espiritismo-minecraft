@@ -30,6 +30,9 @@ seguro em …" com o motivo.
 | `/aerobus voar <destino>` | destino com sugestão | Chama o carro, embarca e viaja voando. Shift pede para descer na próxima estação do caminho. | Por jogador, perto de uma estação. | Os mesmos; "Todos os aeróbus estão ocupados agora". |
 | `/ceu_nosso_lar <terra\|feixe>` | qual parte do céu | Liga ou desliga a Terra no céu ou o feixe distante da Governadoria. | Só na sua tela. | |
 | `/espiritismo_efeitos <completo\|reduzido\|desligado>` | modo | **Comando de cliente**: intensidade dos efeitos visuais de perturbação (acessibilidade). | Só no cliente local. | Modo inválido: mensagem. |
+| `/reuniao` | — | Abre o convite da reunião mediúnica. | Só quem executa. | Só funciona perto de um Dirigente. |
+| `/leis` / `/vidas` | — | Mostra as dez leis morais ou os laços das suas vidas. | Só na sua tela. | — |
+| `/minhaloja [pontos]` | `pontos` | Abre a sua loja ou lista os pontos livres. | Só quem executa. | — |
 
 ## Comandos de operador (teste e administração)
 

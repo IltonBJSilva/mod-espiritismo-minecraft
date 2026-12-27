@@ -219,10 +219,12 @@ Entraram: cutscenes, tecnologias de Nosso Lar, famílias, humor, segredos e prom
 aluguel, móveis, visitas, ônibus com horário, veículos novos e Oficina, sete profissões, celular, jornal, voluntariado,
 projeto do bairro, futebol, bichos, modo foto, festas, cinema e roda de violão.
 
+Entraram na v1.5.0: loja própria, metrô, viagem de ônibus entre cidades, obras e falta de luz.
+
 Ficou para as próximas versões:
 
-- **Casa e comércio**: loja própria, banco comunitário, condomínio e preços por safra.
-- **Ruas**: metrô, obras, falta de luz, posto de combustível, viagem de ônibus entre cidades e moradores no ponto.
+- **Casa e comércio**: banco comunitário, condomínio e preços por safra.
+- **Ruas**: posto de combustível e moradores no ponto.
 - **Bairro**: prefeitura com serviços, abrigo e bazar.
 - **Lazer**: dominó, pipa e sarau; cidades com personalidade própria.
 - **Espírito e matéria**: noite em desdobramento e carta consoladora.

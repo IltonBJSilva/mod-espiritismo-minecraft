@@ -86,7 +86,8 @@ Kardec, casa de Chico Xavier, Mansão do Caminho, auditório), fazer caridade e 
 ### 3. Reencarnação
 
 No Ministério do Auxílio, clique duas vezes no atril de reencarnação para voltar à Terra. O que você aprendeu continua
-com você: conhecimento, memória dos personagens e conquistas. Itens materiais não vão junto.
+com você: conhecimento, memória dos personagens e conquistas. Itens materiais não vão junto. Amizades, namoro, casamento
+e dívidas daquela vida terminam e viram **laços**: veja "Vidas passadas".
 
 ### Teclas
 
@@ -101,6 +102,7 @@ com você: conhecimento, memória dos personagens e conquistas. Itens materiais 
 | M / N | GPS da Terra / minimapa |
 | U | Celular |
 | Z | Diário de pessoas |
+| I | As dez leis morais e as suas vidas |
 | Y | Modo foto |
 | R | Painel do veículo |
 | Botão direito na Bússola | Aponta o Centro mais próximo; agachado, os locais especiais |
@@ -131,7 +133,7 @@ dimensão, independente das outras três.
 | Classes | Médium, Doutrinador ou Trabalhador Espiritual, escolhidas no fim do tutorial | A tecla V usa a habilidade: Psicografia, Evangelização ou Prece Sincera |
 | Energia Espiritual | Recurso gasto nas habilidades de classe | Recupera com o tempo e as boas práticas |
 | Prece (tecla B) | Ora pela área ao redor | Esclarece Espíritos perturbadores, fluidifica a água, reduz a perturbação e, no Umbral, alivia as necessidades |
-| Mediunidade | Perfil de nascimento sorteado (ou escolhido uma única vez): sem mediunidade ostensiva (50%), vidência, audiência, intuição/sensibilidade ou psicografia | Cada jogador percebe os Espíritos de um jeito: vê, ouve ou só pressente. Quem não é médium recebe as falas como pensamentos. A faculdade se desenvolve devagar com o exercício e não depende da moralidade |
+| Mediunidade | Perfil de nascimento sorteado (ou escolhido uma única vez): sem mediunidade ostensiva, vidência, audiência, intuição/sensibilidade, psicografia ou psicofonia | Na Terra, só o vidente vê, só o audiente ouve e só o sensitivo sente. Quem não é médium não percebe Espírito nenhum, nem no criativo: a influência parece um pensamento seu, e a escolha é sua. A faculdade se desenvolve devagar com o exercício e não depende da moralidade |
 | Necessidades no Umbral | Sede, fome, frio e exaustão (0–100) | Ninguém morre disso: as barras param num piso de desconforto. Aliviam com fontes, ervas, descanso e prece; o alívio de verdade vem do Posto de Socorro |
 | Resgate com consentimento | Socorristas oferecem Aceitar, Conversar, Pedir tempo ou Recusar | O livre-arbítrio é respeitado; a tecla H pede ajuda a qualquer hora |
 | Proteção de Nosso Lar | Ninguém quebra, coloca, queima ou explode blocos na colônia | Portas, atris, placas, conversar e sentar continuam livres |
@@ -228,6 +230,48 @@ Procure as placas "À venda / Aluga" ou use `/imoveis procurar`. A chave abre a 
 vontade. O aluguel vence a cada 7 dias de jogo e pode ser adiado ou dividido: ninguém é despejado. Móveis se compram na "Casa Nova Móveis"
 ou se fabricam. Convide amigos com confiança 20 ou mais.
 
+#### A sua própria loja
+
+Nas cidades grandes, procure uma placa de imóvel ou use `/minhaloja pontos`, escolha "Para abrir loja", compre ou alugue e
+dê um nome. Abasteça com itens da mochila ou por encomenda, que chega na manhã seguinte. A cor mostra se o preço é justo. Os
+fregueses olham, pechincham, pedem fiado e comentam. Dá para contratar até duas pessoas. Quando você viaja, a loja segue
+por até 7 dias. Sem dinheiro para o salário ela só fecha: ninguém é despejado. `/minhaloja` abre o livro-caixa.
+
+#### Ônibus entre cidades e metrô
+
+- **Ônibus:** clique no painel de partidas da rodoviária, escolha o destino e clique no ônibus parado. `Esc` pula a viagem.
+- **Metrô:** as estações surgem aos poucos quando você está perto e aparecem no GPS, no filtro Transporte. Há um trem a cada
+  30 segundos: clique nele parado para entrar e use Shift para descer. Se o subsolo já tiver construção, água ou caverna,
+  a estação procura outro lugar ou não nasce.
+
+Quem não tem dinheiro viaja de graça. Itens e bichos vão junto.
+
+#### Obras e falta de luz
+
+De vez em quando uma rua entra em obra ou um quarteirão fica no escuro. Você pode sinalizar o desvio, levar água, velas ou
+gelo, acalmar quem ficou no elevador e ajudar a ligar os fios. Nada disso altera o seu mundo salvo. A frequência fica em
+`config/espiritismo_imprevistos.properties`; 0 desliga.
+
+#### Reunião mediúnica
+
+No Centro Espírita, às **terças e quintas, das 19h às 21h30**, o grupo já espera sentado. Em outra hora, converse com o
+Dirigente e escolha **Participar da reunião**. Há quatro funções de igual valor: sustentação (aberta a todos),
+esclarecimento, psicofonia e direção; as três últimas pedem estudo. Todos ouvem a pessoa médium, mas só quem tem a
+faculdade certa vê, ouve ou sente o Espírito. Examine cada mensagem pelo conteúdo, não pela assinatura: recusar uma ruim é
+acertar. Fontes: *O Livro dos Médiuns*, 2ª parte, caps. XIV e XXIX.
+
+#### As dez leis morais (tecla I)
+
+De vez em quando alguém precisa de você: um cesto de pão para a rua inteira, uma fila furada, uma carta que a pessoa não sabe
+ler. O efeito da escolha e a reflexão aparecem de 1 a 3 dias depois, e quem magoou pode reparar. Não há placar. O ritmo se
+ajusta em `config/espiritismo_leis.properties`.
+
+#### Vidas passadas
+
+Depois de renascer, algumas pessoas da vida anterior voltam com outro nome, idade e papel. Na Terra você sente apenas
+simpatia ou estranheza (*O Livro dos Espíritos*, q. 392 a 399). Há chance de reparar uma dívida, uma promessa ou uma briga,
+e a outra pessoa é livre para precisar de tempo. No plano espiritual, a aba **Vidas** mostra os laços.
+
 #### Ônibus e Oficina
 
 Clique na placa do ponto para ver os horários e escolher onde descer; clique no ônibus parado para subir. A passagem custa 3 vinténs, e quem
@@ -304,6 +348,10 @@ as medidas, os portões e as torres são adaptação.
   `[»]` faz a viagem rápida e Shift pede para descer na próxima estação. Cada estação tem um atril no círculo de pouso e
   outro na plataforma. A cor do vidro da cobertura mostra a linha: azul, Ministérios; verde, Parques; rosa, Bairros;
   amarelo, Portões. A estação central fica na praça da Governadoria.
+- **Bônus-hora:** os quadros de serviço da Governadoria e dos Ministérios oferecem sete tarefas. O turno tem 8 horas e pede
+  descanso; o serviço nas Câmaras conta em dobro (*Nosso Lar*, cap. 22). Com os bônus você assiste a concertos, tem um lar,
+  escolhe enfeites e escreve à Terra. Pedir por alguém não gasta nada. Não é dinheiro e não compra evolução. No livro o lar
+  custa trinta mil bônus-hora; aqui custa 30, como adaptação.
 - **Moradores:** milhares, cada um com nome, aparência, casa, rotina e respostas conforme o seu grau. Só os que estão perto
   de você ganham corpo, para o jogo não pesar.
 - **Agenda diária:** recepção (6h30), estudo em grupo (9h), mutirão nos jardins (11h30), refeições (14h), palestra
@@ -509,13 +557,12 @@ um lugar seguro, ninguém é movido.
 
 ## O que falta no mod
 
-O que mais falta agora não é conteúdo novo: é **testar no jogo e publicar** o que já foi feito. O código está no
-GitHub (branch `fase-6-mundo-espiritual`), mas a última release ainda é a v1.0.0-beta (21/11) e quase todas as áreas novas
-ainda não foram conferidas visualmente no jogo.
+O que mais falta agora é **jogar** o que já foi feito: os testes automáticos e o robô conferem regras e cenas, não o gosto nem
+o ritmo. A versão publicada é a v1.5.0, ainda como pré-lançamento.
 
 ### Para fechar a próxima versão
 
-- [ ] Publicar a release com o `.jar` (v1.1.0 e depois v2.0, conforme o plano)
+- [ ] Revisão das citações por uma pessoa que conheça bem as obras (`REVISAO_DAS_CITACOES.md`)
 - [ ] Testar no jogo: fachadas e telhados das cidades, pontes, placas e coreto; placas, livro do atril, camas, pérgola
       e quadra da Mansão; Nosso Lar (cidade, céu, aeróbus e moradores); os postos do Umbral; o Vale dos Suicidas e a Colônia de Recuperação
 - [ ] Testar com 2 jogadores: percepção mediúnica individual, campanha de doações, agenda em grupo, mutirão da Mansão e
@@ -535,7 +582,7 @@ ainda não foram conferidas visualmente no jogo.
 | Área | O que falta |
 | --- | --- |
 | Umbral 2.0 | Só o Vale (região-piloto) foi implementado. Faltam as regiões Ruínas do Costume, Bosque dos Ecos e Encruzilhada dos Rumores (já declaradas no código, mas desligadas), os interiores do Psiquiátrico e do Isolamento, a Cidade Universitária e a Mansão Paz. As Trevas ficam só como menção, de propósito |
-| Mediunidade | Psicofonia e reuniões mediúnicas sérias; a psicografia com textos conforme o contexto ainda está pela metade |
-| Cidades | Cidade grande rara, cidade histórica, rotas de transporte e estações entre cidades |
+| Mediunidade | A psicografia com textos conforme o contexto ainda está pela metade |
+| Cidades | Cidade histórica (Paris de 1857), posto de combustível, banco comunitário e condomínio |
 | Biblioteca | Texto integral em português (depende de uma fonte em domínio público comprovada); volumes da *Revista Espírita* |
-| Ideias do roteiro | Família espiritual, mundos da escala espírita visitáveis, minimapa |
+| Ideias do roteiro | Família espiritual, mundos da escala espírita visitáveis |
