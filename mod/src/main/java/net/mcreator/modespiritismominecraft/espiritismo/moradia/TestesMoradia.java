@@ -202,14 +202,18 @@ public final class TestesMoradia {
 		p.getData(RegistroConvivio.VINCULOS).de(q.id()).aproximar(30);
 		Visitas.convidar(p, q.id());
 		List<String> fases = new java.util.ArrayList<>();
+		boolean[] fim = {false};
 		h.onEachTick(() -> {
+			if (fim[0])
+				return;
 			String f = Visitas.fase(p) + (l.isPositionEntityTicking(Decoracao.fora(i)) ? "" : " (lugar parado)") + (p.isRemoved() ? " (sem jogador)" : "");
 			if (fases.isEmpty() || !fases.getLast().equals(f))
 				fases.add(f);
 			if (Visitas.fase(p) == Visitas.Fase.NA_PORTA)
 				Moradia.porta(l, i.entrada(), true);
-		});
-		h.runAfterDelay(320, () -> {
+			if (Visitas.fase(p) != Visitas.Fase.SENTADA && h.getTick() < 470) // a visita espera a rua ficar ativa, o que pode demorar
+				return;
+			fim[0] = true;
 			try {
 				h.assertTrue(cedo.contains("próximos"), "só amigo aceita: " + cedo);
 				h.assertTrue(Visitas.fase(p) == Visitas.Fase.SENTADA, "devia estar na sala: " + fases);
