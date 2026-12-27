@@ -112,7 +112,7 @@ public final class Perfis {
 		add(Perfil.de("lisias", "Lísias", TipoNpc.ENFERMEIRO).literario("Nosso Lar, caps. 5 a 9 e 17 — enfermeiro visitador")
 				.local("hospital").rotina("auxilio", "residencias", "bosque").descanso("residencias")
 				.ola("Meu nome é Lísias. Trabalho como enfermeiro visitador e acompanho os que chegam ainda em tratamento.")
-				.explica("prece", "No relato de André Luiz, o socorro chegou depois que ele orou com toda a alma. Não porque Deus esperasse a prece para amar, mas porque a prece nos põe em condição de receber (Nosso Lar, cap. 6).")
+				.explica("prece", "No relato de André Luiz, o socorro chegou depois que ele orou com toda a alma. Não porque Deus esperasse a prece para amar, mas porque a prece nos põe em condição de receber (Nosso Lar, caps. 2 e 7).")
 				.explica("recuperacao", "A recuperação não é instantânea. Há quem leve dias, outros muito mais. Cada passo conta, mesmo os pequenos.")
 				.explica("mae", c -> !c.primeiroEncontro(),
 						"Minha mãe, a senhora Laura, mora na área residencial. Ela recebe com carinho quem quiser conversar sobre a vida em família por aqui (Nosso Lar, cap. 17).")

@@ -253,7 +253,7 @@ public final class Personagens {
 		p("calderaro", "Assistente Calderaro", "no_mundo_maior", "caps. 1 a 20").nl("escola", "Escola do Esclarecimento").papel("Estudioso da mente")
 				.jogo("No livro ele atende na Terra; aqui ensina na escola.")
 				.falas("Olá. Observe comigo, sem pressa de concluir. A mente é uma casa grande.",
-						"O livro de onde venho compara a mente a uma casa de três andares: embaixo os hábitos, no meio o esforço de hoje, no alto o ideal.",
+						"O livro de onde venho compara a mente a um castelo de três andares: embaixo os hábitos, no meio o esforço de hoje, no alto o ideal.",
 						"Morar só no porão prende ao passado. Morar só no telhado faz sonhar sem agir. A saúde está em usar a escada.",
 						"A comparação é uma imagem para estudo, não um laudo. Quem sofre da mente na Terra merece cuidado profissional, sem vergonha nenhuma.",
 						"Eu entendo as causas e ajudo um pouco. A Irmã Cipriana ama, e ajuda muito. Aprendi isso com ela.")

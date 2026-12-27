@@ -51,12 +51,12 @@ Escrito em 25/12/2026. O código está na cópia de trabalho `E:/claude-mod-trab
 | Ministério da União Divina | União Divina | Cuida das águas e da ligação com planos mais altos. | Nosso Lar, cap. 10 |
 | Governadoria | Os Ministérios | Como a colônia organiza o trabalho. | Nosso Lar, cap. 8 |
 | Governadoria | O centro da cidade | Da praça partem os seis Ministérios. | Nosso Lar, cap. 8 |
-| Biblioteca de Nosso Lar | Na biblioteca | O estudo continua depois da morte do corpo. | Nosso Lar, cap. 17 |
+| Biblioteca de Nosso Lar | Na biblioteca | O estudo continua depois da morte do corpo. | Nosso Lar, caps. 17 e 32 |
 | Campo da Música | Campo da Música | Alegria simples e convivência. | Nosso Lar, cap. 45 |
 | Bosque das Águas | Bosque das Águas | A água como veículo de fluidos, alimento e remédio na colônia. | Nosso Lar, cap. 10 |
 | Oficinas | Estudo ou trabalho | Servir também faz parte da recuperação. | Nosso Lar, caps. 22 e 26 |
-| Oficinas | Oficinas | O trabalho é medido em horas de serviço: o bônus-hora. | Nosso Lar, caps. 11 e 22 |
-| Residências | Morador de Nosso Lar | Recuperar-se leva tempo. | Nosso Lar, cap. 17 |
+| Oficinas | Oficinas | O trabalho é medido em horas de serviço: o bônus-hora. | Nosso Lar, caps. 21 e 22 |
+| Residências | Morador de Nosso Lar | Recuperar-se leva tempo. | Nosso Lar, caps. 7 e 17 |
 
 ### Umbral
 
@@ -76,7 +76,7 @@ Escrito em 25/12/2026. O código está na cópia de trabalho `E:/claude-mod-trab
 | Abrir um livro | Como consultar uma obra e conferir a referência. | O Evangelho segundo o Espiritismo, cap. VI |
 | Aprender jogando | Um conceito de cada vez, com um exemplo do jogo. | Trilhas da Biblioteca |
 | Estudante dedicado | Os fundamentos se ligam uns aos outros. | Trilhas da Biblioteca |
-| Evangelho no Lar | Prece, leitura e conversa em família, com simplicidade. | O Evangelho segundo o Espiritismo, cap. XXVIII |
+| Evangelho no Lar | Prece, leitura e conversa em família, com simplicidade. | Costume das famílias espíritas; base: O Evangelho segundo o Espiritismo, caps. XXVII, item 15, e XXVIII, itens 4 e 5 |
 | Sem dizer o nome | Fazer o bem sem ostentação. | O Evangelho segundo o Espiritismo, cap. XIII |
 | Campanha fraterna | Muitas mãos, uma tarefa. | O Evangelho segundo o Espiritismo, cap. XIII |
 

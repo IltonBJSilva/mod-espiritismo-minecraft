@@ -166,7 +166,7 @@ public final class Missoes {
 		m("met_centro", CIDADES, "O centro da avenida", "met_centro", "Encontre um Centro Espírita dentro da cidade grande.", "Pequeno no campo ou grande na cidade, o centro é o mesmo: estudo, prece e caridade.",
 				"O Evangelho segundo o Espiritismo, cap. XV", "caridade", "met_chegar", visitou("met_centro"));
 		m("met_livraria", CIDADES, "Cinco livros na vitrine", "met_livraria", "Visite a livraria espírita da cidade.", "As cinco obras básicas de Allan Kardec e a ordem em que surgiram, de 1857 a 1868.",
-				"O que é o Espiritismo, cap. I", "mediunidade", "met_chegar", visitou("met_livraria"));
+				"Folhas de rosto das primeiras edições", "mediunidade", "met_chegar", visitou("met_livraria"));
 		m("met_sopa", CIDADES, "Prato quente", "met_sopa", "Visite a Casa da Sopa e converse com quem serve.", "Dar sem humilhar: a forma de ajudar conta tanto quanto a ajuda.", "O Evangelho segundo o Espiritismo, cap. XIII", "caridade",
 				"met_chegar", visitou("met_sopa"));
 		m("met_idosos", CIDADES, "Uma tarde de conversa", "met_idosos", "Visite o Lar de Idosos.", "Visitar e ouvir também é caridade. O respeito aos mais velhos nasce da gratidão.", "O Evangelho segundo o Espiritismo, cap. XIV", "caridade",
@@ -194,7 +194,7 @@ public final class Missoes {
 				p -> DadosNarrativa.tem(p, "tl_fim"));
 
 		m("est_evangelho", ESTUDO, "Evangelho no Lar", "", "Participe até o fim de um Evangelho no Lar (/evangelho_no_lar).", "Prece, leitura e conversa em família, com simplicidade.",
-				"O Evangelho segundo o Espiritismo, cap. XXVIII", "prece", "", p -> BibliotecaApi.progresso(p).evangelhos() > 0);
+				"Costume das famílias espíritas; base: O Evangelho segundo o Espiritismo, caps. XXVII, item 15, e XXVIII, itens 4 e 5", "prece", "", p -> BibliotecaApi.progresso(p).evangelhos() > 0);
 
 		m("bem_doacao", BEM, "Sem dizer o nome", "", "Coloque uma doação numa Caixa de Doações.", "Fazer o bem sem ostentação.", "O Evangelho segundo o Espiritismo, cap. XIII", "caridade", "",
 				p -> DadosNarrativa.valor(p, "doacoes", 0) > 0);
@@ -207,10 +207,10 @@ public final class Missoes {
 						|| JornadaRecemChegado.etapa(p) > 0);
 		String[][] rc = {{"nl_auxilio", "Recebido na colônia", "Quem recebe os recém-chegados.", "Nosso Lar, caps. 2 e 13"},
 				{"nl_hospital", "Acolhimento", "Descanso, alimento leve, prece e conversa.", "Nosso Lar, caps. 4 e 5"},
-				{"nl_governadoria", "Os Ministérios", "Como a colônia organiza o trabalho.", "Nosso Lar, cap. 8"}, {"nl_biblioteca", "Na biblioteca", "O estudo continua depois da morte do corpo.", "Nosso Lar, cap. 17"},
+				{"nl_governadoria", "Os Ministérios", "Como a colônia organiza o trabalho.", "Nosso Lar, cap. 8"}, {"nl_biblioteca", "Na biblioteca", "O estudo continua depois da morte do corpo.", "Nosso Lar, caps. 17 e 32"},
 				{"nl_auxilio", "Conversa com o mentor", "Orientação é convite, não ordem.", "O Livro dos Espíritos, q. 489 a 521"},
 				{"nl_oficinas", "Estudo ou trabalho", "Servir também faz parte da recuperação.", "Nosso Lar, caps. 22 e 26"},
-				{"nl_residencias", "Morador de Nosso Lar", "Recuperar-se leva tempo.", "Nosso Lar, cap. 17"}};
+				{"nl_residencias", "Morador de Nosso Lar", "Recuperar-se leva tempo.", "Nosso Lar, caps. 7 e 17"}};
 		for (int i = 0; i < rc.length; i++)
 			m("nl_rc" + i, CHEGADA, rc[i][1], rc[i][0], JornadaRecemChegado.OBJETIVOS.get(i) + ".", rc[i][2], rc[i][3], "mundo espiritual", i == 0 ? "nl_despertar" : "nl_rc" + (i - 1), recemChegado(i));
 		m("nl_renascer", CHEGADA, "Renascer", "nl_auxilio", "Quando quiser, use o atril do Ministério do Auxílio para reencarnar.", "Voltar à Terra é nova oportunidade.",
@@ -229,7 +229,7 @@ public final class Missoes {
 		m("nl_viagem", COLONIA, "Viajar de aeróbus", "nl_aerobus", "Clique no atril de uma estação, escolha um destino e viaje no carro aéreo.",
 				"O carro corre a uns cinco metros do solo, cheio de passageiros, com paradas pelo caminho.", "Nosso Lar, cap. 10", "mundo espiritual", "nl_despertar",
 				p -> DadosNarrativa.tem(p, net.mcreator.modespiritismominecraft.espiritismo.colonia.FrotaAerobus.MARCA_VIAGEM));
-		visita("nl_oficinas", "Oficinas", "O trabalho é medido em horas de serviço: o bônus-hora.", "Nosso Lar, caps. 11 e 22", "trabalho");
+		visita("nl_oficinas", "Oficinas", "O trabalho é medido em horas de serviço: o bônus-hora.", "Nosso Lar, caps. 21 e 22", "trabalho");
 
 		m("ver_nl_mirante_terra", COLONIA, "A Terra, lá longe", "nl_mirante_terra", "Vá de aeróbus até a estação Mirante da Terra e suba ao terraço para ver a Terra.",
 				"Os mundos são solidários: a Terra é uma das muitas moradas onde o Espírito aprende.", "O Livro dos Espíritos, q. 55 e 176 (mirante criado para o jogo)", "pluralidade dos mundos", "nl_despertar",

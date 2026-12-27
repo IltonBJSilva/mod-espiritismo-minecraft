@@ -58,7 +58,7 @@ final class MissoesLivros {
 		a = conversa(r, "anacleto", "Antes de estender as mãos", "nl_auxilio", "passe", a);
 		a = conversa(r, "jeronimo", "Nenhuma partida é igual", "nl_auxilio", "desencarnação", a);
 		a = conversa(r, "hipolito", "O manual pequeno", "nl_elevacao", "Deus", a);
-		a = conversa(r, "calderaro", "A casa de três andares", "nl_esclarecimento", "progresso", a);
+		a = conversa(r, "calderaro", "O castelo de três andares", "nl_esclarecimento", "progresso", a);
 		a = conversa(r, "cipriana", "O que o amor alcança", "nl_regeneracao", "caridade", a);
 		a = conversa(r, "gubio", "Vencer sem golpe", "nl_elevacao", "perturbação", a);
 		a = conversa(r, "saldanha", "Do outro lado da raiva", "nl_oficinas", "progresso", a);

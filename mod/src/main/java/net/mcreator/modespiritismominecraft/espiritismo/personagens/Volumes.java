@@ -36,7 +36,7 @@ public final class Volumes {
 
 	static {
 		v("os_mensageiros", "Os Mensageiros", "1944", CHICO,
-				"André Luiz torna-se aprendiz de Aniceto, ao lado de Vicente. Ouve médiuns que prometeram muito e falharam, passa por um posto de socorro dirigido por Alfredo e trabalha na Terra a partir da casa humilde de Isabel. (caps. 1 a 50)",
+				"André Luiz torna-se aprendiz de Aniceto, ao lado de Vicente. Ouve médiuns que prometeram muito e falharam, passa por um posto de socorro dirigido por Alfredo e trabalha na Terra a partir da casa humilde de Isabel. (caps. 1 a 51)",
 				"Servir sem exigir resultado. Falar menos do que se pratica. Mediunidade não se cobra. O perdão pode vir por etapas. (caps. 7 a 13, 27, 44)",
 				"No jogo: Aniceto e Vicente (Comunicação), Isabel (Centro) e Alfredo (posto do Umbral).", "Que tarefa simples eu venho adiando à espera de uma tarefa importante?");
 		v("missionarios_da_luz", "Missionários da Luz", "1945", CHICO,
@@ -49,7 +49,7 @@ public final class Volumes {
 				"No jogo: Jerônimo (Auxílio), Hipólito (Elevação) e Zenóbia (posto do Umbral).", "Que palavra de carinho eu não quero deixar para depois?");
 		v("no_mundo_maior", "No Mundo Maior", "1947", CHICO,
 				"Com o Assistente Calderaro, André Luiz acompanha o socorro a mentes em desequilíbrio. A Irmã Cipriana resolve pelo sentimento o que o conhecimento sozinho não alcança. (caps. 1 a 20)",
-				"A mente é comparada a uma casa de três andares: hábito, esforço e ideal. Adoecer por dentro é ficar preso num só andar. É uma imagem de estudo, não um diagnóstico. (caps. 3 e 4)",
+				"A mente é comparada a um castelo de três andares: hábito, esforço e ideal. Adoecer por dentro é ficar preso num só andar. É uma imagem de estudo, não um diagnóstico. (caps. 3 e 4)",
 				"No jogo: Calderaro (Escola) e Cipriana (Regeneração).", "Em que andar da casa eu passei o dia de hoje?");
 		v("libertacao", "Libertação", "1949", CHICO,
 				"O instrutor Gúbio, Elói e André Luiz vão a uma cidade governada por Espíritos revoltados para libertar uma jovem perseguida. Em vez de lutar, escutam. Saldanha, que chefiava a perseguição, muda de lado. (caps. 2 a 20)",
