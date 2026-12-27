@@ -194,6 +194,13 @@ public final class TestesBonus {
 		h.assertTrue(Usos.carta(p, "amigo:4242", "§cFique\nbem" + "a".repeat(300)).startsWith("✔") && Bonus.saldo(p) == s - Usos.CARTA, "a carta segue");
 		String c = Usos.lembranca(p, 4242);
 		h.assertTrue(c != null && c.contains("cFique bem") && !c.contains("§") && c.length() < 260, "e a pessoa lembra das palavras: " + c);
+		h.assertTrue(!c.contains(p.getGameProfile().name()), "quem recebe não sabe de quem veio");
+		Estados.forcar(p, EstadoEspiritual.EM_VISITA_ASSISTIDA, "teste");
+		Usos.entregar(p, "Uma carta de Fulano", "Siga em paz");
+		h.assertTrue(DadosBonus.de(p).cartas.isEmpty(), "entre Espíritos a carta chega na hora");
+		Estados.forcar(p, EstadoEspiritual.ENCARNADO_ESTAVEL, "teste");
+		Usos.entregar(p, "Uma carta de Fulano", "Siga em paz");
+		h.assertTrue("Siga em paz".equals(Usos.acordar(p)) && Usos.acordar(p) == null, "o encarnado só acorda com a frase, uma vez");
 		Bonus.saldoPara(p, 0);
 		h.assertTrue(Usos.carta(p, "amigo:4242", "oi").startsWith("Faltam"), "sem saldo");
 		h.assertTrue(!Usos.pedir(p, PacotesBonus.COMECAR, "", 0) && !Usos.pedir(p, PacotesBonus.MORAR, "", 0), "fora de Nosso Lar o quadro não atende");

@@ -3,6 +3,7 @@ package net.mcreator.modespiritismominecraft.espiritismo.bonus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerWakeUpEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -286,11 +287,10 @@ public final class Usos {
 			d.cartas.put("c" + id, s);
 			d.salvar(p);
 		} else {
-			PacotesBonus.cartao(o, "Uma carta de " + p.getGameProfile().name(), "\"" + s + "\"");
-			Sons.prece(o);
+			entregar(o, "Uma carta de " + p.getGameProfile().name(), s);
 		}
 		Sons.prece(p);
-		return "✔ A carta seguiu para " + nome + ". Chega como um sonho bom.";
+		return "✔ A carta seguiu para " + nome + ". Chega como sonho, sem dizer de quem veio.";
 	}
 
 	/** O que esta pessoa da Terra tem a contar por causa de uma carta ou de um pedido (uma vez só), ou null. */
@@ -301,7 +301,43 @@ public final class Usos {
 		if (c == null && i == null)
 			return null;
 		d.salvar(p);
-		return c != null ? "Sonhei que recebia uma carta. Lembro cada palavra: \"" + c + "\" Acordei em paz." : "Estes dias foram difíceis, e mesmo assim parecia haver alguém ao meu lado. Fiquei mais forte, não sei como.";
+		return c != null ? "Tive um sonho e acordei com esta frase na cabeça: \"" + c + "\" Não sei de onde tirei isso, mas me fez bem."
+				: "Estes dias foram difíceis. Uma hora pensei: eu consigo, um passo de cada vez. E consegui.";
+	}
+
+	/**
+	 * Leva palavras a outro jogador. Quem está no plano espiritual recebe na hora. O encarnado não percebe Espírito nenhum: no máximo
+	 * acorda, na próxima noite bem dormida, com a frase na cabeça, sem saber de quem veio.
+	 */
+	public static void entregar(ServerPlayer o, String titulo, String texto) {
+		if (Estados.noPlanoEspiritual(o)) {
+			PacotesBonus.cartao(o, titulo, "\"" + texto + "\"");
+			Sons.prece(o);
+			return;
+		}
+		DadosBonus d = DadosBonus.de(o);
+		d.cartas.put("sonho", texto);
+		d.salvar(o);
+	}
+
+	/** A frase com que se acorda hoje (uma vez só), ou null. */
+	@Nullable
+	static String acordar(ServerPlayer p) {
+		DadosBonus d = DadosBonus.de(p);
+		String s = Estados.noPlanoEspiritual(p) ? null : d.cartas.remove("sonho");
+		if (s != null)
+			d.salvar(p);
+		return s;
+	}
+
+	@SubscribeEvent
+	public static void acordou(PlayerWakeUpEvent event) {
+		// Só depois da noite inteira: quem se levanta no meio ainda não sonhou.
+		if (event.getEntity() instanceof ServerPlayer p && !event.updateLevel() && !event.wakeImmediately()) {
+			String s = acordar(p);
+			if (s != null)
+				PacotesBonus.cartao(p, "Você acordou com uma frase na cabeça", "\"" + s + "\"");
+		}
 	}
 
 	// ================================================================ Tempo

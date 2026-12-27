@@ -28,7 +28,7 @@ import java.util.UUID;
 
 /**
  * Mesas de comunicação do gabinete do Governador: um recado curto de Nosso Lar para quem ficou na Terra. Chega como sonho, não
- * como ordem nem previsão: o amigo comenta o sonho na próxima conversa; outro jogador recebe a impressão na hora. Um recado por dia.
+ * como ordem nem previsão: o amigo comenta o sonho na próxima conversa; outro jogador, se encarnado, acorda com a frase na cabeça sem saber de quem veio. Um recado por dia.
  */
 @EventBusSubscriber
 public final class MensagensTerra {
@@ -117,7 +117,7 @@ public final class MensagensTerra {
 				ServerPlayer o = p.level().getServer().getPlayerList().getPlayer(UUID.fromString(quem.substring(8)));
 				if (o == null)
 					return erro;
-				diz(o, ChatFormatting.LIGHT_PURPLE, "✦ Uma lembrança boa de " + p.getGameProfile().name() + ": \"" + FRASES[n] + "\"");
+				net.mcreator.modespiritismominecraft.espiritismo.bonus.Usos.entregar(o, "Uma lembrança de " + p.getGameProfile().name(), FRASES[n]);
 			} else if (!quem.equals("saudade"))
 				return erro;
 		} catch (IllegalArgumentException e) { // comando digitado à mão

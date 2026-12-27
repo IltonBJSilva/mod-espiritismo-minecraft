@@ -167,7 +167,7 @@ public final class Tecnologia {
 				CompoundTag c = new CompoundTag();
 				c.putString("chave", "jogador:" + o.getUUID());
 				c.putString("nome", o.getGameProfile().name());
-				c.putString("fazendo", "Segue a jornada em outro lugar. Um pensamento seu chega na hora.");
+				c.putString("fazendo", "Segue a jornada em outro lugar. Um pensamento seu pode chegar como sonho.");
 				l.add(c);
 			}
 		List<Long> amigos = p.getData(RegistroConvivio.VINCULOS).amigos(10);
@@ -201,7 +201,7 @@ public final class Tecnologia {
 		Sons.prece(p);
 		AparelhoBlock.acender(p.level(), pos, 15);
 		resposta(p, pos, Aparelho.GLOBO, alvo.startsWith("amigo:") ? "O pensamento chegou como um sonho bom. Quando se encontrarem na Terra, pergunte como foi a noite."
-				: alvo.startsWith("jogador:") ? "O pensamento chegou." : "Alguém, lá embaixo, vai acordar mais leve sem saber por quê.");
+				: alvo.startsWith("jogador:") ? "O pensamento seguiu. A quem está encarnado, chega como sonho, sem dizer de quem veio." : "Alguém, lá embaixo, vai acordar mais leve sem saber por quê.");
 		return true;
 	}
 
