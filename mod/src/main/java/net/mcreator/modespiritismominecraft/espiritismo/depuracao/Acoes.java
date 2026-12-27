@@ -68,6 +68,7 @@ public final class Acoes {
 	public static final String ETIQUETA = "espiritismo_dev";
 	/** Técnicas ou que só existem com dados próprios (rota, assento, linha do aeróbus, perfil). */
 	private static final Set<String> SEM_OVO = Set.of("assento", "aerobus", "ponto_aerobus", "carro_transito", "pedestre", "figura", "personagem_nosso_lar", "personagem_literario", "ator_de_cena", "lazer_adereco", "lazer_figura", "lazer_assento", "bola", "bicho", "onibus_linha", "peca_rua");
+	private static final Set<String> SEM_OVO = Set.of("assento", "aerobus", "ponto_aerobus", "carro_transito", "pedestre", "figura", "personagem_nosso_lar", "personagem_literario", "ator_de_cena", "lazer_adereco", "lazer_figura", "lazer_assento", "bola", "bicho", "onibus_linha", "rodoviario");
 	private static final int PRAZO_CONFIRMAR = 100, PASSO_PASSEIO = 160;
 
 	/** {@code comando}: linha de comando que a ação roda, ou null se é código. */
@@ -575,6 +576,15 @@ public final class Acoes {
 				c.amassar(80);
 				c.abastecer(20);
 			}
+		});
+		// ---- Viagem (ônibus entre cidades)
+		a("viagem:rodoviaria", IR, "Ir à rodoviária", "Plataforma da cidade em que você está, ou da mais próxima.", p -> {
+			if (!net.mcreator.modespiritismominecraft.espiritismo.viagem.Viagem.irAoTerminal(p))
+				erro(p, "Nenhuma cidade grande por perto.");
+		});
+		a("viagem:partir", EVENTOS, "Partir agora para outra cidade", "Na cidade: com a passagem que você tem, ou para a cidade mais próxima, sem esperar o horário.", p -> {
+			if (!net.mcreator.modespiritismominecraft.espiritismo.viagem.Viagem.partirAgora(p))
+				erro(p, "Vá a uma cidade grande para partir dela.");
 		});
 		a("cidade:policia", NPCS, "Visita da polícia", "Como se você tivesse quebrado algo: a viatura vem e alguém conversa com você.", p -> {
 			var d = new net.mcreator.modespiritismominecraft.espiritismo.cidade.ProtecaoCidade.Dano(p.level(), p.getUUID());

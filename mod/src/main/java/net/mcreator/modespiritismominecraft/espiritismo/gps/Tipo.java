@@ -5,7 +5,7 @@ import net.mcreator.modespiritismominecraft.espiritismo.mundo.Modelo;
 /** Assuntos do GPS: por eles se filtra a lista, e cada um tem a sua cor no mapa. */
 public enum Tipo {
 	SAUDE("Saúde", 0xFFE0605A), ESPIRITA("Casas espíritas", 0xFF8A6FD0), COMPRAS("Compras", 0xFFE39A3B), SERVICOS("Serviços", 0xFF4F86C6), LAZER("Lazer", 0xFF4FA866), AJUDA("Solidariedade",
-			0xFFD9709F), CIDADES("Cidades", 0xFF6B7688), CONHECIDOS("Já visitados", 0xFFB08B3C);
+			0xFFD9709F), CIDADES("Cidades", 0xFF6B7688), CONHECIDOS("Já visitados", 0xFFB08B3C), TRANSPORTE("Transporte", 0xFF2E8FA8);
 
 	public final String nome;
 	public final int cor;
@@ -21,7 +21,8 @@ public enum Tipo {
 			case HOSPITAL_GERAL, HOSPITAL, POSTO_SAUDE -> SAUDE;
 			case CENTRO_URBANO, CENTRO_BAIRRO, CENTRO_CIDADE, FEDERACAO, LIVRARIA_ESPIRITA -> ESPIRITA;
 			case MERCADO, GALERIA, HOSPEDARIA, OFICINA, SOBRADO_LOJA -> COMPRAS;
-			case PREFEITURA, RODOVIARIA, ESCOLINHA, ESCOLA, ESCOLA_GRANDE, CRECHE, BIBLIOTECA, BIBLIOTECA_CENTRAL -> SERVICOS;
+			case PREFEITURA, ESCOLINHA, ESCOLA, ESCOLA_GRANDE, CRECHE, BIBLIOTECA, BIBLIOTECA_CENTRAL -> SERVICOS;
+			case RODOVIARIA -> TRANSPORTE;
 			case PARQUE, PRACA, PRACINHA, TEATRO -> LAZER;
 			case CASA_DA_SOPA, LAR_DE_IDOSOS, CENTRO_COMUNITARIO, HORTA -> AJUDA;
 			default -> null;
