@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "#minecraft:wooden_slabs",
+    "S": "#minecraft:planks"
+  },
+  "pattern": [
+    "PPP",
+    "S S",
+    "PPP"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:prateleira_loja",
+    "count": 2
+  }
+}

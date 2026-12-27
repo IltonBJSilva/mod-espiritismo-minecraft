@@ -1,0 +1,10 @@
+{
+  "block.mod_espiritismo_minecraft.prateleira_loja": "Prateleira de Loja",
+  "tooltip.mod_espiritismo_minecraft.prateleira_loja": "Na sua loja, mostra o que há no estoque.",
+  "block.mod_espiritismo_minecraft.vitrine_loja": "Vitrine de Vidro",
+  "tooltip.mod_espiritismo_minecraft.vitrine_loja": "Na sua loja, mostra o que há no estoque.",
+  "block.mod_espiritismo_minecraft.balcao_loja": "Balcão de Loja",
+  "tooltip.mod_espiritismo_minecraft.balcao_loja": "Lado a lado, forma o balcão. A caixa registradora vai em cima.",
+  "block.mod_espiritismo_minecraft.banca_loja": "Banca de Ofertas",
+  "tooltip.mod_espiritismo_minecraft.banca_loja": "Na sua loja, mostra o que há no estoque."
+}

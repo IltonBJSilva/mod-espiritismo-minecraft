@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "W": "#minecraft:wool",
+    "S": "minecraft:stick",
+    "P": "#minecraft:planks",
+    "H": "minecraft:wheat"
+  },
+  "pattern": [
+    "WWW",
+    "S S",
+    "PHP"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:banca_loja"
+  }
+}

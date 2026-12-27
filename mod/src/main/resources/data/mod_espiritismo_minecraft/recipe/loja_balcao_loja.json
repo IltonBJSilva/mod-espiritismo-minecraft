@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "Q": "minecraft:quartz",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "QQQ",
+    "PPP",
+    "PPP"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:balcao_loja",
+    "count": 3
+  }
+}

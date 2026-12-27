@@ -1,0 +1,10 @@
+{
+  "block.mod_espiritismo_minecraft.prateleira_loja": "Shop Shelf",
+  "tooltip.mod_espiritismo_minecraft.prateleira_loja": "In your shop, it shows what is in stock.",
+  "block.mod_espiritismo_minecraft.vitrine_loja": "Glass Display Case",
+  "tooltip.mod_espiritismo_minecraft.vitrine_loja": "In your shop, it shows what is in stock.",
+  "block.mod_espiritismo_minecraft.balcao_loja": "Shop Counter",
+  "tooltip.mod_espiritismo_minecraft.balcao_loja": "Side by side it forms the counter. The cash register goes on top.",
+  "block.mod_espiritismo_minecraft.banca_loja": "Bargain Stand",
+  "tooltip.mod_espiritismo_minecraft.banca_loja": "In your shop, it shows what is in stock."
+}

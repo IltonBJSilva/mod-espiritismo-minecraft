@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": "minecraft:glass_pane",
+    "S": "#minecraft:wool",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "GGG",
+    "GSG",
+    "PPP"
+  ],
+  "result": {
+    "id": "mod_espiritismo_minecraft:vitrine_loja"
+  }
+}

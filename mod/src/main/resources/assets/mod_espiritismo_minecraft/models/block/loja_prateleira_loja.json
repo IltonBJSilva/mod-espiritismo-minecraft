@@ -1,0 +1,1131 @@
+{
+  "parent": "minecraft:block/block",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        205,
+        0
+      ],
+      "translation": [
+        0,
+        -3,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.16,
+        0.16,
+        0.16
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.32,
+        0.32,
+        0.32
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.24,
+        0.24,
+        0.24
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        135,
+        0
+      ],
+      "scale": [
+        0.256,
+        0.256,
+        0.256
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "scale": [
+        0.256,
+        0.256,
+        0.256
+      ]
+    }
+  },
+  "textures": {
+    "loja_madeira_escura": "mod_espiritismo_minecraft:block/modelos/loja_madeira_escura",
+    "loja_fundo": "mod_espiritismo_minecraft:block/modelos/loja_fundo",
+    "loja_madeira": "mod_espiritismo_minecraft:block/modelos/loja_madeira",
+    "loja_madeira_clara": "mod_espiritismo_minecraft:block/modelos/loja_madeira_clara",
+    "loja_regua": "mod_espiritismo_minecraft:block/modelos/loja_regua",
+    "loja_luz": "mod_espiritismo_minecraft:block/modelos/loja_luz",
+    "loja_latao": "mod_espiritismo_minecraft:block/modelos/loja_latao",
+    "particle": "mod_espiritismo_minecraft:block/modelos/loja_madeira_escura"
+  },
+  "elements": [
+    {
+      "from": [
+        0.4,
+        0,
+        4.6
+      ],
+      "to": [
+        15.6,
+        2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.4,
+            14,
+            15.6,
+            16
+          ],
+          "texture": "#loja_madeira_escura"
+        },
+        "south": {
+          "uv": [
+            0.4,
+            14,
+            15.6,
+            16
+          ],
+          "texture": "#loja_madeira_escura",
+          "cullface": "south"
+        },
+        "east": {
+          "uv": [
+            4.6,
+            14,
+            16,
+            16
+          ],
+          "texture": "#loja_madeira_escura"
+        },
+        "west": {
+          "uv": [
+            4.6,
+            14,
+            16,
+            16
+          ],
+          "texture": "#loja_madeira_escura"
+        },
+        "up": {
+          "uv": [
+            0.4,
+            4.6,
+            15.6,
+            16
+          ],
+          "texture": "#loja_madeira_escura"
+        },
+        "down": {
+          "uv": [
+            0.4,
+            4.6,
+            15.6,
+            16
+          ],
+          "texture": "#loja_madeira_escura",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        2,
+        15
+      ],
+      "to": [
+        15,
+        26,
+        15.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            0,
+            15,
+            16
+          ],
+          "texture": "#loja_fundo"
+        },
+        "south": {
+          "uv": [
+            1,
+            0,
+            15,
+            16
+          ],
+          "texture": "#loja_fundo"
+        },
+        "east": {
+          "uv": [
+            15,
+            0,
+            15.8,
+            16
+          ],
+          "texture": "#loja_fundo"
+        },
+        "west": {
+          "uv": [
+            15,
+            0,
+            15.8,
+            16
+          ],
+          "texture": "#loja_fundo"
+        },
+        "up": {
+          "uv": [
+            1,
+            15,
+            15,
+            15.8
+          ],
+          "texture": "#loja_fundo"
+        },
+        "down": {
+          "uv": [
+            1,
+            15,
+            15,
+            15.8
+          ],
+          "texture": "#loja_fundo"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        2,
+        5
+      ],
+      "to": [
+        1,
+        26,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1,
+            16
+          ],
+          "texture": "#loja_madeira"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1,
+            16
+          ],
+          "texture": "#loja_madeira",
+          "cullface": "south"
+        },
+        "east": {
+          "uv": [
+            5,
+            0,
+            16,
+            16
+          ],
+          "texture": "#loja_madeira"
+        },
+        "west": {
+          "uv": [
+            5,
+            0,
+            16,
+            16
+          ],
+          "texture": "#loja_madeira",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            5,
+            1,
+            16
+          ],
+          "texture": "#loja_madeira"
+        },
+        "down": {
+          "uv": [
+            0,
+            5,
+            1,
+            16
+          ],
+          "texture": "#loja_madeira"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        24,
+        4.4
+      ],
+      "to": [
+        1,
+        26,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6,
+            1,
+            8
+          ],
+          "texture": "#loja_madeira_escura"
+        },
+        "south": {
+          "uv": [
+            0,
+            6,
+            1,
+            8
+          ],
+          "texture": "#loja_madeira_escura"
+        },
+        "east": {
+          "uv": [
+            4.4,
+            6,
+            5.0,
+            8
+          ],
+          "texture": "#loja_madeira_escura"
+        },
+        "west": {
+          "uv": [
+            4.4,
+            6,
+            5.0,
+            8
+          ],
+          "texture": "#loja_madeira_escura",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            4.4,
+            1,
+            5.0
+          ],
+          "texture": "#loja_madeira_escura"
+        },
+        "down": {
+          "uv": [
+            0,
+            4.4,
+            1,
+            5.0
+          ],
+          "texture": "#loja_madeira_escura"
+        }
+      }
+    },
+    {
+      "from": [
+        15,
+        2,
+        5
+      ],
+      "to": [
+        16,
+        26,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15,
+            0,
+            16,
+            16
+          ],
+          "texture": "#loja_madeira"
+        },
+        "south": {
+          "uv": [
+            15,
+            0,
+            16,
+            16
+          ],
+          "texture": "#loja_madeira",
+          "cullface": "south"
+        },
+        "east": {
+          "uv": [
+            5,
+            0,
+            16,
+            16
+          ],
+          "texture": "#loja_madeira",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            5,
+            0,
+            16,
+            16
+          ],
+          "texture": "#loja_madeira"
+        },
+        "up": {
+          "uv": [
+            15,
+            5,
+            16,
+            16
+          ],
+          "texture": "#loja_madeira"
+        },
+        "down": {
+          "uv": [
+            15,
+            5,
+            16,
+            16
+          ],
+          "texture": "#loja_madeira"
+        }
+      }
+    },
+    {
+      "from": [
+        14.9,
+        24,
+        4.4
+      ],
+      "to": [
+        16,
+        26,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.9,
+            6,
+            16,
+            8
+          ],
+          "texture": "#loja_madeira_escura"
+        },
+        "south": {
+          "uv": [
+            14.9,
+            6,
+            16,
+            8
+          ],
+          "texture": "#loja_madeira_escura"
+        },
+        "east": {
+          "uv": [
+            4.4,
+            6,
+            5.0,
+            8
+          ],
+          "texture": "#loja_madeira_escura",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            4.4,
+            6,
+            5.0,
+            8
+          ],
+          "texture": "#loja_madeira_escura"
+        },
+        "up": {
+          "uv": [
+            14.9,
+            4.4,
+            16,
+            5.0
+          ],
+          "texture": "#loja_madeira_escura"
+        },
+        "down": {
+          "uv": [
+            14.9,
+            4.4,
+            16,
+            5.0
+          ],
+          "texture": "#loja_madeira_escura"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        2,
+        5
+      ],
+      "to": [
+        15,
+        3,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            13,
+            15,
+            14
+          ],
+          "texture": "#loja_madeira_clara"
+        },
+        "south": {
+          "uv": [
+            1,
+            13,
+            15,
+            14
+          ],
+          "texture": "#loja_madeira_clara"
+        },
+        "east": {
+          "uv": [
+            5,
+            13,
+            15,
+            14
+          ],
+          "texture": "#loja_madeira_clara"
+        },
+        "west": {
+          "uv": [
+            5,
+            13,
+            15,
+            14
+          ],
+          "texture": "#loja_madeira_clara"
+        },
+        "up": {
+          "uv": [
+            1,
+            5,
+            15,
+            15
+          ],
+          "texture": "#loja_madeira_clara"
+        },
+        "down": {
+          "uv": [
+            1,
+            5,
+            15,
+            15
+          ],
+          "texture": "#loja_madeira_clara"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        1.6,
+        4.3
+      ],
+      "to": [
+        15,
+        3.4,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            0,
+            15,
+            4
+          ],
+          "texture": "#loja_regua"
+        },
+        "south": {
+          "uv": [
+            1,
+            12.6,
+            15,
+            14.4
+          ],
+          "texture": "#loja_regua"
+        },
+        "east": {
+          "uv": [
+            4.3,
+            12.6,
+            5.0,
+            14.4
+          ],
+          "texture": "#loja_regua"
+        },
+        "west": {
+          "uv": [
+            4.3,
+            12.6,
+            5.0,
+            14.4
+          ],
+          "texture": "#loja_regua"
+        },
+        "up": {
+          "uv": [
+            1,
+            4.3,
+            15,
+            5.0
+          ],
+          "texture": "#loja_regua"
+        },
+        "down": {
+          "uv": [
+            1,
+            4.3,
+            15,
+            5.0
+          ],
+          "texture": "#loja_regua"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        10,
+        5
+      ],
+      "to": [
+        15,
+        11,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            5,
+            15,
+            6
+          ],
+          "texture": "#loja_madeira_clara"
+        },
+        "south": {
+          "uv": [
+            1,
+            5,
+            15,
+            6
+          ],
+          "texture": "#loja_madeira_clara"
+        },
+        "east": {
+          "uv": [
+            5,
+            5,
+            15,
+            6
+          ],
+          "texture": "#loja_madeira_clara"
+        },
+        "west": {
+          "uv": [
+            5,
+            5,
+            15,
+            6
+          ],
+          "texture": "#loja_madeira_clara"
+        },
+        "up": {
+          "uv": [
+            1,
+            5,
+            15,
+            15
+          ],
+          "texture": "#loja_madeira_clara"
+        },
+        "down": {
+          "uv": [
+            1,
+            5,
+            15,
+            15
+          ],
+          "texture": "#loja_madeira_clara"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        9.6,
+        4.3
+      ],
+      "to": [
+        15,
+        11.4,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            0,
+            15,
+            4
+          ],
+          "texture": "#loja_regua"
+        },
+        "south": {
+          "uv": [
+            1,
+            4.6,
+            15,
+            6.4
+          ],
+          "texture": "#loja_regua"
+        },
+        "east": {
+          "uv": [
+            4.3,
+            4.6,
+            5.0,
+            6.4
+          ],
+          "texture": "#loja_regua"
+        },
+        "west": {
+          "uv": [
+            4.3,
+            4.6,
+            5.0,
+            6.4
+          ],
+          "texture": "#loja_regua"
+        },
+        "up": {
+          "uv": [
+            1,
+            4.3,
+            15,
+            5.0
+          ],
+          "texture": "#loja_regua"
+        },
+        "down": {
+          "uv": [
+            1,
+            4.3,
+            15,
+            5.0
+          ],
+          "texture": "#loja_regua"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        18,
+        5
+      ],
+      "to": [
+        15,
+        19,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            13,
+            15,
+            14
+          ],
+          "texture": "#loja_madeira_clara"
+        },
+        "south": {
+          "uv": [
+            1,
+            13,
+            15,
+            14
+          ],
+          "texture": "#loja_madeira_clara"
+        },
+        "east": {
+          "uv": [
+            5,
+            13,
+            15,
+            14
+          ],
+          "texture": "#loja_madeira_clara"
+        },
+        "west": {
+          "uv": [
+            5,
+            13,
+            15,
+            14
+          ],
+          "texture": "#loja_madeira_clara"
+        },
+        "up": {
+          "uv": [
+            1,
+            5,
+            15,
+            15
+          ],
+          "texture": "#loja_madeira_clara"
+        },
+        "down": {
+          "uv": [
+            1,
+            5,
+            15,
+            15
+          ],
+          "texture": "#loja_madeira_clara"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        17.6,
+        4.3
+      ],
+      "to": [
+        15,
+        19.4,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            0,
+            15,
+            4
+          ],
+          "texture": "#loja_regua"
+        },
+        "south": {
+          "uv": [
+            1,
+            12.6,
+            15,
+            14.4
+          ],
+          "texture": "#loja_regua"
+        },
+        "east": {
+          "uv": [
+            4.3,
+            12.6,
+            5.0,
+            14.4
+          ],
+          "texture": "#loja_regua"
+        },
+        "west": {
+          "uv": [
+            4.3,
+            12.6,
+            5.0,
+            14.4
+          ],
+          "texture": "#loja_regua"
+        },
+        "up": {
+          "uv": [
+            1,
+            4.3,
+            15,
+            5.0
+          ],
+          "texture": "#loja_regua"
+        },
+        "down": {
+          "uv": [
+            1,
+            4.3,
+            15,
+            5.0
+          ],
+          "texture": "#loja_regua"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        26,
+        3.8
+      ],
+      "to": [
+        16,
+        28,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            16,
+            6
+          ],
+          "texture": "#loja_madeira_escura"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            16,
+            6
+          ],
+          "texture": "#loja_madeira_escura",
+          "cullface": "south"
+        },
+        "east": {
+          "uv": [
+            3.8,
+            4,
+            16,
+            6
+          ],
+          "texture": "#loja_madeira_escura",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            3.8,
+            4,
+            16,
+            6
+          ],
+          "texture": "#loja_madeira_escura",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            3.8,
+            16,
+            16
+          ],
+          "texture": "#loja_madeira_escura"
+        },
+        "down": {
+          "uv": [
+            0,
+            3.8,
+            16,
+            16
+          ],
+          "texture": "#loja_madeira_escura"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        25.6,
+        5
+      ],
+      "to": [
+        15,
+        26,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            6,
+            15,
+            6.4
+          ],
+          "texture": "#loja_luz"
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            15,
+            6.4
+          ],
+          "texture": "#loja_luz"
+        },
+        "east": {
+          "uv": [
+            5,
+            6,
+            6,
+            6.4
+          ],
+          "texture": "#loja_luz"
+        },
+        "west": {
+          "uv": [
+            5,
+            6,
+            6,
+            6.4
+          ],
+          "texture": "#loja_luz"
+        },
+        "up": {
+          "uv": [
+            1,
+            5,
+            15,
+            6
+          ],
+          "texture": "#loja_luz"
+        },
+        "down": {
+          "uv": [
+            1,
+            5,
+            15,
+            6
+          ],
+          "texture": "#loja_luz"
+        }
+      },
+      "light_emission": 13
+    },
+    {
+      "from": [
+        0.6,
+        27,
+        3.4
+      ],
+      "to": [
+        15.4,
+        27.5,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.6,
+            4.5,
+            15.4,
+            5.0
+          ],
+          "texture": "#loja_latao"
+        },
+        "south": {
+          "uv": [
+            0.6,
+            4.5,
+            15.4,
+            5.0
+          ],
+          "texture": "#loja_latao"
+        },
+        "east": {
+          "uv": [
+            3.4,
+            4.5,
+            3.8,
+            5.0
+          ],
+          "texture": "#loja_latao"
+        },
+        "west": {
+          "uv": [
+            3.4,
+            4.5,
+            3.8,
+            5.0
+          ],
+          "texture": "#loja_latao"
+        },
+        "up": {
+          "uv": [
+            0.6,
+            3.4,
+            15.4,
+            3.8
+          ],
+          "texture": "#loja_latao"
+        },
+        "down": {
+          "uv": [
+            0.6,
+            3.4,
+            15.4,
+            3.8
+          ],
+          "texture": "#loja_latao"
+        }
+      }
+    }
+  ]
+}
