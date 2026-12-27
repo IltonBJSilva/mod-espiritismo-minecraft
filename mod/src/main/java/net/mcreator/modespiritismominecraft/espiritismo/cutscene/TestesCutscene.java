@@ -221,9 +221,6 @@ public final class TestesCutscene {
 	private static void ator(GameTestHelper h) {
 		AtorEntity a = h.spawn(RegistroCutscene.ATOR.get(), new BlockPos(3, 1, 3));
 		h.assertFalse(a.shouldBeSaved(), "não se grava");
-		h.runAfterDelay(3, () -> {
-			h.assertTrue(a.isRemoved(), "no servidor, some sozinho");
-			h.succeed();
-		});
+		h.succeedWhen(() -> h.assertTrue(a.isRemoved(), "no servidor, some sozinho")); // o chunk pode demorar a ficar ativo
 	}
 }
