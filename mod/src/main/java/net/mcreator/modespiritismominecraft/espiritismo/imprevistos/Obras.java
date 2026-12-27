@@ -268,13 +268,13 @@ public final class Obras {
 		interditar(o);
 		salvar(l);
 		avisar(l);
-		Cidades.noticiar(l, o.meio(), o.rua() + " entrou em obra para trocar " + o.motivo.nome + (o.fechada ? ". A rua está fechada para carros." : ". Os carros se revezam numa faixa."));
+		Cidades.noticiar(l, o.meio(), "A " + curto(o.rua()) + " entrou em obra para trocar " + o.motivo.nome + (o.fechada ? ". A rua está fechada para carros." : ". Os carros se revezam numa faixa."));
 		for (ServerPlayer p : l.players())
 			if (Metropoles.malha(l) != null && o.u.cidade.equals(Metropoles.em(l, p.blockPosition())))
-				Canal.cartao(p, "cones_obra", "Obra em " + curto(o.rua()), o.fechada ? "Rua fechada. O GPS já mostra outro caminho." : "Uma faixa livre, com revezamento. O GPS já desvia.");
+				Canal.cartao(p, "cones_obra", "Obra na " + curto(o.rua()), o.fechada ? "Rua fechada. O GPS já mostra outro caminho." : "Uma faixa livre, com revezamento. O GPS já desvia.");
 	}
 
-	private static String curto(String rua) {
+	static String curto(String rua) {
 		return rua.startsWith("Rua ") ? "rua " + rua.substring(4) : rua;
 	}
 
@@ -295,7 +295,7 @@ public final class Obras {
 		boolean pronta = o.etapa() == Obra.Etapa.CURA;
 		esquecer(l, o);
 		if (pronta && o.u != null)
-			Cidades.noticiar(l, o.meio(), "Acabou a obra em " + curto(o.rua()) + ": " + o.motivo.resultado + (o.ajudas != 0 ? ", e teve vizinho ajudando a equipe." : "."));
+			Cidades.noticiar(l, o.meio(), "Acabou a obra na " + curto(o.rua()) + ": " + o.motivo.resultado + (o.ajudas != 0 ? ", e teve vizinho ajudando a equipe." : "."));
 	}
 
 	private static void esquecer(ServerLevel l, Obra o) {

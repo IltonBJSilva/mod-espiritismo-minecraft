@@ -34,8 +34,7 @@ public final class AcoesImprevistos {
 	}
 
 	private static void ver(ServerPlayer p, Obra o) {
-		Acoes.verDePerto(p, o.ponto(22, 6.8), 3);
-		p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, o.ponto(32, 2).add(0, 1, 0));
+		olhar(p, o.ponto(15.5, 3.4), o.ponto(30, 3).add(0, 1, 0));
 	}
 
 	private static @Nullable Apagao luz(ServerPlayer p) {

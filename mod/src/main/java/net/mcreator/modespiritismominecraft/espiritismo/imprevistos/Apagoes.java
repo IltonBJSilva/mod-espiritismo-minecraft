@@ -261,10 +261,10 @@ public final class Apagoes {
 			carregar(l);
 		ATIVOS.add(a);
 		salvar(l);
-		Cidades.noticiar(l, a.meio(), "Faltou luz perto da " + a.rua.rua() + ". O hospital segue atendendo com o gerador.");
+		Cidades.noticiar(l, a.meio(), "Faltou luz perto da " + Obras.curto(a.rua.rua()) + ". O hospital segue atendendo com o gerador.");
 		for (ServerPlayer p : l.players())
 			if (Metropoles.malha(l) != null && a.u.cidade.equals(Metropoles.em(l, p.blockPosition())))
-				Canal.cartao(p, "velas_vizinho", "Faltou luz", "Perto da " + a.rua.rua() + ". A equipe já foi chamada; os vizinhos estão na calçada.");
+				Canal.cartao(p, "velas_vizinho", "Faltou luz", "Perto da " + Obras.curto(a.rua.rua()) + ". A equipe já foi chamada; os vizinhos estão na calçada.");
 	}
 
 	/** Chega a equipe; depois, a luz volta. */
@@ -287,7 +287,7 @@ public final class Apagoes {
 	public static void terminar(ServerLevel l, Apagao a) {
 		esquecer(l, a);
 		if (a.u != null)
-			Cidades.noticiar(l, a.meio(), "A luz voltou perto da " + a.rua.rua() + (a.ajudas != 0 ? ". Os vizinhos contam que ninguém ficou sem ajuda." : "."));
+			Cidades.noticiar(l, a.meio(), "A luz voltou perto da " + Obras.curto(a.rua.rua()) + (a.ajudas != 0 ? ". Os vizinhos contam que ninguém ficou sem ajuda." : "."));
 	}
 
 	private static void esquecer(ServerLevel l, Apagao a) {
