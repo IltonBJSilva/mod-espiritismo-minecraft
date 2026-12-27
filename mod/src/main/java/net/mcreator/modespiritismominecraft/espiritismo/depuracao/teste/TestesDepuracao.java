@@ -134,7 +134,7 @@ public final class TestesDepuracao {
 	}
 
 	/** Mandam pacote de tela direto: o jogador de mentira não tem cliente do outro lado. */
-	private static final List<String> SO_COM_CLIENTE = List.of("tela:caminho", "conferir:tudo");
+	private static final List<String> SO_COM_CLIENTE = List.of("tela:caminho", "conferir:tudo", "perc:tela");
 
 	/** Todas as ações destas abas rodam sem erro. */
 	private static void executar(GameTestHelper h) {
