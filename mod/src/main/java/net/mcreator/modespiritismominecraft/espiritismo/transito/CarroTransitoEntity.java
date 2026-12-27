@@ -55,6 +55,8 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 	private @Nullable Entity obstaculo;
 	/** Parado por uma batida até alguém soltar. */
 	private boolean preso, noSinal;
+	/** Instantes já parado diante de um semáforo sem energia. */
+	private int olhou;
 	/** Carro que este motorista não viu frear. */
 	private @Nullable CarroTransitoEntity distraido;
 	/** Onde a ambulância deve parar (distância no percurso), ou -1. */
@@ -362,7 +364,14 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 			noSinal = true;
 			return livre;
 		}
+		if (sinal == Vias.APAGADO && olhou < 25) {
+			if (velocidade < 0.02 && livre < 1.5)
+				olhou++;
+			noSinal = true;
+			return livre;
+		}
 		if (ignora > 0 || tickCount % 3 == 0 && cruzamentoLivre(de, ate)) {
+			olhou = 0;
 			reservaDe = de;
 			reservaAte = ate;
 			return 1e9;

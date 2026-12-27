@@ -37,13 +37,20 @@ public final class RegistroImprevistos {
 	public static final DeferredBlock<ObraChaoBlock> CHAO = BLOCOS.registerBlock("obra_chao", p -> new ObraChaoBlock(p.mapColor(MapColor.COLOR_GRAY).strength(-1F, 3600000F).sound(SoundType.GRAVEL).noOcclusion().noLootTable()
 			.isRedstoneConductor((s, l, q) -> false).isSuffocating((s, l, q) -> false).isViewBlocking((s, l, q) -> false).pushReaction(PushReaction.BLOCK)));
 
+	/** Também só na tela: a luminária do poste ou da casa quando falta energia. */
+	public static final DeferredBlock<LuzApagadaBlock> LUZ_APAGADA = BLOCOS.registerBlock("luz_apagada", p -> new LuzApagadaBlock(p.mapColor(MapColor.STONE).strength(-1F, 3600000F).sound(SoundType.GLASS).noOcclusion().noLootTable()
+			.isRedstoneConductor((s, l, q) -> false).isSuffocating((s, l, q) -> false).isViewBlocking((s, l, q) -> false).pushReaction(PushReaction.BLOCK)));
+
 	public static final Supplier<EntityType<PecaRuaEntity>> PECA = ENTIDADES.register("peca_rua", () -> EntityType.Builder.<PecaRuaEntity>of(PecaRuaEntity::new, MobCategory.MISC).sized(0.5F, 0.75F).noSummon().fireImmune()
 			.setTrackingRange(7).setUpdateInterval(20).setShouldReceiveVelocityUpdates(false).build(ResourceKey.create(Registries.ENTITY_TYPE, id("peca_rua"))));
 
-	public static final DeferredItem<Item> CONES = item("cones_obra", 3), AGUA = item("agua_obra", 1), FERRAMENTAS = item("caixa_ferramentas", 1);
+	public static final DeferredItem<Item> CONES = item("cones_obra", 3), AGUA = item("agua_obra", 1), FERRAMENTAS = item("caixa_ferramentas", 1), VELAS = item("velas_vizinho", 3), TERMICA = item("caixa_termica", 1);
 
 	/** No mundo: as obras em andamento. */
 	static final Supplier<AttachmentType<List<Obra>>> OBRAS = DADOS.register("obras_na_rua", () -> AttachmentType.<List<Obra>>builder(() -> List.of()).serialize(Obra.CODEC.listOf().fieldOf("valor")).build());
+
+	/** No mundo: as faltas de luz em andamento. */
+	static final Supplier<AttachmentType<List<Apagao>>> APAGOES = DADOS.register("faltas_de_luz", () -> AttachmentType.<List<Apagao>>builder(() -> List.of()).serialize(Apagao.CODEC.listOf().fieldOf("valor")).build());
 
 	private RegistroImprevistos() {
 	}

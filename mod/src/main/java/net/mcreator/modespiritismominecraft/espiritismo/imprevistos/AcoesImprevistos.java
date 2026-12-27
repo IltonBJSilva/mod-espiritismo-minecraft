@@ -8,7 +8,7 @@ import net.mcreator.modespiritismominecraft.espiritismo.depuracao.Acoes;
 
 import org.jspecify.annotations.Nullable;
 
-/** Ações da Ferramenta do Desenvolvedor para as obras da rua. */
+/** Ações da Ferramenta do Desenvolvedor para as obras da rua e a falta de luz. */
 public final class AcoesImprevistos {
 	private AcoesImprevistos() {
 	}
@@ -38,7 +38,77 @@ public final class AcoesImprevistos {
 		p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, o.ponto(32, 2).add(0, 1, 0));
 	}
 
+	private static @Nullable Apagao luz(ServerPlayer p) {
+		if (Apagoes.ativos().isEmpty()) {
+			aviso(p, "A luz está normal. Use “Apagar a luz do quarteirão”.");
+			return null;
+		}
+		return Apagoes.ativos().getFirst();
+	}
+
+	private static void apagar(ServerPlayer p, boolean bairro) {
+		if (!Apagoes.ativos().isEmpty())
+			Apagoes.terminar(p.level(), Apagoes.ativos().getFirst());
+		Apagao a = Apagoes.comecar(p, bairro);
+		if (a == null) {
+			aviso(p, "Não há quarteirão que sirva por perto. Vá a uma cidade grande.");
+			return;
+		}
+		if (!p.level().isDarkOutside())
+			aviso(p, "Está de dia: à noite se vê melhor.");
+		olhar(p, a.rua.ponto(17, 4.4), a.rua.ponto(26, 6).add(0, 2, 0));
+	}
+
+	/** Leva o jogador até a cena; se ela ainda não apareceu, avisa. */
+	private static @Nullable Vizinhanca vizinhos(ServerPlayer p) {
+		Apagao a = luz(p);
+		if (a != null && a.cena == null)
+			aviso(p, "Os vizinhos ainda estão saindo para a calçada: tente de novo num instante, perto do quarteirão.");
+		return a == null ? null : a.cena;
+	}
+
+	private static void olhar(ServerPlayer p, net.minecraft.world.phys.Vec3 de, net.minecraft.world.phys.Vec3 para) {
+		p.teleportTo(p.level(), de.x, de.y, de.z, java.util.Set.of(), 0F, 0F, true);
+		p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, para);
+	}
+
+	private static void falta(AcoesGente.Registro r) {
+		r.a("luz:apagar", Acoes.EVENTOS, "Apagar a luz do quarteirão", "Postes, casas, lojas e semáforos perto de você. À noite se vê melhor.", p -> apagar(p, false));
+		r.a("luz:bairro", Acoes.EVENTOS, "Apagar a luz do bairro", "Quatro quarteirões de uma vez.", p -> apagar(p, true));
+		r.a("luz:equipe", Acoes.EVENTOS, "Falta de luz: chamar a equipe", "O caminhão encosta no armário de energia. Converse com a eletricista para ajudar com os fios.", p -> {
+			Apagao a = luz(p);
+			if (a == null)
+				return;
+			if (a.fase == Apagao.Fase.ESCURO)
+				Apagoes.avancar(p.level(), a);
+			olhar(p, a.rua.ponto(22, 6.6), a.armario().add(0, 1, 0));
+		});
+		r.a("luz:consertar", Acoes.EVENTOS, "Falta de luz: consertar", "A luz volta em ondas a partir do armário.", p -> {
+			Apagao a = luz(p);
+			while (a != null && a.fase != Apagao.Fase.VOLTA)
+				Apagoes.avancar(p.level(), a);
+		});
+		r.a("luz:velas", Acoes.EVENTOS, "Falta de luz: velas para os vizinhos", "Vai até a vizinha das velas; três pessoas na calçada esperam uma.", p -> {
+			Vizinhanca v = vizinhos(p);
+			if (v != null && v.velas != null)
+				olhar(p, luz(p).rua.ponto(14.5, 4.6), v.velas.getEyePosition());
+		});
+		r.a("luz:remedio", Acoes.EVENTOS, "Falta de luz: remédio gelado", "Vai até quem precisa de gelo. O vizinho do gerador, na mesma calçada, empresta a caixa térmica.", p -> {
+			Vizinhanca v = vizinhos(p);
+			if (v != null && v.doente != null)
+				olhar(p, luz(p).rua(luz(p).lado + 1).ponto(25, 4.6), v.doente.getEyePosition());
+		});
+		r.a("luz:elevador", Acoes.EVENTOS, "Falta de luz: alguém no elevador", "Vai até a porta do elevador de um prédio do quarteirão. Clique nela e converse com calma.", p -> {
+			Vizinhanca v = vizinhos(p);
+			if (v != null && v.elevador != null)
+				olhar(p, v.corredor(), v.elevador.position().add(0, 1.5, 0));
+			else if (v != null)
+				aviso(p, "Não há prédio com elevador neste quarteirão. Apague a luz perto de um prédio.");
+		});
+	}
+
 	public static void todas(AcoesGente.Registro r) {
+		falta(r);
 		r.a("obra:comecar", Acoes.EVENTOS, "Começar obra aqui perto", "Na cidade: a rua mais próxima que sirva entra em obra, e você vai até lá. O canteiro aparece quando os carros saem.", p -> {
 			Obra o = Obras.ativas().isEmpty() ? Obras.procurar(p, 0, 200) : Obras.ativas().getFirst();
 			if (o == null || o.u == null)

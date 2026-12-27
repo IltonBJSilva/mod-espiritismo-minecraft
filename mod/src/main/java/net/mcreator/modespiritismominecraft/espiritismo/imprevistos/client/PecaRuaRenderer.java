@@ -29,7 +29,7 @@ public final class PecaRuaRenderer extends EntityRenderer<PecaRuaEntity, PecaRua
 	public static final class Estado extends CarroRenderer.Estado {
 		Peca peca = Peca.CONE;
 		int estado;
-		float giro, tempo;
+		float giro, tempo, desde;
 	}
 
 	/** Objetos de rua que vieram com os veículos (arte_fonte/veiculos_3d.py). */
@@ -68,7 +68,8 @@ public final class PecaRuaRenderer extends EntityRenderer<PecaRuaEntity, PecaRua
 		e.estado = p.estado();
 		e.giro = p.getYRot();
 		e.tempo = (p.level().getGameTime() % 24000) + parcial + p.getId() % 40;
-		e.cor(0xFFFFFFFF);
+		e.desde = p.tickCount - p.mudou + parcial;
+		e.cor(e.peca == Peca.CAMINHAO ? 0xFFF2B632 : 0xFFFFFFFF);
 		int t = (int) e.tempo;
 		e.acender(switch (e.peca) {
 			case BALIZADOR -> e.estado > 0 && t % 24 < 13;
@@ -102,6 +103,13 @@ public final class PecaRuaRenderer extends EntityRenderer<PecaRuaEntity, PecaRua
 				parte("rua_rolo", e, pose, saida);
 			}
 			case PARE_SIGA -> parte(e.estado > 0 ? "rua_siga" : "rua_pare", e, pose, saida);
+			case ELEVADOR -> parte(e.estado > 0 ? "rua_elevador_aberto" : "rua_elevador", e, pose, saida);
+			case CAMINHAO -> { // 1 = chegando; 2 = indo embora
+				float t = Mth.clamp(e.desde / 95F, 0F, 1F);
+				if (e.estado > 0)
+					pose.translate(0F, 0F, e.estado == 1 ? 26F * (1F - t) * (1F - t) : -30F * t * t);
+				parte("caminhao", e, pose, saida);
+			}
 			case MARCA -> {
 				pose.translate(0F, 0.03F + 0.05F * Mth.sin(e.tempo * 0.15F), 0F);
 				pose.mulPose(Axis.YP.rotationDegrees(e.tempo * 2F));
@@ -134,6 +142,6 @@ public final class PecaRuaRenderer extends EntityRenderer<PecaRuaEntity, PecaRua
 	/** Braços, telhados e o vaivém do rolo passam da caixa de colisão. */
 	@Override
 	protected AABB getBoundingBoxForCulling(PecaRuaEntity e) {
-		return e.getBoundingBox().inflate(e.peca() == Peca.ESCAVADEIRA || e.peca() == Peca.ROLO ? 8 : 0.6);
+		return e.getBoundingBox().inflate(e.peca() == Peca.ESCAVADEIRA || e.peca() == Peca.ROLO ? 8 : e.peca() == Peca.CAMINHAO ? 30 : e.peca() == Peca.CESTO ? 4 : 0.6);
 	}
 }

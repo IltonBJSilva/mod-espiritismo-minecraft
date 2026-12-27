@@ -17,6 +17,8 @@ public interface Vias {
 	Trecho seguinte(ServerLevel l, Trecho t, RandomSource r, boolean calcada);
 
 	int LIVRE = 0, ABERTO = 1, AMARELO = 2, FECHADO = 3;
+	/** Semáforo sem energia: todos param e entram um de cada vez. */
+	int APAGADO = 4;
 
 	/** O sinal no fim da rua {@code t}: {@link #LIVRE} se não há semáforo ali. */
 	default int sinal(ServerLevel l, Trecho t) {

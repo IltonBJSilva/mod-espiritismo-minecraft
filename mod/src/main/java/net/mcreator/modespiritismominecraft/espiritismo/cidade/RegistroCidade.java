@@ -44,7 +44,7 @@ public final class RegistroCidade {
 	private static final DeferredRegister<AttachmentType<?>> DADOS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, MOD);
 
 	public static final DeferredBlock<Block> POSTE = bloco("poste_semaforo", PosteBlock::new), SEMAFORO = bloco("semaforo", p -> new SemaforoBlock(p.lightLevel(s -> s.getValue(SemaforoBlock.LUZ) == Semaforos.Luz.DESLIGADO ? 0 : 6))),
-			PEDESTRE = bloco("semaforo_pedestre", p -> new SinalPedestreBlock(p.lightLevel(s -> 5))),
+			PEDESTRE = bloco("semaforo_pedestre", p -> new SinalPedestreBlock(p.lightLevel(s -> s.getValue(SinalPedestreBlock.SINAL) == net.mcreator.modespiritismominecraft.espiritismo.metropole.Semaforos.Sinal.APAGADO ? 0 : 5))),
 			MACA = bloco("maca_hospitalar", p -> new AssentoBlock(p, Shapes.or(Block.box(2.2, 9, 0, 13.8, 12.2, 16), Block.box(3, 0, 0, 13, 4, 16)), 12.2, "Maca com rodas. Quem se feriu deve ser levado pela equipe de socorro: no Brasil, o SAMU atende pelo 192.")),
 			SORO = bloco("suporte_soro", p -> new BlocoOrientado(p, Block.box(4.5, 0, 4.5, 11.5, 16, 11.5), "Soro: no hospital, a medicina cuida do corpo. A prece ampara, mas não substitui o tratamento.")),
 			CADEIRA = bloco("cadeira_espera", p -> new AssentoBlock(p, Shapes.or(Block.box(0.5, 5, 2.6, 15.5, 7.6, 13), Block.box(0.5, 7.6, 11.6, 15.5, 16, 14)), 7.8, "Sala de espera. Fazer companhia a quem espera também é caridade."));

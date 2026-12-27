@@ -24,11 +24,15 @@ import java.util.function.Consumer;
 import org.jspecify.annotations.Nullable;
 
 /** Uma {@link Peca} na rua: cone, cavalete, máquina, passarela... Nunca é salva e some sozinha se ninguém cuidar dela. */
-public class PecaRuaEntity extends Entity {
+public class PecaRuaEntity extends Entity implements net.mcreator.modespiritismominecraft.espiritismo.convivio.Falante {
 	private static final EntityDataAccessor<Integer> TIPO = SynchedEntityData.defineId(PecaRuaEntity.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Integer> ESTADO = SynchedEntityData.defineId(PecaRuaEntity.class, EntityDataSerializers.INT);
 
 	private int vida = 100;
+	/** Quem fala através da peça (alguém preso no elevador). */
+	net.mcreator.modespiritismominecraft.espiritismo.convivio.@Nullable Pessoa quem;
+	/** Na tela: idade em que o estado mudou pela última vez. */
+	public int mudou;
 	private @Nullable Consumer<ServerPlayer> papel;
 
 	public PecaRuaEntity(EntityType<? extends PecaRuaEntity> tipo, Level level) {
@@ -86,6 +90,20 @@ public class PecaRuaEntity extends Entity {
 		return peca() == Peca.MARCA || !level().isClientSide() ? InteractionResult.SUCCESS : InteractionResult.PASS;
 	}
 
+	@Override
+	public net.mcreator.modespiritismominecraft.espiritismo.convivio.Pessoa pessoa() {
+		return quem;
+	}
+
+	@Override
+	public boolean livre() {
+		return false;
+	}
+
+	@Override
+	public void parar(Vec3 olhar, int ticks) {
+	}
+
 	// ================================================================ Corpo
 
 	@Override
@@ -99,6 +117,8 @@ public class PecaRuaEntity extends Entity {
 	@Override
 	public void onSyncedDataUpdated(EntityDataAccessor<?> chave) {
 		super.onSyncedDataUpdated(chave);
+		if (ESTADO.equals(chave))
+			mudou = tickCount;
 		if (TIPO.equals(chave))
 			setPos(position());
 	}
@@ -116,7 +136,7 @@ public class PecaRuaEntity extends Entity {
 
 	@Override
 	public boolean isPickable() {
-		return !isRemoved() && peca() != Peca.PASSARELA; // dá para clicar em quem está debaixo dela
+		return !isRemoved() && peca() != Peca.PASSARELA && peca() != Peca.CESTO; // dá para clicar em quem está debaixo dela
 	}
 
 	@Override

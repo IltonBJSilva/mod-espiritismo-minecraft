@@ -39,6 +39,8 @@ final class ImprevistosPecas {
 		m.put("rua_transformador", List.of(ImprevistosPecas::rua_transformador_pintura, ImprevistosPecas::rua_transformador_casco, ImprevistosPecas::rua_transformador_vidro, ImprevistosPecas::rua_transformador_luz));
 		m.put("rua_cesto", List.of(ImprevistosPecas::rua_cesto_pintura, ImprevistosPecas::rua_cesto_casco, ImprevistosPecas::rua_cesto_vidro, ImprevistosPecas::rua_cesto_luz));
 		m.put("rua_termica", List.of(ImprevistosPecas::rua_termica_pintura, ImprevistosPecas::rua_termica_casco, ImprevistosPecas::rua_termica_vidro, ImprevistosPecas::rua_termica_luz));
+		m.put("rua_elevador", List.of(ImprevistosPecas::rua_elevador_pintura, ImprevistosPecas::rua_elevador_casco, ImprevistosPecas::rua_elevador_vidro, ImprevistosPecas::rua_elevador_luz));
+		m.put("rua_elevador_aberto", List.of(ImprevistosPecas::rua_elevador_aberto_pintura, ImprevistosPecas::rua_elevador_aberto_casco, ImprevistosPecas::rua_elevador_aberto_vidro, ImprevistosPecas::rua_elevador_aberto_luz));
 		return m;
 	}
 
@@ -708,5 +710,70 @@ final class ImprevistosPecas {
 		MeshDefinition m = new MeshDefinition();
 		PartDefinition r = m.getRoot();
 		return LayerDefinition.create(m, 64, 64);
+	}
+
+	private static LayerDefinition rua_elevador_pintura() {
+		MeshDefinition m = new MeshDefinition();
+		PartDefinition r = m.getRoot();
+		return LayerDefinition.create(m, 256, 128);
+	}
+
+	private static LayerDefinition rua_elevador_casco() {
+		MeshDefinition m = new MeshDefinition();
+		PartDefinition r = m.getRoot();
+		CarroModel.p(r, "folhas", 10, 0, false, -12F, 0F, -1F, 24F, 36F, 1F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "batente-1", 0, 0, false, -15F, 0F, -2F, 3F, 40F, 2F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "batente1", 0, 0, false, 12F, 0F, -2F, 3F, 40F, 2F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "verga", 60, 0, false, -12F, 36F, -2F, 24F, 4F, 2F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "visor", 117, 0, false, -3F, 36.8F, -2.4F, 6F, 2.4F, 0.5F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "botao", 112, 0, false, 12.6F, 19F, -2.6F, 1.8F, 4F, 0.7F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "emergencia", 130, 0, false, 12.9F, 20.4F, -3F, 1.2F, 1.2F, 0.5F, 0F, 0F, 0F, 0F, 0F, 0F);
+		return LayerDefinition.create(m, 256, 128);
+	}
+
+	private static LayerDefinition rua_elevador_vidro() {
+		MeshDefinition m = new MeshDefinition();
+		PartDefinition r = m.getRoot();
+		return LayerDefinition.create(m, 256, 128);
+	}
+
+	private static LayerDefinition rua_elevador_luz() {
+		MeshDefinition m = new MeshDefinition();
+		PartDefinition r = m.getRoot();
+		CarroModel.p(r, "emergencia", 130, 0, false, 12.9F, 20.4F, -3F, 1.2F, 1.2F, 0.5F, 0F, 0F, 0F, 0F, 0F, 0F);
+		return LayerDefinition.create(m, 256, 128);
+	}
+
+	private static LayerDefinition rua_elevador_aberto_pintura() {
+		MeshDefinition m = new MeshDefinition();
+		PartDefinition r = m.getRoot();
+		return LayerDefinition.create(m, 256, 128);
+	}
+
+	private static LayerDefinition rua_elevador_aberto_casco() {
+		MeshDefinition m = new MeshDefinition();
+		PartDefinition r = m.getRoot();
+		CarroModel.p(r, "folhas", 10, 0, false, -12F, 0F, -1F, 24F, 36F, 1F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "batente-1", 0, 0, false, -15F, 0F, -2F, 3F, 40F, 2F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "batente1", 0, 0, false, 12F, 0F, -2F, 3F, 40F, 2F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "verga", 60, 0, false, -12F, 36F, -2F, 24F, 4F, 2F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "visor", 117, 0, false, -3F, 36.8F, -2.4F, 6F, 2.4F, 0.5F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "botao", 112, 0, false, 12.6F, 19F, -2.6F, 1.8F, 4F, 0.7F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "emergencia", 130, 0, false, 12.9F, 20.4F, -3F, 1.2F, 1.2F, 0.5F, 0F, 0F, 0F, 0F, 0F, 0F);
+		return LayerDefinition.create(m, 256, 128);
+	}
+
+	private static LayerDefinition rua_elevador_aberto_vidro() {
+		MeshDefinition m = new MeshDefinition();
+		PartDefinition r = m.getRoot();
+		return LayerDefinition.create(m, 256, 128);
+	}
+
+	private static LayerDefinition rua_elevador_aberto_luz() {
+		MeshDefinition m = new MeshDefinition();
+		PartDefinition r = m.getRoot();
+		CarroModel.p(r, "visor", 117, 0, false, -3F, 36.8F, -2.4F, 6F, 2.4F, 0.5F, 0F, 0F, 0F, 0F, 0F, 0F);
+		CarroModel.p(r, "emergencia", 130, 0, false, 12.9F, 20.4F, -3F, 1.2F, 1.2F, 0.5F, 0F, 0F, 0F, 0F, 0F, 0F);
+		return LayerDefinition.create(m, 256, 128);
 	}
 }

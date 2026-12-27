@@ -10,7 +10,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
 
-/** {@code config/espiritismo_imprevistos.properties}: com que frequência a cidade tem obras na rua (0 desliga). */
+/** {@code config/espiritismo_imprevistos.properties}: com que frequência a cidade tem obras na rua e falta de luz (0 desliga). */
 public final class ConfigImprevistos {
 	private static volatile Properties props;
 
@@ -22,6 +22,7 @@ public final class ConfigImprevistos {
 			return props;
 		Properties p = new Properties();
 		p.setProperty("minutos_entre_obras", "40");
+		p.setProperty("minutos_entre_apagoes", "80");
 		try {
 			Path arq = FMLPaths.CONFIGDIR.get().resolve("espiritismo_imprevistos.properties");
 			if (Files.exists(arq))
@@ -47,6 +48,11 @@ public final class ConfigImprevistos {
 		} catch (NumberFormatException e) {
 			return padrao;
 		}
+	}
+
+	/** Ticks entre uma falta de luz e a próxima (sempre no começo da noite); 0 = a luz nunca falta. */
+	public static int apagoes() {
+		return minutos("minutos_entre_apagoes", 80) * 1200;
 	}
 
 	/** Ticks entre uma obra e a próxima; 0 = sem obras. */

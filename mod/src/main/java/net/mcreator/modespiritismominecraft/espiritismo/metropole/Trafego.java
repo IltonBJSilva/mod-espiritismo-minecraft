@@ -306,6 +306,8 @@ public final class Trafego implements Vias {
 		if (obra != Interdicoes.LIVRE && naObra(l, t))
 			return Interdicoes.aberta(l.getGameTime(), obra) ? ABERTO : FECHADO;
 		Semaforos.Esquina e = ConfigTransito.semaforos() ? esquinaDe(l, t) : null;
+		if (e != null && Semaforos.apagado(l, e))
+			return APAGADO;
 		return e == null ? LIVRE : switch (Semaforos.luz(Semaforos.momento(l, e), ruaX(t))) {
 			case VERDE -> ABERTO;
 			case AMARELO -> AMARELO;
@@ -317,7 +319,7 @@ public final class Trafego implements Vias {
 	public int travessia(ServerLevel l, Vec3 de, Vec3 ate) {
 		Semaforos.Esquina e = ConfigTransito.semaforos() ? Semaforos.esquina(l, de.x, de.z, 12) : null;
 		// Quem anda para leste ou oeste atravessa a rua norte-sul.
-		return e == null ? LIVRE : Semaforos.pedestre(Semaforos.momento(l, e), Math.abs(ate.z - de.z) > Math.abs(ate.x - de.x)) == Semaforos.Sinal.SIGA ? ABERTO : FECHADO;
+		return e == null || Semaforos.apagado(l, e) ? LIVRE : Semaforos.pedestre(Semaforos.momento(l, e), Math.abs(ate.z - de.z) > Math.abs(ate.x - de.x)) == Semaforos.Sinal.SIGA ? ABERTO : FECHADO;
 	}
 
 	@Override

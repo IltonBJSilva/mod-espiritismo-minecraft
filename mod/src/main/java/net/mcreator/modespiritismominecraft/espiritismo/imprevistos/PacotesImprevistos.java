@@ -41,16 +41,49 @@ public final class PacotesImprevistos {
 		}
 	}
 
+	/** Abre o armário de energia: a semente diz a ordem dos bornes. */
+	public record Painel(int semente) implements CustomPacketPayload {
+		public static final Type<Painel> TYPE = new Type<>(RegistroImprevistos.id("luz_painel"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, Painel> CODEC = StreamCodec.of((b, v) -> b.writeInt(v.semente), b -> new Painel(b.readInt()));
+
+		@Override
+		public Type<Painel> type() {
+			return TYPE;
+		}
+	}
+
+	/** Os fios que o jogador ligou; o servidor confere tudo de novo. */
+	public record Ligar(int semente, int[] ligados) implements CustomPacketPayload {
+		public static final Type<Ligar> TYPE = new Type<>(RegistroImprevistos.id("luz_ligar"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, Ligar> CODEC = StreamCodec.of((b, v) -> {
+			b.writeInt(v.semente);
+			b.writeVarIntArray(v.ligados);
+		}, b -> new Ligar(b.readInt(), b.readVarIntArray(Conserto.FIOS)));
+
+		@Override
+		public Type<Ligar> type() {
+			return TYPE;
+		}
+	}
+
 	private PacotesImprevistos() {
 	}
 
 	@SubscribeEvent
 	public static void registrar(RegisterPayloadHandlersEvent event) {
-		event.registrar(ModEspiritismoMinecraftMod.MODID).versioned("imprevistos-1").playToClient(Vias.TYPE, Vias.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> Cliente.vias(msg)));
+		event.registrar(ModEspiritismoMinecraftMod.MODID).versioned("imprevistos-1").playToClient(Vias.TYPE, Vias.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> Cliente.vias(msg)))
+				.playToClient(Painel.TYPE, Painel.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> Cliente.painel(msg))).playToServer(Ligar.TYPE, Ligar.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+					if (ctx.player() instanceof ServerPlayer p)
+						Apagoes.consertar(p, msg.semente, msg.ligados);
+				}));
 	}
 
 	/** Isolado para não carregar classes de cliente no servidor dedicado. */
 	private static final class Cliente {
+		static void painel(Painel v) {
+			net.mcreator.modespiritismominecraft.espiritismo.imprevistos.client.TelaFios.abrir(v.semente);
+		}
+
 		static void vias(Vias v) {
 			net.mcreator.modespiritismominecraft.espiritismo.gps.client.ClienteGps.obras(v.vias);
 		}

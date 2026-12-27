@@ -124,6 +124,8 @@ public final class Falsos {
 	public static void aoPassar(LevelTickEvent.Post e) {
 		if (!(e.getLevel() instanceof ServerLevel l))
 			return;
+		if (!DIVISA.isEmpty())
+			refazerDivisa(l);
 		if (l.getGameTime() % 10 == 4)
 			conferir(l);
 		if (!CLIQUES.isEmpty() && l.getGameTime() % 5 == 0)
@@ -145,6 +147,47 @@ public final class Falsos {
 			w.getOrDefault(e.getPos().pack(), Map.of()).forEach((p, f) -> e.getPlayer().connection.send(new ClientboundBlockUpdatePacket(p, f.visto)));
 	}
 
+	/**
+	 * O chunk chega com a claridade de lâmpadas que, no vizinho, estão apagadas só na tela. Acende e apaga de novo as da divisa, para
+	 * a tela refazer a conta da luz.
+	 */
+	@SubscribeEvent
+	public static void acertarDivisa(ChunkWatchEvent.Sent e) {
+		Map<Long, Map<BlockPos, Falso>> w = MUNDOS.get(e.getLevel());
+		if (w == null)
+			return;
+		ChunkPos c = e.getPos();
+		for (int dx = -1; dx <= 1; dx++)
+			for (int dz = -1; dz <= 1; dz++)
+				if (dx != 0 || dz != 0)
+					w.getOrDefault(ChunkPos.pack(c.x() + dx, c.z() + dz), Map.of()).forEach((p, f) -> {
+						if (f.real.getLightEmission() > f.visto.getLightEmission()) {
+							e.getPlayer().connection.send(new ClientboundBlockUpdatePacket(p, f.real));
+							DIVISA.computeIfAbsent(e.getPlayer().getUUID(), k -> new java.util.LinkedHashMap<>()).put(p, e.getLevel().getGameTime() + 5);
+						}
+					});
+	}
+
+	private static final Map<UUID, Map<BlockPos, Long>> DIVISA = new HashMap<>();
+
+	private static void refazerDivisa(ServerLevel l) {
+		for (ServerPlayer j : l.players()) {
+			Map<BlockPos, Long> m = DIVISA.get(j.getUUID());
+			if (m == null)
+				continue;
+			m.entrySet().removeIf(e -> {
+				if (e.getValue() > l.getGameTime())
+					return false;
+				BlockState s = visto(l, e.getKey());
+				if (s != null)
+					j.connection.send(new ClientboundBlockUpdatePacket(e.getKey(), s));
+				return true;
+			});
+			if (m.isEmpty())
+				DIVISA.remove(j.getUUID());
+		}
+	}
+
 	private static void clique(PlayerInteractEvent e) {
 		if (e.getEntity() instanceof ServerPlayer p && MUNDOS.containsKey(p.level()))
 			CLIQUES.put(p.getUUID(), e.getPos().immutable());
@@ -163,11 +206,13 @@ public final class Falsos {
 	@SubscribeEvent
 	public static void aoSair(PlayerEvent.PlayerLoggedOutEvent e) {
 		CLIQUES.remove(e.getEntity().getUUID());
+		DIVISA.remove(e.getEntity().getUUID());
 	}
 
 	@SubscribeEvent
 	public static void aoParar(ServerStoppedEvent e) {
 		MUNDOS.clear();
 		CLIQUES.clear();
+		DIVISA.clear();
 	}
 }

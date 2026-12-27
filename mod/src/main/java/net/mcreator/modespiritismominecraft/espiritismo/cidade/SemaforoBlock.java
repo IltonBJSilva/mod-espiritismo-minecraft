@@ -52,6 +52,8 @@ public class SemaforoBlock extends BlocoOrientado implements Semaforos.Aceso {
 	@Override
 	public void acertar(ServerLevel l, BlockPos p, BlockState s) {
 		Semaforos.Luz n = Semaforos.luz(Semaforos.momento(l, Semaforos.esquina(l, p.getX() + 0.5, p.getZ() + 0.5, 12)), s.getValue(FACING).getAxis() == Direction.Axis.X);
+		if (net.mcreator.modespiritismominecraft.espiritismo.imprevistos.Apagoes.semLuz(l, p.getX() + 0.5, p.getZ() + 0.5))
+			n = Semaforos.Luz.DESLIGADO;
 		if (s.getValue(LUZ) != n)
 			l.setBlock(p, s.setValue(LUZ, n), Block.UPDATE_CLIENTS);
 	}

@@ -194,7 +194,7 @@ public final class Obras {
 	}
 
 	/** Há algo construído na faixa da obra ou no desvio, ou o chão não é mais rua? */
-	private static boolean construida(ServerLevel l, Obra o) {
+	static boolean construida(ServerLevel l, Obra o) {
 		int ruins = 0;
 		for (int a = 18; a < 46; a++)
 			for (int b = -4; b <= 4; b++) {
@@ -207,7 +207,7 @@ public final class Obras {
 	}
 
 	/** Ninguém com caminho traçado pelo lugar do canteiro. */
-	private static boolean vazia(ServerLevel l, Obra o) {
+	static boolean vazia(ServerLevel l, Obra o) {
 		Vec3 a = o.ponto(12, -5), b = o.ponto(52, 5);
 		if (!l.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, new AABB(a, b).inflate(0, 3, 0), e -> e instanceof Veiculo).isEmpty())
 			return false;
@@ -249,7 +249,7 @@ public final class Obras {
 	}
 
 	/** Só ruas entre quarteirões, fora dos portões e das ruas que outra área reservou. */
-	private static boolean serve(ServerLevel l, Urbanismo u, int i, int j, Direction d) {
+	static boolean serve(ServerLevel l, Urbanismo u, int i, int j, Direction d) {
 		if (!Trafego.rua(u, i, j, d))
 			return false;
 		for (Direction o : Direction.Plane.HORIZONTAL)

@@ -134,6 +134,13 @@ public final class Urbanismo {
 		return (o == -1 || o == 0) && Math.floorMod(ao, 6) < 3 ? FAIXA_CENTRAL : ASFALTO;
 	}
 
+	/** Há um poste de luz em (u, v)? A mesma conta de {@code Desenho.mobiliario}, que os coloca (a luz fica 5 blocos acima do piso). */
+	public boolean poste(int u, int v) {
+		int ku = Math.floorDiv(u + MEIA_RUA, QUADRA), kv = Math.floorDiv(v + MEIA_RUA, QUADRA), a = u - ku * QUADRA, b = v - kv * QUADRA;
+		boolean guiaV = (a == -6 || a == 5) && b >= MEIA_RUA, guiaH = (b == -6 || b == 5) && a >= MEIA_RUA;
+		return guiaV != guiaH && Math.floorMod((guiaV ? b : a) - MEIA_RUA + ((guiaV ? a : b) > 0 ? 8 : 0), 16) == 4 && chao(u, v) == CALCADA;
+	}
+
 	/** Distância (blocos) até a parte construída da cidade; 0 dentro dela. */
 	public double distancia(int u, int v) {
 		if (chao(u, v) != FORA)

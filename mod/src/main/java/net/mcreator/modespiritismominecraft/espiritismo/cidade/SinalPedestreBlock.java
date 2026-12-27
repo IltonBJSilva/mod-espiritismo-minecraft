@@ -63,6 +63,8 @@ public class SinalPedestreBlock extends BlocoOrientado implements Semaforos.Aces
 	@Override
 	public void acertar(ServerLevel l, BlockPos p, BlockState s) {
 		Semaforos.Sinal n = Semaforos.pedestre(Semaforos.momento(l, Semaforos.esquina(l, p.getX() + 0.5, p.getZ() + 0.5, 12)), ruaX(s));
+		if (net.mcreator.modespiritismominecraft.espiritismo.imprevistos.Apagoes.semLuz(l, p.getX() + 0.5, p.getZ() + 0.5))
+			n = Semaforos.Sinal.APAGADO;
 		if (s.getValue(SINAL) != n)
 			l.setBlock(p, s.setValue(SINAL, n), Block.UPDATE_CLIENTS);
 	}
@@ -73,7 +75,7 @@ public class SinalPedestreBlock extends BlocoOrientado implements Semaforos.Aces
 			return InteractionResult.SUCCESS;
 		l.playSound(null, p, SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.BLOCKS, 0.5F, 1.2F);
 		Semaforos.Esquina e = Semaforos.esquina(l, p.getX() + 0.5, p.getZ() + 0.5, 12);
-		player.sendOverlayMessage(Component.literal(s.getValue(SINAL) == Semaforos.Sinal.SIGA ? "Pode atravessar."
+		player.sendOverlayMessage(Component.literal(s.getValue(SINAL) == Semaforos.Sinal.APAGADO ? "Sem energia. Olhe para os dois lados: os carros param e dão a vez." : s.getValue(SINAL) == Semaforos.Sinal.SIGA ? "Pode atravessar."
 				: e == null ? "Espere o bonequinho verde." : Semaforos.pedirTravessia(l, e, ruaX(s)) ? "Pedido feito: os carros já vão parar." : "Já está quase. Espere o bonequinho verde."));
 		return InteractionResult.SUCCESS_SERVER;
 	}

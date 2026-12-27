@@ -15,6 +15,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -30,6 +31,9 @@ import net.mcreator.modespiritismominecraft.espiritismo.metropole.Malha;
 import net.mcreator.modespiritismominecraft.espiritismo.metropole.RegistroMetropole;
 import net.mcreator.modespiritismominecraft.espiritismo.metropole.Trafego;
 import net.mcreator.modespiritismominecraft.espiritismo.metropole.Urbanismo;
+import net.mcreator.modespiritismominecraft.espiritismo.mundo.Estilo;
+import net.mcreator.modespiritismominecraft.espiritismo.mundo.Modelo;
+import net.mcreator.modespiritismominecraft.espiritismo.mundo.PecaEspirita;
 import net.mcreator.modespiritismominecraft.espiritismo.teste.AreaTeste;
 import net.mcreator.modespiritismominecraft.espiritismo.transito.Trecho;
 
@@ -39,7 +43,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
-/** GameTests das obras: o desvio, o revezamento, as etapas e, sobretudo, a rua de volta como era. */
+/** GameTests das obras e da falta de luz: o desvio, o revezamento, as etapas e, sobretudo, a cidade de volta como era. */
 @EventBusSubscriber
 public final class TestesObras {
 	private static final Map<String, Consumer<GameTestHelper>> TESTES = new LinkedHashMap<>();
@@ -52,6 +56,11 @@ public final class TestesObras {
 		TESTES.put("obras_ajudas", TestesObras::ajudas);
 		TESTES.put("obras_gps_desvia", TestesObras::gps);
 		TESTES.put("obras_longe_dos_pontos", TestesObras::pontos);
+		TESTES.put("luz_planta_igual_ao_predio", TestesObras::planta);
+		TESTES.put("luz_apaga_e_volta", TestesObras::apagaVolta);
+		TESTES.put("luz_salva_e_continua", TestesObras::salvaLuz);
+		TESTES.put("luz_fios", TestesObras::fios);
+		TESTES.put("luz_hospital_com_gerador", TestesObras::hospital);
 	}
 
 	private TestesObras() {
@@ -259,6 +268,149 @@ public final class TestesObras {
 		h.assertTrue(ruas.rota(x0, y, x1, y).onde(mx, y)[1] > 20, "com obra dá a volta");
 		ruas.obra(u.mundoX(3 * 64), y, u.mundoX(2 * 64), y, 0);
 		h.assertTrue(ruas.rota(x0, y, x1, y).onde(mx, y)[1] < 1, "depois volta ao caminho de sempre");
+		h.succeed();
+	}
+
+	// ================================================================ Falta de luz
+
+	/** As lâmpadas calculadas pela planta são exatamente as do prédio construído. */
+	private static void planta(GameTestHelper h) {
+		ServerLevel l = h.getLevel();
+		int x = 70016, z = 60000, y = 80;
+		List<ChunkPos> chunks = AreaTeste.carregar(l, x - 2, z - 2, x + 34, z + 34);
+		h.runAfterDelay(25, () -> {
+			try {
+				int soma = 0;
+				for (Modelo m : new Modelo[]{Modelo.PREDIO_BAIXO, Modelo.CASA_SOBRADO, Modelo.MERCADO, Modelo.PREFEITURA})
+					for (Direction d : new Direction[]{Direction.SOUTH, Direction.EAST}) {
+						PecaEspirita peca = new PecaEspirita(m, Estilo.URBANO_VIDRO, x, y, z, d, false, 77 + m.ordinal(), "Teste");
+						BoundingBox b = peca.getBoundingBox();
+						for (BlockPos p : BlockPos.betweenClosed(b.minX(), b.minY(), b.minZ(), b.maxX(), b.maxY(), b.maxZ()))
+							l.setBlock(p, Blocks.AIR.defaultBlockState(), 2 | 16);
+						peca.construir(l, b);
+						java.util.Set<BlockPos> certo = new java.util.HashSet<>(), papel = new java.util.HashSet<>(Luzes.planta(new PecaEspirita(m, Estilo.URBANO_VIDRO, x, y, z, d, false, 77 + m.ordinal(), "Teste"), l.registryAccess(), l));
+						for (BlockPos p : BlockPos.betweenClosed(b.minX(), b.minY(), b.minZ(), b.maxX(), b.maxY(), b.maxZ()))
+							if (LuzApagadaBlock.de(l.getBlockState(p)) != null)
+								certo.add(p.immutable());
+						h.assertTrue(certo.equals(papel), m + " " + d + ": " + certo.size() + " no mundo, " + papel.size() + " na planta");
+						soma += certo.size();
+					}
+				h.assertTrue(soma > 40, "há lâmpadas para apagar: " + soma);
+			} finally {
+				AreaTeste.soltar(l, chunks);
+			}
+			h.succeed();
+		});
+	}
+
+	/** Apaga só na tela, respeita o que é do jogador, e volta em ondas, da mais perto à mais longe. */
+	private static void apagaVolta(GameTestHelper h) {
+		ServerLevel l = h.getLevel();
+		Urbanismo u = quarteirao(72000);
+		int[] q = ativo(u);
+		Apagao a = new Apagao(900, 900, q[0], q[1], 1, q[0], q[1], 0, 0, 0, 0, 0);
+		a.situar(u, h.absolutePos(BlockPos.ZERO).getY() + 2);
+		// As luzes ficam na área do teste; a conta das ondas só usa a distância.
+		BlockPos p0 = h.absolutePos(new BlockPos(1, 2, 1));
+		List<BlockPos> v = new java.util.ArrayList<>();
+		for (int k = 0; k < 6; k++)
+			v.add(p0.offset(k, 0, 0));
+		v.sort(java.util.Comparator.comparingDouble(p -> p.getCenter().distanceToSqr(a.armario())));
+		a.pontos = v;
+		BlockState[] antes = {Blocks.OCHRE_FROGLIGHT.defaultBlockState(), Blocks.SEA_LANTERN.defaultBlockState(), Blocks.LANTERN.defaultBlockState(), Blocks.OCHRE_FROGLIGHT.defaultBlockState(), Blocks.TORCH.defaultBlockState(),
+				Blocks.SEA_LANTERN.defaultBlockState()};
+		for (int k = 0; k < 6; k++)
+			l.setBlock(v.get(k), antes[k], 2 | 16);
+		net.mcreator.modespiritismominecraft.espiritismo.cidade.ProtecaoCidade.marcar(l, v.get(3));
+		try {
+			Apagoes.luzes(l, a);
+			h.assertValueEqual(Falsos.quantos(l, a.dono()), 4, "a do jogador e a tocha continuam acesas");
+			h.assertTrue(Falsos.visto(l, v.get(3)) == null && Falsos.visto(l, v.get(4)) == null, "nada do jogador");
+			for (int k = 0; k < 6; k++)
+				h.assertTrue(l.getBlockState(v.get(k)) == antes[k], "o mundo não muda");
+			h.assertTrue(l.getBlockState(v.get(0)).getLightEmission() == 15, "para os monstros continua claro");
+			// Alguém troca a lâmpada no meio do apagão.
+			l.setBlock(v.get(1), Blocks.BOOKSHELF.defaultBlockState(), 2 | 16);
+			Falsos.conferir(l);
+			a.t = 40;
+			Apagoes.luzes(l, a);
+			h.assertTrue(Falsos.visto(l, v.get(1)) == null && l.getBlockState(v.get(1)).is(Blocks.BOOKSHELF), "vale o que a pessoa pôs");
+			a.fase = Apagao.Fase.VOLTA;
+			double perto = a.armario().distanceTo(v.get(0).getCenter());
+			a.t = (int) (perto * Apagao.ONDA / 120) - 3;
+			Apagoes.luzes(l, a);
+			h.assertValueEqual(Falsos.quantos(l, a.dono()), 3, "a onda ainda não chegou");
+			a.t = 1 << 30;
+			Apagoes.luzes(l, a);
+			h.assertValueEqual(Falsos.quantos(l, a.dono()), 0, "tudo aceso");
+		} finally {
+			Falsos.tirarTodos(l, a.dono());
+			for (BlockPos p : v)
+				l.setBlock(p, Blocks.AIR.defaultBlockState(), 2 | 16);
+		}
+		h.succeed();
+	}
+
+	private static Urbanismo quarteirao(int x) {
+		return cidade(x, 100000, 6, 3);
+	}
+
+	private static int[] ativo(Urbanismo u) {
+		for (int i = 1; i < u.n; i++)
+			for (int j = 1; j < u.n; j++)
+				if (u.ativa(i, j))
+					return new int[]{i, j};
+		throw new IllegalStateException();
+	}
+
+	private static void salvaLuz(GameTestHelper h) {
+		Urbanismo u = quarteirao(74000);
+		int[] q = ativo(u);
+		Apagao a = new Apagao(900, 900, q[0], q[1], 1, q[0], q[1], 2, 1, 777, Apagao.REMEDIO, 5);
+		Apagao b = Apagao.CODEC.parse(NbtOps.INSTANCE, Apagao.CODEC.encodeStart(NbtOps.INSTANCE, a).getOrThrow()).getOrThrow();
+		a.situar(u, 70);
+		b.situar(u, 70);
+		h.assertTrue(b.fase == Apagao.Fase.EQUIPE && b.t == 777 && b.velas == 5 && b.ajudou(Apagao.REMEDIO) && !b.ajudou(Apagao.CONSERTO) && b.dono().equals(a.dono()) && b.armario().equals(a.armario()), "dados");
+		// Em todos os lados há um poste ao alcance do caminhão, e o armário fica na calçada do quarteirão.
+		for (int k = 0; k < 4; k++) {
+			Apagao c = new Apagao(900, 900, q[0], q[1], 1, q[0], q[1], k, 0, 0, 0, 0);
+			c.situar(u, 70);
+			Vec3 p = c.rua.ponto(c.poste(), 5.5), m = c.armario();
+			h.assertTrue(u.poste(u.u((int) Math.floor(p.x)), u.v((int) Math.floor(p.z))), "poste do lado " + k);
+			h.assertTrue(u.chao(u.u((int) Math.floor(m.x)), u.v((int) Math.floor(m.z))) == Urbanismo.CALCADA && c.cobre(m.x, m.z), "armário na calçada " + k);
+			h.assertTrue(c.meio().distanceTo(m) < 30, "do lado de dentro " + k);
+		}
+		h.succeed();
+	}
+
+	private static void fios(GameTestHelper h) {
+		for (int s = 0; s < 300; s++) {
+			int[] b = Conserto.bornes(s), certo = new int[Conserto.FIOS];
+			for (int k = 0; k < b.length; k++)
+				certo[b[k]] = k;
+			h.assertTrue(Conserto.certo(s, certo), "o certo passa");
+			int x = certo[0];
+			certo[0] = certo[1];
+			certo[1] = x;
+			h.assertTrue(!Conserto.certo(s, certo) && !Conserto.certo(s, new int[]{0, 0, 0, 0, 0}) && !Conserto.certo(s, new int[]{-1, 9, 0, 1, 2}) && !Conserto.certo(s, new int[0]), "o errado não");
+		}
+		h.succeed();
+	}
+
+	/** Em nenhuma cidade uma lâmpada de hospital entra na lista. */
+	private static void hospital(GameTestHelper h) {
+		int vistos = 0;
+		for (int s = 0; s < 3; s++) {
+			Urbanismo u = cidade(140000 + s * 3000, 100000, 6, s * 71L + 1);
+			for (Urbanismo.Lote o : u.lotes)
+				if (Luzes.temGerador(o.modelo())) {
+					vistos++;
+					BoundingBox b = new PecaEspirita(o.modelo(), o.estilo(), u.mundoX(o.u()), 64, u.mundoZ(o.v()), o.direcao(), false, o.variante(), "").getBoundingBox();
+					List<BlockPos> v = Luzes.pontos(u, 64, Math.floorDiv(o.u(), 64), Math.floorDiv(o.v(), 64), 1, h.getLevel().registryAccess(), h.getLevel());
+					h.assertTrue(!v.isEmpty() && v.stream().noneMatch(b::isInside), "hospital aceso, o resto apagado");
+				}
+		}
+		h.assertTrue(vistos > 0, "havia hospital");
 		h.succeed();
 	}
 

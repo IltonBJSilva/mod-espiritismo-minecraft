@@ -51,7 +51,7 @@ public final class Semaforos {
 	}
 
 	public enum Sinal implements StringRepresentable {
-		PARE, SIGA, PISCA;
+		PARE, SIGA, PISCA, APAGADO;
 
 		@Override
 		public String getSerializedName() {
@@ -102,6 +102,11 @@ public final class Semaforos {
 			if (k < x)
 				return x - k;
 		return 1;
+	}
+
+	/** Falta energia neste cruzamento? */
+	public static boolean apagado(ServerLevel l, Esquina e) {
+		return net.mcreator.modespiritismominecraft.espiritismo.imprevistos.Apagoes.semLuz(l, e.u.mundoX(e.i * Urbanismo.QUADRA), e.u.mundoZ(e.j * Urbanismo.QUADRA));
 	}
 
 	public static int momento(ServerLevel l, @Nullable Esquina e) {
@@ -157,8 +162,12 @@ public final class Semaforos {
 	private static void adiantar(ServerLevel l, Esquina e, int ticks) {
 		ADIANTO.merge(e.chave(), ticks, (a, b) -> (a + b) % CICLO);
 		Integer y = Metropoles.pisoOuPedir(l, e.u.cidade);
-		if (y == null)
-			return;
+		if (y != null)
+			atualizar(l, e, y);
+	}
+
+	/** Acerta já as luzes do cruzamento, sem esperar a próxima mudança. */
+	public static void atualizar(ServerLevel l, Esquina e, int y) {
 		for (Direction d : Direction.Plane.HORIZONTAL)
 			for (BlockPos p : luzes(e, d, y))
 				if (l.isLoaded(p) && l.getBlockState(p).getBlock() instanceof Aceso b)
