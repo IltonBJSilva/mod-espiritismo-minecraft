@@ -26,7 +26,7 @@ import java.util.List;
 
 /** Moldura comum das telas dos aparelhos: vidro escuro, filete de ouro, botões e uma linha de resposta. */
 public abstract class TelaAparelho extends Screen {
-	static final int OURO = 0xFFF0D48A, CLARO = 0xFFF6F1E4, SUAVE = 0xFFAEB8CC, VERDE = 0xFF9BE8B4, AZUL = 0xFF9FE6FF;
+	protected static final int OURO = 0xFFF0D48A, CLARO = 0xFFF6F1E4, SUAVE = 0xFFAEB8CC, VERDE = 0xFF9BE8B4, AZUL = 0xFF9FE6FF;
 
 	private record Area(int x, int y, int w, int h, Runnable fazer) {
 	}
@@ -48,13 +48,27 @@ public abstract class TelaAparelho extends Screen {
 		this.cor = cor;
 	}
 
+	/** Para telas com a mesma moldura que não são de um aparelho. */
+	protected TelaAparelho(String titulo, CompoundTag dados, int cor) {
+		super(Component.literal(titulo));
+		pos = BlockPos.ZERO;
+		tipo = Aparelho.PAINEL;
+		d = dados;
+		this.cor = cor;
+	}
+
+	/** O que aparece no canto direito do título. */
+	protected String cabeca() {
+		return horas(d.getLongOr("horas", 0));
+	}
+
 	public static void receber(Pacotes.Mostrar m) {
 		if (m.tipo() == Pacotes.VOO) {
 			VooCliente.receber(m);
 			return;
 		}
 		Minecraft mc = Minecraft.getInstance();
-		if (mc.player == null || m.tipo() < 0 || m.tipo() >= Aparelho.values().length)
+		if (mc.player == null || m.tipo() < 0 || m.tipo() >= Aparelho.values().length || m.tipo() == Aparelho.PAINEL.ordinal())
 			return;
 		if (mc.screen instanceof TelaAparelho t && t.pos.equals(m.pos()) && t.tipo.ordinal() == m.tipo()) {
 			t.d = m.dados();
@@ -65,7 +79,7 @@ public abstract class TelaAparelho extends Screen {
 		mc.setScreen(switch (Aparelho.values()[m.tipo()]) {
 			case GLOBO -> new TelaGlobo(m);
 			case RECEPTOR -> new TelaReceptor(m);
-			case PAINEL -> new TelaPainel(m);
+			case PAINEL -> throw new IllegalStateException(); // a ficha de serviço é da área "bonus"
 			case LEITO -> new TelaLeito(m);
 			case MAGNETIZADOR -> new TelaAgua(m);
 			case MUSICA -> new TelaMusica(m);
@@ -118,7 +132,7 @@ public abstract class TelaAparelho extends Screen {
 		g.outline(px, py, pw, ph, 0xFF000000 | tom(cor, .75F));
 		g.outline(px + 2, py + 2, pw - 4, ph - 4, 0x30FFFFFF);
 		g.text(font, title, px + 9, py + 7, 0xFFFFFFFF, true);
-		String h = horas(d.getLongOr("horas", 0));
+		String h = cabeca();
 		g.text(font, h, px + pw - 10 - font.width(h), py + 7, OURO, true);
 		conteudo(g, px + 9, py + 29, pw - 18, ph - 38);
 		if (Util.getMillis() < avisoAte) {
@@ -133,22 +147,22 @@ public abstract class TelaAparelho extends Screen {
 
 	protected abstract void conteudo(GuiGraphicsExtractor g, int x, int y, int w, int h);
 
-	static String horas(long n) {
+	protected static String horas(long n) {
 		return n + (n == 1 ? " hora de serviço" : " horas de serviço");
 	}
 
 	// ================================================================ Peças
 
-	static int tom(int c, float f) {
+	protected static int tom(int c, float f) {
 		return Math.min(255, (int) ((c >> 16 & 255) * f)) << 16 | Math.min(255, (int) ((c >> 8 & 255) * f)) << 8 | Math.min(255, (int) ((c & 255) * f));
 	}
 
-	static int alfa(int rgb, float a) {
+	protected static int alfa(int rgb, float a) {
 		return Mth.clamp((int) (a * 255), 0, 255) << 24 | rgb & 0xFFFFFF;
 	}
 
 	/** Imagem de textures/lar esticada no retângulo, com cor e transparência. */
-	static void imagem(GuiGraphicsExtractor g, String nome, int x, int y, int w, int h, int cor) {
+	protected static void imagem(GuiGraphicsExtractor g, String nome, int x, int y, int w, int h, int cor) {
 		Identifier t = AparelhoRenderer.tex(nome);
 		g.blit(RenderPipelines.GUI_TEXTURED, t, x, y, 0, 0, w, h, w, h, w, h, cor);
 	}
@@ -197,7 +211,7 @@ public abstract class TelaAparelho extends Screen {
 		return y;
 	}
 
-	static void item(GuiGraphicsExtractor g, ItemStack i, int cx, int cy, float k) {
+	protected static void item(GuiGraphicsExtractor g, ItemStack i, int cx, int cy, float k) {
 		g.pose().pushMatrix();
 		g.pose().translate(cx, cy);
 		g.pose().scale(k, k);

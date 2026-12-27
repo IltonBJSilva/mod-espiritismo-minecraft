@@ -71,6 +71,7 @@ public class ModEspiritismoMinecraftMod {
 		net.mcreator.modespiritismominecraft.espiritismo.oficios.RegistroOficios.registrar(modEventBus);
 		net.mcreator.modespiritismominecraft.espiritismo.moradia.RegistroMoradia.registrar(modEventBus);
 		net.mcreator.modespiritismominecraft.espiritismo.tecnologia.RegistroTecnologia.registrar(modEventBus);
+		net.mcreator.modespiritismominecraft.espiritismo.bonus.RegistroBonus.registrar(modEventBus);
 		net.mcreator.modespiritismominecraft.espiritismo.metropole.RegistroMetropole.registrar(modEventBus);
 		net.mcreator.modespiritismominecraft.espiritismo.imprevistos.RegistroImprevistos.registrar(modEventBus);
 		net.mcreator.modespiritismominecraft.espiritismo.cutscene.RegistroCutscene.registrar(modEventBus);

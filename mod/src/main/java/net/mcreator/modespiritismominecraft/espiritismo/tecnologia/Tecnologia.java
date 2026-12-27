@@ -65,6 +65,11 @@ public final class Tecnologia {
 		Aparelho a = AparelhoBlock.em(p.level(), pos);
 		if (a == null || !alcanca(p, pos))
 			return;
+		if (a == Aparelho.PAINEL) {
+			AparelhoBlock.acender(p.level(), pos, 20);
+			net.mcreator.modespiritismominecraft.espiritismo.bonus.Usos.abrir(p, "");
+			return;
+		}
 		ABRIU.put(p, p.level().getGameTime());
 		AparelhoBlock.acender(p.level(), pos, 20);
 		p.level().playSound(null, pos, net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, .7F, 1.3F);
@@ -87,15 +92,7 @@ public final class Tecnologia {
 				t.putString("depois", n == null ? "" : Agenda.hora(n.inicio()) + " " + n.titulo());
 				t.putBoolean("orou", Horas.hoje(p, Horas.Servico.APELO) > 0);
 			}
-			case PAINEL -> {
-				ListTag l = new ListTag();
-				for (Horas.Servico s : Horas.Servico.values()) {
-					CompoundTag c = new CompoundTag();
-					c.putLong("horas", Horas.de(p, s));
-					c.putInt("hoje", Horas.hoje(p, s));
-					l.add(c);
-				}
-				t.put("servicos", l);
+			case PAINEL -> { // a ficha de serviço tem rede própria (bonus.Usos)
 			}
 			case LEITO -> {
 				t.putBoolean("ocupado", paciente(p.level(), pos) != 0);
@@ -254,6 +251,7 @@ public final class Tecnologia {
 		Moralidade.alterarEnergia(p, 50);
 		Sons.passe(p);
 		AparelhoBlock.acender(p.level(), pos, 12);
+		net.mcreator.modespiritismominecraft.espiritismo.bonus.Bonus.descansar(p);
 		resposta(p, pos, Aparelho.LEITO, "Você se levanta sem peso. A energia voltou, e o corpo espiritual se refez.");
 		return true;
 	}
@@ -271,6 +269,7 @@ public final class Tecnologia {
 				p.drop(agua.copy(), false);
 		Sons.aguaFluidificada(p.level(), pos);
 		AparelhoBlock.acender(p.level(), pos, 25);
+		net.mcreator.modespiritismominecraft.espiritismo.bonus.Turno.preparouAgua(p, pos);
 		resposta(p, pos, Aparelho.MAGNETIZADOR, "A água guardou o seu pensamento. Duas garrafas ficam com você; o resto segue para quem precisa." + horas(h));
 		return true;
 	}
@@ -342,7 +341,7 @@ public final class Tecnologia {
 			memoria(l, Items.WRITABLE_BOOK, "moradia", "Histórias ouvidas", hist == 1 ? "Uma pessoa confiou a você a própria história até o fim." : hist + " pessoas confiaram a você a própria história até o fim.");
 		long horas = Horas.total(p);
 		if (horas > 0)
-			memoria(l, Items.CLOCK, "postos", horas == 1 ? "1 hora de serviço" : horas + " horas de serviço", "Tempo dado a quem precisava. Ele não se gasta nem se perde.");
+			memoria(l, Items.CLOCK, "postos", horas == 1 ? "1 hora de serviço" : horas + " horas de serviço", "Tempo dado a quem precisava. O que se serviu não se perde.");
 		long voo = d.valor("lar_voo_melhor", 0);
 		if (voo > 0)
 			memoria(l, Items.FEATHER, "bosque", "Primeira volitação", "Você atravessou os anéis de luz sobre o lago em " + voo / 20 + " segundos.");

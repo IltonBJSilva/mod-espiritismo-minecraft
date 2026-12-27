@@ -110,7 +110,7 @@ public class TelaAgua extends TelaAparelho {
 		}
 	}
 
-	private static void onda(GuiGraphicsExtractor g, int x, int y, int w, float alto, float ritmo, float t, int cor, int grosso) {
+	public static void onda(GuiGraphicsExtractor g, int x, int y, int w, float alto, float ritmo, float t, int cor, int grosso) {
 		for (int i = 0; i < w; i += 2) {
 			float v = Mth.sin(i * .035F * ritmo + t * 2.2F) * alto * 36 * Mth.sin(Mth.PI * i / w);
 			int yy = y + Math.round(v);

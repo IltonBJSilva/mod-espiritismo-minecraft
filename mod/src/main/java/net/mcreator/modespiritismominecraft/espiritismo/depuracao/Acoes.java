@@ -115,6 +115,7 @@ public final class Acoes {
 			net.mcreator.modespiritismominecraft.espiritismo.convivio.AcoesGente.todas(Acoes::a);
 			net.mcreator.modespiritismominecraft.espiritismo.leis.AcoesLeis.todas(Acoes::a);
 			net.mcreator.modespiritismominecraft.espiritismo.imprevistos.AcoesImprevistos.todas(Acoes::a);
+			net.mcreator.modespiritismominecraft.espiritismo.bonus.AcoesBonus.todas(Acoes::a);
 		}
 		return todas;
 	}
@@ -239,7 +240,7 @@ public final class Acoes {
 		n("cena_cidade", Onde.CIDADE, "Cutscene: a primeira cidade grande", "Pule segurando Espaço ou com Esc.", "cena:cidade");
 		n("globo", Onde.NOSSO_LAR, "Globo de cristal", "Veja quem ficou na Terra e mande um bom pensamento.", "lar:horas", "lar:globo_cristal", "lar:usar");
 		n("receptor", Onde.NOSSO_LAR, "Receptor de imagens", "Outras colônias e pedidos de prece.", "lar:receptor_imagens", "lar:usar");
-		n("painel", Onde.NOSSO_LAR, "Painel das horas", "As horas de serviço e o que elas abrem.", "lar:painel_horas", "lar:usar");
+		n("painel", Onde.NOSSO_LAR, "Painel das horas", "Sete serviços, a sua ficha e o que se pede com os bônus-hora.", "lar:painel_horas", "lar:usar");
 		n("leito", Onde.NOSSO_LAR, "Leito de luz", "Repouse, ou cuide de alguém.", "lar:novo_dia", "lar:leito_de_luz", "lar:usar");
 		n("agua", Onde.NOSSO_LAR, "Magnetizador de águas", "Junte a sua onda à da água.", "lar:novo_dia", "lar:magnetizador_agua", "lar:usar");
 		n("musica", Onde.NOSSO_LAR, "Aparelho de música", "Seis músicas para o ambiente.", "lar:aparelho_musica", "lar:usar");

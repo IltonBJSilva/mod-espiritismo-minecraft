@@ -3,11 +3,12 @@ package net.mcreator.modespiritismominecraft.espiritismo.tecnologia;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
+import net.mcreator.modespiritismominecraft.espiritismo.bonus.Bonus;
 import net.mcreator.modespiritismominecraft.espiritismo.narrativa.DadosNarrativa;
 
 /**
  * O tempo de serviço do jogador em Nosso Lar. A ideia do bônus-hora é do livro (Nosso Lar, caps. 21 e 22): uma hora vale o mesmo
- * em qualquer cargo, e o que conta é o total servido. No jogo ele só cresce: não se gasta, não se vende e não compra nada.
+ * em qualquer cargo, e o que conta é o total servido, que só cresce. O saldo, os turnos e os pedidos ficam em {@link Bonus}.
  */
 public final class Horas {
 	/** De onde vêm as horas; a agenda da colônia já guarda a própria conta. */
@@ -32,7 +33,7 @@ public final class Horas {
 	private Horas() {
 	}
 
-	static long dia(Player p) {
+	public static long dia(Player p) {
 		return p.level() instanceof net.minecraft.server.level.ServerLevel l ? l.getServer().overworld().getOverworldClockTime() / 24000L + 1 : 0;
 	}
 
@@ -41,7 +42,7 @@ public final class Horas {
 	}
 
 	public static long total(Player p) {
-		long n = 0;
+		long n = Bonus.horasDeTarefas(p);
 		for (Servico s : Servico.values())
 			n += de(p, s);
 		return n;
@@ -56,10 +57,11 @@ public final class Horas {
 	/** Conta um serviço feito agora. Devolve as horas somadas (0 = hoje já contou o bastante, mas a ajuda valeu do mesmo jeito). */
 	public static int servir(ServerPlayer p, Servico s) {
 		int n = hoje(p, s);
-		if (n >= s.porDia)
+		if (n >= s.porDia || !Bonus.rende(p))
 			return 0;
 		DadosNarrativa.definir(p, "lar_hoje:" + s.name(), dia(p) * 100 + n + 1);
 		DadosNarrativa.somar(p, "lar_horas:" + s.name(), s.vale);
+		Bonus.contar(p, s.nome, s.vale, s == Servico.LEITO ? 2 : 1); // cuidar nas Câmaras é serviço de sacrifício
 		return s.vale;
 	}
 }
