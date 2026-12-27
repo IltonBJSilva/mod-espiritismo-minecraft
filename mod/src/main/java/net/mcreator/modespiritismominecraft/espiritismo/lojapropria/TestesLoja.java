@@ -414,11 +414,9 @@ public final class TestesLoja {
 	}
 
 	/** A loja pode cair na divisa da área ativa do teste; com jogador de verdade por perto isso não acontece. */
-	private static void forcar(GameTestHelper h, Imovel i, boolean liga) {
-		int x = i.entrada().getX() >> 4, z = i.entrada().getZ() >> 4;
-		for (int a = -1; a <= 1; a++)
-			for (int b = -1; b <= 1; b++)
-				h.getLevel().setChunkForced(x + a, z + b, liga);
+	private static java.util.List<net.minecraft.world.level.ChunkPos> manter(GameTestHelper h, Imovel i) {
+		var e = i.entrada();
+		return AreaTeste.carregar(h.getLevel(), e.getX() - 16, e.getZ() - 16, e.getX() + 16, e.getZ() + 16);
 	}
 
 	private static void freguesa(GameTestHelper h) {
@@ -438,7 +436,7 @@ public final class TestesLoja {
 		var c = new Fregueses.Cena(h.getLevel(), o, i);
 		Fregueses.CENAS.put(i.chave(), c);
 		c.espera = 99999; // só entra quem o teste chama
-		forcar(h, i, true);
+		var area = manter(h, i);
 		o.versao = c.versao = 1;
 		boolean[] veio = {false};
 		h.onEachTick(() -> {
@@ -460,7 +458,7 @@ public final class TestesLoja {
 				for (var g : c.gente)
 					d.append(" | ").append(g.fase).append(' ').append(g.quer).append(" t").append(g.t).append(" p").append(g.passo).append('/').append(g.caminho.size()).append(" produto ").append(g.produto).append(" em ").append(g.f.blockPosition().subtract(i.entrada()).toShortString());
 				limpar(h, i, p);
-				forcar(h, i, false);
+				AreaTeste.soltar(h.getLevel(), area);
 				h.assertTrue(cx > 0 && cx == 60 - n, "comprou e pagou: " + cx + " vinténs, " + n + " pães; " + d);
 				h.succeed();
 			}

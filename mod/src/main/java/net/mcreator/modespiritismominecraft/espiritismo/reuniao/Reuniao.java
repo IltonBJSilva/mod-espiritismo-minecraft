@@ -981,7 +981,7 @@ public final class Reuniao {
 		if (espirito != null && Mediunidade.percebe(p, espirito))
 			l.add("Você vê uma pessoa em pé, atrás da cadeira.");
 		if (Mediunidade.tem(p, Faculdade.AUDIENCIA))
-			l.add("Você também ouve uma voz que os outros não ouvem: " + c.quem().substring(0, 1).toLowerCase(java.util.Locale.ROOT) + c.quem().substring(1) + ".");
+			l.add("Você também ouve uma voz que os outros não ouvem.");
 		if (Mediunidade.tem(p, Faculdade.SENSIBILIDADE))
 			l.add("Você sente uma presença " + switch (c.tipo()) {
 				case SOFREDOR -> "cansada";
