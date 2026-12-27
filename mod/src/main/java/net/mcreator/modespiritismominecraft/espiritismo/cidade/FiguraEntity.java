@@ -138,6 +138,12 @@ public class FiguraEntity extends Entity implements Falante {
 		}
 	}
 
+	/** Nem os dados de um Espírito chegam ao computador de quem não o vê. */
+	@Override
+	public boolean broadcastToPlayer(ServerPlayer p) {
+		return super.broadcastToPlayer(p) && Mediunidade.percebe(p, this);
+	}
+
 	@Override
 	public InteractionResult interact(Player player, InteractionHand hand, Vec3 onde) {
 		if (hand != InteractionHand.MAIN_HAND || papel == null && !level().isClientSide() || !Mediunidade.percebe(player, this))

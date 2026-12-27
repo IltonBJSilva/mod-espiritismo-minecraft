@@ -24,7 +24,7 @@ public class AssentoLazer extends PecaSolta {
 		AssentoLazer a = new AssentoLazer(RegistroLazer.ASSENTO.get(), l);
 		a.setPos(onde);
 		a.setYRot(yaw);
-		if (!l.addFreshEntity(a) || !p.startRiding(a)) {
+		if (!l.addFreshEntity(a) || !p.startRiding(a, true, true)) {
 			a.discard();
 			return false;
 		}

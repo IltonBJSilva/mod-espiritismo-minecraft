@@ -30,7 +30,7 @@ public enum Faculdade {
 			"Não percebe Espíritos no dia a dia; toda mensagem passa pelo crivo da razão (LM, cap. XX).", 0),
 	PSICOFONIA("Psicofonia", "LM, 2ª parte, cap. XIV, item 166 (médiuns falantes)",
 			"Representação narrativa da comunicação pela fala, só em reunião séria e com amparo.",
-			"Não é obtida no início do jogo e nunca é usada como espetáculo.", 0);
+			"Não vê nem ouve Espíritos no dia a dia, e nunca é usada como espetáculo.", 0);
 
 	public final String nome;
 	/** Referência doutrinária (paráfrase; sem citação literal). */

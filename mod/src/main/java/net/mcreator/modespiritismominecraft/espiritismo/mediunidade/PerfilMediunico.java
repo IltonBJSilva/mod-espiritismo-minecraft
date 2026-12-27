@@ -12,11 +12,12 @@ public enum PerfilMediunico {
 	SEM_OSTENSIVA("Sem mediunidade ostensiva",
 			"Como a maioria das pessoas: sente a influência dos Espíritos só como pensamentos e inspirações comuns (LM, cap. XIV, item 159). Participa de tudo pelo estudo, pela caridade e pela prece.",
 			EnumSet.noneOf(Faculdade.class), 50),
-	VIDENCIA("Predisposição à vidência", "Pode ver Espíritos próximos, com nitidez limitada. Ver não é saber: é preciso discernimento.", EnumSet.of(Faculdade.VIDENCIA), 14),
-	AUDIENCIA("Predisposição à audiência", "Ouve vozes e mensagens de Espíritos próximos, sem vê-los.", EnumSet.of(Faculdade.AUDIENCIA), 13),
-	INTUITIVO("Sensibilidade intuitiva", "Sente presenças e recebe intuições e pressentimentos, sem ver nem ouvir.", EnumSet.of(Faculdade.INTUICAO, Faculdade.SENSIBILIDADE), 15),
+	VIDENCIA("Predisposição à vidência", "Pode ver Espíritos próximos, com nitidez limitada. Ver não é saber: é preciso discernimento.", EnumSet.of(Faculdade.VIDENCIA), 12),
+	AUDIENCIA("Predisposição à audiência", "Ouve vozes e mensagens de Espíritos próximos, sem vê-los.", EnumSet.of(Faculdade.AUDIENCIA), 11),
+	INTUITIVO("Sensibilidade intuitiva", "Sente presenças e recebe intuições e pressentimentos, sem ver nem ouvir.", EnumSet.of(Faculdade.INTUICAO, Faculdade.SENSIBILIDADE), 13),
 	ESCREVENTE("Predisposição à psicografia", "Recebe mensagens escritas em estudo e reunião (caderno de psicografia), com pressentimentos ocasionais.",
-			EnumSet.of(Faculdade.PSICOGRAFIA, Faculdade.INTUICAO), 8);
+			EnumSet.of(Faculdade.PSICOGRAFIA, Faculdade.INTUICAO), 7),
+	FALANTE("Predisposição à psicofonia", "Pode emprestar a voz a um Espírito, só em reunião séria e com estudo. Não vê nem ouve Espíritos.", EnumSet.of(Faculdade.PSICOFONIA), 7);
 
 	public final String nome;
 	public final String descricao;

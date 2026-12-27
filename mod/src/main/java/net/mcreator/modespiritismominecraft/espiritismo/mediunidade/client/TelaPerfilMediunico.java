@@ -60,10 +60,10 @@ public class TelaPerfilMediunico extends Screen {
 				.tooltip(Tooltip.create(Component.literal("Um sorteio fixo para você neste mundo: a maioria nasce sem mediunidade ostensiva. Não dá para sortear de novo."))).build());
 		y += 28;
 		for (PerfilMediunico p : PerfilMediunico.values()) {
-			this.addRenderableWidget(Button.builder(Component.literal(p.nome), b -> escolher(p.ordinal())).bounds(x, y, largura, 20).tooltip(Tooltip.create(Component.literal(dica(p)))).build());
-			y += 22;
+			this.addRenderableWidget(Button.builder(Component.literal(p.nome), b -> escolher(p.ordinal())).bounds(x, y, largura, 18).tooltip(Tooltip.create(Component.literal(dica(p)))).build());
+			y += 19;
 		}
-		this.addRenderableWidget(Button.builder(Component.literal("Decidir depois"), b -> this.onClose()).bounds(x + 70, y + 6, 100, 20).build());
+		this.addRenderableWidget(Button.builder(Component.literal("Decidir depois"), b -> this.onClose()).bounds(x + 70, y + 4, 100, 18).build());
 	}
 
 	private static String dica(PerfilMediunico p) {
