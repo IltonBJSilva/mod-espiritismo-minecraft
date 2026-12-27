@@ -196,6 +196,8 @@ public final class CarroRenderer extends EntityRenderer<Entity, CarroRenderer.Es
 		for (int i = 0; i < e.ocupantes.length; i++)
 			if (!e.ocupantes[i].isEmpty()) {
 				Vec3 a = e.modelo.assento(i, 180F);
+				if (e.modelo.coletivo()) // um pouco para dentro: o braço não atravessa a janela
+					a = new Vec3(a.x * 0.85, a.y, a.z);
 				gente.sentada(e.ocupantes[i], a.x, e.modelo == ModeloCarro.LIXO && i > 1 ? 0.39 : a.y - 0.6, a.z, e.ageInTicks + i * 97, i == 0, e.modelo == ModeloCarro.PATINETE || e.modelo == ModeloCarro.LIXO && i > 1, dentro, pose, saida);
 			}
 		Partes p = partes.get(e.modelo);
