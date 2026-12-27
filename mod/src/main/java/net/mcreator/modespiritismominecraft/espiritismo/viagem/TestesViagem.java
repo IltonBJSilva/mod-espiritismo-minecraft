@@ -54,6 +54,7 @@ public final class TestesViagem {
 		TESTES.put("viagem_onibus_segue_o_trajeto", TestesViagem::onibus);
 		TESTES.put("viagem_conversas", TestesViagem::conversas);
 		TESTES.put("viagem_metro_planta", TestesViagem::metroPlanta);
+		TESTES.put("viagem_ruas_reservadas", TestesViagem::ruasReservadas);
 		TESTES.put("viagem_metro_obra", TestesViagem::metroObra);
 		TESTES.put("viagem_metro_de_uma_a_outra", TestesViagem::metroViagem);
 	}
@@ -303,6 +304,30 @@ public final class TestesViagem {
 	// ================================================================ Metrô
 
 	/** Em muitas plantas: estações em ruas diferentes, escada com degrau e altura livre em todo o caminho, caixa fechada e só embaixo da rua. */
+	/** A rua de cada estação e as da rodoviária são reconhecidas dos dois lados, e sobra rua para as obras. */
+	private static void ruasReservadas(GameTestHelper h) {
+		for (int s = 0; s < 20; s++) {
+			Malha.Cidade c = new Malha.Cidade(7000 + s, 6, 8, 8, Urbanismo.CIDADE, "Teste", s * 7919L);
+			Urbanismo u = Urbanismo.de(c);
+			for (List<Estacao> l : Metro.planta(c, 65)) {
+				net.minecraft.world.phys.Vec3 p = l.getFirst().ponto(Estacao.MEIO, 0, 8);
+				int ruas = 0;
+				for (int i = 0; i <= u.n; i++)
+					for (int j = 0; j <= u.n; j++)
+						for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL)
+							ruas += Ligacoes.naRua(u, i, j, d, p) ? 1 : 0;
+				h.assertTrue(ruas == 2, "a estação deveria estar numa rua só, vista das duas pontas: " + ruas);
+			}
+			int onibus = 0;
+			for (int i = 0; i <= u.n; i++)
+				for (int j = 0; j <= u.n; j++)
+					for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL)
+						onibus += Ligacoes.passa(Terminal.de(c, 65), u, i, j, d) ? 1 : 0;
+			h.assertTrue(onibus >= 2 && onibus <= 8, "ruas da rodoviária: " + onibus);
+		}
+		h.succeed();
+	}
+
 	private static void metroPlanta(GameTestHelper h) {
 		for (int q : new int[]{Urbanismo.CIDADE, Urbanismo.METROPOLE})
 			for (int s = 0; s < 60; s++) {

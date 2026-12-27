@@ -191,7 +191,7 @@ public final class Metro {
 
 	/** Confere o lugar ou avança a obra, sem nunca carregar chunk. */
 	static void avancar(ServerLevel l, Viva v, int blocos) {
-		if (v.pronta() || v.semLugar() || !v.est().carregada(l))
+		if (v.pronta() || v.semLugar() || !v.est().carregada(l) || v.cursor < 0 && Ligacoes.emObra(l, v.est()))
 			return;
 		if (v.cursor < 0) {
 			String m = v.est().impedimento(l);
@@ -268,7 +268,9 @@ public final class Metro {
 
 	static String suspensa(ServerLevel l, Viva v) {
 		String s = Viagem.suspenso(l, v.est().cidade.rx(), v.est().cidade.rz(), Viagem.Servico.METRO);
-		return s.isEmpty() && l.getGameTime() < v.suspensaAte ? v.motivo : s;
+		if (s.isEmpty() && l.getGameTime() < v.suspensaAte)
+			s = v.motivo;
+		return s.isEmpty() ? Ligacoes.semLuz(l, v.est()) : s;
 	}
 
 	/** A próxima parada depois de {@code e}, pulando as que não têm lugar ou estão fechadas. Pode ser uma que ainda será construída. */

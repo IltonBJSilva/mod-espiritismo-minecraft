@@ -86,6 +86,7 @@ public final class RegistroViagem {
 	}
 
 	public static void registrar(IEventBus modBus) {
+		Ligacoes.registrar();
 		ENTIDADES.register(modBus);
 		BLOCOS.register(modBus);
 		DADOS.register(modBus);
