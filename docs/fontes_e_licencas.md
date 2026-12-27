@@ -24,7 +24,7 @@ Fonte oficial: https://www.planalto.gov.br/ccivil_03/leis/l9610.htm (conferida e
 | O Livro dos Médiuns (`o_livro_dos_mediuns`) | Kardec | 1861 | DP | Idem | Paráfrases com referência ao capítulo/item |
 | O Evangelho segundo o Espiritismo (`o_evangelho_segundo_o_espiritismo`) | Kardec | 1864 | DP | Idem | Citações curtas conferidas (cap. VI item 5, XV, XVII item 4), "Hors la charité point de salut" do original, paráfrases |
 | O Céu e o Inferno (`o_ceu_e_o_inferno`) | Kardec | 1865 | DP | Idem | Paráfrases |
-| A Gênese (`a_genese`) | Kardec | 1868 | DP | Idem. Há debate sobre alterações na 5ª ed. francesa (1872) | Paráfrases |
+| A Gênese (`a_genese`) | Kardec | 1868 | DP | Idem. Há debate sobre alterações na 5ª ed. francesa (data e autoria discutidas) | Paráfrases |
 | O que é o Espiritismo (`o_que_e_o_espiritismo`) | Kardec | 1859 | DP | — | Paráfrases |
 | Revista Espírita (`revista_espirita`) | Kardec (fundador e diretor) | 1858–1869 | DP | — | Resumo e guia de volumes |
 | Obras Póstumas (`obras_postumas`) | Kardec (coletânea póstuma) | 1890 | DP | — | Resumo |
