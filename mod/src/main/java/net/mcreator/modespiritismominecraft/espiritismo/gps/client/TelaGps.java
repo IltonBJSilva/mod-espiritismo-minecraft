@@ -399,7 +399,7 @@ public class TelaGps extends Screen {
 	@Override
 	public boolean mouseScrolled(double x, double y, double dx, double dy) {
 		if (!dentroDoMapa(x, y))
-			rolagem -= (int) (dy * LINHA);
+			rolagem = Mth.clamp(rolagem - (int) (dy * LINHA), 0, Math.max(0, lista.size() * LINHA - lh));
 		else {
 			double wx = cx + (x - mx - mw / 2.0) / escala, wz = cz + (y - my - mh / 2.0) / escala;
 			escala = Mth.clamp(escala * Math.pow(1.25, dy), 0.02, 3);
