@@ -53,7 +53,8 @@ public final class Leis {
 
 	/** Quem chama: a mesma pessoa sempre que o id for o mesmo. */
 	public static Pessoa pessoa(Situacao s, long id) {
-		return Pessoa.de(id, visual(s.visuais, id));
+		Pessoa p = Pessoa.de(id, visual(s.visuais, id));
+		return s.papel.isEmpty() ? p : p.naFuncao(s.papel);
 	}
 
 	/** A segunda pessoa da cena (null se não há): também sai do id, e nunca tem o mesmo nome da primeira. */

@@ -51,7 +51,7 @@ public final class Situacoes {
 									.reparo("Falei sem reparar no seu medo. Posso esperar com você agora?", "Pode. Senta aqui. Não precisa dizer nada, não. … Assim já está bom.", "Dias depois, você esperou ao lado de {nome}.", MESA)),
 
 			new Situacao("varredor", Lei.TRABALHO, "A vassoura e as costas", "Quem varre a rua há trinta anos já não aguenta sem ajuda.", IDOSO, "", false)
-					.cena("Ufa… falta só este pedaço.",
+					.papel("gari").cena("Ufa… falta só este pedaço.",
 							"Varro esta rua há trinta anos. Hoje as costas resolveram reclamar, e ainda faltam aqueles montes. Se eu parar, vão dizer que é preguiça.", CARRINHO, FOLHAS_A, FOLHAS_B)
 					.saber("Não tem quem divida a rua com você?", "Tinha. Mudou de cidade, e ninguém veio no lugar. Eu gosto do serviço, viu? Gosto de ver a rua acordar limpa. Só está grande demais para uma pessoa.")
 					.reflexao("O repouso também é lei, e o limite do trabalho é o das forças. Quando elas faltam, o forte ajuda o fraco. (LE, 682, 683 e 685a)")
@@ -113,6 +113,8 @@ public final class Situacoes {
 									.depois(2, "Você soube do galho?", "Ventou, e ele veio abaixo. Quebrou telha, e por sorte não havia ninguém na porta. As abelhas estão bem, só assustadas. Agora preciso resolver o resto.", GALHO)
 									.fecho("Que susto. Ainda bem que ninguém se feriu.").resumo("Você aconselhou deixar o tronco como estava, e o galho caiu.")
 									.reparo("Ajudo a tirar o galho e a achar uma caixa para as abelhas.", "Segure dessa ponta. … Pronto! E olhe a caixa: parece que gostaram da mudança.", "Depois, você ajudou a retirar o galho e a abrigar as abelhas.", CAIXA),
+							c("escorar", Atitude.CURIOSA, "E se escorar o galho agora e procurar ajuda com calma?", 1, "Duas vigas resolvem por uns dias. Segure aqui… Pronto. Já não range. Agora dá para pensar.")
+									.depois(2, "As vigas seguraram o vento!", "Ventou a noite inteira, e o galho nem se mexeu. Já achei quem cuida de abelhas: vem no sábado buscar a colmeia. Ninguém precisou sair correndo.", TRONCO).resumo("Você ajudou a escorar o galho até a colmeia poder mudar."),
 							c("fogo", Atitude.DURA, "Fogo na colmeia e machado no resto. Resolve logo.", -1, "Fogo… É o jeito mais rápido, isso é.").agora(TOCO)
 									.depois(2, "Ah, é você.", "Resolveu em dez minutos, e eu passei o dia com aquilo na cabeça. Dava para ter mudado a colmeia, me contaram depois. Não precisava ter sido assim.", TOCO)
 									.resumo("Você aconselhou pôr fogo na colmeia.")
@@ -152,7 +154,7 @@ public final class Situacoes {
 									.reparo("Eu me enganei: não passou da hora. Começamos hoje?", "Hoje? … Hoje! Espere, vou buscar a carta da gaveta. A primeira letra eu quero que seja a dela.", "Depois, você começou a ensinar {nome} a ler.", CARTILHA)),
 
 			new Situacao("fila", Lei.IGUALDADE, "O número doze", "Alguém com cargo importante quer passar à frente na fila.", ADULTO, "professor_f_0 professor_m_0 professor_f_1 professor_m_1", false)
-					.cena("Você viu quem chegou primeiro, não viu?",
+					.papel("trabalha no depósito").cena("Você viu quem chegou primeiro, não viu?",
 							"O número doze sou eu, está aqui. Mas {outro} disse que tem cargo importante e não pode esperar. Eu pedi folga no serviço só para isto. Será que eu devo deixar passar?", SENHA)
 					.saber("O que foi que {outro} disse?", "Que o tempo {L:dele|dela} vale mais do que o meu. Falou com educação, até. Foi isso que me deixou sem resposta.")
 					.reflexao("Perante Deus todos são iguais. A desigualdade social é obra das pessoas, e por isso as pessoas podem mudá-la. (LE, 803 e 806)")

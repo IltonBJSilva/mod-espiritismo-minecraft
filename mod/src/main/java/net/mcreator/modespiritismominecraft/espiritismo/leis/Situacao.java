@@ -118,7 +118,7 @@ public final class Situacao {
 	/** Situação de campo: não precisa de cidade nem de vila por perto. */
 	final boolean campo;
 	List<Peca> pecas = List.of();
-	String chamado, abertura, pergunta, detalhe, reflexao;
+	String papel = "", chamado, abertura, pergunta, detalhe, reflexao;
 	final List<Caminho> caminhos = new ArrayList<>();
 
 	Situacao(String id, Lei lei, String titulo, String dica, String visuais, String outros, boolean campo) {
@@ -135,6 +135,12 @@ public final class Situacao {
 		this.chamado = chamado;
 		this.abertura = abertura;
 		pecas = List.of(p);
+		return this;
+	}
+
+	/** O que a pessoa faz na vida, quando a história pede. */
+	Situacao papel(String s) {
+		papel = s;
 		return this;
 	}
 

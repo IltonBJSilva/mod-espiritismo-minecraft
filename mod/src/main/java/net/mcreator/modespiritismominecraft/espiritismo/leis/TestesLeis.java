@@ -204,6 +204,7 @@ public final class TestesLeis {
 		BlockPos o = h.absolutePos(BlockPos.ZERO);
 		var area = AreaTeste.carregar(h.getLevel(), o.getX() - 16, o.getZ() - 16, o.getX() + 16, o.getZ() + 16);
 		ServerPlayer p = jogador(h);
+		p.snapTo(o.offset(9, 0, 9).getBottomCenter()); // fora da caixa de barreiras do teste
 		h.runAfterDelay(40, () -> { // os chunks em volta precisam estar ativos
 			try {
 				for (Situacao s : Situacoes.TODAS) {
