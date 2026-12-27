@@ -64,7 +64,7 @@ Ao entrar no mundo você recebe uma **Bússola Espiritual** e uma breve introdu�
 
 ### 🧭 Moralidade e progresso espiritual
 - **Barra de Moralidade (0–100)**: ações boas (caridade, cuidar dos animais, plantar, estudar) e más (ferir inocentes) mudam o valor, com **teto diário** para evitar "farm".
-- **Caridade discreta**: ajudar não mostra "+moralidade" na hora — as boas ações são reveladas no plano espiritual (*"que a mão esquerda não saiba o que dá a direita"*, ESE cap. XIII).
+- **Caridade discreta**: ajudar não mostra "+moralidade" na hora — as boas ações são reveladas no plano espiritual (*"não saiba a vossa mão esquerda o que faz a vossa mão direita"*, ESE cap. XIII).
 - **Energia Espiritual**, **classes** e **habilidades**; **prece** que esclarece Espíritos perturbadores.
 - **Livro de Missões**: missões, lugares, receitas e sugestões que mudam conforme as suas escolhas.
 - **Mediunidade**: cada jogador percebe os Espíritos de um jeito.
@@ -197,5 +197,5 @@ Este projeto é **não oficial** e não possui vínculo com Mojang, Microsoft, n
 
 ## ⭐ Inspiração
 
-> “Nascer, morrer, renascer ainda e progredir sempre, tal é a lei.”
-> — Allan Kardec
+> “Nascer, morrer, renascer ainda e progredir sem cessar, tal é a lei.”
+> — inscrição do túmulo de Allan Kardec, em Paris

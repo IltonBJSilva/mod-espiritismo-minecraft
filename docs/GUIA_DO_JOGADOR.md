@@ -251,7 +251,7 @@ O saldo aparece no canto da tela. Você ganha vendendo nas lojas, fazendo entreg
 uma custa 12). Clicar com moedas ou cédulas na mão guarda tudo na carteira. `/carteira` mostra o saldo e
 `/carteira dar <jogador> <valor>` passa dinheiro a alguém.
 
-Dinheiro não compra moralidade, passe, prece nem atendimento espiritual: "Dai gratuitamente o que gratuitamente recebestes"
+Dinheiro não compra moralidade, passe, prece nem atendimento espiritual: "Dai gratuitamente o que gratuitamente haveis recebido"
 (O Evangelho segundo o Espiritismo, cap. XXVI).
 
 #### Lojas, entregas e veículos
