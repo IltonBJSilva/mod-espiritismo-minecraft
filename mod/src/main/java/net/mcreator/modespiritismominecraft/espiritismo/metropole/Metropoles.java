@@ -54,7 +54,7 @@ public final class Metropoles {
 	private static final java.util.Set<Object> PEDIDOS = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
 	/** Altura da cidade se já calculada; senão pede o cálculo em segundo plano e devolve null (o trânsito tenta depois). */
-	static Integer pisoOuPedir(ServerLevel l, Malha.Cidade c) {
+	public static Integer pisoOuPedir(ServerLevel l, Malha.Cidade c) {
 		Malha m = malha(l);
 		Integer y = m.pisoPronto(c);
 		if (y == null)

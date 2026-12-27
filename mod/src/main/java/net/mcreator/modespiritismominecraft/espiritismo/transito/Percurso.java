@@ -58,6 +58,14 @@ final class Percurso {
 			nos.subList(0, n).clear();
 	}
 
+	/** Depois de {@code s} há um trecho {@code id} que atravessa o quarteirão todo de uma vez? */
+	boolean temInteiro(String id, double s) {
+		for (int i = nos.size() - 1; i >= 0 && nos.get(i).s > s; i--)
+			if (nos.get(i).t.id().equals(id) && nos.get(i).t.pontos().length > 40)
+				return true;
+		return false;
+	}
+
 	double fim() {
 		return nos.getLast().s;
 	}

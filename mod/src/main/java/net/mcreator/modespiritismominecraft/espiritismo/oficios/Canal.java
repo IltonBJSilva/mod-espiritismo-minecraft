@@ -83,7 +83,7 @@ public final class Canal {
 	}
 
 	/** Cartão que aparece no alto da tela por alguns segundos, com o ícone de {@code item}. */
-	static void cartao(ServerPlayer p, String item, String titulo, String texto) {
+	public static void cartao(ServerPlayer p, String item, String titulo, String texto) {
 		CompoundTag t = new CompoundTag();
 		t.putString("item", item);
 		t.putString("titulo", titulo);

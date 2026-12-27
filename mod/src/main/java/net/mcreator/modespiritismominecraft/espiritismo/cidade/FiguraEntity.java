@@ -38,7 +38,7 @@ public class FiguraEntity extends Entity implements Falante {
 	private static final EntityDataAccessor<Boolean> ESPIRITO = SynchedEntityData.defineId(FiguraEntity.class, EntityDataSerializers.BOOLEAN);
 
 	public enum Pose {
-		EM_PE, SENTADA, DEITADA, NA_MACA, SO_MACA, AJOELHADA, FESTA
+		EM_PE, SENTADA, DEITADA, NA_MACA, SO_MACA, AJOELHADA, FESTA, TRABALHANDO
 	}
 
 	private Pessoa pessoa;

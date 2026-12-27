@@ -6,6 +6,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 
+import net.mcreator.modespiritismominecraft.espiritismo.imprevistos.Interdicoes;
 import net.mcreator.modespiritismominecraft.espiritismo.transito.ConfigTransito;
 import net.mcreator.modespiritismominecraft.espiritismo.transito.Trecho;
 import net.mcreator.modespiritismominecraft.espiritismo.transito.Vias;
@@ -18,11 +19,11 @@ import java.util.List;
  * cidades e calçadas em volta dos quarteirões. Sem estado: o próximo trecho sai do identificador do atual.
  * <p>
  * Identificadores: {@code c:rx:rz:i:j:d} = rua que sai do cruzamento (i, j) na direção d; {@code e:rx:rz:leste:sentido:parte}
- * = estrada; {@code q:rx:rz:i:j:lado:sentido} = calçada de um lado do quarteirão; {@code x|<id>} = travessia até {@code <id>}.
+ * = estrada; {@code o:} (mesmos números de {@code c:}) = desvio de uma obra no meio da rua; {@code q:rx:rz:i:j:lado:sentido} = calçada de um lado do quarteirão; {@code x|<id>} = travessia até {@code <id>}.
  */
 public final class Trafego implements Vias {
 	private static final int Q = Urbanismo.QUADRA, M = Urbanismo.MEIA_RUA, PARTE = 48;
-	private static final double FAIXA = 2.5, NA_CIDADE = 0.4, NA_ESTRADA = 0.62, CURVA = 0.26, A_PE = 0.1;
+	private static final double FAIXA = 2.5, NA_CIDADE = 0.4, NA_ESTRADA = 0.62, CURVA = 0.26, NA_OBRA = 0.28, A_PE = 0.1;
 	/** Linha em que se caminha, a partir do eixo da rua: do lado do quarteirão, livre de postes e árvores. */
 	private static final double CALCADA = 7;
 
@@ -55,7 +56,7 @@ public final class Trafego implements Vias {
 		return p;
 	}
 
-	static boolean rua(Urbanismo u, int i, int j, Direction d) {
+	public static boolean rua(Urbanismo u, int i, int j, Direction d) {
 		return switch (d) {
 			case EAST -> i < u.n && (u.ativa(i, j - 1) || u.ativa(i, j));
 			case WEST -> i > 0 && (u.ativa(i - 1, j - 1) || u.ativa(i - 1, j));
@@ -64,9 +65,44 @@ public final class Trafego implements Vias {
 		};
 	}
 
-	static Trecho trechoDeRua(Urbanismo u, double y, int i, int j, Direction d) {
+	/** Numa rua em obra, só até onde se espera a vez; o resto vem de {@link #continuar}. */
+	public static Trecho trechoDeRua(Urbanismo u, double y, int i, int j, Direction d) {
+		String id = Interdicoes.id(u, i, j, d);
 		boolean avenida = d.getAxis() == Direction.Axis.X ? j == u.n / 2 : i == u.n / 2;
-		return new Trecho("c:" + u.cidade.rx() + ":" + u.cidade.rz() + ":" + i + ":" + j + ":" + d.get2DDataValue(), reta(faixa(u, i, j, d, M, y), faixa(u, i, j, d, Q - M, y)), avenida ? NA_CIDADE * 1.2 : NA_CIDADE, false);
+		return new Trecho(id, reta(faixa(u, i, j, d, M, y), faixa(u, i, j, d, Interdicoes.tipo(id) == Interdicoes.LIVRE ? Q - M : Interdicoes.PARE, y)), avenida ? NA_CIDADE * 1.2 : NA_CIDADE, false);
+	}
+
+	/** Quanto o trecho já avançou na rua dele, contando do cruzamento de onde ela sai. */
+	private static double avanco(Urbanismo u, int i, int j, Direction d, Vec3 p) {
+		return (p.x - u.mundoX(0) - i * Q) * d.getStepX() + (p.z - u.mundoZ(0) - j * Q) * d.getStepZ();
+	}
+
+	/**
+	 * Se {@code t} é uma rua que parou antes do fim por causa de uma obra: o desvio ({@code o:...}, tratado como cruzamento, um carro de
+	 * cada sentido por vez) e, depois dele, o resto da rua. null se a rua já terminou.
+	 */
+	public static Trecho continuar(Urbanismo u, Trecho t) {
+		boolean desvio = t.id().startsWith("o:");
+		if (!desvio && !t.id().startsWith("c:"))
+			return null;
+		String[] s = t.id().split(":");
+		int i = Integer.parseInt(s[3]), j = Integer.parseInt(s[4]);
+		Direction d = Direction.from2DDataValue(Integer.parseInt(s[5]));
+		Vec3 fim = t.pontos()[t.pontos().length - 1];
+		double a = avanco(u, i, j, d, fim);
+		if (a > Q - M - 0.5)
+			return null;
+		String id = Interdicoes.id(u, i, j, d);
+		int tipo = Interdicoes.tipo(id);
+		if (desvio || tipo == Interdicoes.LIVRE || a > Interdicoes.PARE + 0.5) // passou, ou a obra terminou enquanto ele esperava
+			return new Trecho(id, reta(fim, faixa(u, i, j, d, Q - M, fim.y)), NA_CIDADE, false);
+		int n = (int) (Interdicoes.FIM - Interdicoes.PARE);
+		Vec3[] p = new Vec3[n + 1];
+		for (int k = 0; k <= n; k++) {
+			double v = Interdicoes.PARE + k, lado = Interdicoes.lado(tipo, v);
+			p[k] = no(u, i * Q + d.getStepX() * v - d.getStepZ() * lado, j * Q + d.getStepZ() * v + d.getStepX() * lado, fim.y);
+		}
+		return new Trecho("o" + id.substring(1), p, NA_OBRA, true);
 	}
 
 	/** {@code sentido}: 1 = de a para b. */
@@ -135,7 +171,10 @@ public final class Trafego implements Vias {
 			return null;
 		Urbanismo u = Urbanismo.de(c);
 		int i = Integer.parseInt(s[3]), j = Integer.parseInt(s[4]);
-		if (s[0].equals("c")) {
+		if (s[0].equals("c") || s[0].equals("o")) {
+			Trecho resto = continuar(u, t);
+			if (resto != null)
+				return resto;
 			Direction d = Direction.from2DDataValue(Integer.parseInt(s[5]));
 			return cruzar(l, m, u, i + d.getStepX(), j + d.getStepZ(), d, fim, r, null);
 		}
@@ -152,6 +191,7 @@ public final class Trafego implements Vias {
 	/** Do fim de uma via até a entrada da próxima, pelo cruzamento (i, j), chegando na direção {@code d}; {@code so}: a única saída que serve, ou null. */
 	static Trecho cruzar(ServerLevel l, Malha m, Urbanismo u, int i, int j, Direction d, Vec3 fim, RandomSource r, Direction so) {
 		List<Trecho> opcoes = new ArrayList<>(4);
+		Trecho desvio = null;
 		for (Direction o : new Direction[]{d, d.getClockWise(), d.getCounterClockWise()}) {
 			Trecho t = null;
 			if (so != null && o != so)
@@ -162,12 +202,22 @@ public final class Trafego implements Vias {
 				Malha.Rota e = saida(m, u.cidade, o);
 				t = e == null ? null : trechoDeEstrada(l, e, e.a.equals(u.cidade) ? 1 : -1, 0);
 			}
+			// Rua em obra: quem não precisa passar por lá prefere outra; na fechada ninguém entra.
+			int obra = t == null || so != null ? Interdicoes.LIVRE : Interdicoes.tipo(t.id());
+			if (obra == Interdicoes.FECHADA)
+				continue;
+			if (obra != Interdicoes.LIVRE && r.nextInt(3) > 0) {
+				desvio = t;
+				continue;
+			}
 			if (t != null) {
 				opcoes.add(t);
 				if (o == d) // seguir em frente é o mais comum
 					opcoes.add(t);
 			}
 		}
+		if (opcoes.isEmpty() && desvio != null)
+			opcoes.add(desvio);
 		Trecho alvo;
 		Direction para = d;
 		if (opcoes.isEmpty()) {
@@ -196,7 +246,7 @@ public final class Trafego implements Vias {
 		return new Trecho("x|" + alvo.id(), p, sai == para ? NA_CIDADE : CURVA, true);
 	}
 
-	static boolean portao(Urbanismo u, int i, int j, Direction o) {
+	public static boolean portao(Urbanismo u, int i, int j, Direction o) {
 		int h = u.n / 2;
 		return switch (o) {
 			case EAST -> i == u.n && j == h;
@@ -238,12 +288,23 @@ public final class Trafego implements Vias {
 		return Semaforos.tem(u, i, j) ? new Semaforos.Esquina(u, i, j) : null;
 	}
 
+	/** O fim de {@code t} é a espera de uma obra, e não o cruzamento? */
+	private static boolean naObra(ServerLevel l, Trecho t) {
+		String[] s = t.id().split(":");
+		Malha m = Metropoles.malha(l);
+		Malha.Cidade c = m == null ? null : m.cidade(Integer.parseInt(s[1]), Integer.parseInt(s[2]));
+		return c != null && avanco(Urbanismo.de(c), Integer.parseInt(s[3]), Integer.parseInt(s[4]), Direction.from2DDataValue(Integer.parseInt(s[5])), t.pontos()[t.pontos().length - 1]) < Interdicoes.PARE + 0.5;
+	}
+
 	private static boolean ruaX(Trecho t) {
 		return Direction.from2DDataValue(t.id().charAt(t.id().length() - 1) - '0').getAxis() == Direction.Axis.X;
 	}
 
 	@Override
 	public int sinal(ServerLevel l, Trecho t) {
+		int obra = Interdicoes.tipo(t.id());
+		if (obra != Interdicoes.LIVRE && naObra(l, t))
+			return Interdicoes.aberta(l.getGameTime(), obra) ? ABERTO : FECHADO;
 		Semaforos.Esquina e = ConfigTransito.semaforos() ? esquinaDe(l, t) : null;
 		return e == null ? LIVRE : switch (Semaforos.luz(Semaforos.momento(l, e), ruaX(t))) {
 			case VERDE -> ABERTO;
@@ -287,7 +348,7 @@ public final class Trafego implements Vias {
 		double y = destino.pontos()[0].y;
 		for (Direction d : new Direction[]{para, para.getClockWise(), para.getCounterClockWise()}) {
 			int a = i - d.getStepX(), b = j - d.getStepZ();
-			if (a < 0 || b < 0 || a > u.n || b > u.n || !rua(u, a, b, d))
+			if (a < 0 || b < 0 || a > u.n || b > u.n || !rua(u, a, b, d) || Interdicoes.tipo(Interdicoes.id(u, a, b, d)) != Interdicoes.LIVRE)
 				continue;
 			Trecho antes = trechoDeRua(u, y, a, b, d);
 			for (int k = 0; k < 60; k++) {
@@ -323,7 +384,7 @@ public final class Trafego implements Vias {
 					Direction o = Direction.from2DDataValue(r.nextInt(4));
 					int i = o.getAxis() == Direction.Axis.X ? Mth.floor(a / Q) + (o == Direction.WEST ? 1 : 0) : (int) Math.round(a / Q);
 					int j = o.getAxis() == Direction.Axis.Z ? Mth.floor(b / Q) + (o == Direction.NORTH ? 1 : 0) : (int) Math.round(b / Q);
-					if (i < 0 || j < 0 || i > u.n || j > u.n || !rua(u, i, j, o))
+					if (i < 0 || j < 0 || i > u.n || j > u.n || !rua(u, i, j, o) || Interdicoes.tipo(Interdicoes.id(u, i, j, o)) == Interdicoes.FECHADA)
 						continue;
 					t = trechoDeRua(u, y + 1, i, j, o);
 				}

@@ -145,6 +145,11 @@ public class CarroTransitoEntity extends Entity implements Veiculo {
 		return sinais(SIRENE);
 	}
 
+	/** O caminho já escolhido ainda passa reto pela rua {@code id}, que agora está em obra? */
+	public boolean passaReto(String id) {
+		return caminho != null && caminho.temInteiro(id, s - modelo().meioComprimento);
+	}
+
 	private void aplicar() {
 		double e = modelo().meioComprimento * 0.62; // eixos
 		Vec3 f = caminho.ponto(s + e), t = caminho.ponto(s - e), d = f.subtract(t);

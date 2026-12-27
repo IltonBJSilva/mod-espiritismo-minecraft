@@ -67,7 +67,7 @@ public final class Acoes {
 	/** Etiqueta do que a ferramenta criou, para limpar depois. */
 	public static final String ETIQUETA = "espiritismo_dev";
 	/** Técnicas ou que só existem com dados próprios (rota, assento, linha do aeróbus, perfil). */
-	private static final Set<String> SEM_OVO = Set.of("assento", "aerobus", "ponto_aerobus", "carro_transito", "pedestre", "figura", "personagem_nosso_lar", "personagem_literario", "ator_de_cena", "lazer_adereco", "lazer_figura", "lazer_assento", "bola", "bicho", "onibus_linha");
+	private static final Set<String> SEM_OVO = Set.of("assento", "aerobus", "ponto_aerobus", "carro_transito", "pedestre", "figura", "personagem_nosso_lar", "personagem_literario", "ator_de_cena", "lazer_adereco", "lazer_figura", "lazer_assento", "bola", "bicho", "onibus_linha", "peca_rua");
 	private static final int PRAZO_CONFIRMAR = 100, PASSO_PASSEIO = 160;
 
 	/** {@code comando}: linha de comando que a ação roda, ou null se é código. */
@@ -114,6 +114,7 @@ public final class Acoes {
 			tecnologias();
 			net.mcreator.modespiritismominecraft.espiritismo.convivio.AcoesGente.todas(Acoes::a);
 			net.mcreator.modespiritismominecraft.espiritismo.leis.AcoesLeis.todas(Acoes::a);
+			net.mcreator.modespiritismominecraft.espiritismo.imprevistos.AcoesImprevistos.todas(Acoes::a);
 		}
 		return todas;
 	}

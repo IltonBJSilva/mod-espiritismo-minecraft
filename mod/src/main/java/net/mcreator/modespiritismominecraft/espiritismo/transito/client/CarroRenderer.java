@@ -41,7 +41,7 @@ import java.util.function.Supplier;
 public final class CarroRenderer extends EntityRenderer<Entity, CarroRenderer.Estado> {
 	private static final List<String> CAMADAS = List.of("pintura", "casco", "vidro", "luz");
 
-	public static final class Estado extends EntityRenderState {
+	public static class Estado extends EntityRenderState {
 		ModeloCarro modelo = ModeloCarro.HATCH;
 		public boolean taxi, pisca, sirene;
 		public float giroRodas, volante;
@@ -52,11 +52,21 @@ public final class CarroRenderer extends EntityRenderer<Entity, CarroRenderer.Es
 		float yaw, ladeira, tranco;
 		int cor, sujeira, amassado;
 		String[] ocupantes = {};
+
+		/** Tinta da camada de pintura. */
+		public void cor(int c) {
+			cor = c;
+		}
+
+		/** Mostra ou esconde a camada que brilha. */
+		public void acender(boolean sim) {
+			luzes = sim;
+		}
 	}
 
 	/** Um modelo com as suas quatro camadas. */
-	record Partes(CarroModel[] modelo, Identifier[] textura) {
-		static Partes de(EntityRendererProvider.Context c, String nome) {
+	public record Partes(CarroModel[] modelo, Identifier[] textura) {
+		public static Partes de(EntityRendererProvider.Context c, String nome) {
 			Partes p = new Partes(new CarroModel[4], new Identifier[4]);
 			for (int i = 0; i < 4; i++) {
 				p.modelo[i] = new CarroModel(c.bakeLayer(camada(nome, i)));
@@ -65,7 +75,7 @@ public final class CarroRenderer extends EntityRenderer<Entity, CarroRenderer.Es
 			return p;
 		}
 
-		void desenhar(Estado e, PoseStack pose, SubmitNodeCollector saida) {
+		public void desenhar(Estado e, PoseStack pose, SubmitNodeCollector saida) {
 			saida.submitModel(modelo[0], e, pose, RenderTypes.entityCutout(textura[0]), e.lightCoords, OverlayTexture.NO_OVERLAY, e.cor, null, e.outlineColor, null);
 			saida.submitModel(modelo[1], e, pose, RenderTypes.entityCutout(textura[1]), e.lightCoords, OverlayTexture.NO_OVERLAY, e.outlineColor, null);
 			if (e.luzes)
@@ -95,7 +105,13 @@ public final class CarroRenderer extends EntityRenderer<Entity, CarroRenderer.Es
 		return new ModelLayerLocation(Identifier.fromNamespaceAndPath(ModEspiritismoMinecraftMod.MODID, "carro_" + m), CAMADAS.get(i));
 	}
 
-	private static void camadas(EntityRenderersEvent.RegisterLayerDefinitions e, String m, List<Supplier<LayerDefinition>> l) {
+	/** Registra objetos de rua desenhados junto com os veículos. */
+	public static void camadasDaRua(EntityRenderersEvent.RegisterLayerDefinitions e, List<String> nomes) {
+		for (String n : nomes)
+			camadas(e, n, VeiculosPecas.camadas(n));
+	}
+
+	public static void camadas(EntityRenderersEvent.RegisterLayerDefinitions e, String m, List<Supplier<LayerDefinition>> l) {
 		for (int i = 0; i < 4; i++)
 			e.registerLayerDefinition(camada(m, i), l.get(i));
 	}

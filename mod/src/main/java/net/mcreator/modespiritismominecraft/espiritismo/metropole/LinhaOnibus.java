@@ -81,6 +81,14 @@ public final class LinhaOnibus implements Vias {
 		};
 	}
 
+	/** A rua que sai do cruzamento (i, j) na direção d é da linha? 0 = tem ponto, 1 = só passa, -1 = não é. */
+	public int naLinha(int i, int j, Direction d) {
+		for (int k = 0; k < trechos(); k++)
+			if (i(k) == i && j(k) == j && rumo(k) == d || i(k) + rumo(k).getStepX() == i && j(k) + rumo(k).getStepZ() == j && rumo(k) == d.getOpposite())
+				return k % 2;
+		return -1;
+	}
+
 	/** O ponto {@code n} fica no meio do quarteirão 2n. */
 	private Vec3 lugar(int n, double avanco, double lado, double y) {
 		int k = 2 * n;
@@ -154,6 +162,9 @@ public final class LinhaOnibus implements Vias {
 		Malha m = Metropoles.malha(l);
 		if (t.id().startsWith("x|"))
 			return Trafego.doId(l, m, t.id().substring(2));
+		Trecho obra = Trafego.continuar(u, t);
+		if (obra != null)
+			return obra;
 		for (int k = 0; k < trechos(); k++)
 			if (Trafego.trechoDeRua(u, 0, i(k), j(k), rumo(k)).id().equals(t.id())) {
 				int p = (k + 1) % trechos();

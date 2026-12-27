@@ -78,6 +78,12 @@ public final class FiguraRenderer extends EntityRenderer<FiguraEntity, FiguraRen
 			e.bodyRot += Mth.sin(t * 0.11F) * 55F;
 			e.y += Math.abs(Mth.sin(t * 0.22F)) * 0.12;
 		}
+		if (e.pose == FiguraEntity.Pose.TRABALHANDO) { // golpes de ferramenta, com pausa para respirar
+			float k = t * 0.055F % 7F;
+			e.attackTime = k < 5F ? k % 1F : 0F;
+			e.yRot *= 0.3F;
+			e.xRot = 24F;
+		}
 		if (maca(e))
 			blocos.update(e.maca, RegistroCidade.MACA.get().defaultBlockState(), CONTEXTO);
 		else

@@ -26,6 +26,8 @@ public final class Ruas {
 		public final String nome;
 		public final boolean avenida, estrada;
 		final double tamanho;
+		/** Em obra: 1 = com desvio, 2 = fechada (ver imprevistos.Obras). O caminho prefere outra rua. */
+		public int obra;
 
 		Via(int a, int b, double[] x, double[] z, String nome, boolean avenida, boolean estrada) {
 			this.a = a;
@@ -148,6 +150,16 @@ public final class Ruas {
 		daEsquina.computeIfAbsent(v.b, k -> new ArrayList<>(4)).add(v);
 	}
 
+	private static final double[] OBRA = {0, 120, 2000};
+
+	/** Marca a rua entre estas duas esquinas como em obra ({@code 0}: livre). */
+	public void obra(double ax, double az, double bx, double bz, int estado) {
+		for (Via v : vias)
+			if (!v.estrada && Math.abs(Math.min(v.x[0], v.x[1]) - Math.min(ax, bx)) + Math.abs(Math.max(v.x[0], v.x[1]) - Math.max(ax, bx)) + Math.abs(Math.min(v.z[0], v.z[1]) - Math.min(az, bz))
+					+ Math.abs(Math.max(v.z[0], v.z[1]) - Math.max(az, bz)) < 4)
+				v.obra = estado;
+	}
+
 	static double[] perto(double ax, double az, double bx, double bz, double px, double pz) {
 		double dx = bx - ax, dz = bz - az, c = dx * dx + dz * dz, t = c == 0 ? 0 : Math.clamp(((px - ax) * dx + (pz - az) * dz) / c, 0, 1);
 		double x = ax + dx * t, z = az + dz * t;
@@ -253,7 +265,7 @@ public final class Ruas {
 					continue;
 				boolean paraB = p.no == v.a;
 				int outro = paraB ? v.b : v.a;
-				double c = p.custo + v.tamanho + giro(chega, rumo(v, paraB, false));
+				double c = p.custo + v.tamanho + OBRA[v.obra] + giro(chega, rumo(v, paraB, false));
 				fila.add(new Passo(outro, v, p, c, c + faltaReta(outro, para)));
 			}
 		}

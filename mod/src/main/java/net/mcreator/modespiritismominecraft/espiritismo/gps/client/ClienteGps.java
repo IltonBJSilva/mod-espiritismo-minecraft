@@ -61,8 +61,31 @@ public final class ClienteGps {
 
 	public static void receber(Gps.Area a) {
 		ruas = new Ruas(a.cidades(), a.estradas());
+		obras(obras);
 		rota = null;
 		alvo = null;
+	}
+
+	private static java.util.List<net.mcreator.modespiritismominecraft.espiritismo.imprevistos.PacotesImprevistos.Via> obras = java.util.List.of();
+
+	/** Ruas em obra: marca no mapa e procura outro caminho. */
+	public static void obras(java.util.List<net.mcreator.modespiritismominecraft.espiritismo.imprevistos.PacotesImprevistos.Via> l) {
+		if (ruas != null) {
+			ruas.vias.forEach(v -> v.obra = 0);
+			l.forEach(v -> ruas.obra(v.x0(), v.z0(), v.x1(), v.z1(), v.fechada() ? 2 : 1));
+		}
+		obras = l;
+		alvo = null;
+	}
+
+	/** Trecho listrado de laranja no meio da rua em obra. */
+	private static void emObra(GuiGraphicsExtractor g, Ruas.Via v, double cx, double cz, double escala) {
+		float w = (float) Math.max(2, 8 * escala);
+		for (int k = 0; k < 5; k++) {
+			double a = 0.2 + k * 0.12, b = a + 0.12;
+			linha(g, (v.x[0] + (v.x[1] - v.x[0]) * a - cx) * escala, (v.z[0] + (v.z[1] - v.z[0]) * a - cz) * escala, (v.x[0] + (v.x[1] - v.x[0]) * b - cx) * escala, (v.z[0] + (v.z[1] - v.z[0]) * b - cz) * escala, w,
+					k % 2 == 0 ? 0xFFF07A28 : 0xFFFFF4E0);
+		}
 	}
 
 	static void ir(String nome, int x, int z) {
@@ -114,6 +137,7 @@ public final class ClienteGps {
 
 	@SubscribeEvent
 	public static void aoSair(ClientPlayerNetworkEvent.LoggingOut event) {
+		obras = java.util.List.of();
 		ruas = null;
 		rota = null;
 		alvo = null;
@@ -195,6 +219,9 @@ public final class ClienteGps {
 						if (visivel(v.x[i] - cx, v.z[i] - cz, v.x[i + 1] - cx, v.z[i + 1] - cz, raioX, raioZ))
 							linha(g, (v.x[i] - cx) * escala, (v.z[i] - cz) * escala, (v.x[i + 1] - cx) * escala, (v.z[i + 1] - cz) * escala, (float) Math.max(v.estrada ? 1.5 : 0.75, 10 * escala),
 									v.estrada ? ESTRADA : v.avenida ? AVENIDA : RUA);
+		for (Ruas.Via v : ruas.vias)
+			if (v.obra > 0 && visivel(v.x[0] - cx, v.z[0] - cz, v.x[1] - cx, v.z[1] - cz, raioX, raioZ))
+				emObra(g, v, cx, cz, escala);
 	}
 
 	private static boolean visivel(double ax, double az, double bx, double bz, double rx, double rz) {
