@@ -45,7 +45,9 @@ public final class AcoesBonus {
 			return;
 		}
 		var ativos = t.pontos.stream().filter(x -> x.ativo).toList();
-		Turno.Ponto a = ativos.isEmpty() ? t.pontos.getFirst() : ativos.get(ponto++ % ativos.size());
+		// Uma vez o primeiro, outra vez um dos demais: no estudo, isso leva cada livro a quem perguntou.
+		int n = ponto++, outros = ativos.size() - 1;
+		Turno.Ponto a = ativos.isEmpty() ? t.pontos.getFirst() : ativos.get(n % 2 == 0 || outros == 0 ? 0 : 1 + n / 2 % outros);
 		Vec3 c = AparelhosColonia.ponto(t.centro, t.edificio, 0, 1, a.onde.y > 1.9 + t.centro.getY() ? -5.5 : 3), melhor = null;
 		double menor = 1e9;
 		// O lugar livre mais próximo do meio do salão, ao alcance do ponto.
