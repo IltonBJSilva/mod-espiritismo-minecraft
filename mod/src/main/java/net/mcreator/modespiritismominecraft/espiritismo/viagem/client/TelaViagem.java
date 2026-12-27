@@ -221,7 +221,7 @@ public final class TelaViagem extends TelaRua {
 		camada(g, "morros", d * 0.45, 90, 96, quente, -1e9, 1e9, vista);
 		camada(g, "campo", d * 1.5, 114, 112, quente, -1e9, 1e9, vista);
 		// A cidade de onde se sai fica para trás; a do destino vem chegando.
-		double vc = 3.4, chega = fim * vc - (c.metropole() ? 520 : 400);
+		double vc = 3.4, chega = fim * vc - (c.metropole() ? 300 : 120);
 		int predios = mistura(mistura(0xFF565F86, 0xFFFFFFFF, dia), 0xFFFFC49A, ouro * 0.35F);
 		camada(g, "cidade", d * vc + 220, 86, 128, predios, -1e9, TEX, vista);
 		camada(g, "cidade", d * vc - (chega % TEX + TEX) % TEX, 86, 128, predios, chega - (chega % TEX + TEX) % TEX, 1e9, vista);

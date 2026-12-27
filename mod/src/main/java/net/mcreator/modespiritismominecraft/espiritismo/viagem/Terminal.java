@@ -93,10 +93,10 @@ public final class Terminal {
 		return ponto(PARADA, ENCOSTADO);
 	}
 
-	/** Lugares possíveis do painel, na plataforma, do melhor para o pior. */
+	/** Lugares possíveis do painel, na plataforma e longe das colunas, do melhor para o pior. */
 	List<BlockPos> paineis() {
 		List<BlockPos> l = new ArrayList<>();
-		for (int x : new int[]{31, 19, 26, 21, 13, 37, 8})
+		for (int x : new int[]{25, 37, 13, 9, 27, 21})
 			l.add(peca.mundo(x, 1, 12));
 		return l;
 	}

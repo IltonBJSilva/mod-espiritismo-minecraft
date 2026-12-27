@@ -105,7 +105,7 @@ public final class TelaPartidas extends TelaRua {
 			g.fill(lx + 5, ly, lx + 7, ly + LINHA - 2, 0xFF000000 | (d.conhecida() ? 0xF0D48A : AZUL));
 			int bw = 62;
 			g.text(font, caber(d.nome(), lw - bw - 26), lx + 12, ly + 3, d.conhecida() ? OURO : CLARO);
-			g.text(font, caber(km(d.distancia()) + " a " + d.rumo() + (d.metropole() ? " · metrópole" : "") + (d.conhecida() ? " · já visitada" : ""), lw - bw - 26), lx + 12, ly + 13, SUAVE);
+			g.text(font, caber(km(d.distancia()) + " a " + d.rumo() + (d.conhecida() ? " · já visitada" : d.metropole() ? " · metrópole" : ""), lw - bw - 26), lx + 12, ly + 13, SUAVE);
 			botao(g, lx + lw - bw - 9, ly + 4, bw, 15, meu ? "Comprada" : saldo < d.preco() ? "Grátis" : Carteira.nome(d.preco()), saldo < d.preco() ? 0x3E8A5A : AZUL, !meu && q.suspenso().isEmpty(),
 					() -> ClientPacketDistributor.sendToServer(new Viagem.Comprar(d.rx(), d.rz())));
 		}
