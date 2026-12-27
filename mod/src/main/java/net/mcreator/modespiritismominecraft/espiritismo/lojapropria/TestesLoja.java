@@ -413,7 +413,20 @@ public final class TestesLoja {
 		h.succeed();
 	}
 
+	/** A loja pode cair na divisa da área ativa do teste; com jogador de verdade por perto isso não acontece. */
+	private static void forcar(GameTestHelper h, Imovel i, boolean liga) {
+		int x = i.entrada().getX() >> 4, z = i.entrada().getZ() >> 4;
+		for (int a = -1; a <= 1; a++)
+			for (int b = -1; b <= 1; b++)
+				h.getLevel().setChunkForced(x + a, z + b, liga);
+	}
+
 	private static void freguesa(GameTestHelper h) {
+		// O mundo de teste guarda a hora entre uma rodada e outra, e à noite a loja não recebe ninguém.
+		var srv = h.getLevel().getServer();
+		long hora = Math.floorMod(h.getLevel().getOverworldClockTime(), 24000L);
+		if (hora > 8000 || hora < 1000)
+			srv.getCommands().performPrefixedCommand(srv.createCommandSourceStack(), "time add " + Math.floorMod(2000 - hora, 24000L));
 		Imovel i = ponto(h);
 		ServerPlayer p = jogador(h, new BlockPos(4, 1, 5));
 		LojaDona o = abrir(h, p, i, Ramo.PADARIA);
@@ -422,13 +435,17 @@ public final class TestesLoja {
 		o.confiar(50);
 		o.equipe.add(new LojaDona.Empregado(21, 10));
 		o.equipe.get(0).folga = false;
-		o.dia = net.mcreator.modespiritismominecraft.espiritismo.convivio.Cidades.dia(h.getLevel()); // senão o relógio fecharia dias e pagaria salário
-		o.aberta = true;
 		var c = new Fregueses.Cena(h.getLevel(), o, i);
 		Fregueses.CENAS.put(i.chave(), c);
+		c.espera = 99999; // só entra quem o teste chama
+		forcar(h, i, true);
 		o.versao = c.versao = 1;
 		boolean[] veio = {false};
 		h.onEachTick(() -> {
+			if (h.getTick() == 5) { // o relógio já andou: abre no dia certo, senão fecharia um dia e pagaria salário
+				o.dia = net.mcreator.modespiritismominecraft.espiritismo.convivio.Cidades.dia(h.getLevel());
+				o.aberta = true;
+			}
 			if (!veio[0] && h.getTick() > 5) {
 				c.equipe.computeIfAbsent(21L, k -> net.mcreator.modespiritismominecraft.espiritismo.cidade.FiguraEntity.criar(h.getLevel(), i.chegada().getBottomCenter(), 0, net.mcreator.modespiritismominecraft.espiritismo.convivio.Pessoa.de(21),
 						net.mcreator.modespiritismominecraft.espiritismo.cidade.FiguraEntity.Pose.EM_PE, false));
@@ -439,8 +456,12 @@ public final class TestesLoja {
 				veio[0] = false; // esta pessoa não levou nada: chama outra
 			if (veio[0] && c.gente.isEmpty() || h.getTick() == 880) {
 				int cx = o.caixa(), n = o.unidades();
+				StringBuilder d = new StringBuilder("hora " + Math.floorMod(h.getLevel().getOverworldClockTime(), 24000L) + " aberta " + o.aberta + " entraram " + o.entraram + " mesma cena " + (Fregueses.CENAS.get(i.chave()) == c));
+				for (var g : c.gente)
+					d.append(" | ").append(g.fase).append(' ').append(g.quer).append(" t").append(g.t).append(" p").append(g.passo).append('/').append(g.caminho.size()).append(" produto ").append(g.produto).append(" em ").append(g.f.blockPosition().subtract(i.entrada()).toShortString());
 				limpar(h, i, p);
-				h.assertTrue(cx > 0 && cx == 60 - n, "comprou e pagou: " + cx + " vinténs, " + n + " pães");
+				forcar(h, i, false);
+				h.assertTrue(cx > 0 && cx == 60 - n, "comprou e pagou: " + cx + " vinténs, " + n + " pães; " + d);
 				h.succeed();
 			}
 		});

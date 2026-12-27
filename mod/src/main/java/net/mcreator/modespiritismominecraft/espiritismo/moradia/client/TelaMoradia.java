@@ -224,9 +224,9 @@ public class TelaMoradia extends Screen {
 			g.text(font, parte, x + 6, ty, CLARO);
 			ty += 10;
 		}
-		g.text(font, d.getStringOr("cidade", "") + (alugado ? " · alugado" : " · casa própria"), x + 6, ty, SUAVE);
+		g.text(font, d.getStringOr("cidade", "") + (alugado ? " · alugado" : d.getIntOr("tipo", 0) < Imovel.Tipo.SALA.ordinal() ? " · casa própria" : " · ponto próprio"), x + 6, ty, SUAVE);
 		ty += 14;
-		if (d.getBooleanOr("aqui", false)) {
+		if (d.getBooleanOr("aqui", false) && d.getIntOr("tipo", 0) < Imovel.Tipo.SALA.ordinal()) {
 			int c = d.getIntOr("conforto", 0);
 			g.text(font, "Conforto", x + 6, ty, SUAVE);
 			g.fill(x + 56, ty, x + w - 32, ty + 8, 0xFF10182C);
@@ -238,7 +238,7 @@ public class TelaMoradia extends Screen {
 				ty += 10;
 			}
 		} else
-			g.text(font, d.getIntOr("tipo", 0) < 2 || !d.getBooleanOr("aqui", false) ? "A " + d.getIntOr("dist", 0) + " m daqui" : "Um bom ponto: dá para abrir a sua loja aqui.", x + 6, ty, SUAVE);
+			g.text(font, d.getIntOr("tipo", 0) < 2 || !d.getBooleanOr("aqui", false) ? "A " + d.getIntOr("dist", 0) + " m daqui" : "Você está no seu ponto.", x + 6, ty, SUAVE);
 		int bw = (w - 15) / 2, by = y + h - 19;
 		if (!certeza)
 			botao(g, x + 5, by, w - 10, 14, alugado ? "Entregar as chaves" : "Vender por " + d.getIntOr("revenda", 0), B_VERM, true, () -> certeza = true);

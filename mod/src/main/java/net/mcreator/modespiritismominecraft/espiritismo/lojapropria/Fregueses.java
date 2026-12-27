@@ -108,6 +108,15 @@ final class Fregueses {
 				return;
 			Direction d = l.getBlockState(caixa).getValue(BlocoOrientado.FACING);
 			BlockPos base = caixa.getY() > i.chegada().getY() ? caixa.below() : caixa;
+			// Ao lado da caixa, para as duas pessoas se verem por cima do balcão.
+			for (Direction lado : new Direction[]{d.getClockWise(), d.getCounterClockWise()}) {
+				BlockPos b = base.relative(lado);
+				if (l.getBlockState(b).is(RegistroLoja.BALCAO.get()) && l.getBlockState(b.above()).isAir() && Decoracao.livre(l, b.relative(d)) && Decoracao.livre(l, b.relative(d.getOpposite()))) {
+					cliente = b.relative(d);
+					atende = b.relative(d.getOpposite());
+					return;
+				}
+			}
 			if (Decoracao.livre(l, base.relative(d)))
 				cliente = base.relative(d);
 			if (Decoracao.livre(l, base.relative(d.getOpposite())))

@@ -280,16 +280,16 @@ public class TelaMinhaLoja extends TelaRua {
 			g.fill(x + 3, ly, x + w - 3, ly + lin - 2, 0x30FFFFFF);
 			ItemStack s = pilha(t.getStringOr("item", ""));
 			g.fakeItem(s, x + 6, ly + 3);
-			g.text(font, caber(s.getHoverName().getString(), w - 172), x + 26, ly + 3, CLARO);
+			g.text(font, caber(s.getHoverName().getString(), w - 180), x + 26, ly + 3, CLARO);
 			g.text(font, n[1] + " no estoque", x + 26, ly + 13, n[1] < n[4] ? VERMELHO : SUAVE);
-			int bx = x + w - 140;
+			int bx = x + w - 148;
 			botao(g, bx, ly + 4, 13, 14, "−", B_AZUL, n[2] > 1, () -> pedir(RedeLoja.PRECO, n[0], n[2] - passo));
 			meio(g, "" + n[2], bx + 30, ly + 3, corPreco(n[2], n[3]));
 			meio(g, n[4] > 1 ? "por " + n[4] : "cada", bx + 30, ly + 13, SUAVE);
 			botao(g, bx + 47, ly + 4, 13, 14, "+", B_AZUL, true, () -> pedir(RedeLoja.PRECO, n[0], n[2] + passo));
-			botao(g, bx + 63, ly + 4, 36, 14, "Justo " + n[3], B_VERDE, n[2] != n[3], () -> pedir(RedeLoja.PRECO, n[0], n[3]));
-			botao(g, bx + 102, ly + 4, 33, 14, "Tirar", B_VERM, aqui, () -> pedir(RedeLoja.RETIRAR, n[0], Math.min(64, Math.max(1, n[1]))));
-			if (em(x + 3, ly, w - 145, lin - 2))
+			botao(g, bx + 63, ly + 4, 46, 14, "Justo " + n[3], B_VERDE, n[2] != n[3], () -> pedir(RedeLoja.PRECO, n[0], n[3]));
+			botao(g, bx + 112, ly + 4, 30, 14, "Tirar", B_VERM, aqui, () -> pedir(RedeLoja.RETIRAR, n[0], Math.min(64, Math.max(1, n[1]))));
+			if (em(x + 3, ly, w - 153, lin - 2))
 				dica = "De cada dez pessoas que olham, umas " + Math.round(n[5] / 10F) + " levam por este preço.";
 		}
 		int x2 = x + w + 6, w2 = px + pw - 8 - x2;
@@ -322,7 +322,7 @@ public class TelaMinhaLoja extends TelaRua {
 		Ramo r = Ramo.de(d.getIntOr("ramo", 0));
 		int[] vem = d.getIntArray("vem").orElse(new int[0]), tem = d.getIntArray("tem").orElse(new int[0]);
 		int y = py + 50, w = (pw - 22) / 2, lin = 25, cabem = (ph - 82) / lin, tudo = d.getIntOr("caixa", 0) + d.getIntOr("carteira", 0);
-		g.text(font, caber("O fornecedor entrega na manhã seguinte. Paga-se com a gaveta e, se faltar, com a carteira.", pw - 18), px + 9, y, SUAVE);
+		g.text(font, caber("Chega na manhã seguinte. Sai da gaveta e, se faltar, da carteira.", pw - 18), px + 9, y, SUAVE);
 		int linhasTotal = (r.artigos.size() + 1) / 2;
 		maxRolagem = linhasTotal - cabem;
 		for (int i = 0; i < cabem * 2 && i + rolagem * 2 < r.artigos.size(); i++) {
@@ -366,9 +366,9 @@ public class TelaMinhaLoja extends TelaRua {
 			botao(g, x + 6, ly + 50, 12, 13, "−", B_AZUL, n[1] > 4, () -> pedir(RedeLoja.SALARIO, -1, 0, 0, id, ""));
 			meio(g, n[1] + "/dia", x + 39, ly + 53, OURO);
 			botao(g, x + 60, ly + 50, 12, 13, "+", B_AZUL, n[1] < 40, () -> pedir(RedeLoja.SALARIO, 1, 0, 0, id, ""));
-			botao(g, x + 76, ly + 50, 56, 13, n[4] != 0 ? "Com folga" : "Sem folga", n[4] != 0 ? B_VERDE : B_VERM, true, () -> pedir(RedeLoja.FOLGA, 0, 0, 0, id, ""));
+			botao(g, x + 75, ly + 50, 54, 13, n[4] != 0 ? "Com folga" : "Sem folga", n[4] != 0 ? B_VERDE : B_VERM, true, () -> pedir(RedeLoja.FOLGA, 0, 0, 0, id, ""));
 			boolean certo = certeza > 0;
-			botao(g, x + w - 58, ly + 50, 52, 13, certo ? "Certeza?" : "Dispensar", B_CINZA, true, () -> {
+			botao(g, x + w - 62, ly + 50, 56, 13, certo ? "Certeza?" : "Dispensar", B_CINZA, true, () -> {
 				if (certeza > 0)
 					pedir(RedeLoja.DISPENSAR, 0, 0, 0, id, "");
 				certeza = certo ? 0 : 80;
@@ -387,9 +387,9 @@ public class TelaMinhaLoja extends TelaRua {
 			long id = t.getLongOr("id", 0);
 			int ly = y + 19 + i * 25;
 			TelaPessoas.rosto(g, t.getStringOr("visual", ""), x2 + 7, ly + 2, 18);
-			g.text(font, caber(t.getStringOr("nome", ""), w - 92), x2 + 31, ly + 2, CLARO);
-			g.text(font, caber(t.getIntOr("amizade", 0) >= 15 ? "Amizade · " + n(t)[0] + "/dia" : n(t)[0] + " por dia", w - 92), x2 + 31, ly + 12, t.getIntOr("amizade", 0) >= 15 ? VERDE : SUAVE);
-			botao(g, x2 + w - 58, ly + 4, 52, 14, "Contratar", B_VERDE, true, () -> pedir(RedeLoja.CONTRATAR, 0, 0, 0, id, ""));
+			g.text(font, caber(t.getStringOr("nome", ""), w - 98), x2 + 31, ly + 2, CLARO);
+			g.text(font, caber(t.getIntOr("amizade", 0) >= 15 ? "Amizade · " + n(t)[0] + "/dia" : n(t)[0] + " por dia", w - 98), x2 + 31, ly + 12, t.getIntOr("amizade", 0) >= 15 ? VERDE : SUAVE);
+			botao(g, x2 + w - 64, ly + 4, 58, 14, "Contratar", B_VERDE, true, () -> pedir(RedeLoja.CONTRATAR, 0, 0, 0, id, ""));
 		}
 	}
 

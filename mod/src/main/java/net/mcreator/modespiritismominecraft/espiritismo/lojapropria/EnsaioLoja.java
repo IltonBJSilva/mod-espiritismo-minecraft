@@ -72,6 +72,12 @@ public final class EnsaioLoja {
 
 	/** Uma situação do balcão, pelo nome: PECHINCHA, FIADO, ESPECIAL ou um dos dilemas. */
 	public static String situacao(ServerPlayer p, String qual) {
+		LojaDona o = daqui(p);
+		var c = o == null ? null : Fregueses.cena(p.level(), o.chave);
+		if (c != null) { // o balcão fica livre para esta pessoa
+			c.espera = 1600;
+			c.gente.forEach(g -> Fregueses.sair(g, ""));
+		}
 		for (int k = 0; k < 6; k++) {
 			Fregueses.Freguesa g = chamar(p, Fregueses.Quer.valueOf(qual));
 			if (g != null)
