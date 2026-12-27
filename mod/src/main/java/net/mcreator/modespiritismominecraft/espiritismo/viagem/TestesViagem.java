@@ -23,17 +23,23 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
+import net.mcreator.modespiritismominecraft.espiritismo.cidade.ProtecaoCidade;
 import net.mcreator.modespiritismominecraft.espiritismo.comercio.Carteira;
 import net.mcreator.modespiritismominecraft.espiritismo.metropole.Malha;
 import net.mcreator.modespiritismominecraft.espiritismo.metropole.Urbanismo;
 import net.mcreator.modespiritismominecraft.espiritismo.teste.AreaTeste;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Consumer;
 
 /** GameTests da viagem entre cidades. O mundo de teste é plano: as rodoviárias aqui são só a planta, sem o prédio. */
@@ -47,6 +53,9 @@ public final class TestesViagem {
 		TESTES.put("viagem_sair_do_mundo_no_meio", TestesViagem::sair);
 		TESTES.put("viagem_onibus_segue_o_trajeto", TestesViagem::onibus);
 		TESTES.put("viagem_conversas", TestesViagem::conversas);
+		TESTES.put("viagem_metro_planta", TestesViagem::metroPlanta);
+		TESTES.put("viagem_metro_obra", TestesViagem::metroObra);
+		TESTES.put("viagem_metro_de_uma_a_outra", TestesViagem::metroViagem);
 	}
 
 	private TestesViagem() {
@@ -62,7 +71,7 @@ public final class TestesViagem {
 	public static void testes(RegisterGameTestsEvent event) {
 		var amb = event.registerEnvironment(RegistroViagem.id("amb_viagem"));
 		TESTES.keySet().forEach(n -> AreaTeste.registrar(event, RegistroViagem.id(n), new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, RegistroViagem.id(n)),
-				new TestData<>(amb, Identifier.withDefaultNamespace("empty"), 900, 0, true))));
+				new TestData<>(amb, Identifier.withDefaultNamespace("empty"), 1400, 0, true))));
 	}
 
 	// ================================================================ Ajudantes
@@ -188,6 +197,7 @@ public final class TestesViagem {
 				if (Viagem.viajando(p) || Viagem.viajando(q)) {
 					p.hurtServer(l, l.damageSources().generic(), 3);
 					h.assertTrue(p.getHealth() == p.getMaxHealth(), "ninguém se fere na viagem");
+					Thread.sleep(12); // o servidor de teste corre sem limite; o destino nasce em segundo plano e precisa de tempo de verdade
 					return;
 				}
 				fim[0] = true;
@@ -198,6 +208,8 @@ public final class TestesViagem {
 				l.getEntitiesOfClass(Wolf.class, p.getBoundingBox().inflate(20)).forEach(Wolf::discard);
 				limpa.run();
 				h.succeed();
+			} catch (InterruptedException e) {
+				Thread.currentThread().interrupt();
 			} catch (RuntimeException e) {
 				fim[0] = true;
 				limpa.run();
@@ -284,6 +296,193 @@ public final class TestesViagem {
 				bus.discard();
 				AreaTeste.soltar(l, chunks);
 				throw e;
+			}
+		});
+	}
+
+	// ================================================================ Metrô
+
+	/** Em muitas plantas: estações em ruas diferentes, escada com degrau e altura livre em todo o caminho, caixa fechada e só embaixo da rua. */
+	private static void metroPlanta(GameTestHelper h) {
+		for (int q : new int[]{Urbanismo.CIDADE, Urbanismo.METROPOLE})
+			for (int s = 0; s < 60; s++) {
+				Malha.Cidade c = new Malha.Cidade(7000 + s, q, 8, 8, q, "Teste", s * 7919L);
+				List<List<Estacao>> linha = Metro.planta(c, 65);
+				h.assertTrue(linha.size() >= (q == Urbanismo.CIDADE ? 2 : 4), "poucas estações: " + linha.size() + " na semente " + s);
+				Set<BlockPos> meios = new HashSet<>();
+				for (List<Estacao> l : linha)
+					for (Estacao e : l)
+						h.assertTrue(meios.add(e.plataforma(0)), "dois lugares iguais na mesma cidade");
+				if (s % 20 == 0)
+					for (Estacao e : new Estacao[]{linha.get(0).getFirst(), linha.get(1).getFirst()})
+						conferir(h, c, e);
+			}
+		h.succeed();
+	}
+
+	private static void conferir(GameTestHelper h, Malha.Cidade c, Estacao e) {
+		Urbanismo u = Urbanismo.de(c);
+		Map<BlockPos, BlockState> m = new HashMap<>();
+		for (Estacao.Obra o : e.obras()) {
+			m.put(o.pos(), o.estado());
+			byte t = u.chao(u.u(o.pos().getX()), u.v(o.pos().getZ()));
+			h.assertTrue(t != Urbanismo.LOTE && t != Urbanismo.FORA, "a obra sai da rua em " + o.pos());
+		}
+		for (int n = 0; n < 2; n++)
+			for (int k = 0; k < 8; k++)
+				for (int a = 4; a <= 5; a++) {
+					BlockPos p = e.bloco(n == 0 ? 6 + k : 42 - k, a, 7 - k);
+					h.assertTrue(m.get(p).getBlock() instanceof net.minecraft.world.level.block.StairBlock, "falta o degrau " + k);
+					for (int g = 1; g <= 3 && 7 - k + g <= 7; g++)
+						h.assertTrue(m.containsKey(p.above(g)) && m.get(p.above(g)).isAir(), "sem altura no degrau " + k);
+				}
+		// Nenhum vão da caixa encosta em lugar que a obra não controla, a não ser a calçada, conferida antes de cavar.
+		m.forEach((p, s) -> {
+			if (s.isAir())
+				for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values())
+					h.assertTrue(m.containsKey(p.relative(d)) || p.relative(d).getY() - e.y >= 7, "buraco na casca em " + p.relative(d));
+		});
+	}
+
+	/** Terreno de pedra suspenso, com a rua em cima, só para a obra. */
+	private static Estacao canteiro(GameTestHelper h, int altura) {
+		BlockPos o = h.absolutePos(new BlockPos(0, 1, 0));
+		Malha.Cidade c = new Malha.Cidade(proxima++, 0, o.getX(), o.getZ(), Urbanismo.CIDADE, "Cidade", 5);
+		Estacao e = new Estacao(c, Urbanismo.de(c), 0, "Teste", true, 3, 3, altura);
+		for (int ao = -2; ao <= 50; ao++)
+			for (int a = -8; a <= 8; a++)
+				for (int r = -5; r <= 7; r++)
+					h.getLevel().setBlock(e.bloco(ao, a, r), Blocks.STONE.defaultBlockState(), 2);
+		return e;
+	}
+
+	private static void demolir(GameTestHelper h, Estacao e) {
+		for (int ao = -2; ao <= 50; ao++)
+			for (int a = -8; a <= 8; a++)
+				for (int r = -5; r <= 10; r++)
+					h.getLevel().setBlock(e.bloco(ao, a, r), Blocks.AIR.defaultBlockState(), 2 | 16 | 32);
+	}
+
+	/** Baú, bloco de jogador, água e porão impedem a obra; o que aparece durante a obra é respeitado; ela continua de onde parou. */
+	private static void metroObra(GameTestHelper h) {
+		ServerLevel l = h.getLevel();
+		BlockPos o = h.absolutePos(BlockPos.ZERO);
+		List<ChunkPos> chunks = AreaTeste.carregar(l, o.getX() - 32, o.getZ() - 32, o.getX() + 32, o.getZ() + 80);
+		Estacao e = canteiro(h, 120);
+		try {
+			h.assertTrue(e.impedimento(l).isEmpty(), "rocha limpa serve: " + e.impedimento(l));
+			BlockPos b = e.bloco(20, 2, 1);
+			for (BlockState s : new BlockState[]{Blocks.CHEST.defaultBlockState(), Blocks.OAK_PLANKS.defaultBlockState(), Blocks.WATER.defaultBlockState(), Blocks.LAVA.defaultBlockState(), Blocks.TORCH.defaultBlockState()}) {
+				l.setBlock(b, s, 2 | 16);
+				h.assertTrue(!e.impedimento(l).isEmpty(), "não pode passar por cima de " + s);
+				l.setBlock(b, Blocks.STONE.defaultBlockState(), 2 | 16 | 32);
+			}
+			ProtecaoCidade.marcar(l, b);
+			h.assertTrue(!e.impedimento(l).isEmpty(), "pedra posta por jogador conta");
+			ProtecaoCidade.esquecer(l, b);
+			l.setBlock(e.bloco(8, 4, 8), Blocks.OAK_FENCE.defaultBlockState(), 2);
+			h.assertTrue(!e.impedimento(l).isEmpty(), "calçada ocupada");
+			l.setBlock(e.bloco(8, 4, 8), Blocks.AIR.defaultBlockState(), 2);
+			h.assertTrue(e.impedimento(l).isEmpty(), "limpou");
+			int total = e.obras().size(), c = e.construir(l, 0, total / 3);
+			h.assertTrue(c == total / 3 && l.getBlockState(e.bloco(8, 4, 7)).is(Blocks.STONE), "a rua só se abre no fim");
+			// Alguém guarda um baú no caminho enquanto a obra está parada.
+			BlockPos bau = e.bloco(24, 2, 0);
+			l.setBlock(bau, Blocks.CHEST.defaultBlockState(), 2);
+			((net.minecraft.world.level.block.entity.ChestBlockEntity) l.getBlockEntity(bau)).setItem(0, new ItemStack(Items.DIAMOND, 9));
+			while (c < total)
+				c = e.construir(l, c, 160);
+			h.assertTrue(l.getBlockEntity(bau) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity x && x.getItem(0).getCount() == 9, "o baú ficou como estava");
+			Map<BlockPos, BlockState> fim = new HashMap<>(); // bancos e placas vêm depois do ar no mesmo lugar
+			for (Estacao.Obra x : e.obras())
+				fim.put(x.pos(), x.estado());
+			fim.remove(bau);
+			fim.forEach((p, s) -> h.assertTrue(l.getBlockState(p) == s, "faltou " + s + " em " + p));
+			h.assertTrue(net.mcreator.modespiritismominecraft.espiritismo.seguranca.TeleporteSeguro.seguro(l, e.plataforma(1)), "a plataforma é segura");
+		} finally {
+			demolir(h, e);
+			AreaTeste.soltar(l, chunks);
+		}
+		h.succeed();
+	}
+
+	/** De uma estação a outra sem descer do trem; sair do mundo no túnel devolve à plataforma de origem, e na chegada, à nova. */
+	private static void metroViagem(GameTestHelper h) {
+		ServerLevel l = h.getLevel();
+		BlockPos o = h.absolutePos(BlockPos.ZERO);
+		Malha.Cidade c = new Malha.Cidade(proxima++, 1, o.getX(), o.getZ() + 6000, Urbanismo.CIDADE, "Cidade", 5);
+		List<List<Estacao>> linha = Metro.planta(c, 120);
+		List<ChunkPos> chunks = new ArrayList<>();
+		Metro.Viva[] v = new Metro.Viva[2];
+		for (int k = 0; k < 2; k++) {
+			Estacao e = linha.get(k).getFirst();
+			BlockPos m = e.plataforma(0);
+			chunks.addAll(AreaTeste.carregar(l, m.getX() - 60, m.getZ() - 60, m.getX() + 60, m.getZ() + 60));
+			e.construir(l, 0, 1 << 20);
+			v[k] = Metro.viva(l, c, 120, k);
+			v[k].cursor = Integer.MAX_VALUE;
+		}
+		for (int k = 2; k < linha.size(); k++)
+			Metro.viva(l, c, 120, k).cursor = -2;
+		Estacao a = v[0].est(), b = v[1].est();
+		List<ServerPlayer> gente = new ArrayList<>();
+		for (int k = 0; k < 3; k++) {
+			ServerPlayer p = h.makeMockServerPlayerInLevel();
+			p.setGameMode(GameType.SURVIVAL);
+			Carteira.pagar(p, Carteira.saldo(p));
+			Viagem.bilhete(p, Bilhete.NENHUM);
+			p.snapTo(a.plataforma(k).getBottomCenter());
+			gente.add(p);
+		}
+		Carteira.guardar(gente.get(0), 10);
+		TremEntity t = Metro.chamar(l, v[0]);
+		boolean[] fim = {false}, dentro = {false}, tunel = {false};
+		Runnable limpa = () -> {
+			fim[0] = true;
+			gente.forEach(TestesViagem::remover);
+			if (t != null)
+				t.discard();
+			for (Metro.Viva x : v) {
+				for (Estacao.Obra q : x.est().obras())
+					l.setBlock(q.pos(), Blocks.AIR.defaultBlockState(), 2 | 16 | 32);
+				x.gente.keySet().forEach(net.minecraft.world.entity.Entity::discard);
+			}
+			AreaTeste.soltar(l, chunks);
+		};
+		h.onEachTick(() -> {
+			if (fim[0])
+				return;
+			try {
+				h.assertTrue(t != null && !t.isRemoved(), "o trem existe");
+				if (!dentro[0]) {
+					h.assertTrue(t.parado() || !t.embarcar(gente.get(0)), "não se entra em movimento");
+					if (t.parado()) {
+						for (ServerPlayer p : gente)
+							h.assertTrue(t.embarcar(p), "embarcou");
+						h.assertTrue(Carteira.saldo(gente.get(0)) == 10 - TremEntity.TARIFA && Carteira.saldo(gente.get(1)) == 0, "pagou quem tinha; os outros foram de graça");
+						dentro[0] = true;
+					}
+					return;
+				}
+				if (t.fase() == TremEntity.Fase.TUNEL && !tunel[0]) {
+					tunel[0] = true;
+					ServerPlayer p = gente.get(1);
+					remover(p);
+					h.assertTrue(p.getVehicle() == null && p.position().distanceTo(a.plataforma(p.getId()).getBottomCenter()) < 0.1 && !Viagem.viajando(p), "saiu do mundo no túnel: volta à plataforma de origem, e não a " + p.position());
+				}
+				if (t.estacao() == b && t.parado()) {
+					ServerPlayer p = gente.get(0), q = gente.get(2);
+					h.assertTrue(p.getVehicle() == t && q.getVehicle() == t && p.distanceTo(t) < 12, "continuam a bordo na estação seguinte");
+					remover(q);
+					h.assertTrue(q.position().distanceTo(b.plataforma(q.getId()).getBottomCenter()) < 0.1, "saiu do mundo na chegada: plataforma nova");
+					p.stopRiding();
+					h.assertTrue(p.position().distanceTo(b.plataforma(p.getId()).getBottomCenter()) < 1.5 && !Viagem.viajando(p), "desceu na plataforma: " + p.position());
+					limpa.run();
+					h.succeed();
+				}
+			} catch (RuntimeException x) {
+				limpa.run();
+				throw x;
 			}
 		});
 	}

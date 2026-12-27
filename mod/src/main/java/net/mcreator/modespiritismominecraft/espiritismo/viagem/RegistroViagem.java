@@ -50,12 +50,23 @@ public final class RegistroViagem {
 	public static final Supplier<EntityType<RodoviarioEntity>> RODOVIARIO = entidade("rodoviario",
 			EntityType.Builder.<RodoviarioEntity>of(RodoviarioEntity::new, MobCategory.MISC).sized(1.94F, 1.75F).noSummon().fireImmune().setTrackingRange(8).setUpdateInterval(1).setShouldReceiveVelocityUpdates(false));
 
+	public static final Supplier<EntityType<TremEntity>> TREM = entidade("trem_metro",
+			EntityType.Builder.<TremEntity>of(TremEntity::new, MobCategory.MISC).sized(2.62F, 2.85F).noSummon().fireImmune().setTrackingRange(8).setUpdateInterval(1).setShouldReceiveVelocityUpdates(false));
+
 	public static final DeferredBlock<Block> PAINEL_PARTIDAS = bloco("painel_partidas", 9, p -> new BlocoViagem(p, Shapes.or(Block.box(-5, 0, 5, 21, 1.5, 11), Block.box(-5, 8, 6, 21, 32, 10)), Viagem::abrirPainel));
+
+	public static final DeferredBlock<Block> TOTEM_METRO = bloco("totem_metro", 13, p -> new BlocoViagem(p, Shapes.or(Block.box(5, 0, 5, 11, 1.2, 11), Block.box(7, 1.2, 7, 9, 21, 9), Block.box(-6, 21, 5.6, 22, 32, 10.4)), null));
+	public static final DeferredBlock<Block> PAINEL_METRO = bloco("painel_metro", 9, p -> new BlocoViagem(p.noCollision(), Block.box(-8, 0, 14, 24, 16, 16), Metro::abrirMapa));
+	public static final DeferredBlock<Block> TRILHO = bloco("trilho_metro", 0, p -> new BlocoViagem(p, Block.box(0, 0, 0, 16, 5, 16), null));
+	public static final DeferredBlock<Block> GUARDA_CORPO = bloco("guarda_corpo_metro", 0, p -> new BlocoViagem(p, Block.box(0, 0, 14, 16, 17.6, 16), null));
 
 	/** Passagem comprada e onde o jogador embarcou (vale também se o jogo fechar no meio da viagem). */
 	static final Supplier<AttachmentType<Bilhete>> BILHETE = DADOS.register("bilhete_de_viagem", () -> AttachmentType.builder(() -> Bilhete.NENHUM).serialize(Bilhete.CODEC.fieldOf("valor")).copyOnDeath().build());
 	/** No mundo: rodoviárias que já receberam o painel (uma vez só: o que o jogador tirar não volta). */
 	static final Supplier<AttachmentType<List<Long>>> PAINEIS = DADOS.register("paineis_de_partidas", () -> AttachmentType.<List<Long>>builder(() -> List.of()).serialize(Codec.LONG.listOf().fieldOf("valor")).build());
+
+	/** No mundo: em que pé está cada estação de metrô. */
+	static final Supplier<AttachmentType<List<Metro.Registro>>> ESTACOES = DADOS.register("estacoes_de_metro", () -> AttachmentType.<List<Metro.Registro>>builder(() -> List.of()).serialize(Metro.Registro.CODEC.listOf().fieldOf("valor")).build());
 
 	private RegistroViagem() {
 	}

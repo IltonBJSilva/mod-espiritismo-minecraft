@@ -429,7 +429,7 @@ public final class Viagem {
 
 	@SubscribeEvent
 	public static void aoFerir(EntityInvulnerabilityCheckEvent event) {
-		if (event.getEntity() instanceof ServerPlayer p && viajando(p) && PASSEIOS.containsKey(p.getUUID()) && !event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY))
+		if (event.getEntity() instanceof ServerPlayer p && viajando(p) && (PASSEIOS.containsKey(p.getUUID()) || p.getVehicle() instanceof TremEntity) && !event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY))
 			event.setInvulnerable(true);
 	}
 

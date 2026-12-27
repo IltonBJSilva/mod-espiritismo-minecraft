@@ -181,7 +181,7 @@ public final class ProtecaoCidade {
 		Malha.Cidade c = Metropoles.em(l, pos);
 		if (c != null) {
 			int y = pos.getY() - Metropoles.piso(l, c);
-			return y >= -1 && y <= 90;
+			return y >= -1 && y <= 90 || net.mcreator.modespiritismominecraft.espiritismo.viagem.Metro.protege(l, pos);
 		}
 		var s = l.structureManager();
 		return s.getStructureWithPieceAt(pos, RegistroMundo.CIDADES).isValid() || s.getStructureWithPieceAt(pos, RegistroMundo.VILAS_GRANDES).isValid();
