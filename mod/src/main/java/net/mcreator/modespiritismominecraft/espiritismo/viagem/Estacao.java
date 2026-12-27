@@ -113,6 +113,17 @@ public final class Estacao {
 		return r >= -3 && r <= 4 || r > 4 && r <= 9 && a >= 3 && Math.min(ao, 48 - ao) <= 13;
 	}
 
+	/** Alguma das entradas ficaria na faixa por onde o ônibus entra ou sai da rodoviária? */
+	boolean atrapalha(Terminal t) {
+		for (Vec3[] v : new Vec3[][]{t.chegada, t.saida})
+			for (Vec3 p : v) {
+				double ao = aoLongo(p) + MEIO, a = atraves(p), k = Math.min(ao, 49 - ao);
+				if (k > 3 && k < 14 && a > 1 && a < 9)
+					return true;
+			}
+		return false;
+	}
+
 	/** Em algum lugar lá embaixo (plataforma, trilho ou escada). */
 	boolean embaixo(Vec3 p) {
 		return p.y < y + 5 && dentro(BlockPos.containing(p));

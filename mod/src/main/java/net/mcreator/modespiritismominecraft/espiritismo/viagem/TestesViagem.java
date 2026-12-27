@@ -311,8 +311,13 @@ public final class TestesViagem {
 				h.assertTrue(linha.size() >= (q == Urbanismo.CIDADE ? 2 : 4), "poucas estações: " + linha.size() + " na semente " + s);
 				Set<BlockPos> meios = new HashSet<>();
 				for (List<Estacao> l : linha)
-					for (Estacao e : l)
+					for (Estacao e : l) {
 						h.assertTrue(meios.add(e.plataforma(0)), "dois lugares iguais na mesma cidade");
+						for (Vec3[] v : new Vec3[][]{Terminal.de(c, 65).chegada, Terminal.de(c, 65).saida})
+							for (Vec3 p : v)
+								for (int n = 0; n < 2; n++)
+									h.assertTrue(p.distanceTo(e.bloco(n == 0 ? 8 : 40, 5, 8).getBottomCenter()) > 3.5, "entrada do metrô na faixa do ônibus, semente " + s);
+					}
 				if (s % 20 == 0)
 					for (Estacao e : new Estacao[]{linha.get(0).getFirst(), linha.get(1).getFirst()})
 						conferir(h, c, e);

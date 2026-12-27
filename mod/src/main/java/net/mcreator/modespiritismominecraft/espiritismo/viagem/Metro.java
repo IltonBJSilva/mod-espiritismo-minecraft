@@ -148,13 +148,14 @@ public final class Metro {
 					if (!ancoras.isEmpty())
 						de.get(melhor).add(new Trecho(v, i, j, x, z));
 				}
+		Terminal rodoviaria = Terminal.de(c, chao);
 		List<List<Estacao>> r = new ArrayList<>();
 		for (int k = 0; k < ancoras.size(); k++) {
 			Ancora a = ancoras.get(k);
 			if (de.get(k).isEmpty())
 				continue;
 			int indice = r.size();
-			r.add(de.get(k).stream().sorted(Comparator.comparingDouble(t -> Math.hypot(t.x - a.x, t.z - a.z))).limit(10).map(t -> new Estacao(c, u, indice, a.nome, t.v, t.i, t.j, chao)).toList());
+			r.add(de.get(k).stream().sorted(Comparator.comparingDouble(t -> Math.hypot(t.x - a.x, t.z - a.z))).map(t -> new Estacao(c, u, indice, a.nome, t.v, t.i, t.j, chao)).filter(e -> rodoviaria == null || !e.atrapalha(rodoviaria)).limit(10).toList());
 		}
 		return List.copyOf(r);
 	}
