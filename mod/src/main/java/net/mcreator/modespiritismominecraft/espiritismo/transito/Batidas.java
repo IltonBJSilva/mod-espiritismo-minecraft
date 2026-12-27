@@ -25,6 +25,7 @@ import net.mcreator.modespiritismominecraft.espiritismo.convivio.RegistroConvivi
 import net.mcreator.modespiritismominecraft.espiritismo.convivio.Rodas;
 import net.mcreator.modespiritismominecraft.espiritismo.convivio.Vinculo;
 import net.mcreator.modespiritismominecraft.espiritismo.estado.Estados;
+import net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Mediunidade;
 import net.mcreator.modespiritismominecraft.espiritismo.som.Sons;
 
 import java.util.ArrayList;
@@ -507,8 +508,22 @@ public final class Batidas {
 			Rodas.balao(e, "Obrigada por abrir espaço. Assim a gente trabalha melhor.", 80, 0);
 	}
 
+	private static final Pessoa VOZ = semRosto("Uma voz", "amiga"), SEM_NOME = semRosto("Alguém", "de olhar sereno");
+
+	private static Pessoa semRosto(String nome, String resto) {
+		Pessoa p = Pessoa.de(7001, "morador_f_7");
+		return new Pessoa(7001, p.mulher(), nome, resto, p.oficio(), p.visual(), p.jeito(), p.gosto(), p.sonho(), p.fe(), p.mania(), "");
+	}
+
 	private static void amigo(Ocorrencia o, FiguraEntity e, ServerPlayer p) {
-		Conversas.roteiro(p, e, e.pessoa(), "Espírito amigo", () -> quadro(0, "Que bom que você nos vê. Chegamos antes da sirene. " + o.quem.nome() + " tem quem o ame dos dois lados.".replace(" o ame", o.quem.mulher() ? " a ame" : " o ame"), "", List.of(
+		boolean ve = Mediunidade.ve(p, e);
+		if (!Mediunidade.ouve(p, e)) {
+			// A vidência mostra, mas não traz as palavras.
+			Conversas.roteiro(p, e, SEM_NOME, "só você vê", () -> quadro(0, "(Move os lábios sem som. Põe uma das mãos sobre " + o.quem.nome() + " e, com a outra, aponta para você e depois para a rua, por onde virá a ajuda.)", "",
+					List.of(new Dialogo.Opcao(Atitude.PRATICA, "(Acenar que entendeu)", -1, () -> quadro(0, "(Sorri e volta a cuidar de " + o.quem.nome() + ".)", "Chame a equipe, fale com calma e fique por perto.", List.of())))));
+			return;
+		}
+		Conversas.roteiro(p, e, ve ? e.pessoa() : VOZ, ve ? "Espírito amigo" : "você só ouve", () -> quadro(0, (ve ? "Que bom que você nos vê." : "Que bom que você nos ouve.") + " Chegamos antes da sirene. " + o.quem.nome() + " tem quem o ame dos dois lados.".replace(" o ame", o.quem.mulher() ? " a ame" : " o ame"), "", List.of(
 				new Dialogo.Opcao(Atitude.CURIOSA, "Por que não impediram a batida?", -1, () -> quadro(0, "Avisamos os dois: um pressentimento, uma vontade de ir mais devagar. Mas cada um dirige a própria vida. O que nunca falta é o amparo depois.",
 						"Os bons Espíritos aconselham e sustentam, sem tirar a liberdade de ninguém (O Livro dos Espíritos, q. 495 e 501). Um acidente não é castigo.", List.of())),
 				new Dialogo.Opcao(Atitude.PRATICA, "Como posso ajudar?", -1, () -> quadro(0, "Como se ajuda aí: chame a equipe, fale com calma, fique por perto. A sua mão ele sente mais do que a nossa.".replace(" ele ", o.quem.mulher() ? " ela " : " ele "), "", List.of())))));

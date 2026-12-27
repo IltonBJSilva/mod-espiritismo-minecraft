@@ -14,6 +14,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 import net.mcreator.modespiritismominecraft.espiritismo.Moralidade;
+import net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Mediunidade;
 import net.mcreator.modespiritismominecraft.espiritismo.colonia.ColoniaApi;
 import net.mcreator.modespiritismominecraft.espiritismo.convivio.Atitude;
 import net.mcreator.modespiritismominecraft.espiritismo.convivio.Conversas;
@@ -38,7 +39,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * "A lata azul": pai e filha que não se falam desde que Helena desencarnou, vistos de três lados. O encarnado junta o que cada um
- * conta; o médium ouve Helena e confere antes de transmitir; o Espírito trabalha com ela, inspirando. Qualquer lado resolve; os
+ * conta; o médium ouve Helena (ou só vê os gestos dela) e confere antes de transmitir; o Espírito trabalha com ela, inspirando. Qualquer lado resolve; os
  * outros continuam abertos depois. Personagens fictícios.
  */
 @EventBusSubscriber
@@ -46,6 +47,10 @@ public final class LataAzul {
 	public static final String ENCARNADO = "tl_enc", MEDIUM = "tl_med", ESPIRITO = "tl_esp", FIM = "tl_fim";
 	private static final String PAI = "tl_pai", FILHA = "tl_filha", RECADO = "tl_recado", LATA = "tl_lata";
 	private static final Pessoa ANSELMO = pessoa(8101, "morador_m_3", "Anselmo", "marceneiro aposentado"), ROSA = pessoa(8102, "morador_f_1", "Rosa", "costureira"), HELENA = pessoa(8103, "morador_f_7", "Helena", "Espírito");
+	/** Para quem só ouve: uma voz sem rosto. Para quem só vê: uma senhora sem nome. */
+	private static final Pessoa VOZ = pessoa(8103, "morador_f_7", "Voz de", "Helena", ""), SENHORA = pessoa(8103, "morador_f_7", "Uma", "senhora", "");
+	/** Recado conferido só pelos gestos. */
+	private static final String GESTO = "tl_gesto";
 
 	private static @Nullable FiguraEntity anselmo, rosa, helena, helenaNossoLar;
 
@@ -53,8 +58,12 @@ public final class LataAzul {
 	}
 
 	private static Pessoa pessoa(long id, String visual, String nome, String funcao) {
+		return pessoa(id, visual, nome, "Prado", funcao);
+	}
+
+	private static Pessoa pessoa(long id, String visual, String nome, String sobrenome, String funcao) {
 		Pessoa p = Pessoa.de(id, visual);
-		return new Pessoa(id, p.mulher(), nome, "Prado", p.oficio(), visual, p.jeito(), p.gosto(), p.sonho(), p.fe(), p.mania(), funcao);
+		return new Pessoa(id, p.mulher(), nome, sobrenome, p.oficio(), visual, p.jeito(), p.gosto(), p.sonho(), p.fe(), p.mania(), funcao);
 	}
 
 	// ================================================================ Presença
@@ -156,6 +165,14 @@ public final class LataAzul {
 				DadosNarrativa.marcar(p, PAI);
 				return q("Uma lata azul, de biscoito. A minha Helena guardava as cartas nela. Ela partiu há um ano, e a lata sumiu. A Rosa acha que eu joguei fora. Desde então, a gente não se fala.", "Ouça também Rosa, do outro lado da porta.");
 			}));
+			if (tem(p, GESTO) && !tem(p, RECADO))
+				o.add(op(Atitude.GENTIL, "Posso contar uma coisa que eu vi? O senhor julga por si.", () -> q("Viu o quê?", "",
+						op(Atitude.SINCERA, "Uma senhora costurando e assobiando. Ela mostrou um fio de prumo e apontou para o senhor.", () -> {
+							DadosNarrativa.marcar(p, MEDIUM);
+							achou(p);
+							return q("Fio de prumo... Ela me chamava de \"meu prumo\". Ninguém sabia disso. E costurando? (Ele levanta a tampa da máquina de costura.) A lata. Helena, minha velha teimosa...",
+									"Você contou só o que viu, sem inventar o resto: assim se trata uma comunicação (O Livro dos Médiuns, cap. XXIV). Fale com Rosa.");
+						}))));
 			if (tem(p, RECADO))
 				o.add(op(Atitude.GENTIL, "Tenho um recado, e quero dar com cuidado. O senhor pode ouvir e julgar por si?", () -> q("Recado de quem?", "",
 						op(Atitude.SINCERA, "De alguém que assobiava ao costurar e chamava o senhor de \"meu prumo\".", () -> {
@@ -177,7 +194,7 @@ public final class LataAzul {
 		return q("(Anselmo pensa: \"Onde foi parar aquela lata?\")", "", op(Atitude.DURA, "(Gritar que está na máquina!)", () -> q("(Ele esfrega a testa, inquieto. Não entendeu nada.)", "Inspirar não é impor. Tente com calma: fale de novo com ele.")),
 				op(Atitude.GENTIL, "(Lembrar com ele o assobio de Helena ao costurar)", () -> {
 					DadosNarrativa.marcar(p, ESPIRITO);
-					((ServerLevel) f.level()).sendParticles(ParticleTypes.END_ROD, f.getX(), f.getY() + 2, f.getZ(), 8, 0.3, 0.3, 0.3, 0.01);
+					((ServerLevel) f.level()).sendParticles(p, ParticleTypes.END_ROD, false, false, f.getX(), f.getY() + 2, f.getZ(), 8, 0.3, 0.3, 0.3, 0.01);
 					Rodas.balao(f, "Engraçado... Lembrei da Helena assobiando na máquina. A máquina!", 120, 2);
 					if (!tem(p, FIM))
 						achou(p);
@@ -225,13 +242,27 @@ public final class LataAzul {
 	}
 
 	private static void helena(FiguraEntity f, ServerPlayer p) {
+		if (Estados.encarnado(p) && Mediunidade.ehEspirito(f) && !Mediunidade.ouve(p, f)) {
+			Conversas.roteiro(p, f, SENHORA, "só você a vê", () -> {
+				if (tem(p, FIM) || tem(p, MEDIUM))
+					return q("(Ela olha para os dois, sorri e leva a mão ao peito. Você não ouve nada, e nem precisa.)", "");
+				return q("(Uma senhora move os lábios depressa. Você não ouve nada.)", "A vidência mostra; não traz as palavras (O Livro dos Médiuns, itens 167 a 171).",
+						op(Atitude.CURIOSA, "(Mostrar que não ouve e pedir um sinal)", () -> {
+							DadosNarrativa.marcar(p, GESTO);
+							return q("(Ela pensa. Costura no ar, com uma agulha que não existe, e faz bico de quem assobia. Depois segura um fio de prumo invisível e aponta para o senhor parado ali perto.)",
+									"Conte a Anselmo só o que você viu. Ele é que sabe o que significa.");
+						}), op(Atitude.SILENCIO, "(Orar por ela em silêncio)", () -> q("(Ela fecha os olhos, mais serena. Depois volta a olhar para o senhor parado ali perto.)", "")));
+			});
+			return;
+		}
 		if (Estados.encarnado(p)) {
-			Conversas.roteiro(p, f, HELENA, "Espírito", () -> {
+			boolean ve = Mediunidade.ve(p, f);
+			Conversas.roteiro(p, f, ve ? HELENA : VOZ, ve ? "Espírito" : "você só ouve", () -> {
 				if (tem(p, MEDIUM))
 					return q("Obrigada por ter perguntado antes de acreditar. Quem confere, protege os que ama.", "");
 				if (tem(p, FIM)) {
 					DadosNarrativa.marcar(p, MEDIUM);
-					return q("Você me vê? Então diga a eles... não, não diga nada. Eles já estão conversando. Era tudo o que eu queria.", "Nem toda comunicação precisa ser transmitida. Discernir também é tarefa do médium.");
+					return q((ve ? "Você me vê?" : "Você me ouve?") + " Então diga a eles... não, não diga nada. Eles já estão conversando. Era tudo o que eu queria.", "Nem toda comunicação precisa ser transmitida. Discernir também é tarefa do médium.");
 				}
 				return q("Você me ouve? Ah, graças a Deus. Sou Helena. Aquele ali é o meu Anselmo, e aquela é a Rosa. A lata está dentro da máquina de costura!", "",
 						op(Atitude.ESTUDO, "Preciso conferir: me diga algo que só a família saiba.", () -> {
@@ -272,7 +303,7 @@ public final class LataAzul {
 
 	/** Recomeça a história para este jogador (ferramenta de testes). */
 	public static void recomecar(Player p) {
-		for (String m : Set.of(ENCARNADO, MEDIUM, ESPIRITO, FIM, PAI, FILHA, RECADO, LATA, "tl_plano"))
+		for (String m : Set.of(ENCARNADO, MEDIUM, ESPIRITO, FIM, GESTO, PAI, FILHA, RECADO, LATA, "tl_plano"))
 			DadosNarrativa.desmarcar(p, m);
 	}
 

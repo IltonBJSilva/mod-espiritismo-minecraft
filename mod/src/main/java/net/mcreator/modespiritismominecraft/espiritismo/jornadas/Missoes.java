@@ -10,6 +10,8 @@ import net.mcreator.modespiritismominecraft.ModEspiritismoMinecraftMod;
 import net.mcreator.modespiritismominecraft.espiritismo.ClasseEspiritual;
 import net.mcreator.modespiritismominecraft.espiritismo.Jornada;
 import net.mcreator.modespiritismominecraft.espiritismo.Moralidade;
+import net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Faculdade;
+import net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Mediunidade;
 import net.mcreator.modespiritismominecraft.espiritismo.biblioteca.BibliotecaApi;
 import net.mcreator.modespiritismominecraft.espiritismo.mundo.EventosLocais;
 import net.mcreator.modespiritismominecraft.espiritismo.narrativa.Agenda;
@@ -102,7 +104,7 @@ public final class Missoes {
 				"mediunidade", "ini_caminho", conquista("habilidade"));
 
 		// Só aparecem para quem escolheu o caminho (ver visivel): as escolhas mudam o que o livro propõe.
-		m("cam_medium_uso", CAMINHO, "Escrever com serenidade", "", "Use a Psicografia (tecla V) 5 vezes, em lugar tranquilo.", "Nem toda mensagem merece confiança: examina-se o conteúdo, não o nome que assina.",
+		m("cam_medium_uso", CAMINHO, "Escrever com serenidade", "", "Use a habilidade do seu caminho (tecla V) 5 vezes, em lugar tranquilo: quem escreve, escreve; os outros estudam as mensagens do Centro.", "Nem toda mensagem merece confiança: examina-se o conteúdo, não o nome que assina.",
 				"O Livro dos Médiuns, itens 266 e 267", "mediunidade", "", usos(ClasseEspiritual.MEDIUM, 5));
 		m("cam_medium_estudo", CAMINHO, "Estudar antes de servir", "", "Leia 3 seções na Biblioteca.", "A mediunidade pede estudo prévio e perseverança.", "O Livro dos Médiuns, Introdução", "mediunidade", "cam_medium_uso",
 				p -> BibliotecaApi.progresso(p).lidas().size() >= 3);
@@ -186,7 +188,7 @@ public final class Missoes {
 
 		m("tl_encarnado", TRES_LADOS, "A lata azul: quem ficou", "met_centro", "Em frente ao centro da cidade grande, ouça Anselmo e Rosa e junte o que cada um sabe.", "Ouvir os dois lados desfaz muita mágoa.",
 				"O Evangelho segundo o Espiritismo, cap. X", "caridade", "", p -> DadosNarrativa.tem(p, "tl_enc"));
-		m("tl_medium", TRES_LADOS, "A lata azul: quem ouve", "met_centro", "Percebendo os Espíritos, converse com Helena em frente ao centro. Confira antes de transmitir.", "Toda comunicação se examina, com respeito e sem pressa.",
+		m("tl_medium", TRES_LADOS, "A lata azul: quem ouve", "met_centro", "Para quem vê ou ouve Espíritos: em frente ao centro, atenda quem procura ajuda. Confira antes de transmitir.", "Toda comunicação se examina, com respeito e sem pressa.",
 				"O Livro dos Médiuns, cap. XXIV", "mediunidade", "", p -> DadosNarrativa.tem(p, "tl_med"));
 		m("tl_espirito", TRES_LADOS, "A lata azul: quem partiu", "met_centro", "Em Espírito, combine com Helena (em frente ao centro ou em Nosso Lar) e inspire Anselmo.", "Os Espíritos sugerem e amparam; quem decide é cada um.",
 				"O Livro dos Espíritos, q. 459", "mundo espiritual", "", p -> DadosNarrativa.tem(p, "tl_esp"));
@@ -284,6 +286,11 @@ public final class Missoes {
 
 	public static boolean visivel(Player p, Missao m) {
 		if (m.capitulo().equals(CAMINHO) && !m.id().startsWith("cam_" + Moralidade.classe(p).name().toLowerCase(java.util.Locale.ROOT)))
+			return false;
+		// O que só acontece do outro lado não aparece para quem está na Terra sem a faculdade: seria contar que há alguém ali.
+		if (m.id().equals("tl_medium") && !m.feita().test(p) && !Mediunidade.tem(p, Faculdade.VIDENCIA) && !Mediunidade.tem(p, Faculdade.AUDIENCIA))
+			return false;
+		if (m.id().equals("tl_espirito") && !m.feita().test(p) && !Mediunidade.emEspirito(p))
 			return false;
 		return Lugares.visivel(p, Lugares.get(m.lugar()));
 	}

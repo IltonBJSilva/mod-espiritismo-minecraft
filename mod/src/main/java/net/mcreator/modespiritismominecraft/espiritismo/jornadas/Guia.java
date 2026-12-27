@@ -110,7 +110,7 @@ public final class Guia {
 		if (aqui == Lugares.Plano.UMBRAL)
 			return "Você está no Umbral. Ninguém fica aqui para sempre: aperte {k:pedir_ajuda} para chamar os socorristas ou siga o farol até um Posto de Socorro.";
 		if (Perturbacao.get(p) >= Perturbacao.LIMIAR_PERTURBADO)
-			return "Você está perturbado e precisa de cuidado antes de ajudar os outros. Faça uma prece ({k:prece}), descanse numa cama ou converse com um mentor.";
+			return "Você está perturbado e precisa de cuidado antes de ajudar os outros. Faça uma prece ({k:prece}), descanse numa cama ou procure o atendimento fraterno do Centro.";
 		if (aqui == Lugares.Plano.NOSSO_LAR)
 			return "Você está em Nosso Lar. Converse com os moradores, conheça os Ministérios de aeróbus e, quando quiser, volte à Terra pelo atril do Ministério do Auxílio.";
 		if (Jornada.etapa(p) < Jornada.CONCLUIDA)
@@ -206,7 +206,10 @@ public final class Guia {
 				.p("Passista: passe e água fluidificada.").p("Evangelizadora, Médium e Orador: histórias, explicações e palestras.").t("Pelo mundo").p("Allan Kardec e Amélie Boudet: na Casa de Allan Kardec.")
 				.p("Voluntários da Mansão do Caminho: cada setor diz o que precisa. Clique com o item na mão.").p("No Colégio Allan Kardec há uma evangelizadora. Nos outros lugares novos, leia o livro no atril da entrada ou da sala.")
 				.p("Personagens dos livros: aparecem nos lugares ligados à sua obra. O capítulo \"Pelos livros\" mostra quem procurar.").p("Quem tem fome: procure a coluna de fumaça acima da pessoa e ofereça comida.").t("Espíritos")
-				.p("Você pode ver, ouvir ou só pressentir, conforme a sua mediunidade. Um Espírito em desequilíbrio não é inimigo: a prece abre a conversa, e escutar com paciência é o que ajuda. Clique com o botão direito para escutar; ele pode precisar de mais de uma conversa.").t("Em Nosso Lar")
+				.p("Encarnada, a maioria das pessoas não vê, não ouve e não sente Espírito nenhum: nem fica sabendo se há algum por perto. As ideias parecem suas, e a escolha é sempre sua. Só alguns médiuns percebem, e cada um de um jeito.")
+				.p("Vidente: vê, mas não ouve. Clique com o botão direito para prestar atenção aos gestos.").p("Audiente: ouve, mas não vê. Agache perto da voz e fique em silêncio para conversar.")
+				.p("Sensitivo: sente que há alguém, com impressão boa ou ruim, e nada mais.").p("Quem escreve ou empresta a voz só faz isso com calma, em estudo ou reunião.")
+				.p("Quem não percebe ajuda do mesmo jeito: com a prece ({k:prece}), o estudo e o bem. Um Espírito em desequilíbrio não é inimigo: a prece abre a conversa, e escutar com paciência é o que ajuda. Ele pode precisar de mais de uma conversa.").t("Em Nosso Lar")
 				.p("Clarêncio, Lísias, Laura, Narcisa e outros personagens do livro Nosso Lar recebem você na colônia.").p("Os outros moradores têm nome, casa, trabalho e rotina próprios. Cada um responde conforme o que já aprendeu e se lembra de você.").l;
 	}
 
