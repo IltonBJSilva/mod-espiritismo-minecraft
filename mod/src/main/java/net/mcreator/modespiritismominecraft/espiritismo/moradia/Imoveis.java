@@ -26,8 +26,8 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Tira da planta das cidades grandes o que se pode comprar ou alugar: casas sem morador, parte dos apartamentos e salas de
- * escritório. As contas repetem os sorteios de {@code Obra}, {@code PlantasMetropole} e {@code PlantasMetropoleComercio}; se uma
+ * Tira da planta das cidades grandes o que se pode comprar ou alugar: casas sem morador, parte dos apartamentos, salas de
+ * escritório e pontos de loja sem comerciante. As contas repetem os sorteios de {@code Obra}, {@code PlantasMetropole} e {@code PlantasMetropoleComercio}; se uma
  * planta mudar, mude aqui também (o robô confere as portas no mundo).
  */
 @EventBusSubscriber
@@ -44,11 +44,11 @@ public final class Imoveis {
 	private Imoveis() {
 	}
 
-	static void extra(ServerLevel l, Imovel i) {
+	public static void extra(ServerLevel l, Imovel i) {
 		EXTRAS.computeIfAbsent(l.dimension(), k -> new ConcurrentHashMap<>()).put(i.chave(), i);
 	}
 
-	static void tirarExtra(ServerLevel l, long chave) {
+	public static void tirarExtra(ServerLevel l, long chave) {
 		Map<Long, Imovel> m = EXTRAS.get(l.dimension());
 		if (m != null)
 			m.remove(chave);
@@ -121,7 +121,7 @@ public final class Imoveis {
 
 	static List<Imovel> doLote(ServerLevel l, Urbanismo u, Urbanismo.Lote o) {
 		return switch (o.modelo()) {
-			case CASA_TERREA, CASA_SOBRADO, CASA_VARANDA, PREDIO_BAIXO, PREDIO_MEDIO, PREDIO_ALTO, SOBRADO_LOJA -> PRONTOS.computeIfAbsent(new Chave(u.cidade, o.u(), o.v()), k -> calcular(l, u, o));
+			case CASA_TERREA, CASA_SOBRADO, CASA_VARANDA, PREDIO_BAIXO, PREDIO_MEDIO, PREDIO_ALTO, SOBRADO_LOJA, GALERIA -> PRONTOS.computeIfAbsent(new Chave(u.cidade, o.u(), o.v()), k -> calcular(l, u, o));
 			default -> List.of();
 		};
 	}
@@ -167,7 +167,11 @@ public final class Imoveis {
 		}
 
 		void por(Imovel.Tipo t, String endereco, int andar, double base, List<BoundingBox> dentro, List<BlockPos> portas, BlockPos placa, int rx, BlockPos chegada) {
-			r.add(new Imovel(portas.get(0).asLong(), t, cidade, endereco, andar, preco(base), dentro, portas, placa, p.posicaoLocal(rx, 1, -2), chegada, o.frente()));
+			por(t, endereco, andar, base, dentro, portas, placa, rx, chegada, null);
+		}
+
+		void por(Imovel.Tipo t, String endereco, int andar, double base, List<BoundingBox> dentro, List<BlockPos> portas, BlockPos placa, int rx, BlockPos chegada, BlockPos letreiro) {
+			r.add(new Imovel(portas.get(0).asLong(), t, cidade, endereco, andar, preco(base), dentro, portas, placa, p.posicaoLocal(rx, 1, -2), chegada, o.frente(), letreiro));
 		}
 
 		BlockPos at(int x, int y, int z) {
@@ -180,6 +184,7 @@ public final class Imoveis {
 				case CASA_SOBRADO -> casa("Sobrado", 2600, 5);
 				case CASA_VARANDA -> casa("Casa com varanda", 2300, 7);
 				case SOBRADO_LOJA -> sobrado();
+				case GALERIA -> galeria();
 				default -> predio();
 			}
 			return List.copyOf(r);
@@ -196,6 +201,24 @@ public final class Imoveis {
 				return;
 			int n = 10 + Imoveis.sorte(semente, 51, 480);
 			por(Imovel.Tipo.APARTAMENTO, "Sobrado, " + rua + ", " + n + ", casa de cima", 1, 1900, List.of(caixa(2, 5, 3, 9, 7, 10)), List.of(at(10, 5, 5)), at(10, 1, 0), 12, at(9, 5, 5));
+			por(Imovel.Tipo.LOJA, "Sobrado, " + rua + ", " + n + ", loja", 0, 1800, List.of(caixa(2, 1, 3, 9, 3, 10)), List.of(at(8, 1, 2), at(9, 1, 11)), at(10, 1, 0), 8, at(8, 1, 3), at(10, 2, 1));
+		}
+
+		/** Dos dezesseis pontos, um tem comerciante; metade dos outros está à espera de alguém. */
+		void galeria() {
+			String nome = "Galeria " + EDIFICIOS[Imoveis.sorte(semente, 50, 10)] + ", " + rua + ", loja ";
+			int[][] vaos = {{2, 7}, {9, 14}, {16, 21}, {23, 29}};
+			int numero = 0;
+			for (int f = 0; f <= 6; f += 6)
+				for (int k = 0; k < 4; k++)
+					for (int lado = 0; lado < 2; lado++) {
+						numero++;
+						if (f == 0 && k == 1 && lado == 0 || Imoveis.sorte(local, 200 + numero, 2) == 0)
+							continue;
+						int za = vaos[k][0], zb = vaos[k][1], zm = (za + zb) / 2, x0 = lado == 0 ? 2 : 22;
+						por(Imovel.Tipo.LOJA, nome + numero, f / 6, f == 0 ? 1700 : 1400, List.of(caixa(x0, f + 1, za, x0 + 7, f + 4, zb)), List.of(at(lado == 0 ? 10 : 21, f + 1, zm)), at(9, 1, 0), 15,
+								at(lado == 0 ? 9 : 22, f + 1, zm), at(lado == 0 ? 11 : 20, f + 3, zm));
+					}
 		}
 
 		void predio() {
@@ -215,7 +238,7 @@ public final class Imoveis {
 				if (escritorios) {
 					if (Imoveis.sorte(local, 60 + i, 4) == 0)
 						por(Imovel.Tipo.SALA, predio + ", " + i + "º andar", i, 2300 + 30 * i, List.of(caixa(2, f + 1, 3, 13, f + 3, 7), caixa(2, f + 1, 8, 5, f + 3, 13), caixa(11, f + 1, 8, 13, f + 3, 13)),
-								List.of(at(8, f + 1, 8), at(6, f + 1, 9), at(10, f + 1, 9)), at(10, 1, 0), 8, at(8, f + 1, 7));
+								List.of(at(8, f + 1, 8), at(6, f + 1, 9), at(10, f + 1, 9)), at(10, 1, 0), 8, at(8, f + 1, 7), at(7, f + 2, 9));
 					continue;
 				}
 				if (Imoveis.sorte(local, 60 + i * 2, 3) == 0)
@@ -225,6 +248,11 @@ public final class Imoveis {
 					por(Imovel.Tipo.APARTAMENTO, predio + ", ap. " + i + "02", i, 1300 + 35 * i, List.of(caixa(9, f + 1, 3, 13, f + 3, 7), caixa(11, f + 1, 8, 13, f + 3, 13)), List.of(at(10, f + 1, 9)), at(10, 1, 0), 8,
 							at(11, f + 1, 9));
 			}
+			// Por último, para não mudar o preço dos outros. Onde há gente, a loja da esquerda já tem comerciante.
+			if (comercio && !o.pessoas())
+				por(Imovel.Tipo.LOJA, predio + ", loja 1", 0, 1500, List.of(caixa(2, 1, 3, 5, 3, 13)), List.of(at(5, 1, 2)), at(10, 1, 0), 5, at(5, 1, 3), at(6, 2, 1));
+			if (comercio)
+				por(Imovel.Tipo.LOJA, predio + ", loja 2", 0, 1400, List.of(caixa(11, 1, 3, 13, 3, 13)), List.of(at(11, 1, 2)), at(10, 1, 0), 11, at(11, 1, 3), at(10, 2, 1));
 		}
 	}
 

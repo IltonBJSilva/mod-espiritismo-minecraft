@@ -52,7 +52,7 @@ public final class Cartorio {
 		/** O bolo dos vizinhos já veio? */
 		boolean bolo;
 		/** Sala cedida a um profissional (id da pessoa) ou 0. */
-		long cedida;
+		public long cedida;
 		int recebidoAte;
 		Retrato retrato;
 		private Imovel imovel;

@@ -81,6 +81,7 @@ public class ModEspiritismoMinecraftMod {
 		net.mcreator.modespiritismominecraft.espiritismo.som.Sons.registrar(modEventBus);
 		net.mcreator.modespiritismominecraft.espiritismo.lazer.RegistroLazer.registrar(modEventBus);
 		net.mcreator.modespiritismominecraft.espiritismo.leis.RegistroLeis.registrar(modEventBus);
+		net.mcreator.modespiritismominecraft.espiritismo.lojapropria.RegistroLoja.registrar(modEventBus);
 		net.mcreator.modespiritismominecraft.espiritismo.depuracao.Ferramenta.registrar(modEventBus);
 		// End of user code block mod init
 	}

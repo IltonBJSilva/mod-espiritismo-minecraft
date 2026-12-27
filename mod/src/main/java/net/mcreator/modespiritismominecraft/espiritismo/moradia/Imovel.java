@@ -4,6 +4,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
+import org.jspecify.annotations.Nullable;
+
 import java.util.List;
 
 /**
@@ -16,11 +18,16 @@ import java.util.List;
  * @param placa    onde fica a placa "à venda" do prédio
  * @param calcada  em frente, na calçada
  * @param chegada  logo depois da porta, dentro
+ * @param letreiro onde fica a placa com o nome da loja (null em moradias)
  */
 public record Imovel(long chave, Tipo tipo, String cidade, String endereco, int andar, int preco, List<BoundingBox> dentro, List<BlockPos> portas, BlockPos placa, BlockPos calcada, BlockPos chegada,
-		Direction frente) {
+		Direction frente, @Nullable BlockPos letreiro) {
+	public Imovel(long chave, Tipo tipo, String cidade, String endereco, int andar, int preco, List<BoundingBox> dentro, List<BlockPos> portas, BlockPos placa, BlockPos calcada, BlockPos chegada, Direction frente) {
+		this(chave, tipo, cidade, endereco, andar, preco, dentro, portas, placa, calcada, chegada, frente, null);
+	}
+
 	public enum Tipo {
-		CASA("Casa"), APARTAMENTO("Apartamento"), SALA("Sala comercial");
+		CASA("Casa"), APARTAMENTO("Apartamento"), SALA("Sala comercial"), LOJA("Loja");
 
 		public final String nome;
 
@@ -36,6 +43,11 @@ public record Imovel(long chave, Tipo tipo, String cidade, String endereco, int 
 
 	public boolean moradia() {
 		return tipo == Tipo.CASA || tipo == Tipo.APARTAMENTO;
+	}
+
+	/** Ponto em que se pode abrir um negócio. */
+	public boolean comercial() {
+		return !moradia();
 	}
 
 	public boolean contem(BlockPos p) {

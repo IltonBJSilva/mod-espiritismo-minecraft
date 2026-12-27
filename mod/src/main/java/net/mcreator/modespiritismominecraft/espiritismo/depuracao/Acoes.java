@@ -111,6 +111,7 @@ public final class Acoes {
 			sons();
 			conferir();
 			lares();
+			lojaPropria();
 			tecnologias();
 			net.mcreator.modespiritismominecraft.espiritismo.convivio.AcoesGente.todas(Acoes::a);
 			net.mcreator.modespiritismominecraft.espiritismo.leis.AcoesLeis.todas(Acoes::a);
@@ -802,6 +803,25 @@ public final class Acoes {
 		a("lares:bolo", NPCS, "Bolo de boas-vindas", "O vizinho traz um bolo.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio.bolo(p)));
 		a("lares:semana", EVENTOS, "Vencer o aluguel", "Como se uma semana tivesse passado.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio.semana(p)));
 		a("lares:devolver", EVENTOS, "Entregar as chaves", "Desfaz a compra ou o aluguel da casa em que você está.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Ensaio.devolver(p)));
+	}
+
+	// ================================================================ Loja própria
+
+	private static void lojaPropria() {
+		c("negocio:tela", TELAS, "Minha loja", "A sua loja ou, se ainda não há, os pontos livres.", "minhaloja");
+		c("negocio:pontos", TELAS, "Pontos para abrir loja", "Lojas e salas livres da cidade.", "minhaloja pontos");
+		a("negocio:pronta", EVENTOS, "Ganhar uma loja pronta (floricultura)", "Compra o ponto livre mais próximo, monta, abastece e abre.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.lojapropria.EnsaioLoja.pronta(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Imovel.Tipo.LOJA, net.mcreator.modespiritismominecraft.espiritismo.lojapropria.Ramo.FLORICULTURA)));
+		a("negocio:sala", EVENTOS, "Ganhar uma sala comercial com loja (papelaria)", "Compra o ponto livre mais próximo, monta, abastece e abre.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.lojapropria.EnsaioLoja.pronta(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Imovel.Tipo.SALA, net.mcreator.modespiritismominecraft.espiritismo.lojapropria.Ramo.PAPELARIA)));
+		a("negocio:padaria", EVENTOS, "Ganhar outra loja pronta (padaria)", "Compra o ponto livre mais próximo, monta, abastece e abre.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.lojapropria.EnsaioLoja.pronta(p, net.mcreator.modespiritismominecraft.espiritismo.moradia.Imovel.Tipo.LOJA, net.mcreator.modespiritismominecraft.espiritismo.lojapropria.Ramo.PADARIA)));
+		a("negocio:encher", EVENTOS, "Encher o estoque da loja", "", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.lojapropria.EnsaioLoja.encher(p)));
+		a("negocio:fregueses", EVENTOS, "Chamar três fregueses", "De dia, dentro da loja aberta.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.lojapropria.EnsaioLoja.fregueses(p)));
+		a("negocio:dia", EVENTOS, "Passar um dia de movimento", "Faz as contas de um dia, sem mexer no relógio.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.lojapropria.EnsaioLoja.passarDia(p)));
+		a("negocio:equipe", EVENTOS, "Contratar alguém para a loja", "", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.lojapropria.EnsaioLoja.equipe(p)));
+		String[][] casos = {{"PECHINCHA", "Freguês que pechincha"}, {"FIADO", "Freguês que pede fiado"}, {"ESPECIAL", "Pedido especial"}, {"TROCO", "Dilema: dinheiro a mais"}, {"SEM_DINHEIRO", "Dilema: freguês sem dinheiro"}, {"DEFEITO", "Dilema: produto com defeito"},
+				{"BAZAR", "Dilema: doação ao bazar"}, {"PROCEDENCIA", "Dilema: mercadoria sem nota"}};
+		for (String[] x : casos)
+			a("negocio:" + x[0].toLowerCase(java.util.Locale.ROOT), NPCS, x[1], "De dia, dentro da sua loja aberta. Atenda no balcão.", p -> aviso(p, net.mcreator.modespiritismominecraft.espiritismo.lojapropria.EnsaioLoja.situacao(p, x[0])));
+		a("negocio:moveis", ITENS, "Móveis de loja", "Prateleira, vitrine, banca e balcão.", net.mcreator.modespiritismominecraft.espiritismo.lojapropria.EnsaioLoja::moveis);
 	}
 
 	// ================================================================ Tecnologias de Nosso Lar

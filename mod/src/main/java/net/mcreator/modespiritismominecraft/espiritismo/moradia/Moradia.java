@@ -118,7 +118,7 @@ public final class Moradia {
 		return o != null && o.dono.equals(p.getUUID()) && !o.aluguel;
 	}
 
-	static ServerLevel terra(ServerPlayer p) {
+	public static ServerLevel terra(ServerPlayer p) {
 		return p.level().getServer().overworld();
 	}
 
@@ -149,7 +149,7 @@ public final class Moradia {
 	}
 
 	/** Compra ou aluga; devolve o motivo se não der, ou null se deu certo. */
-	static String fechar(ServerPlayer p, Imovel i, boolean aluguel) {
+	public static String fechar(ServerPlayer p, Imovel i, boolean aluguel) {
 		ServerLevel l = terra(p);
 		Cartorio c = Cartorio.de(l.getServer());
 		Posse antiga = c.posses.get(i.chave());
@@ -192,10 +192,11 @@ public final class Moradia {
 	}
 
 	/** Entrega as chaves: os móveis vão com a pessoa e o lugar volta a ser como era. Devolve o motivo se não der, ou null. */
-	static String devolver(ServerPlayer p, Posse o) {
+	public static String devolver(ServerPlayer p, Posse o) {
 		ServerLevel l = terra(p);
 		Imovel i = o.imovel(l);
 		if (i == null) {
+			net.mcreator.modespiritismominecraft.espiritismo.lojapropria.LojaPropria.encerrar(p, o.chave);
 			Cartorio.de(l.getServer()).posses.remove(o.chave);
 			return null;
 		}
@@ -203,6 +204,7 @@ public final class Moradia {
 			return "Vá até lá para fazer a mudança e entregar as chaves.";
 		if (o.devido > 0 && !Carteira.pagar(p, o.devido))
 			return "Falta acertar " + Carteira.nome(o.devido) + " de aluguel. Dá para dividir.";
+		net.mcreator.modespiritismominecraft.espiritismo.lojapropria.LojaPropria.encerrar(p, o.chave); // estoque e caixa voltam para a pessoa
 		Visitas.acabar(p);
 		mudanca(p, l, o, i);
 		Carteira.guardar(p, revenda(o));
@@ -219,7 +221,7 @@ public final class Moradia {
 	}
 
 	/** Guarda como o lugar era, na primeira vez em que ele está carregado. */
-	static void retratar(ServerLevel l, Posse o) {
+	public static void retratar(ServerLevel l, Posse o) {
 		if (o.retrato == null && o.imovel(l) != null && carregado(l, o.imovel(l)))
 			o.retrato = Cartorio.Retrato.tirar(l, o.imovel(l));
 	}
@@ -354,6 +356,8 @@ public final class Moradia {
 
 	/** Sala comercial própria: um profissional do bairro passa a usá-la e paga por semana. */
 	static String ceder(ServerPlayer p, Posse o) {
+		if (net.mcreator.modespiritismominecraft.espiritismo.lojapropria.LojaPropria.tem(p.level(), o.chave))
+			return "A sua loja funciona aqui. Encerre a loja antes de ceder a sala.";
 		if (o.cedida != 0) {
 			o.cedida = 0;
 			return "A sala voltou para você.";
@@ -387,12 +391,17 @@ public final class Moradia {
 		Imovel i = o.imovel(p.level());
 		boolean dono = o.dono.equals(p.getUUID());
 		BlockState s = p.level().getBlockState(pos);
+		if (net.mcreator.modespiritismominecraft.espiritismo.lojapropria.LojaPropria.clicar(p, o, pos, s, e.getHand())) {
+			e.setCanceled(true);
+			e.setCancellationResult(InteractionResult.SUCCESS);
+			return;
+		}
 		if (s.is(RegistroMoradia.PLACA))
 			return;
 		if (dono)
 			retratar(p.level(), o);
 		if (i.porta(pos) && s.getBlock() instanceof DoorBlock) {
-			boolean livre = !o.trancada || o.entra(p.getUUID());
+			boolean livre = !o.trancada || o.entra(p.getUUID()) || net.mcreator.modespiritismominecraft.espiritismo.lojapropria.LojaPropria.aberta(p.level(), o.chave);
 			if (dono && p.getItemInHand(e.getHand()).is(RegistroMoradia.CHAVE.get())) {
 				negar(e);
 				trancar(p, o);
@@ -567,7 +576,7 @@ public final class Moradia {
 	}
 
 	/** Abre ou fecha a porta do imóvel (as visitas e os fregueses passam por ela). */
-	static void porta(ServerLevel l, BlockPos p, boolean abrir) {
+	public static void porta(ServerLevel l, BlockPos p, boolean abrir) {
 		BlockState s = l.getBlockState(p);
 		if (s.getBlock() instanceof DoorBlock d && s.getValue(DoorBlock.OPEN) != abrir)
 			d.setOpen(null, l, s, p, abrir);

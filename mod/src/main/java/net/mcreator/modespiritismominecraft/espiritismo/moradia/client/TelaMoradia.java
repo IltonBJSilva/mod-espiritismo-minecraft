@@ -27,7 +27,7 @@ import java.util.List;
 public class TelaMoradia extends Screen {
 	private static final int OURO = 0xFFF0D48A, CLARO = 0xFFF6F1E4, SUAVE = 0xFFAEB8CC, VERDE = 0xFF8FD98A, VERMELHO = 0xFFE8826B, COR = 0xFF3FA27C;
 	private static final int B_VERDE = 0xFF2F6B45, B_AZUL = 0xFF2C4C7A, B_OURO = 0xFF7A5A24, B_VERM = 0xFF7A3A2C;
-	private static final int[] TIPOS = {0xFFE0A060, 0xFF70B0E0, 0xFFB090E0};
+	private static final int[] TIPOS = {0xFFE0A060, 0xFF70B0E0, 0xFFB090E0, 0xFFF0C24E};
 
 	private record Area(int x, int y, int w, int h, Runnable fazer) {
 	}
@@ -113,7 +113,16 @@ public class TelaMoradia extends Screen {
 
 	private void lista(GuiGraphicsExtractor g, int saldo) {
 		ListTag l = d.getListOrEmpty("lista");
-		int x = px + 8, y = py + 30, w = pw * 52 / 100, h = 30, cabem = (ph - 48) / h;
+		int x = px + 8, y = py + 46, w = pw * 52 / 100, h = 30, cabem = (ph - 64) / h;
+		String[] filtros = {"Tudo", "Para morar", "Para abrir loja"};
+		for (int i = 0, bx = x; i < 3; i++) {
+			int k = i, bw = font.width(filtros[i]) + 12;
+			botao(g, bx, py + 28, bw, 14, filtros[i], d.getIntOr("filtro", 0) == i ? 0xFF276450 : 0xFF202C4A, true, () -> {
+				escolhido = rolagem = 0;
+				pedir(Rede.PROCURAR, "" + k);
+			});
+			bx += bw + 3;
+		}
 		if (d.getBooleanOr("tenho", false)) {
 			botao(g, px + pw - 176, py + 4, 62, 14, "Minha casa", B_AZUL, true, () -> pedir(Rede.VER, ""));
 		}
@@ -125,7 +134,7 @@ public class TelaMoradia extends Screen {
 		escolhido = Mth.clamp(escolhido, 0, l.size() - 1);
 		for (int i = rolagem; i < Math.min(l.size(), rolagem + cabem); i++) {
 			CompoundTag f = l.getCompoundOrEmpty(i);
-			int yy = y + (i - rolagem) * h, k = i, tipo = Mth.clamp(f.getIntOr("tipo", 0), 0, 2);
+			int yy = y + (i - rolagem) * h, k = i, tipo = Mth.clamp(f.getIntOr("tipo", 0), 0, TIPOS.length - 1);
 			boolean em = mx >= x && mx < x + w && my >= yy && my < yy + h - 2;
 			g.fillGradient(x, yy, x + w, yy + h - 2, em ? 0xFF35486F : 0xFF25324F, em ? 0xFF24345A : 0xFF18223A);
 			g.outline(x, yy, w, h - 2, i == escolhido ? COR : 0x40FFFFFF);
@@ -137,7 +146,7 @@ public class TelaMoradia extends Screen {
 			areas.add(new Area(x, yy, w, h - 2, () -> escolhido = k));
 		}
 		CompoundTag f = ficha();
-		int dx = x + w + 6, dw = px + pw - 8 - dx, dh = ph - 48;
+		int dx = x + w + 6, dw = px + pw - 8 - dx, dh = ph - 64;
 		painel(g, dx, y, dw, dh);
 		planta(g, f, dx + 8, y + 6, dw - 16, dh - 104);
 		int ty = y + dh - 94;
@@ -229,7 +238,7 @@ public class TelaMoradia extends Screen {
 				ty += 10;
 			}
 		} else
-			g.text(font, "A " + d.getIntOr("dist", 0) + " m daqui", x + 6, ty, SUAVE);
+			g.text(font, d.getIntOr("tipo", 0) < 2 || !d.getBooleanOr("aqui", false) ? "A " + d.getIntOr("dist", 0) + " m daqui" : "Um bom ponto: dá para abrir a sua loja aqui.", x + 6, ty, SUAVE);
 		int bw = (w - 15) / 2, by = y + h - 19;
 		if (!certeza)
 			botao(g, x + 5, by, w - 10, 14, alugado ? "Entregar as chaves" : "Vender por " + d.getIntOr("revenda", 0), B_VERM, true, () -> certeza = true);
@@ -254,15 +263,19 @@ public class TelaMoradia extends Screen {
 				botao(g, x + 10 + bw, by, bw, 14, "Pedir desconto", B_OURO, true, () -> pedir(Rede.ACERTO, "3"));
 			}
 			g.text(font, "Aluguel " + d.getIntOr("semanal", 0) + " · vence em " + Math.max(0, d.getIntOr("vence", 0)) + " dias", x + 6, by - 11, devido > 0 ? VERMELHO : VERDE);
-		} else if (d.getIntOr("tipo", 0) == Imovel.Tipo.SALA.ordinal()) {
+		} else if (d.getIntOr("tipo", 0) == Imovel.Tipo.SALA.ordinal() && d.getStringOr("loja", "").isEmpty()) {
 			by -= 17;
 			boolean cedida = d.getBooleanOr("cedida", false);
 			botao(g, x + 5, by, w - 10, 14, cedida ? "Pedir a sala de volta" : "Ceder por " + d.getIntOr("renda", 0) + " por semana", B_OURO, true, () -> pedir(Rede.CEDER, ""));
 			if (cedida)
 				g.text(font, corta("Trabalha aqui: " + d.getStringOr("ocupante", ""), w - 12), x + 6, by - 11, VERDE);
 		}
-		// Visitas e chaves
 		w = px + pw - 8 - x2;
+		if (d.getIntOr("tipo", 0) >= Imovel.Tipo.SALA.ordinal()) {
+			ponto(g, x2, y, w, h);
+			return;
+		}
+		// Visitas e chaves
 		painel(g, x2, y, w, h);
 		g.text(font, "Chamar para uma visita", x2 + 6, y + 6, OURO);
 		ListTag amigos = d.getListOrEmpty("amigos"), jogadores = d.getListOrEmpty("jogadores");
@@ -292,6 +305,26 @@ public class TelaMoradia extends Screen {
 			botao(g, x2 + w - 60, yy, 54, 14, entra ? "Tirar" : "Dar chave", entra ? B_VERM : B_AZUL, true, () -> pedir(Rede.CHAVE_AMIGO, k.getStringOr("id", "")));
 			yy += 16;
 		}
+	}
+
+	/** Num ponto comercial, a coluna da direita leva à loja. */
+	private void ponto(GuiGraphicsExtractor g, int x, int y, int w, int h) {
+		painel(g, x, y, w, h);
+		String nome = d.getStringOr("loja", "");
+		g.pose().pushMatrix();
+		g.pose().translate(x + w / 2F, y + 40);
+		g.pose().scale(3, 3);
+		g.fakeItem(new ItemStack(RegistroComercio.CAIXA_REGISTRADORA.get()), -8, -8);
+		g.pose().popMatrix();
+		int ty = y + 74;
+		String t = nome.isEmpty() ? "Este ponto está vazio" : corta(nome, w - 12);
+		g.text(font, t, x + (w - font.width(t)) / 2, ty, OURO);
+		ty += 14;
+		for (var parte : font.split(Component.literal(nome.isEmpty() ? "Escolha o ramo, dê um nome, encha as prateleiras e abra as portas para o bairro." : "Estoque, preços, equipe e livro-caixa ficam na tela da loja."), w - 16)) {
+			g.text(font, parte, x + (w - font.width(parte)) / 2, ty, SUAVE);
+			ty += 10;
+		}
+		botao(g, x + 8, y + h - 26, w - 16, 18, nome.isEmpty() ? "Abrir uma loja aqui" : "Cuidar da loja", B_VERDE, !d.getBooleanOr("cedida", false), () -> pedir(Rede.LOJA, ""));
 	}
 
 	private void painel(GuiGraphicsExtractor g, int x, int y, int w, int h) {

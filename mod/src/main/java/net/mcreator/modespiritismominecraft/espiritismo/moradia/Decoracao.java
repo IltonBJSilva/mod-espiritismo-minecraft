@@ -33,7 +33,7 @@ import java.util.List;
 import java.util.Map;
 
 /** O que há mesmo dentro da casa: serve para as visitas comentarem, para a nota de conforto e para achar por onde andar e onde sentar. */
-final class Decoracao {
+public final class Decoracao {
 	int livros, plantas, camas, assentos, mesas, luzes, quadros, tapetes, fogoes, geladeiras, guardados, bercos, chuveiros, pias, flores, bagunca, claridade;
 	/** Canal da televisão ligada, 0 se há uma desligada, −1 se não há. */
 	int televisao = -1;
@@ -189,12 +189,12 @@ final class Decoracao {
 		return f.isEmpty() || f.max(Direction.Axis.Y) < 0.2;
 	}
 
-	static boolean livre(ServerLevel l, BlockPos p) {
+	public static boolean livre(ServerLevel l, BlockPos p) {
 		return passa(l, p) && passa(l, p.above()) && !l.getBlockState(p.below()).getCollisionShape(l, p.below()).isEmpty();
 	}
 
 	/** Caminho de {@code de} até {@code para} (ou até encostar nele) pelo chão do imóvel; vazio se não há. */
-	static List<BlockPos> caminho(ServerLevel l, Imovel i, BlockPos de, BlockPos para, boolean encostar) {
+	public static List<BlockPos> caminho(ServerLevel l, Imovel i, BlockPos de, BlockPos para, boolean encostar) {
 		Map<BlockPos, BlockPos> veio = new HashMap<>();
 		ArrayDeque<BlockPos> fila = new ArrayDeque<>();
 		fila.add(de);
@@ -220,7 +220,7 @@ final class Decoracao {
 	}
 
 	/** O lado de fora da porta principal. */
-	static BlockPos fora(Imovel i) {
+	public static BlockPos fora(Imovel i) {
 		BlockPos d = i.entrada().subtract(i.chegada());
 		return i.entrada().offset(Integer.signum(d.getX()), 0, d.getX() != 0 ? 0 : Integer.signum(d.getZ()));
 	}

@@ -191,7 +191,7 @@ public class TelaPessoas extends Screen {
 	}
 
 	/** O rosto da skin, com o cabelo por cima. */
-	private static void rosto(GuiGraphicsExtractor g, String visual, int x, int y, int t) {
+	public static void rosto(GuiGraphicsExtractor g, String visual, int x, int y, int t) {
 		int c = visual.indexOf(':');
 		Identifier i = Identifier.fromNamespaceAndPath(ModEspiritismoMinecraftMod.MODID, "textures/cidadaos/" + (c > 0 ? visual.substring(0, c) : visual) + ".png");
 		g.fillGradient(x - 1, y - 1, x + t + 1, y + t + 1, 0xFF6F93B8, 0xFF2C4260);

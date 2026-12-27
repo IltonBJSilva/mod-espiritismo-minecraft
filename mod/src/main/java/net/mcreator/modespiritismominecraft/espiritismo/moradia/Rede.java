@@ -34,7 +34,7 @@ import java.util.UUID;
 /** As duas telas da moradia: a imobiliária e a casa. O servidor monta os dados e faz as contas; a tela só mostra e pede. */
 @EventBusSubscriber
 public final class Rede {
-	public static final int COMPRAR = 0, ALUGAR = 1, ROTA = 2, TRANCAR = 3, DEVOLVER = 4, ACERTO = 5, CEDER = 6, CONVIDAR = 7, CHAVE_AMIGO = 8, MOVEIS = 9, PROCURAR = 10, VER = 11;
+	public static final int COMPRAR = 0, ALUGAR = 1, ROTA = 2, TRANCAR = 3, DEVOLVER = 4, ACERTO = 5, CEDER = 6, CONVIDAR = 7, CHAVE_AMIGO = 8, MOVEIS = 9, PROCURAR = 10, VER = 11, LOJA = 12;
 	private static final int NA_LISTA = 40;
 
 	private Rede() {
@@ -111,7 +111,17 @@ public final class Rede {
 		mandar(p, new Tela(false, true, lista(p, placa, "")));
 	}
 
+	/** Só lojas e salas: para quem procura um ponto. */
+	public static void pontos(ServerPlayer p) {
+		mandar(p, new Tela(false, true, lista(p, null, "", 2)));
+	}
+
 	static CompoundTag lista(ServerPlayer p, BlockPos placa, String resposta) {
+		return lista(p, placa, resposta, 0);
+	}
+
+	/** @param filtro 0 = tudo, 1 = moradias, 2 = pontos de comércio */
+	static CompoundTag lista(ServerPlayer p, BlockPos placa, String resposta, int filtro) {
 		ServerLevel l = Moradia.terra(p);
 		Cartorio c = Cartorio.de(l.getServer());
 		BlockPos de = placa == null ? p.blockPosition() : placa;
@@ -119,11 +129,12 @@ public final class Rede {
 		if (p.level() == l)
 			Imoveis.daCidade(l, de).stream().filter(i -> {
 				Posse o = c.posses.get(i.chave());
-				return o == null || o.aluguel && o.dono.equals(p.getUUID());
+				return (filtro == 0 || i.comercial() == (filtro == 2)) && (o == null || o.aluguel && o.dono.equals(p.getUUID()));
 			}).sorted(Comparator.comparingDouble(i -> (i.placa().equals(placa) ? 0 : 1e9) + i.entrada().distSqr(de))).limit(NA_LISTA).forEach(i -> r.add(ficha(p, i)));
 		CompoundTag t = new CompoundTag();
 		t.put("lista", r);
 		t.putString("resposta", resposta);
+		t.putInt("filtro", filtro);
 		t.putBoolean("tenho", !c.de(p.getUUID()).isEmpty());
 		return t;
 	}
@@ -168,7 +179,8 @@ public final class Rede {
 		t.putInt("devido", o.devido);
 		t.putInt("parcelas", o.parcelas);
 		t.putBoolean("aqui", o == aqui);
-		if (o == aqui) {
+		t.putString("loja", net.mcreator.modespiritismominecraft.espiritismo.lojapropria.LojaPropria.nome(l, o.chave));
+		if (o == aqui && i.moradia()) {
 			Decoracao d = Decoracao.ler(l, i);
 			t.putInt("conforto", d.conforto());
 			t.putString("sugestao", d.sugestao());
@@ -220,7 +232,7 @@ public final class Rede {
 				if (i != null)
 					Gps.ir(p, i.calcada().getX(), i.calcada().getZ());
 			}
-			case PROCURAR -> imobiliaria(p, null);
+			case PROCURAR -> mandar(p, new Tela(false, true, lista(p, null, "", Math.clamp(numero(m.outro), 0, 2))));
 			case VER -> lar(p, m.alvo, "", true);
 			case MOVEIS -> Comercio.abrir(p, Loja.MOVEIS, p.blockPosition());
 			default -> {
@@ -239,6 +251,10 @@ public final class Rede {
 						r = erro;
 					}
 					case ACERTO -> r = o.aluguel ? Moradia.acertar(p, o, m.outro.isEmpty() ? -1 : m.outro.charAt(0) - '0') : "";
+					case LOJA -> {
+						net.mcreator.modespiritismominecraft.espiritismo.lojapropria.LojaPropria.abrirTela(p, o);
+						return;
+					}
 					case CEDER -> r = o.aluguel || o.imovel(l).tipo() != Imovel.Tipo.SALA ? "" : Moradia.ceder(p, o);
 					case CONVIDAR -> r = Visitas.convidar(p, numero(m.outro));
 					case CHAVE_AMIGO -> {
