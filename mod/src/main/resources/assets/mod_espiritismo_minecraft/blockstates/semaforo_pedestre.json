@@ -44,6 +44,21 @@
     "facing=west,sinal=pisca": {
       "model": "mod_espiritismo_minecraft:block/cidade_semaforo_pedestre_pisca",
       "y": 270
+    },
+    "facing=north,sinal=apagado": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_pedestre_apagado"
+    },
+    "facing=east,sinal=apagado": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_pedestre_apagado",
+      "y": 90
+    },
+    "facing=south,sinal=apagado": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_pedestre_apagado",
+      "y": 180
+    },
+    "facing=west,sinal=apagado": {
+      "model": "mod_espiritismo_minecraft:block/cidade_semaforo_pedestre_apagado",
+      "y": 270
     }
   }
 }

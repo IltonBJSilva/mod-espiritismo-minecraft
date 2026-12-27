@@ -1,0 +1,6 @@
+{
+  "parent": "mod_espiritismo_minecraft:block/cidade_semaforo_pedestre_pare",
+  "textures": {
+    "ped_pare": "mod_espiritismo_minecraft:block/modelos/ped_pare_off"
+  }
+}

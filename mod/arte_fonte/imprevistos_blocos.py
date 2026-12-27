@@ -1,8 +1,9 @@
-"""Chão das obras de rua (asfalto quebrado, vala, cano, brita, asfalto novo) e os itens que se levam à equipe.
+"""Chão das obras de rua (asfalto quebrado, vala, cano, brita, asfalto novo), as luzes apagadas da falta de luz e os itens que se levam à equipe.
 
 Uso (na pasta do workspace):  python arte_fonte/imprevistos_blocos.py [previa.png]   (imprevistos_3d.py também chama gravar())
 O chão da obra é um efeito visual: o jogo só o mostra na tela de quem está perto, o mundo continua com o asfalto.
 """
+import json
 import os
 import random
 import sys
@@ -64,6 +65,18 @@ def texturas():
         tex("obra_cano_" + n, lambda x, y, r, c=c: mult(c, (.72 if x % 16 in (0, 15) else 1.12 if 5 < y < 9 else 1) * r.uniform(.97, 1.03)))
 
 
+    # Luminárias sem energia: vidro fosco cinzento, com a moldura à mostra
+    def lampada(x, y, r):
+        b = min(x, y, 15 - x, 15 - y)
+        return mult((92, 90, 84) if b == 0 else (150, 148, 140) if b == 1 else (128 + (x + y), 126 + (x + y), 118 + (x + y)), r.uniform(.97, 1.03))
+
+    def refletor(x, y, r):
+        b = min(x, y, 15 - x, 15 - y)
+        return mult((84, 96, 98) if b == 0 or x in (7, 8) or y in (7, 8) else (122, 138, 140), r.uniform(.95, 1.05))
+    tex("luz_lampada_apagada", lampada)
+    tex("luz_refletor_apagado", refletor)
+
+
 def t(n):
     return f"{NS}:block/{n}"
 
@@ -100,6 +113,24 @@ def blocos():
         for eixo in "xz":
             partes.append({"when": {"etapa": "cano", "axis": eixo, "motivo": str(i)}, "apply": ref("cano_" + n, **({"y": 90} if eixo == "x" else {}))})
     salvar(f"{A}/blockstates/obra_chao.json", {"multipart": partes})
+    # Falta de luz
+    for n, tx in (("lampada", "luz_lampada_apagada"), ("refletor", "luz_refletor_apagado")):
+        salvar(f"{A}/models/block/luz_{n}.json", cubo(tx))
+    vidro, metal = {"uv": [0, 0, 16, 16], "texture": "#v"}, {"uv": [0, 0, 16, 16], "texture": "#m"}
+    for n, dy in (("lanterna", 0), ("lanterna_pendurada", 1)):
+        ele = [{"from": a, "to": b, "faces": {f: q for f in ("north", "south", "east", "west", "up", "down")}} for a, b, q in
+               (([5, dy, 5], [11, dy + 1, 11], metal), ([5.4, dy + 1, 5.4], [10.6, dy + 6, 10.6], vidro), ([5, dy + 6, 5], [11, dy + 7, 11], metal), ([6, dy + 7, 6], [10, dy + 9, 10], metal))]
+        if dy:
+            ele.append({"from": [7.4, 10, 7.4], "to": [8.6, 16, 8.6], "faces": {f: metal for f in ("north", "south", "east", "west")}})
+        salvar(f"{A}/models/block/luz_{n}.json", {"parent": "minecraft:block/block", "textures": {"particle": t("luz_lampada_apagada"), "v": t("luz_lampada_apagada"), "m": t("obra_asfalto_novo")}, "elements": ele})
+    salvar(f"{A}/blockstates/luz_apagada.json", {"variants": {f"tipo={i}": {"model": f"{NS}:block/luz_{n}"} for i, n in enumerate(("lampada", "refletor", "lanterna", "lanterna_pendurada"))}})
+    # Bonequinho do pedestre sem energia: acrescenta ao que cidade_3d.py gera
+    salvar(f"{A}/models/block/cidade_semaforo_pedestre_apagado.json", {"parent": f"{NS}:block/cidade_semaforo_pedestre_pare", "textures": {"ped_pare": f"{NS}:block/modelos/ped_pare_off"}})
+    with open(f"{A}/blockstates/semaforo_pedestre.json", encoding="utf-8") as f:
+        b = json.load(f)
+    for lado, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+        b["variants"][f"facing={lado},sinal=apagado"] = {"model": f"{NS}:block/cidade_semaforo_pedestre_apagado", **({"y": y} if y else {})}
+    salvar(f"{A}/blockstates/semaforo_pedestre.json", b)
 
 
 # ------------------------------------------------------------------ Itens
@@ -136,6 +167,20 @@ m.cx((10.2, 8.6, 7.4), (11, 11, 8.6), "obra_preto")
 m.cx((5, 10.4, 7.3), (11, 11.4, 8.7), "obra_preto")
 for x in (4, 10.6):
     m.cx((x, 5, 4.1), (x + 1.4, 7.4, 4.5), "obra_cromo")
+base.material("obra_cera", (250, 238, 208), 4)
+base.material("obra_chama", (255, 190, 70), 8)
+m = peca("velas_vizinho")
+for x, z, h in ((4.6, 6, 9), (8, 9, 12), (11.4, 6, 7)):
+    m.cx((x - 1.3, 0, z - 1.3), (x + 1.3, h, z + 1.3), "obra_cera")
+    m.cx((x - .2, h, z - .2), (x + .2, h + .8, z + .2), "obra_preto")
+    m.cx((x - .6, h + .8, z - .6), (x + .6, h + 3, z + .6), "obra_chama")
+m = peca("caixa_termica")
+m.cx((2, 0, 4), (14, 7, 12), "obra_azul")
+m.cx((1.6, 7, 3.6), (14.4, 9.4, 12.4), "obra_branco")
+m.cx((5, 2.2, 3.8), (11, 5.4, 4), "obra_branco")
+m.cx((4.4, 9.4, 7.4), (5.4, 11, 8.6), "obra_tampa")
+m.cx((10.6, 9.4, 7.4), (11.6, 11, 8.6), "obra_tampa")
+m.cx((4.4, 11, 7.4), (11.6, 12, 8.6), "obra_tampa")
 
 
 def gravar():

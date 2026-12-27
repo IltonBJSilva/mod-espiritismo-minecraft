@@ -324,6 +324,34 @@ def cesto():
     return m
 
 
+def elevador(aberto):
+    """Porta de elevador encostada na parede; a frente é -z. Aberta, mostra a cabine."""
+    m = Modelo("rua_elevador_aberto" if aberto else "rua_elevador", 256, 128)
+    aco = CROMO * .86
+
+    def face(p, n, f):
+        if n[2] > -.5:
+            return tom(aco * .7, p)
+        x, y = abs(p[0]), p[1]
+        if not aberto:
+            return tom(PRETO * 1.2 if x < .35 or x > 11.4 else aco * (1.04 if int(p[0] + 40) % 3 else .97), p, 3)
+        if x > 10.4:
+            return tom(aco * .8, p)
+        if y < 1.5:
+            return tom((96, 88, 80), p)
+        if 13 < y < 14.6:
+            return tom(CROMO, p)
+        return tom((198, 178, 146) if y > 14 else (150, 122, 92), p, 5)
+    m.peca("folhas", (-12, 0, -1), (24, 36, 1), pintura=face)
+    for s in (-1, 1):
+        m.peca(f"batente{s}", (s * 13.5 - 1.5, 0, -2), (3, 40, 2), pintura=liso(aco * .72), slot="batente")
+    m.peca("verga", (-12, 36, -2), (24, 4, 2), pintura=liso(aco * .72))
+    m.peca("visor", (-3, 36.8, -2.4), (6, 2.4, .5), pintura=ACESO((150, 235, 160)) if aberto else liso(PRETO))
+    m.peca("botao", (12.6, 19, -2.6), (1.8, 4, .7), pintura=liso(PRETO * 1.5))
+    m.peca("emergencia", (12.9, 20.4, -3), (1.2, 1.2, .5), pintura=ACESO((255, 120, 90)))
+    return m
+
+
 def caixa_termica():
     m = Modelo("rua_termica", 64, 64)
     m.peca("corpo", (-6, 0, -4), (12, 7, 8), pintura=lambda p, n, f: tom(BRANCO if n[2] < -.5 and abs(p[0]) < 2.6 and 2 < p[1] < 5 else AZUL * 1.05, p))
@@ -333,7 +361,7 @@ def caixa_termica():
 
 
 MODELOS = [esteira, torre, lambda: seta_mecanica("rua_lanca", 44, 6, 7, AMARELO), lambda: seta_mecanica("rua_braco", 34, 5, 5.5, AMARELO), cacamba, rolo, passarela, monte, canos, marca,
-           lambda: disco("pare", "PARE", np.array((198, 44, 38.))), lambda: disco("siga", "SIGA", np.array((40, 140, 76.))), farol, carga, vela, lampiao, gerador, transformador, cesto, caixa_termica]
+           lambda: disco("pare", "PARE", np.array((198, 44, 38.))), lambda: disco("siga", "SIGA", np.array((40, 140, 76.))), farol, carga, vela, lampiao, gerador, transformador, cesto, caixa_termica, lambda: elevador(False), lambda: elevador(True)]
 c3.PIXEL.update({"G": "111100101101111"})
 
 

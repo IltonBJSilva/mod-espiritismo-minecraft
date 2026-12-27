@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "tipo=0": {
+      "model": "mod_espiritismo_minecraft:block/luz_lampada"
+    },
+    "tipo=1": {
+      "model": "mod_espiritismo_minecraft:block/luz_refletor"
+    },
+    "tipo=2": {
+      "model": "mod_espiritismo_minecraft:block/luz_lanterna"
+    },
+    "tipo=3": {
+      "model": "mod_espiritismo_minecraft:block/luz_lanterna_pendurada"
+    }
+  }
+}
