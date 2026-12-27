@@ -1,0 +1,162 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "etapa": "quebrado"
+      },
+      "apply": {
+        "model": "mod_espiritismo_minecraft:block/obra_quebrado"
+      }
+    },
+    {
+      "when": {
+        "etapa": "novo"
+      },
+      "apply": {
+        "model": "mod_espiritismo_minecraft:block/obra_novo"
+      }
+    },
+    {
+      "when": {
+        "etapa": "brita"
+      },
+      "apply": {
+        "model": "mod_espiritismo_minecraft:block/obra_brita"
+      }
+    },
+    {
+      "when": {
+        "etapa": "vala|cano"
+      },
+      "apply": {
+        "model": "mod_espiritismo_minecraft:block/obra_fundo"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "etapa": "vala|cano|brita"
+          },
+          {
+            "north": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mod_espiritismo_minecraft:block/obra_parede"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "etapa": "vala|cano|brita"
+          },
+          {
+            "east": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mod_espiritismo_minecraft:block/obra_parede",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "etapa": "vala|cano|brita"
+          },
+          {
+            "south": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mod_espiritismo_minecraft:block/obra_parede",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "etapa": "vala|cano|brita"
+          },
+          {
+            "west": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "mod_espiritismo_minecraft:block/obra_parede",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "etapa": "cano",
+        "axis": "x",
+        "motivo": "0"
+      },
+      "apply": {
+        "model": "mod_espiritismo_minecraft:block/obra_cano_agua",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "etapa": "cano",
+        "axis": "z",
+        "motivo": "0"
+      },
+      "apply": {
+        "model": "mod_espiritismo_minecraft:block/obra_cano_agua"
+      }
+    },
+    {
+      "when": {
+        "etapa": "cano",
+        "axis": "x",
+        "motivo": "1"
+      },
+      "apply": {
+        "model": "mod_espiritismo_minecraft:block/obra_cano_drenagem",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "etapa": "cano",
+        "axis": "z",
+        "motivo": "1"
+      },
+      "apply": {
+        "model": "mod_espiritismo_minecraft:block/obra_cano_drenagem"
+      }
+    },
+    {
+      "when": {
+        "etapa": "cano",
+        "axis": "x",
+        "motivo": "2"
+      },
+      "apply": {
+        "model": "mod_espiritismo_minecraft:block/obra_cano_fibra",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "etapa": "cano",
+        "axis": "z",
+        "motivo": "2"
+      },
+      "apply": {
+        "model": "mod_espiritismo_minecraft:block/obra_cano_fibra"
+      }
+    }
+  ]
+}

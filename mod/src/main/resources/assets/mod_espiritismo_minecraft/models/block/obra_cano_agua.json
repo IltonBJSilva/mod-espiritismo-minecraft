@@ -1,0 +1,226 @@
+{
+  "textures": {
+    "particle": "mod_espiritismo_minecraft:block/obra_cano_agua",
+    "t": "mod_espiritismo_minecraft:block/obra_cano_agua"
+  },
+  "elements": [
+    {
+      "from": [
+        4.5,
+        3.5,
+        0
+      ],
+      "to": [
+        11.5,
+        6.5,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            6,
+            16,
+            9
+          ],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            16,
+            9
+          ],
+          "texture": "#t"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        1.5,
+        0
+      ],
+      "to": [
+        9.5,
+        8.5,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            6,
+            16,
+            9
+          ],
+          "texture": "#t",
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            16,
+            9
+          ],
+          "texture": "#t",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        3.5,
+        0
+      ],
+      "to": [
+        11.5,
+        6.5,
+        16
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          5,
+          8
+        ],
+        "axis": "z",
+        "angle": 45
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            6,
+            16,
+            9
+          ],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            16,
+            9
+          ],
+          "texture": "#t"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        1.5,
+        0
+      ],
+      "to": [
+        9.5,
+        8.5,
+        16
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          5,
+          8
+        ],
+        "axis": "z",
+        "angle": 45
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            6,
+            16,
+            9
+          ],
+          "texture": "#t",
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            0,
+            6,
+            16,
+            9
+          ],
+          "texture": "#t",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        3.9,
+        0.9,
+        7
+      ],
+      "to": [
+        12.1,
+        9.1,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2,
+            8
+          ],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2,
+            8
+          ],
+          "texture": "#t"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2,
+            8
+          ],
+          "texture": "#t"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2,
+            8
+          ],
+          "texture": "#t"
+        }
+      }
+    }
+  ]
+}

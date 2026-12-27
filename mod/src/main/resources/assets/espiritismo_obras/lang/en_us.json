@@ -1,0 +1,10 @@
+{
+  "entity.mod_espiritismo_minecraft.peca_rua": "Street Prop",
+  "block.mod_espiritismo_minecraft.obra_chao": "Roadwork Ground",
+  "item.mod_espiritismo_minecraft.cones_obra": "Traffic Cones",
+  "tooltip.mod_espiritismo_minecraft.cones_obra": "Click each yellow mark of the roadwork detour.",
+  "item.mod_espiritismo_minecraft.agua_obra": "Water for the Crew",
+  "tooltip.mod_espiritismo_minecraft.agua_obra": "Hand it to someone working on the street.",
+  "item.mod_espiritismo_minecraft.caixa_ferramentas": "Toolbox",
+  "tooltip.mod_espiritismo_minecraft.caixa_ferramentas": "Hand it to someone working on the street."
+}

@@ -797,7 +797,7 @@ public final class CarroModel extends EntityModel<CarroRenderer.Estado> {
 		return r.addOrReplaceChild("roda" + i, CubeListBuilder.create(), PartPose.offset(x, y, z));
 	}
 
-	static void p(PartDefinition r, String nome, int u, int v, boolean espelho, float x, float y, float z, float w, float h, float d, float px, float py, float pz, float rx,
+	public static void p(PartDefinition r, String nome, int u, int v, boolean espelho, float x, float y, float z, float w, float h, float d, float px, float py, float pz, float rx,
 			float ry, float rz) {
 		r.addOrReplaceChild(nome, CubeListBuilder.create().texOffs(u, v).mirror(espelho).addBox(x, y, z, w, h, d), PartPose.offsetAndRotation(px, py, pz, rx, ry, rz));
 	}

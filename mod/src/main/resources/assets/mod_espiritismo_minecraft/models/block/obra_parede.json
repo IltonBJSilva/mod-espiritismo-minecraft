@@ -1,0 +1,32 @@
+{
+  "textures": {
+    "particle": "mod_espiritismo_minecraft:block/obra_parede",
+    "t": "mod_espiritismo_minecraft:block/obra_parede"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0.05
+      ],
+      "to": [
+        16,
+        15.98,
+        0.05
+      ],
+      "shade": true,
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#t"
+        }
+      }
+    }
+  ]
+}

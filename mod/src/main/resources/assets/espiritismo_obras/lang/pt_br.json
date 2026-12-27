@@ -1,0 +1,10 @@
+{
+  "entity.mod_espiritismo_minecraft.peca_rua": "Peça de rua",
+  "block.mod_espiritismo_minecraft.obra_chao": "Chão em Obra",
+  "item.mod_espiritismo_minecraft.cones_obra": "Cones de Sinalização",
+  "tooltip.mod_espiritismo_minecraft.cones_obra": "Clique em cada marca amarela do desvio da obra.",
+  "item.mod_espiritismo_minecraft.agua_obra": "Água para a Equipe",
+  "tooltip.mod_espiritismo_minecraft.agua_obra": "Entregue a quem está trabalhando na obra.",
+  "item.mod_espiritismo_minecraft.caixa_ferramentas": "Caixa de Ferramentas",
+  "tooltip.mod_espiritismo_minecraft.caixa_ferramentas": "Entregue a quem está trabalhando na obra."
+}
