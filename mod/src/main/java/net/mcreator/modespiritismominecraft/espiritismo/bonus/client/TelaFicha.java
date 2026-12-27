@@ -211,7 +211,7 @@ public class TelaFicha extends TelaAparelho {
 			g.text(font, corta(c.getStringOr("texto", ""), sw - 78), sx + 46, yy + 3, CLARO);
 			g.text(font, v, sx + sw - 5 - font.width(v), yy + 3, b > 0 ? VERDE : AZUL);
 		}
-		centros(g, "O tempo servido nunca diminui. Quem volta à Terra deixa o saldo para a colônia; as horas e o lar ficam.", sx + sw / 2, y + h - 22, sw, SUAVE);
+		centros(g, "As horas nunca diminuem. Quem renasce na Terra deixa o saldo para a colônia.", sx + sw / 2, y + h - 22, sw, SUAVE);
 	}
 
 	@Override
@@ -244,8 +244,8 @@ public class TelaFicha extends TelaAparelho {
 		pedido(g, x, y + 60, bw, "candle", "Pedir por alguém", k > 0 ? "Você pode fazer " + k + (k == 1 ? " pedido." : " pedidos.") : "Um a cada " + Bonus.POR_INTERCESSAO + " horas servidas.", "não gasta", "Escolher", k > 0, () -> trocar(INTERCEDER));
 		pedido(g, x + bw + 6, y + 60, bw, "writable_book", "Carta à Terra", "Com as suas palavras.", Usos.CARTA + " bônus", "Escrever", true, () -> trocar(CARTA));
 		centros(g, "No livro, um lar custa trinta mil bônus-hora. Os valores daqui são adaptação do jogo.", x + w / 2, y + 120, w - 20, OURO);
-		centros(g, "Alimento, roupa, abrigo, prece, passe e socorro são de todos: aqui não se cobra por eles.", x + w / 2, y + 143, w - 20, SUAVE);
-		centros(g, "Bônus-hora não é dinheiro. Não se vende, não se troca e não compra evolução.", x + w / 2, y + 165, w - 20, SUAVE);
+		centros(g, "Alimento, roupa, abrigo, prece, passe e socorro são de todos.", x + w / 2, y + 143, w - 20, SUAVE);
+		centros(g, "Bônus-hora não é dinheiro, nem compra evolução.", x + w / 2, y + 157, w - 20, SUAVE);
 	}
 
 	private void voltar(GuiGraphicsExtractor g, int x, int y) {
@@ -300,7 +300,9 @@ public class TelaFicha extends TelaAparelho {
 		String quem = pessoas(g, x, y + 20, 130, 5, false);
 		int sx = x + 141, sw = w - 141;
 		g.text(font, "O que você quer dizer?", sx, y + 22, OURO);
-		texto(g, "Console sem dar ordens nem prever o futuro. A carta chega como um sonho bom.", sx, y + 62, sw, SUAVE);
+		texto(g, "Console sem dar ordens nem prever o futuro. Chega como sonho, sem dizer de quem veio.", sx, y + 62, sw, SUAVE);
+		if (caixa != null)
+			caixa.extractRenderState(g, mx, my, 0); // por cima da moldura
 		String n = carta.length() + "/160";
 		g.text(font, n, sx + sw - font.width(n), y + 22, SUAVE);
 		botao(g, sx, y + 100, sw, 18, "Enviar (" + Usos.CARTA + " bônus)", !carta.isBlank() && saldo() >= Usos.CARTA, () -> enviar(PacotesBonus.CARTA, quem + "\n" + carta, 0));
@@ -311,7 +313,7 @@ public class TelaFicha extends TelaAparelho {
 		String quem = pessoas(g, x, y + 20, w / 2 - 6, 5, true);
 		int sx = x + w / 2 + 6, sw = w / 2 - 6;
 		imagem(g, "halo", sx + sw / 2 - 40, y + 10, 80, 80, alfa(0xFFE09A, .5F));
-		imagem(g, "coracao", sx + sw / 2 - 12, y + 38, 24, 24, 0xFFFFFFFF);
+		item(g, icone("candle"), sx + sw / 2, y + 48, 2.4F);
 		int ty = centros(g, "Quem serviu pode pedir por outra pessoa. O pedido não gasta nada e não obriga ninguém: só leva companhia.", sx + sw / 2, y + 84, sw, SUAVE);
 		botao(g, sx, ty + 6, sw, 18, "Pedir auxílio", d.getIntOr("interceder", 0) > 0 && !quem.isEmpty(), () -> enviar(PacotesBonus.INTERCEDER, quem, 0));
 	}

@@ -17,7 +17,7 @@ import java.util.Set;
 
 /** Ações da Ferramenta do Desenvolvedor para o bônus-hora: cada serviço, cada uso e cada estado da ficha. */
 public final class AcoesBonus {
-	private static int quadro;
+	private static int quadro, ponto;
 
 	private AcoesBonus() {
 	}
@@ -44,7 +44,8 @@ public final class AcoesBonus {
 			aviso(p, "Nenhum serviço em curso.");
 			return;
 		}
-		Turno.Ponto a = t.pontos.stream().filter(x -> x.ativo).findFirst().orElse(t.pontos.getFirst());
+		var ativos = t.pontos.stream().filter(x -> x.ativo).toList();
+		Turno.Ponto a = ativos.isEmpty() ? t.pontos.getFirst() : ativos.get(ponto++ % ativos.size());
 		Vec3 c = AparelhosColonia.ponto(t.centro, t.edificio, 0, 1, a.onde.y > 1.9 + t.centro.getY() ? -5.5 : 3), melhor = null;
 		double menor = 1e9;
 		// O lugar livre mais próximo do meio do salão, ao alcance do ponto.
@@ -87,7 +88,7 @@ public final class AcoesBonus {
 				Turno.comecar(Tarefas.criar(p, c, t));
 				aoPonto(p);
 			});
-		r.a("bonus:ponto", Acoes.EVENTOS, "Ir ao próximo ponto do serviço", "Durante um serviço: a dois passos do que falta fazer.", AcoesBonus::aoPonto);
+		r.a("bonus:ponto", Acoes.EVENTOS, "Ir ao próximo ponto do serviço", "Durante um serviço: a dois passos do que falta fazer. Repita para ver as outras opções.", AcoesBonus::aoPonto);
 		r.a("bonus:concerto", Acoes.EVENTOS, "Campo da Música com lugar reservado", "Em Nosso Lar: use o ponto de luz na plateia para começarem.", p -> {
 			BlockPos c = cidade(p);
 			if (c == null)

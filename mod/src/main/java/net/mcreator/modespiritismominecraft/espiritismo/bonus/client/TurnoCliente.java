@@ -39,7 +39,7 @@ import java.util.List;
 /** O serviço em curso visto por quem serve: as pessoas nos seus lugares, a luz sobre o próximo ponto e um cartão pequeno no alto. */
 @EventBusSubscriber(value = Dist.CLIENT)
 public final class TurnoCliente {
-	private static final int OURO = 0xFFF0D48A, CLARO = 0xFFF6F1E4, SUAVE = 0xFFAEB8CC;
+	private static final int OURO = 0xFFF0D48A, CLARO = 0xFFF6F1E4;
 	private static final double PERTO = 3.6;
 
 	private static final class Ponto {
@@ -118,6 +118,8 @@ public final class TurnoCliente {
 			if (Minecraft.getInstance().screen instanceof TelaFicha t)
 				t.onClose();
 		}
+		if (Minecraft.getInstance().screen instanceof TelaServico t && t.respondida())
+			Minecraft.getInstance().setScreen(null); // a resposta valeu e não há outra pergunta
 		servindo = true;
 		nome = d.getStringOr("nome", "");
 		objetivo = d.getStringOr("objetivo", "");
@@ -170,11 +172,15 @@ public final class TurnoCliente {
 		sairEm = 0;
 	}
 
+	/** A mesma pessoa no lugar e no retrato da conversa. */
+	static Identifier pele(long quem, String estilo) {
+		return SkinsCompostas.textura(Aparencia.de(quem, estilo, (quem >> 7 & 1) == 0, 20 + (int) Math.floorMod(quem >> 9, 55L)));
+	}
+
 	private static void criar(ClientLevel l, Ponto a) {
-		Aparencia ap = Aparencia.de(a.quem, a.estilo, (a.quem >> 7 & 1) == 0, 20 + (int) Math.floorMod(a.quem >> 9, 55L));
 		AtorEntity e = new AtorEntity(RegistroCutscene.ATOR.get(), l);
 		e.setId(--numero); // negativo e longe dos números das cutscenes
-		e.textura = SkinsCompostas.textura(ap);
+		e.textura = pele(a.quem, a.estilo);
 		e.setPos(a.onde);
 		e.setYRot(a.yaw);
 		e.setOldPosAndRot();
@@ -318,7 +324,7 @@ public final class TurnoCliente {
 		LocalPlayer p = mc.player;
 		if (p == null || mc.options.hideGui)
 			return;
-		int y = 8;
+		int y = 46; // abaixo da linha de objetivo do mod
 		if (servindo && !(mc.screen instanceof TelaServico)) {
 			Ponto perto = maisPerto(p);
 			Vec3 o = perto != null ? perto.onde : pontos.isEmpty() ? null : pontos.getFirst().onde;
@@ -364,7 +370,7 @@ public final class TurnoCliente {
 				ty += 12;
 			}
 			for (var s : l) {
-				g.text(mc.font, s, x + 10, ty, titulo.isEmpty() ? CLARO : SUAVE | 0x303030);
+				g.text(mc.font, s, x + 10, ty, CLARO);
 				ty += 10;
 			}
 		}

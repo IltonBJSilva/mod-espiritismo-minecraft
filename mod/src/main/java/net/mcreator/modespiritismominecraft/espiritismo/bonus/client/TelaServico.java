@@ -43,7 +43,7 @@ public class TelaServico extends TelaAparelho {
 	@Override
 	protected void init() {
 		super.init();
-		int alto = modo.isEmpty() ? 74 + font.split(net.minecraft.network.chat.Component.literal(fala), pw - 54).size() * 11 + d.getListOrEmpty("opcoes").size() * 24 : 196;
+		int alto = modo.isEmpty() ? 62 + font.split(net.minecraft.network.chat.Component.literal(fala), pw - 54).size() * 11 + d.getListOrEmpty("opcoes").size() * 24 : 196;
 		ph = Math.min(ph, alto);
 		py = modo.isEmpty() ? height - ph - 28 : (height - ph) / 2; // na conversa, a pessoa continua à vista
 	}
@@ -58,12 +58,16 @@ public class TelaServico extends TelaAparelho {
 	/** Para as gravações: escolhe a opção {@code n}, ou acerta a onda e as notas. */
 	public void demonstrar(int n) {
 		if (modo.isEmpty())
-			responder(n);
+			responder(n % Math.max(1, d.getListOrEmpty("opcoes").size()));
 		else if (modo.equals("onda")) {
 			altura = alvoA;
 			ritmo = alvoR;
 		} else if (certas < extra.length())
 			tocar(extra.charAt(certas) - '0');
+	}
+
+	boolean respondida() {
+		return respondeu;
 	}
 
 	public String modo() {
@@ -77,7 +81,14 @@ public class TelaServico extends TelaAparelho {
 			case "notas" -> notas(g, x, y, w);
 			default -> {
 				imagem(g, "halo", x - 16, y - 14, 64, 64, alfa(0xFFE09A, .55F));
-				imagem(g, "coracao", x + 6, y + 6, 20, 20, 0xFFFFFFFF);
+				long quem = d.getLongOr("quem", 0);
+				if (quem == 0)
+					item(g, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BELL), x + 16, y + 16, 1.5F);
+				else {
+					var pele = TurnoCliente.pele(quem, d.getStringOr("estilo", "tunica"));
+					for (int u : new int[]{8, 40}) // rosto e, por cima, cabelo
+						g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, pele, x + 3, y + 3, u, 8, 26, 26, 8, 8, 64, 64);
+				}
 				int ty = y + 6;
 				for (var l : font.split(net.minecraft.network.chat.Component.literal(fala), w - 44)) {
 					g.text(font, l, x + 40, ty, CLARO);

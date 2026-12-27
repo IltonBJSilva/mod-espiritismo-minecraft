@@ -128,6 +128,7 @@ public abstract class Turno {
 		t.putString("fala", fala);
 		t.putString("extra", extra);
 		t.putLong("quem", a.quem);
+		t.putString("estilo", a.estilo);
 		ListTag l = new ListTag();
 		for (String s : opcoes)
 			l.add(StringTag.valueOf(s));
