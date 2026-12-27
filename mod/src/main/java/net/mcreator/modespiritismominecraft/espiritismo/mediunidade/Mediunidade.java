@@ -8,6 +8,7 @@ import net.minecraft.ChatFormatting;
 
 import net.mcreator.modespiritismominecraft.espiritismo.npc.EspiritoEntity;
 import net.mcreator.modespiritismominecraft.espiritismo.estado.Estados;
+import net.mcreator.modespiritismominecraft.espiritismo.dimensao.Planos;
 import net.mcreator.modespiritismominecraft.espiritismo.Moralidade;
 import net.mcreator.modespiritismominecraft.espiritismo.ClasseEspiritual;
 import net.mcreator.modespiritismominecraft.ModEspiritismoMinecraftMod;
@@ -28,8 +29,12 @@ import java.util.EnumSet;
  * EDUCA a faculdade que o jogador já tem (+desenvolvimento efetivo), mas não cria vidência em quem não a tem
  * (LM, 2ª parte, cap. XVII).</li>
  * <li>No plano espiritual (desencarnado ou desdobrado no sono) todos percebem os Espíritos: são da mesma natureza.</li>
- * <li>Encarnado: só quem tem vidência VÊ (dentro do alcance); audiência OUVE; intuição/sensibilidade PRESSENTEM.</li>
- * <li>O servidor é a autoridade: interações com um Espírito exigem percebê-lo; o cliente só decide o que desenhar.</li>
+ * <li>Encarnado: só quem tem vidência VÊ (LM, 167 a 171); só quem tem audiência OUVE (165); só quem tem sensibilidade
+ * SENTE (164). Um tipo não dá os outros. Escreventes, falantes e intuitivos não percebem Espíritos no dia a dia. Quem não
+ * é médium não percebe nada: a influência chega como ideia própria (LE, q. 459; ver {@link Pensamentos}).</li>
+ * <li>Vale também nos modos criativo e espectador. Para testar há a chave "Ver todos os Espíritos" da Ferramenta do
+ * Desenvolvedor ({@link #verTodos}).</li>
+ * <li>O servidor é a autoridade: um Espírito nem é enviado ao cliente de quem não pode vê-lo ({@link #podeVer}).</li>
  * </ul>
  * Estes métodos funcionam no servidor e no cliente do PRÓPRIO jogador (os dados são sincronizados só com o dono).
  */
@@ -37,7 +42,10 @@ public final class Mediunidade {
 	private Mediunidade() {
 	}
 
-	/** O que um jogador percebe de um Espírito. Ordem crescente de detalhe. */
+	/**
+	 * O nível mais detalhado do que um jogador percebe de um Espírito. Quem tem mais de uma faculdade percebe por todas:
+	 * para saber de cada uma, use {@link #ve}, {@link #ouve} e {@link #sente}.
+	 */
 	public enum Percepcao {
 		NENHUMA, PRESSENTE, OUVE, VE
 	}
@@ -93,19 +101,77 @@ public final class Mediunidade {
 
 	/** Se a entidade é um Espírito desencarnado sujeito às regras de percepção. */
 	public static boolean ehEspirito(@Nullable Entity e) {
-		return e instanceof EspiritoEntity || e instanceof net.mcreator.modespiritismominecraft.espiritismo.cidade.FiguraEntity f && f.espirito();
+		return e instanceof EspiritoEntity || e instanceof net.mcreator.modespiritismominecraft.espiritismo.cidade.FiguraEntity f && f.espirito()
+				|| e instanceof Player p && (p.level().isClientSide() ? aparencia(p) != Aparencia.NORMAL : emEspirito(p));
 	}
 
-	/** Regra pura de percepção (testável sem mundo). */
+	/**
+	 * Este jogador está agora em Espírito: desencarnado ou desdobrado no sono, em qualquer lugar. Quem está em Nosso Lar ou
+	 * no Umbral só pode estar assim.
+	 */
+	public static boolean emEspirito(Player p) {
+		var dim = p.level().dimension();
+		return Estados.noPlanoEspiritual(p) || Estados.desencarnado(p) || dim == Planos.NOSSO_LAR || dim == Planos.UMBRAL;
+	}
+
+	/** Chave de teste "Ver todos os Espíritos": desligada por padrão, não é salva. */
+	public static boolean verTodos(Player p) {
+		return p.getData(RegistroMediunidade.VER_TODOS);
+	}
+
+	private static boolean semLimite(Player p) {
+		return emEspirito(p) || verTodos(p);
+	}
+
+	/**
+	 * Este jogador tem COMO ver a entidade, sem contar a distância? Quando não tem, o servidor nem a envia: não há nome,
+	 * sombra, mira, colisão, sugestão de comando nem dado algum no computador de quem não vê.
+	 */
+	public static boolean podeVer(Player quem, Entity e) {
+		return e == quem || !ehEspirito(e) || semLimite(quem) || tem(quem, Faculdade.VIDENCIA);
+	}
+
+	/** {@code quem} VÊ a entidade? Quem não é Espírito é visto por todos. */
+	public static boolean ve(@Nullable Player quem, @Nullable Entity e) {
+		return alcanca(quem, e, Faculdade.VIDENCIA);
+	}
+
+	/** {@code quem} OUVE a entidade? A vidência não dá audiência. */
+	public static boolean ouve(@Nullable Player quem, @Nullable Entity e) {
+		return alcanca(quem, e, Faculdade.AUDIENCIA);
+	}
+
+	/** {@code quem} SENTE a presença da entidade? Só a impressão, suave ou pesada, sem saber quem é. */
+	public static boolean sente(@Nullable Player quem, @Nullable Entity e) {
+		return alcanca(quem, e, Faculdade.SENSIBILIDADE);
+	}
+
+	/** Os moradores seguem a mesma regra: na Terra, ninguém se vira para quem está em Espírito. */
+	public static boolean notado(Entity morador, Player p) {
+		return !emEspirito(p) || morador instanceof EspiritoEntity || p.level().dimension() != net.minecraft.world.level.Level.OVERWORLD;
+	}
+
+	private static boolean alcanca(@Nullable Player quem, @Nullable Entity e, Faculdade f) {
+		if (quem == null || e == null)
+			return false;
+		if (e == quem || !ehEspirito(e) || semLimite(quem))
+			return true;
+		double a = f.alcance(desenvolvimentoEfetivo(quem));
+		return tem(quem, f) && quem.distanceToSqr(e) <= a * a;
+	}
+
+	/**
+	 * Regra pura de percepção (testável sem mundo). {@code manifesto} não muda nada: as aparições a quem não é médium são
+	 * raras e Kardec as trata à parte (LM, 2ª parte, cap. VI); o jogo não as usa.
+	 */
 	public static Percepcao percepcao(Set<Faculdade> fs, int desenvolvimento, boolean planoEspiritual, boolean manifesto, double distancia) {
-		if (planoEspiritual || manifesto)
+		if (planoEspiritual)
 			return Percepcao.VE;
 		if (fs.contains(Faculdade.VIDENCIA) && distancia <= Faculdade.VIDENCIA.alcance(desenvolvimento))
 			return Percepcao.VE;
 		if (fs.contains(Faculdade.AUDIENCIA) && distancia <= Faculdade.AUDIENCIA.alcance(desenvolvimento))
 			return Percepcao.OUVE;
-		if (fs.contains(Faculdade.INTUICAO) && distancia <= Faculdade.INTUICAO.alcance(desenvolvimento)
-				|| fs.contains(Faculdade.SENSIBILIDADE) && distancia <= Faculdade.SENSIBILIDADE.alcance(desenvolvimento))
+		if (fs.contains(Faculdade.SENSIBILIDADE) && distancia <= Faculdade.SENSIBILIDADE.alcance(desenvolvimento))
 			return Percepcao.PRESSENTE;
 		return Percepcao.NENHUMA;
 	}
@@ -114,10 +180,9 @@ public final class Mediunidade {
 	public static Percepcao percepcao(@Nullable Player quem, @Nullable Entity e) {
 		if (quem == null || e == null)
 			return Percepcao.NENHUMA;
-		if (!ehEspirito(e) || e == quem || quem.isSpectator() || quem.isCreative())
+		if (!ehEspirito(e) || e == quem)
 			return Percepcao.VE;
-		boolean manifesto = e instanceof EspiritoEntity esp && esp.manifesto();
-		return percepcao(faculdades(quem), desenvolvimentoEfetivo(quem), Estados.noPlanoEspiritual(quem), manifesto, Math.sqrt(quem.distanceToSqr(e)));
+		return percepcao(faculdades(quem), desenvolvimentoEfetivo(quem), semLimite(quem), false, Math.sqrt(quem.distanceToSqr(e)));
 	}
 
 	/** CONTRATO: {@code quem} VÊ a entidade? (Usado na renderização, na mira e nas interações.) */
@@ -127,7 +192,7 @@ public final class Mediunidade {
 
 	/** Nitidez visual (0–1): 1 no plano espiritual; para o vidente encarnado, diminui na borda do alcance. */
 	public static float nitidez(Player quem, Entity e) {
-		if (!ehEspirito(e) || quem.isCreative() || quem.isSpectator() || Estados.noPlanoEspiritual(quem) || e instanceof EspiritoEntity esp && esp.manifesto())
+		if (!ehEspirito(e) || semLimite(quem))
 			return 1F;
 		int alcance = Faculdade.VIDENCIA.alcance(desenvolvimentoEfetivo(quem));
 		if (alcance <= 0)
@@ -177,9 +242,7 @@ public final class Mediunidade {
 
 	static void explicar(Player p, PerfilMediunico perfil, boolean sorteado) {
 		p.sendSystemMessage(Component.literal((sorteado ? "Sua jornada começa assim: " : "Você escolheu: ") + perfil.nome + ".").withStyle(ChatFormatting.AQUA));
-		p.sendSystemMessage(Component.literal(perfil.descricao).withStyle(ChatFormatting.GRAY));
-		p.sendSystemMessage(Component.literal("Mediunidade é faculdade, não certificado de superioridade: não mede a moral de ninguém e se educa com estudo, humildade e trabalho gratuito no bem (LM, 2ª parte, caps. XVII e XX).")
-				.withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+		p.sendSystemMessage(Component.literal(perfil.percebe + " " + perfil.naoPercebe).withStyle(ChatFormatting.GRAY));
 	}
 
 	// ================================================================ Desenvolvimento
@@ -227,6 +290,8 @@ public final class Mediunidade {
 				primeira = false;
 			}
 		}
+		if (verTodos(p))
+			sb.append(" | TESTE: vê todos os Espíritos");
 		sb.append(" | Desenvolvimento: ").append(desenvolvimento(p));
 		if (Moralidade.classe(p) == ClasseEspiritual.MEDIUM)
 			sb.append(" (+").append(BONUS_CLASSE_MEDIUM).append(" pela classe Médium)");

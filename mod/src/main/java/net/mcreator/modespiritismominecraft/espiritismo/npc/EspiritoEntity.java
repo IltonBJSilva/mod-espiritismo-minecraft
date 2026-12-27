@@ -3,9 +3,6 @@ package net.mcreator.modespiritismominecraft.espiritismo.npc;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -31,6 +28,8 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.ChatFormatting;
 
 import net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Mediunidade;
+import net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Sinais;
+import net.minecraft.sounds.SoundEvent;
 import net.mcreator.modespiritismominecraft.espiritismo.estado.Estados;
 
 import javax.annotation.Nullable;
@@ -73,9 +72,6 @@ public class EspiritoEntity extends PathfinderMob {
 		}
 	}
 
-	/** Manifestação ostensiva: visível a todos, mesmo a encarnados sem vidência (ex.: cena narrativa). Sincronizado. */
-	private static final EntityDataAccessor<Boolean> MANIFESTO = SynchedEntityData.defineId(EspiritoEntity.class, EntityDataSerializers.BOOLEAN);
-
 	/** Distância respeitosa (blocos) em que benfeitores param diante de alguém (§6.1). */
 	public static final double DISTANCIA_RESPEITOSA = 3.0;
 	/** Abaixo disto o benfeitor recua com calma: não gruda, não empurra. */
@@ -116,6 +112,7 @@ public class EspiritoEntity extends PathfinderMob {
 		this.tipo = tipo;
 		this.xpReward = 0;
 		setNoGravity(!tipo.benfeitor());
+		this.blocksBuilding = false; // não impede ninguém de pôr um bloco: isso revelaria onde ele está
 		setPersistenceRequired();
 	}
 
@@ -123,19 +120,44 @@ public class EspiritoEntity extends PathfinderMob {
 		return tipo;
 	}
 
+	/** O Espírito só chega ao computador de quem pode vê-lo: para os outros, não há entidade nenhuma aqui. */
 	@Override
-	protected void defineSynchedData(SynchedEntityData.Builder builder) {
-		super.defineSynchedData(builder);
-		builder.define(MANIFESTO, false);
+	public boolean broadcastToPlayer(ServerPlayer p) {
+		return super.broadcastToPlayer(p) && Mediunidade.podeVer(p, this);
 	}
 
-	/** Visível a todos (manifestação ostensiva) — ver {@link Mediunidade#percebe}. */
-	public boolean manifesto() {
-		return entityData.get(MANIFESTO);
+	/** Passos e outros sons do corpo espiritual: só para quem ouve Espíritos. */
+	@Override
+	public void playSound(SoundEvent som, float volume, float tom) {
+		if (!isSilent())
+			Sinais.som(this, som, getSoundSource(), volume, tom);
 	}
 
-	public void definirManifesto(boolean v) {
-		entityData.set(MANIFESTO, v);
+	// Nada na matéria denuncia a passagem de um Espírito: flecha, placa de pressão, sensor, poção, barco.
+
+	@Override
+	public boolean canBeHitByProjectile() {
+		return false;
+	}
+
+	@Override
+	public boolean isIgnoringBlockTriggers() {
+		return true;
+	}
+
+	@Override
+	public boolean dampensVibrations() {
+		return true;
+	}
+
+	@Override
+	public boolean isAffectedByPotions() {
+		return false;
+	}
+
+	@Override
+	protected boolean canRide(Entity veiculo) {
+		return false;
 	}
 
 	public Modo modo() {
@@ -277,9 +299,9 @@ public class EspiritoEntity extends PathfinderMob {
 	public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
 		if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY))
 			return super.hurtServer(level, source, damage);
-		if (source.getEntity() instanceof Player player) {
-			level.sendParticles(ParticleTypes.CLOUD, getX(), getY() + 1.0, getZ(), 8, 0.2, 0.4, 0.2, 0.01);
-			level.playSound(null, blockPosition(), SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM, SoundSource.NEUTRAL, 0.5F, 0.6F);
+		if (source.getEntity() instanceof Player player && Mediunidade.ve(player, this)) {
+			Sinais.luz(this, ParticleTypes.CLOUD, 8, 0.2, 0.4, 0.2, 0.01);
+			Sinais.som(this, SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM, SoundSource.NEUTRAL, 0.5F, 0.6F);
 			player.sendOverlayMessage(Component.literal("A lâmina atravessa o corpo espiritual sem feri-lo. A força não resolve: tente a prece (tecla B).")
 					.withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
 			if (tipo == Tipo.ZOMBETEIRO)
@@ -342,11 +364,10 @@ public class EspiritoEntity extends PathfinderMob {
 					tickResgate(level);
 				else if (tickCount % 300 == 150)
 					for (Player perto : level.getEntitiesOfClass(Player.class, getBoundingBox().inflate(8))) {
-						Mediunidade.Percepcao per = Mediunidade.percepcao(perto, this);
-						if (per == Mediunidade.Percepcao.VE || per == Mediunidade.Percepcao.OUVE)
+						if (Mediunidade.ouve(perto, this))
 							perto.sendOverlayMessage(Component.literal(Falas.aleatorio(Falas.SOFREDOR, getRandom())).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
-						else if (per == Mediunidade.Percepcao.PRESSENTE)
-							perto.sendOverlayMessage(Component.literal("Uma tristeza que não é sua passa por aqui... Talvez alguém precise de uma prece.").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+						else if (Mediunidade.ve(perto, this))
+							perto.sendOverlayMessage(Component.literal(Falas.gesto(tipo)).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
 					}
 			}
 		}
@@ -359,11 +380,8 @@ public class EspiritoEntity extends PathfinderMob {
 	 * elas). Sensitivos recebem, de vez em quando, uma impressão difusa (ver mediunidade.EventosMediunidade).
 	 */
 	private void particulas(ServerLevel level) {
-		if (tickCount % 10 != 0)
-			return;
-		for (ServerPlayer sp : level.players())
-			if (sp.distanceToSqr(this) < 48 * 48 && Mediunidade.percebe(sp, this))
-				level.sendParticles(sp, particula(), false, false, getX(), getY() + 1.0, getZ(), 1, 0.25, 0.5, 0.25, 0.0);
+		if (tickCount % 10 == 0)
+			Sinais.luz(this, particula(), 1, 0.25, 0.5, 0.25, 0.0);
 	}
 
 	/** Pessoa por perto que precisa de cuidado (perturbada, em sofrimento) — o socorrista de posto oferece auxílio. */
@@ -448,13 +466,16 @@ public class EspiritoEntity extends PathfinderMob {
 			if (s != null) {
 				s.expirarEm(DURACAO_MAX_RESGATE);
 				socorrista = s;
-				level.sendParticles(ParticleTypes.END_ROD, s.getX(), s.getY() + 1, s.getZ(), 20, 0.3, 0.6, 0.3, 0.02);
-				level.playSound(null, s.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1F, 1.3F);
+				Sinais.luz(s, ParticleTypes.END_ROD, 20, 0.3, 0.6, 0.3, 0.02);
+				Sinais.som(s, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1F, 1.3F);
 			}
 		} else if (resgate == 60) {
 			for (Player perto : level.getEntitiesOfClass(Player.class, getBoundingBox().inflate(16)))
-				for (String fala : Falas.SOCORRISTA_RESGATE)
-					Falas.falarEspirito(perto, socorrista, Tipo.SOCORRISTA, fala);
+				if (socorrista != null && Mediunidade.ouve(perto, socorrista))
+					for (String fala : Falas.SOCORRISTA_RESGATE)
+						Falas.falarEspirito(perto, socorrista, Tipo.SOCORRISTA, fala);
+				else if (socorrista != null)
+					Falas.falarEspirito(perto, socorrista, Tipo.SOCORRISTA, Falas.SOCORRISTA_RESGATE.getFirst());
 		} else if (resgate >= 140) {
 			if (socorrista != null && socorrista.isAlive())
 				socorrista.sumir(level);
@@ -468,16 +489,16 @@ public class EspiritoEntity extends PathfinderMob {
 				Falas.falarEspirito(p, this, tipo, Falas.aleatorio(Falas.MENTOR_DESPEDIDA, getRandom()));
 			else if (tipo == Tipo.ZOMBETEIRO)
 				Falas.falarEspirito(p, this, tipo, "Que sem graça... ninguém me dá atenção. Vou procurar outra diversão.");
-			else if (tipo == Tipo.OBSESSOR)
-				p.sendOverlayMessage(Component.literal("A presença pesada se afasta... por enquanto.").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
+			else if (tipo == Tipo.OBSESSOR && Falas.identifica(p, this))
+				p.sendOverlayMessage(Component.literal("Ele se afasta... por enquanto.").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
 		}
 		sumir(level);
 	}
 
 	/** Some com partículas (sem morrer, sem drops). */
 	public void sumir(ServerLevel level) {
-		level.sendParticles(tipo == Tipo.OBSESSOR ? ParticleTypes.LARGE_SMOKE : ParticleTypes.END_ROD, getX(), getY() + 1, getZ(), 25, 0.3, 0.7, 0.3, 0.03);
-		level.playSound(null, blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.7F, tipo == Tipo.OBSESSOR ? 0.6F : 1.5F);
+		Sinais.luz(this, tipo == Tipo.OBSESSOR ? ParticleTypes.LARGE_SMOKE : ParticleTypes.END_ROD, 25, 0.3, 0.7, 0.3, 0.03);
+		Sinais.som(this, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.7F, tipo == Tipo.OBSESSOR ? 0.6F : 1.5F);
 		discard();
 	}
 
@@ -490,7 +511,6 @@ public class EspiritoEntity extends PathfinderMob {
 		output.putInt("espiritismo_resgate", resgate);
 		output.putInt("espiritismo_confianca", confianca);
 		output.putLong("espiritismo_expira", expiraEm);
-		output.putBoolean("espiritismo_manifesto", manifesto());
 		if (alvo != null)
 			output.putString("espiritismo_alvo", alvo.toString());
 	}
@@ -502,7 +522,6 @@ public class EspiritoEntity extends PathfinderMob {
 		resgate = input.getIntOr("espiritismo_resgate", -1);
 		confianca = input.getIntOr("espiritismo_confianca", 0);
 		expiraEm = input.getLongOr("espiritismo_expira", -1L);
-		definirManifesto(input.getBooleanOr("espiritismo_manifesto", false));
 		String a = input.getStringOr("espiritismo_alvo", "");
 		try {
 			alvo = a.isEmpty() ? null : UUID.fromString(a);

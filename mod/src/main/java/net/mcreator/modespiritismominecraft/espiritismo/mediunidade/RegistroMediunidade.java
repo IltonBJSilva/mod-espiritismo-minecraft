@@ -42,6 +42,10 @@ public final class RegistroMediunidade {
 	public static final Supplier<AttachmentType<Integer>> DESENVOLVIMENTO = ATTACHMENTS.register("mediunidade_desenvolvimento",
 			() -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("valor")).sync(RegistroMediunidade::soDono, ByteBufCodecs.VAR_INT).copyOnDeath().build());
 
+	/** Chave de teste "Ver todos os Espíritos" (Ferramenta do Desenvolvedor). Não é salva: volta desligada. */
+	public static final Supplier<AttachmentType<Boolean>> VER_TODOS = ATTACHMENTS.register("mediunidade_ver_todos",
+			() -> AttachmentType.builder(() -> false).sync(RegistroMediunidade::soDono, ByteBufCodecs.BOOL).build());
+
 	/**
 	 * Aparência espiritual (índice de {@link Aparencia}). Calculada no servidor e sincronizada com TODOS que veem o
 	 * jogador (§5.4) — é só o nível visual, nunca a moralidade em si. Não é salva (recalculada a cada segundo).

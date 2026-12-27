@@ -39,7 +39,7 @@ public final class EventosNpc {
 	/** Não se golpeia o que não se percebe (sem interações "fantasma" com Espíritos invisíveis para o jogador). */
 	@SubscribeEvent
 	public static void aoAtacar(net.neoforged.neoforge.event.entity.player.AttackEntityEvent event) {
-		if (event.getTarget() instanceof EspiritoEntity e && !net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Mediunidade.percebe(event.getEntity(), e))
+		if (!net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Mediunidade.percebe(event.getEntity(), event.getTarget()))
 			event.setCanceled(true);
 	}
 
@@ -56,7 +56,12 @@ public final class EventosNpc {
 		Player player = event.getEntity();
 		if (player.level().isClientSide() || !Moralidade.pronto(player, "npc_conversar", 20))
 			return;
-		net.mcreator.modespiritismominecraft.espiritismo.som.Sons.conversa(alvo);
+		if (net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Mediunidade.notado(alvo, player))
+			net.mcreator.modespiritismominecraft.espiritismo.som.Sons.conversa(alvo);
+		if (alvo instanceof TrabalhadorEntity t && t.papel() != TrabalhadorEntity.Papel.MEDIUM && !net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Mediunidade.notado(t, player)) {
+			player.sendOverlayMessage(net.minecraft.network.chat.Component.literal(t.papel().nome + " não percebe você e segue o que estava fazendo."));
+			return;
+		}
 		if (alvo instanceof TrabalhadorEntity t) {
 			// Missão de Amélie Boudet: entregar um livro ao Dirigente de um Centro.
 			if (t.papel() == TrabalhadorEntity.Papel.DIRIGENTE && net.mcreator.modespiritismominecraft.espiritismo.populacao.MissoesAmelie.entregarAoDirigente(player)) {

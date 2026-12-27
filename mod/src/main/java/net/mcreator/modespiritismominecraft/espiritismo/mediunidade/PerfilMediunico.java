@@ -9,25 +9,45 @@ import java.util.Set;
  * estão abertos a todos. A ORDEM é salva: só acrescente valores NO FIM.
  */
 public enum PerfilMediunico {
-	SEM_OSTENSIVA("Sem mediunidade ostensiva",
-			"Como a maioria das pessoas: sente a influência dos Espíritos só como pensamentos e inspirações comuns (LM, cap. XIV, item 159). Participa de tudo pelo estudo, pela caridade e pela prece.",
+	SEM_OSTENSIVA("Sem mediunidade ostensiva", "Como a maioria das pessoas. Participa de tudo pelo estudo, pela caridade e pela prece.",
+			"Nada do mundo espiritual: nenhum vulto, voz ou sensação.",
+			"Bons ou maus pensamentos podem vir de fora, mas parecem seus, e a escolha é sempre sua.", "O Livro dos Espíritos, q. 459 e 461",
 			EnumSet.noneOf(Faculdade.class), 50),
-	VIDENCIA("Predisposição à vidência", "Pode ver Espíritos próximos, com nitidez limitada. Ver não é saber: é preciso discernimento.", EnumSet.of(Faculdade.VIDENCIA), 12),
-	AUDIENCIA("Predisposição à audiência", "Ouve vozes e mensagens de Espíritos próximos, sem vê-los.", EnumSet.of(Faculdade.AUDIENCIA), 11),
-	INTUITIVO("Sensibilidade intuitiva", "Sente presenças e recebe intuições e pressentimentos, sem ver nem ouvir.", EnumSet.of(Faculdade.INTUICAO, Faculdade.SENSIBILIDADE), 13),
-	ESCREVENTE("Predisposição à psicografia", "Recebe mensagens escritas em estudo e reunião (caderno de psicografia), com pressentimentos ocasionais.",
-			EnumSet.of(Faculdade.PSICOGRAFIA, Faculdade.INTUICAO), 7),
-	FALANTE("Predisposição à psicofonia", "Pode emprestar a voz a um Espírito, só em reunião séria e com estudo. Não vê nem ouve Espíritos.", EnumSet.of(Faculdade.PSICOFONIA), 7);
+	VIDENCIA("Predisposição à vidência", "Vê Espíritos próximos. Ver não é saber: é preciso discernimento.",
+			"Vê a figura, os gestos e a expressão dos Espíritos que estão por perto.",
+			"Não ouve o que dizem: os lábios se movem sem som.", "O Livro dos Médiuns, itens 167 a 171",
+			EnumSet.of(Faculdade.VIDENCIA), 12),
+	AUDIENCIA("Predisposição à audiência", "Ouve a voz dos Espíritos próximos e pode conversar com eles.",
+			"Ouve a voz dos Espíritos que estão por perto. Agache e fique em silêncio para escutar e responder.",
+			"Não vê ninguém: a voz vem do vazio.", "O Livro dos Médiuns, item 165",
+			EnumSet.of(Faculdade.AUDIENCIA), 11),
+	INTUITIVO("Sensibilidade", "Sente presenças e tem mais pressentimentos.",
+			"Sente que há uma presença: impressão suave se ela é boa, angustiosa se não é.",
+			"Não vê, não ouve e não sabe quem é nem onde está.", "O Livro dos Médiuns, itens 164 e 184",
+			EnumSet.of(Faculdade.INTUICAO, Faculdade.SENSIBILIDADE), 13),
+	ESCREVENTE("Predisposição à psicografia", "Pode escrever mensagens, com calma e estudo (tecla V no caminho de Médium).",
+			"Recebe mensagens pela escrita, em estudo ou reunião.",
+			"No dia a dia não vê, não ouve e não sente Espíritos.", "O Livro dos Médiuns, itens 178 a 181",
+			EnumSet.of(Faculdade.PSICOGRAFIA), 7),
+	FALANTE("Predisposição à psicofonia", "Pode emprestar a voz a um Espírito, só em reunião séria e com estudo.",
+			"Numa reunião séria, um Espírito pode falar pela sua voz.",
+			"No dia a dia não vê, não ouve e não sente Espíritos.", "O Livro dos Médiuns, item 166",
+			EnumSet.of(Faculdade.PSICOFONIA), 7);
 
 	public final String nome;
 	public final String descricao;
+	/** Em linguagem simples: o que este perfil percebe, o que não percebe e onde Kardec trata disso. */
+	public final String percebe, naoPercebe, referencia;
 	private final Set<Faculdade> faculdades;
 	/** Peso no sorteio (soma 100). A maioria nasce sem mediunidade ostensiva. */
 	public final int peso;
 
-	PerfilMediunico(String nome, String descricao, Set<Faculdade> faculdades, int peso) {
+	PerfilMediunico(String nome, String descricao, String percebe, String naoPercebe, String referencia, Set<Faculdade> faculdades, int peso) {
 		this.nome = nome;
 		this.descricao = descricao;
+		this.percebe = percebe;
+		this.naoPercebe = naoPercebe;
+		this.referencia = referencia;
 		this.faculdades = faculdades;
 		this.peso = peso;
 	}

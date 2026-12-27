@@ -69,7 +69,9 @@ public class EspiritoRenderer extends HumanoidMobRenderer<EspiritoEntity, Espiri
 	/** Só benfeitores têm placa de nome; quem sofre não é rotulado (§6.1). */
 	@Override
 	protected boolean shouldShowName(EspiritoEntity entity, double distanceToCameraSq) {
-		return entity.tipo().benfeitor() && NomesNpc.mostrar(entity, distanceToCameraSq, true);
+		// Só de ver, o médium não sabe de quem se trata; no plano espiritual, as pessoas se conhecem.
+		var p = Minecraft.getInstance().player;
+		return entity.tipo().benfeitor() && p != null && (Mediunidade.emEspirito(p) || Mediunidade.verTodos(p)) && NomesNpc.mostrar(entity, distanceToCameraSq, true);
 	}
 
 	@Override

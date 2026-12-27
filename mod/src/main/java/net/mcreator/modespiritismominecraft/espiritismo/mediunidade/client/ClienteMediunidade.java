@@ -107,7 +107,7 @@ public final class ClienteMediunidade {
 		if (!ConfigMediunidade.particulas() || mc.level.getGameTime() % 10 != 0)
 			return;
 		for (Player o : mc.level.players()) {
-			if (o.isInvisible() || o.isSpectator() || o.distanceToSqr(mc.player) > 32 * 32 || !Mediunidade.aparencia(o).particulas)
+			if (o.isInvisible() || o.isSpectator() || o.distanceToSqr(mc.player) > 32 * 32 || !Mediunidade.aparencia(o).particulas || !Mediunidade.ve(mc.player, o))
 				continue;
 			if (o == mc.player && mc.options.getCameraType().isFirstPerson())
 				continue; // sem partículas na frente do próprio rosto
@@ -116,6 +116,17 @@ public final class ClienteMediunidade {
 			double x = o.getX() + (mc.level.getRandom().nextDouble() - 0.5) * 0.8;
 			double z = o.getZ() + (mc.level.getRandom().nextDouble() - 0.5) * 0.8;
 			mc.level.addParticle(ParticleTypes.END_ROD, x, o.getY() + 0.4 + mc.level.getRandom().nextDouble() * 1.4, z, 0, 0.008, 0);
+		}
+	}
+
+	/** Jogador em Espírito na Terra: quem não o vê não recebe o desenho, a sombra nem o nome. */
+	@SubscribeEvent
+	public static void corpo(net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre<?> event) {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.level != null && mc.level.getEntity(event.getRenderState().id) instanceof Player o && o != mc.player && !Mediunidade.ve(mc.player, o)) {
+			event.getRenderState().shadowPieces.clear();
+			event.getRenderState().nameTag = null;
+			event.setCanceled(true);
 		}
 	}
 

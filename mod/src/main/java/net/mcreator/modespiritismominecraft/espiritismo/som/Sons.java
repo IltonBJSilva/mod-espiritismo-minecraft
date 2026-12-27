@@ -68,7 +68,9 @@ public final class Sons {
 
 	/** Toca junto de uma entidade (quem estiver perto ouve). */
 	public static void junto(Entity e, Supplier<SoundEvent> som, SoundSource categoria, float volume, float tom) {
-		if (e != null)
+		if (net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Mediunidade.ehEspirito(e))
+			net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Sinais.som(e, som.get(), categoria, volume, tom); // só para quem ouve Espíritos
+		else if (e != null)
 			em(e.level(), e.blockPosition(), som, categoria, volume, tom);
 	}
 

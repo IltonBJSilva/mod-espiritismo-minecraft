@@ -115,6 +115,10 @@ public class FiguraEntity extends Entity implements Falante {
 		return entityData.get(ESPIRITO);
 	}
 
+	public void espirito(boolean v) {
+		entityData.set(ESPIRITO, v);
+	}
+
 	@Override
 	public void tick() {
 		if (level().isClientSide()) {
@@ -141,7 +145,23 @@ public class FiguraEntity extends Entity implements Falante {
 	/** Nem os dados de um Espírito chegam ao computador de quem não o vê. */
 	@Override
 	public boolean broadcastToPlayer(ServerPlayer p) {
-		return super.broadcastToPlayer(p) && Mediunidade.percebe(p, this);
+		return super.broadcastToPlayer(p) && Mediunidade.podeVer(p, this);
+	}
+
+	/** Flecha nenhuma para num Espírito: isso contaria a todos onde ele está. */
+	@Override
+	public boolean canBeHitByProjectile() {
+		return !espirito() && super.canBeHitByProjectile();
+	}
+
+	public boolean temPapel() {
+		return papel != null;
+	}
+
+	/** Começa a cena com esta pessoa, como se ela tivesse clicado (quem só ouve não tem onde clicar). */
+	public void atender(ServerPlayer p) {
+		if (papel != null)
+			papel.accept(p);
 	}
 
 	@Override
