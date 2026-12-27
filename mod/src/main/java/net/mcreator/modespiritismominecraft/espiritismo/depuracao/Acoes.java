@@ -242,38 +242,36 @@ public final class Acoes {
 
 	/** O que entrou na versão mais nova, pronto para experimentar com um clique. Trocar a lista a cada versão. */
 	private static void novidades() {
-		n("cenas", Onde.AQUI, "Cutscenes: rever as dez", "O álbum das cenas. Segure Espaço para pular.", "cena:lista");
-		n("cena_nl", Onde.NOSSO_LAR, "Cutscene: chegada a Nosso Lar", "Pule segurando Espaço ou com Esc.", "cena:chegada");
-		n("cena_cidade", Onde.CIDADE, "Cutscene: a primeira cidade grande", "Pule segurando Espaço ou com Esc.", "cena:cidade");
-		n("globo", Onde.NOSSO_LAR, "Globo de cristal", "Veja quem ficou na Terra e mande um bom pensamento.", "lar:horas", "lar:globo_cristal", "lar:usar");
-		n("receptor", Onde.NOSSO_LAR, "Receptor de imagens", "Outras colônias e pedidos de prece.", "lar:receptor_imagens", "lar:usar");
-		n("painel", Onde.NOSSO_LAR, "Painel das horas", "Sete serviços, a sua ficha e o que se pede com os bônus-hora.", "lar:painel_horas", "lar:usar");
-		n("leito", Onde.NOSSO_LAR, "Leito de luz", "Repouse, ou cuide de alguém.", "lar:novo_dia", "lar:leito_de_luz", "lar:usar");
-		n("agua", Onde.NOSSO_LAR, "Magnetizador de águas", "Junte a sua onda à da água.", "lar:novo_dia", "lar:magnetizador_agua", "lar:usar");
-		n("musica", Onde.NOSSO_LAR, "Aparelho de música", "Seis músicas para o ambiente.", "lar:aparelho_musica", "lar:usar");
-		n("arquivo", Onde.NOSSO_LAR, "Arquivo das memórias", "A sua história até aqui.", "lar:arquivo_memorias", "lar:usar");
-		n("voo", Onde.NOSSO_LAR, "Treino de volitação", "Começa o voo já: passe pelos dez anéis sobre o lago.", "lar:voar");
-		n("familia", Onde.CIDADE, "Família em frente de casa", "Converse com cada pessoa; depois veja o Diário (tecla Z).", "gente:familia");
-		n("vida", Onde.CIDADE, "Acontecimento na cidade", "Namoro, casamento, bebê ou mudança entre moradores; a notícia sai no jornal.", "gente:vida", "oficio:jornal");
-		n("casa", Onde.CIDADE, "Casa própria, já mobiliada", "Compra a casa mais próxima e põe os móveis.", "lares:comprar", "lares:mobiliar");
-		n("apartamento", Onde.CIDADE, "Alugar apartamento", "O mais próximo, com chave.", "lares:alugar");
-		n("moveis", Onde.CIDADE, "Os 17 móveis em fila", "Num piso acima dos prédios. Clique em cada um para usar.", "lares:mostruario");
-		n("onibus", Onde.CIDADE, "Ônibus", "Leva ao ponto e chama o ônibus. Clique nele para subir.", "rua:ponto", "rua:onibus");
-		n("oficina", Onde.CIDADE, "Oficina e veículos novos", "Com dinheiro na carteira: compre, faça a volta de teste, lave e pinte.", "dinheiro:mais", "loja:automoveis");
-		n("empregos", Onde.CIDADE, "Agência de empregos", "Leva ao balcão, onde se escolhe a profissão.", "oficio:posto_agencia", "oficio:agencia");
-		n("taxista", Onde.CIDADE, "Primeiro serviço de taxista", "Começa uma corrida e traz o táxi.", "oficio:corrida");
-		n("celular", Onde.CIDADE, "Celular", "Entrega o aparelho e abre (tecla U).", "celular:inicio");
-		n("jornal", Onde.CIDADE, "Jornal do dia", "Com fatos do seu mundo.", "oficio:jornal");
-		n("obra", Onde.CIDADE, "Projeto do bairro", "Leva ao terreno e faz a obra andar 30%. Repita para ver crescer.", "oficio:obra_30");
-		n("futebol", Onde.CIDADE, "Futebol no parque", "Começa uma partida.", "lazer:futebol");
-		n("cinema", Onde.CIDADE, "Cinema ao ar livre", "O filme começa em dez segundos.", "lazer:cinema");
-		n("roda", Onde.CIDADE, "Roda de violão", "No parque mais próximo.", "lazer:roda");
-		n("junina", Onde.CIDADE, "Festa junina", "As outras oito festas estão na aba Eventos.", "festa:junina");
-		n("cachorro", Onde.AQUI, "Adotar um cachorro", "Já chega com nome e confiando em você.", "lazer:cachorro");
-		n("gato", Onde.AQUI, "Adotar um gato", "Já chega com nome e confiando em você.", "lazer:gato");
-		n("foto", Onde.AQUI, "Modo foto", "O mesmo da tecla Y. Enter tira a foto.", "lazer:foto");
-		n("album", Onde.AQUI, "Álbum de fotos", "", "lazer:album");
-		n("dia", Onde.AQUI, "Passar um dia", "Renova lojas, jornal, turnos e serviços.", "dia:mais");
+		n("perc_nenhuma", Onde.AQUI, "Ser alguém sem mediunidade", "Não vê, não ouve e não sente Espíritos, nem no criativo.", "perc:nenhuma");
+		n("perc_vidente", Onde.AQUI, "Ser vidente", "Só vê. Procure um Espírito por perto.", "perc:videncia");
+		n("perc_audiente", Onde.AQUI, "Ser audiente", "Só ouve. Agache perto da voz para conversar.", "perc:audiencia");
+		n("perc_sensitivo", Onde.AQUI, "Ser sensitivo", "Só sente a presença, sem saber quem é.", "perc:sensibilidade");
+		n("perc_tela", Onde.AQUI, "O que cada tipo percebe", "A tela do perfil de nascimento.", "perc:tela");
+		n("pensar", Onde.AQUI, "Ter um pensamento", "Os pensamentos comuns, na barra acima dos itens.", "perc:pensar");
+		n("reuniao", Onde.CIDADE, "Reunião mediúnica: participar", "O convite, com as quatro funções.", "reuniao:convite");
+		n("reuniao_inteira", Onde.CIDADE, "Reunião mediúnica do início ao fim", "Na sustentação, aberta a qualquer pessoa.", "reuniao:sustentacao");
+		n("psicofonia", Onde.CIDADE, "Psicofonia", "Dá a faculdade e começa na aproximação do Espírito.", "reuniao:psicofonia");
+		n("exame", Onde.CIDADE, "Exame de uma mensagem", "O nome assinado não garante nada.", "reuniao:mensagem_sabio");
+		n("leis", Onde.AQUI, "As dez leis morais", "A tela da tecla I.", "leis:tela");
+		n("lei_pao", Onde.CIDADE, "Lei de conservação: o último cesto", "Clique na pessoa para conversar.", "leis:pao");
+		n("lei_fila", Onde.CIDADE, "Lei de igualdade: o número doze", "As outras oito estão na aba Eventos.", "leis:fila");
+		n("lei_depois", Onde.CIDADE, "Ver o depois da última escolha", "Escolha antes em uma situação.", "leis:depois");
+		n("vida_divida", Onde.CIDADE, "Vida passada: uma dívida", "Simula a vida anterior e traz a pessoa de volta.", "vidas:divida", "vidas:reencontro");
+		n("vida_amizade", Onde.CIDADE, "Vida passada: uma amizade", "Simula a vida anterior e traz a pessoa de volta.", "vidas:amizade", "vidas:reencontro");
+		n("vidas", Onde.AQUI, "A tela das vidas", "Como se vê agora, onde você está.", "vidas:tela");
+		n("bonus", Onde.NOSSO_LAR, "Quadro de serviço", "Sete tarefas, a ficha e os pedidos.", "bonus:quadro");
+		n("bonus_camaras", Onde.NOSSO_LAR, "Serviço nas Câmaras", "Conta em dobro.", "bonus:novo_dia", "bonus:tarefa_camaras");
+		n("bonus_concerto", Onde.NOSSO_LAR, "Concerto no Campo da Música", "Com lugar reservado.", "bonus:concerto");
+		n("bonus_lar", Onde.NOSSO_LAR, "O seu lar na colônia", "Já com todos os enfeites.", "bonus:lar", "bonus:enfeites");
+		n("loja", Onde.CIDADE, "A sua loja, já pronta", "Uma floricultura com estoque.", "negocio:pronta");
+		n("loja_fregueses", Onde.CIDADE, "Fregueses na sua loja", "Chama três pessoas.", "negocio:pronta", "negocio:fregueses");
+		n("rodoviaria", Onde.CIDADE, "Ônibus entre cidades", "Leva ao painel de partidas.", "viagem:rodoviaria");
+		n("viagem", Onde.CIDADE, "Partir agora para outra cidade", "Esc pula a viagem.", "viagem:rodoviaria", "viagem:partir");
+		n("metro", Onde.CIDADE, "Metrô", "Leva à estação e chama o trem. Clique nele parado.", "metro:ir", "metro:trem");
+		n("obra", Onde.CIDADE, "Obra na rua", "Começa uma aqui perto. As etapas estão na aba Eventos.", "obra:comecar");
+		n("obra_ajuda", Onde.CIDADE, "Ajudar na obra", "Sinalizar o desvio.", "obra:cones");
+		n("luz", Onde.CIDADE, "Falta de luz", "Apaga o quarteirão. Melhor à noite.", "luz:apagar");
+		n("luz_volta", Onde.CIDADE, "A luz volta", "Conserta e acende em ondas.", "luz:consertar");
 	}
 
 	// ================================================================ Ir para

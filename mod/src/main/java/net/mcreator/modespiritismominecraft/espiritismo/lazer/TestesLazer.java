@@ -160,16 +160,12 @@ public final class TestesLazer {
 		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(RegistroLazer.RACAO.get(), 5));
 		b.cuidar(p, true);
 		b.cuidar(p, true);
-		h.runAfterDelay(60, () -> {
-			try {
-				h.assertTrue(!b.isTame(), "tem família, não é adotado");
-				h.assertTrue(p.getInventory().contains(s -> s.is(RegistroLazer.COMIDAS.get("bolo_de_fuba").get())), "a família agradeceu");
-			} finally {
-				h.getLevel().getEntitiesOfClass(FiguraLazer.class, b.getBoundingBox().inflate(12)).forEach(Entity::discard);
-				b.discard();
-				sair(p);
-			}
-			h.succeed();
+		h.succeedWhen(() -> { // a área pode demorar a ficar ativa quando a bateria roda inteira
+			h.assertTrue(!b.isTame(), "tem família, não é adotado");
+			h.assertTrue(p.getInventory().contains(s -> s.is(RegistroLazer.COMIDAS.get("bolo_de_fuba").get())), "a família agradeceu");
+			h.getLevel().getEntitiesOfClass(FiguraLazer.class, b.getBoundingBox().inflate(12)).forEach(Entity::discard);
+			b.discard();
+			sair(p);
 		});
 	}
 }
