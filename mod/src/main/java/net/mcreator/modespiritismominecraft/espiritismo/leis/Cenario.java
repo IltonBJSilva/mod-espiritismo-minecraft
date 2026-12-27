@@ -116,8 +116,11 @@ public final class Cenario {
 		if (outra != null) {
 			Vec3 x = c.add(Vec3.directionFromRotation(0, yaw + 90).scale(-1.5)).add(tras.scale(0.6));
 			o = FiguraEntity.criar(l, Festas.livre(l, x) ? x : c.add(tras.scale(0.9)), yaw, outra, FiguraEntity.Pose.EM_PE, false);
-			if (o != null)
-				o.manter(80);
+			if (o == null) { // borda de terreno ainda parado: melhor tentar depois do que armar pela metade
+				f.discard();
+				return null;
+			}
+			o.manter(80);
 		}
 		Cenario s = new Cenario(l, p.getUUID(), c, yaw, f, o, chamado);
 		Consumer<ServerPlayer> soDono = sp -> {
@@ -128,6 +131,10 @@ public final class Cenario {
 		if (o != null)
 			o.papel(soDono);
 		s.arrumar(pecas);
+		if (s.pecas.size() < pecas.size()) {
+			s.sumir();
+			return null;
+		}
 		ATIVOS.put(p.getUUID(), s);
 		return s;
 	}
