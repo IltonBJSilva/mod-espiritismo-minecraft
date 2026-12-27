@@ -69,6 +69,7 @@ public final class Acoes {
 	/** Técnicas ou que só existem com dados próprios (rota, assento, linha do aeróbus, perfil). */
 	private static final Set<String> SEM_OVO = Set.of("assento", "aerobus", "ponto_aerobus", "carro_transito", "pedestre", "figura", "personagem_nosso_lar", "personagem_literario", "ator_de_cena", "lazer_adereco", "lazer_figura", "lazer_assento", "bola", "bicho", "onibus_linha", "peca_rua");
 	private static final Set<String> SEM_OVO = Set.of("assento", "aerobus", "ponto_aerobus", "carro_transito", "pedestre", "figura", "personagem_nosso_lar", "personagem_literario", "ator_de_cena", "lazer_adereco", "lazer_figura", "lazer_assento", "bola", "bicho", "onibus_linha", "rodoviario");
+	private static final Set<String> SEM_OVO = Set.of("assento", "aerobus", "ponto_aerobus", "carro_transito", "pedestre", "figura", "personagem_nosso_lar", "personagem_literario", "ator_de_cena", "lazer_adereco", "lazer_figura", "lazer_assento", "bola", "bicho", "onibus_linha", "rodoviario", "trem_metro");
 	private static final int PRAZO_CONFIRMAR = 100, PASSO_PASSEIO = 160;
 
 	/** {@code comando}: linha de comando que a ação roda, ou null se é código. */
@@ -130,6 +131,11 @@ public final class Acoes {
 	private static void c(String id, String aba, String nome, String dica, String comando) {
 		if (todas.put(id, new Acao(id, aba, nome, dica.isEmpty() ? "/" + comando : dica + " (/" + comando + ")", comando, p -> comando(p, comando))) != null)
 			throw new IllegalStateException("ação repetida: " + id);
+	}
+
+	private static void metro(ServerPlayer p, String problema) {
+		if (!problema.isEmpty())
+			erro(p, problema);
 	}
 
 	private static void comando(ServerPlayer p, String linha) {
@@ -586,6 +592,9 @@ public final class Acoes {
 			if (!net.mcreator.modespiritismominecraft.espiritismo.viagem.Viagem.partirAgora(p))
 				erro(p, "Vá a uma cidade grande para partir dela.");
 		});
+		a("metro:ir", IR, "Ir ao metrô", "Plataforma mais próxima, na cidade em que você está; constrói se ainda não houver.", p -> metro(p, net.mcreator.modespiritismominecraft.espiritismo.viagem.Metro.irAoMetro(p)));
+		a("metro:trem", EVENTOS, "Chamar o trem agora", "Na estação ou perto dela: vem sem esperar o horário.", p -> metro(p, net.mcreator.modespiritismominecraft.espiritismo.viagem.Metro.chamarTrem(p)));
+		a("metro:construir", CONSTRUIR, "Estação de metrô aqui perto", "Na cidade: constrói já a estação mais próxima, se o subsolo estiver livre, ou refaz o acabamento da que existe.", p -> metro(p, net.mcreator.modespiritismominecraft.espiritismo.viagem.Metro.construirPerto(p)));
 		a("cidade:policia", NPCS, "Visita da polícia", "Como se você tivesse quebrado algo: a viatura vem e alguém conversa com você.", p -> {
 			var d = new net.mcreator.modespiritismominecraft.espiritismo.cidade.ProtecaoCidade.Dano(p.level(), p.getUUID());
 			d.chamada = true;

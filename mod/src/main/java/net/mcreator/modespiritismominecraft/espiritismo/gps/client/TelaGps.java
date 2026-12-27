@@ -61,6 +61,7 @@ public class TelaGps extends Screen {
 							l.modelo() == Modelo.SOBRADO_LOJA || l.modelo() == Modelo.PRACINHA || l.modelo() == Modelo.HORTA);
 				}
 			}
+		net.mcreator.modespiritismominecraft.espiritismo.viagem.Metro.noGps.forEach(m -> por("Metrô: " + m.nome(), "estação · " + m.cidade(), m.x(), m.z(), Tipo.TRANSPORTE, false));
 		for (Mapa.Ponto p : conhecidos)
 			if (todos.stream().noneMatch(l -> l.tipo == Tipo.CIDADES && p.nome().startsWith(l.nome)))
 				por(p.nome(), "lugar conhecido", p.bloco().getX(), p.bloco().getZ(), Tipo.CONHECIDOS, false);
