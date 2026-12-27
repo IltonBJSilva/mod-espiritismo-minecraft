@@ -150,7 +150,7 @@ public final class Cutscenes {
 
 	/** Pode parar para assistir: vivo, de pé (ou sentado num veículo), fora d'água e sem ninguém batendo nele. */
 	static boolean livre(ServerPlayer p) {
-		return p.isAlive() && !p.isSleeping() && !p.isSpectator() && !p.isUnderWater() && p.containerMenu == p.inventoryMenu && (p.onGround() || p.isPassenger() || p.isInWater() || p.getAbilities().flying) && p.getHealth() > 0
+		return p.isAlive() && !net.mcreator.modespiritismominecraft.espiritismo.viagem.Viagem.viajando(p) && !p.isSleeping() && !p.isSpectator() && !p.isUnderWater() && p.containerMenu == p.inventoryMenu && (p.onGround() || p.isPassenger() || p.isInWater() || p.getAbilities().flying) && p.getHealth() > 0
 				&& (p.getLastDamageSource() == null || p.hurtTime == 0 && p.tickCount - p.getLastHurtByMobTimestamp() > 60);
 	}
 

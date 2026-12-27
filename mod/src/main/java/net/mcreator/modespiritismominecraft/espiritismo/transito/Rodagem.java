@@ -9,7 +9,7 @@ public final class Rodagem {
 	/** Velocidade suavizada, em blocos por tick (também usada pelo som do motor). */
 	private float velocidade;
 
-	void atualizar(Entity e, double entreEixos, double raio) {
+	public void atualizar(Entity e, double entreEixos, double raio) {
 		double r = e.getYRot() * Mth.DEG_TO_RAD;
 		double andou = (e.getX() - e.xo) * -Math.sin(r) + (e.getZ() - e.zo) * Math.cos(r);
 		if (Math.abs(andou) > 4) // teleporte
