@@ -6,10 +6,14 @@ descreve muitas variedades e lembra que elas se combinam. Nada é citado entre a
 
 ## 1. Princípios (V3 §8, §9)
 
-- **Todos sentem, em algum grau, a influência dos Espíritos; chamam-se médiuns os que têm a faculdade ostensiva**
-  (LM, cap. XIV, item 159 — paráfrase). Por isso, no jogo, quem não tem mediunidade ostensiva recebe as falas dos
-  Espíritos como **pensamentos** ("Um bom pensamento lhe ocorre: ...") — a influência sobre os pensamentos é de todos
-  (LE, q. 459) — e só o médium identifica quem fala.
+- **Quem não é médium ostensivo não percebe Espírito nenhum**: não vê, não ouve, não sente e não fica sabendo que há
+  alguém por perto (LM, cap. XIV, item 159: chamam-se médiuns os que têm a faculdade patente — paráfrase). Vale também
+  no criativo e no espectador.
+- **A influência existe, mas parece ideia própria** (LE, q. 459, 461 e 466 — paráfrase). O personagem tem pensamentos
+  comuns, em primeira pessoa, haja ou não Espírito por perto (`Pensamentos`); a influência só inclina o próximo.
+  A pessoa segue ou não, e a escolha pesa.
+- **Um tipo não dá os outros**: vidente vê e não ouve; audiente ouve e não vê; sensitivo só sente; escrevente e falante
+  não percebem nada no dia a dia.
 - **Mediunidade não é prêmio moral nem prova de evolução**: não depende da moralidade (testado: moral 5 não apaga
   a faculdade) e não muda com ela.
 - **Classe ≠ faculdade.** A classe "Médium" (núcleo, `ClasseEspiritual.MEDIUM`) é uma *função de trabalho*
@@ -27,12 +31,12 @@ descreve muitas variedades e lembra que elas se combinam. Nada é citado entre a
 
 | Faculdade | Referência (paráfrase) | Percebe | Não percebe | Alcance |
 |---|---|---|---|---|
-| Vidência | LM, cap. XIV, itens 167–171 (videntes) | vê Espíritos; nitidez cai na borda do alcance | não ouve; ver não diz se o Espírito é sério | 12 + desenv./5 (12–32) |
-| Audiência | LM, cap. XIV, item 165 (audientes) | ouve vozes e sabe quem fala (lamento de sofredor, conselho de mentor, sussurro de obsessor) | não vê | 16–36 |
-| Intuição | LM, cap. XV, itens 180 e 184 (intuitivos; pressentimentos) | ideias e pressentimentos; alerta "essa ideia não parece sua" diante de influência insistente | não vê nem ouve | 20–40 |
-| Sensibilidade | LM, cap. XIV, item 164 (sensitivos ou impressionáveis) | sente a presença e sua natureza (serena/pesada); partículas difusas só para si | não identifica quem é | 14–34 |
-| Psicografia | LM, cap. XV (escreventes) | mensagens escritas em contexto (caderno, reunião) — gancho para a área de itens | nada no dia a dia | contextual |
-| Psicofonia | LM, cap. XIV, item 166 (falantes) | narrativa, só em reunião séria | — | não obtida no início |
+| Vidência | LM, cap. XIV, itens 167–171 (videntes) | figura e gestos; nitidez cai na borda do alcance | não ouve, nem sabe o nome | 12 + desenv./5 |
+| Audiência | LM, cap. XIV, item 165 (audientes) | "Uma voz: ..."; agachar em silêncio conversa com ela (raio 7) | não vê; julga quem fala pelo que diz | base 16 |
+| Sensibilidade | LM, cap. XIV, item 164 (sensitivos) | "há alguém aqui", com impressão suave ou angustiosa | não sabe quem é nem onde está | base 14 |
+| Intuição | LM, cap. XV, itens 180 e 184 | pensamentos mais frequentes, sentidos como seus | não denuncia Espírito nenhum | sem alcance |
+| Psicografia | LM, cap. XV (escreventes) | mensagens escritas em estudo ou reunião | nada no dia a dia | contextual |
+| Psicofonia | LM, cap. XIV, item 166 (falantes) | empresta a voz, só em reunião séria | nada no dia a dia | contextual |
 
 Aquisição: perfil de nascimento + desenvolvimento lento (`Mediunidade.desenvolver`, teto de 3/dia; +1 a cada
 5 min de percepção exercida). `Mediunidade.conceder` permite desbloqueio narrativo (ex.: psicofonia).
@@ -43,39 +47,44 @@ Riscos de interpretação: o jogo repete que impressão não é prova e que voze
 | Perfil | Faculdades | Peso no sorteio |
 |---|---|---|
 | Sem mediunidade ostensiva | — | 50 |
-| Predisposição à vidência | Vidência | 14 |
-| Predisposição à audiência | Audiência | 13 |
-| Sensibilidade intuitiva | Intuição + Sensibilidade | 15 |
-| Predisposição à psicografia | Psicografia + Intuição | 8 |
+| Predisposição à vidência | Vidência | 12 |
+| Predisposição à audiência | Audiência | 11 |
+| Sensibilidade | Intuição + Sensibilidade | 13 |
+| Predisposição à psicografia | Psicografia | 7 |
+| Predisposição à psicofonia | Psicofonia | 7 |
 
 - ~10 s após entrar no mundo (enquanto não definido), o servidor oferece a **tela de perfil** (e um link no chat).
   Opções: **"Deixar a vida decidir" (recomendado)** — sorteio determinístico por `UUID do jogador ⊕ semente do mundo`
   (sair e entrar não muda nada) — ou escolha manual, apresentada como opção de estilo de jogo/acessibilidade.
 - **Sem reroll**: o servidor aceita a escolha uma única vez (`Mediunidade.escolherPerfil`). Fechar a tela não decide;
   `/espiritismo_mediunidade perfil` reabre. Admin: `/espiritismo_mediunidade admin definir|limpar|desenvolvimento`.
-- A tela explica que mediunidade é faculdade, não certificado de superioridade.
+- A tela diz, em linguagem simples, o que cada perfil percebe e o que não percebe, e onde Kardec trata do assunto.
+  Depois da escolha, o mesmo comando a abre como ajuda.
 
 ## 4. Percepção individual em multiplayer (V3 §8.4)
 
-API (contrato do CONTRATO3): `Mediunidade.percebe(Player, Entity)` (vê?), `Mediunidade.percepcao(Player, Entity)`
-(`NENHUMA | PRESSENTE | OUVE | VE`), `Mediunidade.faculdades(Player)`, `tem(...)`, `nitidez(...)`.
+API: `Mediunidade.ve`, `ouve` e `sente` (`Player`, `Entity`) respondem a cada sentido em separado. `percebe` é o mesmo que
+ver; `percepcao` devolve só o nível mais alto (`NENHUMA | PRESSENTE | OUVE | VE`). `emEspirito(p)` diz se a pessoa está do
+outro lado (desencarnada, desdobrada, em Nosso Lar ou no Umbral). `notado(morador, p)` diz se um morador percebe o jogador.
 
-Regra (`Mediunidade.percepcao`, pura e testada): entidade que não é Espírito → vê; espectador/criativo → vê
-(conveniência de construção); no plano espiritual → vê; Espírito em **manifestação ostensiva**
-(`EspiritoEntity.definirManifesto(true)`, sincronizado) → todos veem; vidência no alcance → vê; audiência → ouve;
-intuição/sensibilidade → pressente; senão nada.
+Regra: o que não é Espírito todos percebem; em Espírito, percebe-se tudo; encarnado, só o que a faculdade dá, dentro do
+alcance. **Não há mais "manifestação ostensiva" para todos**: Kardec trata as aparições à parte (LM, 2ª parte, cap. VI),
+e o jogo não as usa no dia a dia. A chave "Ver todos os Espíritos (teste)", na Ferramenta do Desenvolvedor, começa
+desligada e não é salva.
 
 Onde é aplicada:
-- **Renderização** (`npc.client.EspiritoRenderer.shouldRender`): o Espírito só é desenhado — com sombra e nome — se o
-  jogador local o percebe; alfa × nitidez.
-- **Mira** (`EspiritoEntity.isPickable` no cliente): não há "caixa invisível" clicável para quem não vê.
-- **Servidor autoritativo**: `EventosNpc.aoConversar` e `EspiritoEntity.mobInteract` ignoram quem não percebe;
-  `EventosNpc.aoAtacar` cancela golpes em Espíritos não percebidos; as partículas do Espírito são enviadas só a quem o
-  vê (`ServerLevel.sendParticles(ServerPlayer, ...)`). A entidade é única no servidor: colisão, dano e IA não mudam.
-- **Falas** (`Falas.falarEspirito`): nome + fala para quem vê/ouve; pensamento para os demais; alerta de intuição.
-- **Ambiente** (`EventosMediunidade`, a cada 2 s, só encarnados): audiência ouve o Espírito mais próximo que não o
-  acompanha (recarga 15 s, som baixo só para ele); intuição/sensibilidade recebem impressão/pressentimento (recarga
-  20 s) e partículas difusas deslocadas (não revelam a posição exata).
+- **Rede** (`broadcastToPlayer` em `EspiritoEntity` e `FiguraEntity`): a entidade nem é enviada ao cliente de quem não
+  a vê. Sem ela não há desenho, sombra, nome, mira nem clique.
+- **Luz e som** (`Sinais`): partículas só para quem vê, sons só para quem ouve.
+- **Matéria**: flechas atravessam, golpes são cancelados, placas de pressão e sensores não reagem, blocos podem ser
+  colocados no lugar.
+- **Falas** (`Falas.falarEspirito`): quem ouve recebe as palavras ("Uma voz", se não vê); quem só vê recebe gestos;
+  ninguém mais recebe nada.
+- **Prece**: diz o mesmo, haja ou não Espírito por perto. O bem feito sem saber conta como caridade oculta; orar algumas
+  vezes, com calma, esclarece até o obsessor, sem que a pessoa fique sabendo.
+- **Jogador em Espírito na Terra**: encarnado sem vidência não o vê, e os moradores não o notam.
+- **Mentor**: para quem está na carne, a orientação vem como pergunta que a própria pessoa se faz (`/refletir`).
+- **Missões**: as que só existem do outro lado ou para vidente e audiente não aparecem para os demais, e têm alternativa.
 - Dados sincronizados **só com o dono** (`soDono`): faculdades, perfil, desenvolvimento. Outros jogadores não sabem
   quem é médium.
 
@@ -126,15 +135,17 @@ obsessores **não** recebem placa (não se expõe a condição de ninguém). Mor
 Divaldo Franco: "Mansão do Caminho"), mentor/socorrista e moradores/personagens de Nosso Lar (`Perfil.nome` +
 `TipoNpc.rotulo`). Texto vem de dados sincronizados (nome/perfil/tipo), igual para todos.
 
-## 8. Testes (GameTest, `mediunidade.teste.TestesMediunidade`)
+## 8. Testes (GameTest)
 
-`med_estados_por_faixa`, `med_nosso_lar_exige_amparo`, `med_natureza_sem_vazamento`, `med_percepcao_por_faculdade`,
-`med_percepcao_individual_entidade`, `med_perfil_sem_reroll`, `med_faculdade_sobrevive_estado`,
-`med_sincroniza_so_com_dono`, `med_aparencia_por_estado`, `med_nomes_npc_regra`,
-`med_socorrista_distancia_respeitosa`.
+- `mediunidade.TestesPercepcao` (`perc_*`): cada faculdade × ver, ouvir e sentir × estado × criativo e sobrevivência;
+  nenhuma entidade, texto, som, partícula ou ícone enviado a quem não é médium; um tipo não dá o outro; influência com
+  o mesmo formato de um pensamento comum; prece igual com e sem Espírito; moradores e missões; escuta em silêncio.
+- `mediunidade.teste.TestesMediunidade` (`med_*`): estados, perfil sem novo sorteio, sincronização, aparência, nomes.
 
 ## 9. Fontes
 
 - O Livro dos Médiuns, 2ª parte, cap. XIV (itens 159, 164–171), cap. XV, cap. XVII, cap. XX, cap. XXIV — numeração
   conferida no índice do cap. XIV em kardecpedia.com (edição de estudo), equivalente à FEB.
-- O Livro dos Espíritos, q. 459 (influência dos Espíritos sobre os pensamentos) — paráfrase.
+- O Livro dos Espíritos, q. 459, 461 e 466 (influência dos Espíritos sobre os pensamentos) — paráfrase; conferido em
+  `docs/leituras_kardec/K1_livro_dos_espiritos.md`.
+- O Livro dos Médiuns, 2ª parte, cap. VI (aparições) e itens 162 a 184: `docs/leituras_kardec/K2_livro_dos_mediuns.md`.
