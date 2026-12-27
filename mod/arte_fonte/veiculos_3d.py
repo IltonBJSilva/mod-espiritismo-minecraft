@@ -1038,7 +1038,7 @@ if __name__ == "__main__":
     longe = 1 - y                                   # 0 junto do carro
     f = sum(np.exp(-((x - .5 - s * .17) / (.12 + .08 * longe)) ** 2) for s in (-1, 1)) * np.clip(longe * 9, 0, 1) * np.clip(1 - longe, 0, 1) ** 1.4
     f = np.clip(f, 0, 1)
-    gravar_png("feixe", np.dstack([255 * f * .62, 244 * f * .62, 205 * f * .62, np.full_like(f, 255)]))
+    gravar_png("feixe", np.dstack([np.full_like(f, 255), np.full_like(f, 244), np.full_like(f, 205), 255 * f * .62]))
     for m in novos:
         c3.preparar(m)
         for nome, c in zip(CAMADAS, m.camadas):
