@@ -32,5 +32,6 @@ public final class AcoesLeis {
 			aviso(p, "Primeiro viva uma das situações das leis.");
 		});
 		r.a("leis:tela", Acoes.TELAS, "As dez leis morais", "O mesmo da tecla I ou de /leis.", Leis::abrir);
+		net.mcreator.modespiritismominecraft.espiritismo.vidas.AcoesVidas.todas(r);
 	}
 }

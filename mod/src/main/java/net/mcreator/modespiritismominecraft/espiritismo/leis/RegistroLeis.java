@@ -21,5 +21,6 @@ public final class RegistroLeis {
 
 	public static void registrar(IEventBus modBus) {
 		DADOS.register(modBus);
+		net.mcreator.modespiritismominecraft.espiritismo.vidas.RegistroVidas.registrar(modBus);
 	}
 }

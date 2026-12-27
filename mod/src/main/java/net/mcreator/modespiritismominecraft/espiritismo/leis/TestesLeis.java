@@ -143,7 +143,7 @@ public final class TestesLeis {
 			Carteira.guardar(p, 3);
 			responder(q, "Só um");
 			h.assertTrue(c.vividas.size() == 2 && Carteira.saldo(p) == 2 && p.getInventory().countItem(Items.BREAD) == 1, "pagou e levou");
-			for (var l : Leis.montar(p).vividas()) {
+			for (var l : Leis.montar(p)) {
 				l.textos().forEach(t -> texto(h, t));
 				h.assertTrue(l.reflexao().isEmpty() == (l.estado() == CadernoLeis.ESPERA), "reflexão só depois");
 			}
@@ -164,7 +164,7 @@ public final class TestesLeis {
 			c.anotar(new CadernoLeis.Vivida("cafe", "roda", 9, 3, 5, 0, 0));
 			c.anotar(new CadernoLeis.Vivida("situacao_antiga", "x", 9, 3, 3, 0, 0));
 			CadernoLeis.guardar(p);
-			h.assertTrue(c.vencida(4) < 0 && c.vencida(5) == 0 && Leis.montar(p).vividas().size() == 1, "situação desconhecida é ignorada");
+			h.assertTrue(c.vencida(4) < 0 && c.vencida(5) == 0 && Leis.montar(p).size() == 1, "situação desconhecida é ignorada");
 			var saida = net.minecraft.world.level.storage.TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING, p.registryAccess());
 			p.saveWithoutId(saida);
 			CompoundTag tag = saida.buildResult();
@@ -209,7 +209,7 @@ public final class TestesLeis {
 			try {
 				for (Situacao s : Situacoes.TODAS) {
 					boolean ok = false;
-					for (int t = 0; t < 8 && !ok; t++)
+					for (int t = 0; t < 60 && !ok; t++) // o lugar é sorteado, e os testes vizinhos ocupam espaço
 						ok = Leis.comecar(p, s, true);
 					h.assertTrue(ok, "não armou " + s.id);
 					Cenario c = Cenario.de(p);

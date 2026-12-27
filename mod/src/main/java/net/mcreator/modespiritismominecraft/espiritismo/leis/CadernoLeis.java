@@ -58,6 +58,11 @@ public final class CadernoLeis {
 		p.setData(RegistroLeis.CADERNO, de(p));
 	}
 
+	/** Vida nova: o que se viveu fica no resumo da vida que passou. */
+	public static void recomecar(ServerPlayer p) {
+		p.setData(RegistroLeis.CADERNO, new CadernoLeis());
+	}
+
 	void anotar(Vivida v) {
 		vividas.add(v);
 		for (int i = 0; vividas.size() > TETO && i < vividas.size();)

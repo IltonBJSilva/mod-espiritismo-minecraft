@@ -23,9 +23,12 @@ import net.mcreator.modespiritismominecraft.espiritismo.convivio.Conversas;
 import net.mcreator.modespiritismominecraft.espiritismo.convivio.Dialogo.Opcao;
 import net.mcreator.modespiritismominecraft.espiritismo.convivio.Dialogo.Quadro;
 import net.mcreator.modespiritismominecraft.espiritismo.convivio.Pessoa;
+import net.mcreator.modespiritismominecraft.espiritismo.convivio.Recordacao;
 import net.mcreator.modespiritismominecraft.espiritismo.dimensao.RegistroDimensao;
 import net.mcreator.modespiritismominecraft.espiritismo.estado.Estados;
 import net.mcreator.modespiritismominecraft.espiritismo.metropole.Metropoles;
+import net.mcreator.modespiritismominecraft.espiritismo.vidas.Laco;
+import net.mcreator.modespiritismominecraft.espiritismo.vidas.Reencontros;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -226,6 +229,8 @@ public final class Leis {
 		int hoje = Cidades.dia(p.level()), i = c.vencida(hoje);
 		if (i >= 0)
 			return voltar(p, i, false);
+		if (habitado(p) && Reencontros.tentar(p))
+			return true;
 		if (!ConfigLeis.situacoes())
 			return false;
 		Situacao s = sortear(c, hoje, habitado(p), p.getRandom());
@@ -257,7 +262,7 @@ public final class Leis {
 	// ================================================================ Tela
 
 	/** Monta a tela das leis para o jogador. */
-	static PacotesLeis.Tela montar(ServerPlayer p) {
+	static List<PacotesLeis.Linha> montar(ServerPlayer p) {
 		int hoje = Cidades.dia(p.level());
 		List<PacotesLeis.Linha> v = new ArrayList<>();
 		for (CadernoLeis.Vivida x : CadernoLeis.de(p).vividas.reversed()) {
@@ -275,11 +280,37 @@ public final class Leis {
 			v.add(new PacotesLeis.Linha(s.lei.ordinal(), s.titulo, pessoa(s, x.pessoa()).visual(), dias <= 0 ? "hoje" : dias == 1 ? "ontem" : "há " + dias + " dias", x.vezes() == 0 ? CadernoLeis.ESPERA : x.estado() == CadernoLeis.ESPERA ? CadernoLeis.FERIDA : x.estado(), t,
 					x.vezes() > 0 ? s.reflexao : ""));
 		}
-		return new PacotesLeis.Tela(v);
+		return v;
 	}
 
 	public static void abrir(ServerPlayer p) {
-		PacotesLeis.enviar(p, montar(p));
+		abrir(p, 0);
+	}
+
+	/** Abre a tela na aba dada: 0 leis, 1 vidas. */
+	public static void abrir(ServerPlayer p, int aba) {
+		Reencontros.enviar(p);
+		PacotesLeis.enviar(p, new PacotesLeis.Tela(aba, montar(p)));
+	}
+
+	// ================================================================ O que vai para a vida seguinte
+
+	/** Escolhas que feriram alguém e não foram reparadas: viram um laço por acertar. */
+	public static List<Recordacao.Elo> marcas(ServerPlayer p) {
+		List<Recordacao.Elo> l = new ArrayList<>();
+		for (CadernoLeis.Vivida v : CadernoLeis.de(p).vividas) {
+			Situacao.Caminho k = v.escolha();
+			if (k == null || !k.machuca() || v.estado() == CadernoLeis.REPARADO)
+				continue;
+			Pessoa a = pessoa(v.qual(), v.pessoa());
+			l.add(new Recordacao.Elo(a.id(), a, a.nomeCompleto(), v.situacao().equals("pao") ? Laco.DIVIDA : Laco.CONFLITO, texto(v, k.resumo), 50, false));
+		}
+		return l;
+	}
+
+	/** As últimas situações vividas, para o resumo da vida. */
+	public static List<String> lembrancas(ServerPlayer p, int quantas) {
+		return CadernoLeis.de(p).vividas.reversed().stream().filter(v -> v.escolha() != null).limit(quantas).map(v -> texto(v, v.estado() == CadernoLeis.REPARADO ? v.escolha().reparoResumo : v.escolha().resumo)).toList();
 	}
 
 	@SubscribeEvent

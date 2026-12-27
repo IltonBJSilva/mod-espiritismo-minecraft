@@ -50,10 +50,13 @@ public final class PacotesLeis {
 		}
 	}
 
-	/** Servidor → cliente. */
-	public record Tela(List<Linha> vividas) implements CustomPacketPayload {
+	/** Servidor → cliente. {@code aba}: 0 leis, 1 vidas. */
+	public record Tela(int aba, List<Linha> vividas) implements CustomPacketPayload {
 		public static final Type<Tela> TYPE = tipo("tela");
-		static final StreamCodec<RegistryFriendlyByteBuf, Tela> CODEC = StreamCodec.of((b, t) -> b.writeCollection(t.vividas, Linha::escrever), b -> new Tela(b.readList(Linha::ler)));
+		static final StreamCodec<RegistryFriendlyByteBuf, Tela> CODEC = StreamCodec.of((b, t) -> {
+			b.writeVarInt(t.aba);
+			b.writeCollection(t.vividas, Linha::escrever);
+		}, b -> new Tela(b.readVarInt(), b.readList(Linha::ler)));
 
 		@Override
 		public Type<Tela> type() {

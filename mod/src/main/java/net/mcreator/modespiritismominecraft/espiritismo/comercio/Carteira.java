@@ -23,6 +23,11 @@ public final class Carteira {
 		return p.getData(RegistroComercio.SALDO);
 	}
 
+	/** Vida nova: ninguém nasce devendo dinheiro. */
+	public static void recomecar(Player p) {
+		p.setData(RegistroComercio.DIVIDA, 0);
+	}
+
 	public static int divida(Player p) {
 		return p.getData(RegistroComercio.DIVIDA);
 	}

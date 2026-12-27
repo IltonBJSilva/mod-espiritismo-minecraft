@@ -562,6 +562,7 @@ public final class Planos {
 		msg(p, ChatFormatting.GRAY,
 				"O esquecimento do passado é uma bênção: permite recomeçar sem o peso das lembranças, enquanto as tendências e o progresso conquistados permanecem como intuição (LE, q. 392–399).");
 		aplicarProva(p);
+		net.mcreator.modespiritismominecraft.espiritismo.vidas.Renascimento.renascer(p);
 	}
 
 	private static void aplicarProva(ServerPlayer p) {

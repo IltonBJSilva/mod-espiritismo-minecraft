@@ -417,6 +417,7 @@ public final class EventosDimensao {
 				Planos.msg(p, ChatFormatting.AQUA, "Ministério do Auxílio — planejamento reencarnatório.");
 				Planos.msg(p, ChatFormatting.GRAY,
 						"Antes de renascer, o Espírito, conforme seu adiantamento, escolhe ou aceita as provas que o ajudarão a progredir (LE, q. 258–273). Ao renascer, esquecerá o passado, mas conservará o progresso.");
+				Planos.msg(p, ChatFormatting.LIGHT_PURPLE, net.mcreator.modespiritismominecraft.espiritismo.vidas.Reencontros.aviso(p));
 				Planos.msg(p, ChatFormatting.YELLOW, "Clique de novo no atril em até 10 segundos para reencarnar na Terra.");
 			}
 		} else if (pos.equals(Planos.ponto(level, "mirante"))) {
