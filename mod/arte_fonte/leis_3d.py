@@ -246,6 +246,45 @@ for x in (2, 14):
     m.cx((x - 2.2, 6.4, 5.8), (x + 2.2, 7, 10.2), "latao")
 m.cx((.6, 7, 7), (3.4, 8.6, 9), "pao"); flor(m, 13.4, 7, 8, "rosa", 1.6); flor(m, 14.7, 7, 8.4, "lilas", 1.1)
 
+# ------------------------------------------------------------------ Reencontros: bancada da oficina, violão no suporte e desenho no cavalete
+m = P("bancada")
+for x in (.6, 13.6):
+    for z in (3.4, 11):
+        m.cx((x, 0, z), (x + 1.8, 10, z + 1.8), "madeira_escura")
+m.cx((1, 3, 4), (15, 4, 12.4), "madeira"); m.cx((0, 10, 3), (16, 11.6, 13.2), "madeira")
+m.cx((0, 11.6, 3), (16, 22, 3.8), "madeira_escura"); m.cx((.6, 12.2, 3.7), (15.4, 21.4, 4), "vime")
+m.cx((2, 14, 4), (2.8, 20, 4.5), "madeira"); m.cx((1, 19, 4), (4, 20.6, 4.9), "metal_escuro")                      # martelo
+m.cx((5.4, 13.6, 4), (6.4, 16.6, 4.5), "vermelho"); m.cx((5.7, 16.6, 4), (6.1, 20.6, 4.4), "metal")               # chave de fenda
+m.cx((8, 14, 4), (8.8, 19, 4.4), "metal"); m.cx((7.4, 18.6, 4), (9.4, 20.4, 4.4), "metal"); m.cx((8.1, 19.4, 3.9), (8.7, 20.6, 4.5), "vime")  # chave de boca
+m.cx((11, 17.4, 4), (14.6, 20.4, 4.3), "chapa"); m.cx((13.6, 15.4, 4), (14.6, 18, 4.6), "madeira")                # serrote
+m.cx((1.4, 11.6, 9), (4.6, 14, 12.2), "metal_escuro"); m.cx((2, 14, 9.6), (4, 14.8, 11.6), "metal")               # torno
+m.cx((7, 11.6, 6.6), (13, 12.2, 7.6), "madeira"); m.cx((7, 11.6, 10), (13, 12.2, 11), "madeira"); m.cx((7.4, 12.2, 6.4), (8.4, 12.8, 11.2), "madeira"); m.cx((11.6, 12.2, 6.4), (12.6, 12.8, 11.2), "madeira")
+m.cx((5, 4, 5), (10, 8, 11), "vermelho"); m.cx((5, 8, 7.6), (10, 9, 8.4), "metal"); m.cx((11, 4, 6), (14, 5.6, 9), "latao")
+m = P("violao")
+m.cx((4, 0, 5), (12, .8, 6), "metal_escuro"); m.cx((4, 0, 10), (12, .8, 11), "metal_escuro"); m.cx((7.4, .4, 5), (8.6, 1.2, 11), "metal_escuro"); m.cx((7.5, 1, 6), (8.5, 15, 7), "metal_escuro")
+i = rot("x", -22.5, (8, 2, 9))
+m.cx((3.6, 2, 8), (12.4, 9, 10.4), "pao", i, faces={"south": "pao_claro"}); m.cx((4.6, 1.4, 8.05), (11.4, 9.6, 10.35), "pao", i, faces={"south": "pao_claro"})
+m.cx((5, 9, 8.1), (11, 14, 10.3), "pao", i, faces={"south": "pao_claro"}); m.cx((5.8, 13.6, 8.15), (10.2, 14.6, 10.25), "pao", i, faces={"south": "pao_claro"})
+m.cx((6.5, 8, 10.3), (9.5, 11, 10.5), "oco", i); m.cx((6, 4, 10.3), (10, 4.8, 10.8), "madeira_escura", i)
+m.cx((7.3, 11, 9.8), (8.7, 25, 10.6), "madeira_escura", i); m.cx((6.8, 25, 9.6), (9.2, 28.6, 10.4), "mogno", i)
+for x in (7.45, 7.8, 8.15, 8.5):
+    m.cx((x - .04, 4.6, 10.7), (x + .04, 26, 10.78), "louca", i)
+for y in (25.6, 27.2):
+    m.cx((6.2, y, 9.8), (6.8, y + .7, 10.2), "latao", i); m.cx((9.2, y, 9.8), (9.8, y + .7, 10.2), "latao", i)
+m.cx((13, 0, 11), (15, 3, 13), "latao"); m.cx((13.4, 3, 11.4), (14.6, 5.4, 12.6), "chama", luz=15); m.cx((12.9, 5.4, 10.9), (15.1, 6, 13.1), "latao")
+desenho = Image.new("RGBA", (16, 16), (250, 246, 234, 255))
+for linha, y in (("................", 0), ("..aa.......s.s..", 1), (".a........sssss.", 2), ("...........sss..", 3), ("....tt..........", 4), ("...tttt.........", 5), ("..tttttt...ddd..", 6), ("...pppp...ddodd.", 7), ("...pjpp.d.dddd..", 8), ("...pppp.dddddd..", 9), ("................", 10), ("..r.b.....r.....", 11), ("..r.b.v.........", 12), ("..r.b.v....y....", 13), ("gggggggggggggggg", 14)):
+    for x, q in enumerate(linha):
+        if q != ".":
+            desenho.putpixel((x, y), {"a": (150, 200, 236), "s": (250, 204, 70), "t": (206, 84, 68), "p": (240, 206, 150), "j": (110, 170, 220), "d": (90, 178, 98), "o": (30, 40, 36), "r": (222, 96, 128), "b": (86, 120, 200), "v": (150, 104, 190), "y": (240, 160, 60), "g": (120, 190, 96)}[q] + (255,))
+desenho.save(os.path.join(TX, "desenho.png"))
+m = P("desenho")
+i = rot("x", -22.5, (8, 0, 6))
+m.cx((2.4, 0, 8), (3.4, 20, 9), "madeira", i); m.cx((12.6, 0, 8), (13.6, 20, 9), "madeira", i); m.cx((7.5, 0, 2), (8.5, 17, 3), "madeira", rot("x", 22.5, (8, 17, 3)))
+m.cx((2, 6, 8.6), (14, 7, 10.4), "madeira_escura", i); m.cx((2.4, 7, 9), (13.6, 18.2, 9.5), "papel", i, faces={"south": ("desenho", [0, 0, 16, 16])})
+for x, c in ((3, "vermelho"), (5, "verde"), (7, "capa_azul"), (9, "folha_dourada")):
+    m.cx((x, 7, 9.6), (x + 1.6, 7.6, 10.2), c, i)
+
 # ------------------------------------------------------------------ Lembrança: caixinha de música aberta
 mao = mostra(.95, giro=35)
 m = P("caixinha", dict(mao, firstperson_righthand={"rotation": [0, 20, 0], "translation": [0, 2, 0], "scale": [.55] * 3}, firstperson_lefthand={"rotation": [0, -20, 0], "translation": [0, 2, 0], "scale": [.55] * 3}))
@@ -264,6 +303,10 @@ LANG = {  # pt, en
 
 def gravar():
     for n, m in PC.items():
+        alto = max(e["to"][1] for e in m.el)
+        if alto > 17:  # peça alta: encolhe e desce, para o ícone caber inteiro
+            k = round(.625 * 15.5 / alto, 3)
+            m.display = {**m.display, "gui": {"rotation": [30, 35, 0], "translation": [0, round(-(alto / 2 - 8) * k * .87, 2), 0], "scale": [k] * 3}}
         salvar(f"{L}/models/item/{n}.json", m.json())
         salvar(f"{L}/items/{n}.json", {"model": {"type": "minecraft:model", "model": f"{NL}:item/{n}"}})
     salvar(f"{A}/items/caixinha_musica.json", {"model": {"type": "minecraft:model", "model": f"{NL}:item/caixinha"}})
