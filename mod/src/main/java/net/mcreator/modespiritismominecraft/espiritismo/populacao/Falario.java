@@ -97,7 +97,7 @@ public final class Falario {
 				v("No começo eu brigava com tudo. Hoje brigo menos.", "Já não pergunto \"por que eu?\"; pergunto \"e agora?\".", "Sou {jeito}, dizem. {vicio}", "Gosto de {gosto}; foi o que primeiro me fez bem aqui.", "Ainda tenho recaídas de tristeza, e já não me envergonho delas."));
 		p(ADAPTACAO, FAZ, v("Já me deram uma tarefa: {faz}.", "{^onde}, {faz}.", "Coisa simples: {faz}.", "Estou começando. Por ora, {faz}."),
 				v("{detalhe}", "{detalhe} Pode parecer pouco, mas para mim foi muito.", "Nos primeiros dias me cansava à toa. {detalhe}"),
-				v("Depois do serviço vou descansar, porque aqui levam o descanso a sério.", "Ainda erro bastante, e ninguém me humilha por isso.", "{laco}, {relacao}, me animou a começar.", "Me fez bem voltar a ter hora para alguma coisa.", "O resto do tempo é meu: gosto de {gosto}."));
+				v("Depois do serviço vou descansar, porque aqui levam o descanso a sério.", "Ainda erro bastante, e ninguém me humilha por isso.", "{laco}, {relacao}, me animou a começar.", "Me fez bem voltar a ter hora para alguma coisa.", "Fechei o meu primeiro turno. Quase chorei quando vi a hora na ficha.", "O resto do tempo é meu: gosto de {gosto}."));
 		p(ADAPTACAO, ENSINA, v("Eu sei pouco, mas uma coisa guardei.", "Aprendi isto há pouco e ainda estou digerindo.", "Vou dizer do meu jeito.", "Não sou de dar aula, mas isto me ajudou.", "Me explicaram três vezes até eu entender."), v("{ensino}"),
 				v("Está em {ref}. Pelo menos foi o que anotei.", "Me mostraram em {ref}.", "Quem me ensinou apontou a página: {ref}."),
 				v("Se quiser saber mais, pergunte na Biblioteca.", "Não me peça detalhes, que eu me enrolo.", "Na prática eu ainda tropeço.", "Fez sentido para você? Para mim fez.", "O resto eu ainda não entendi."));
@@ -132,7 +132,7 @@ public final class Falario {
 				v("Dizem que sou {jeito}. {vicio}", "O que mais gosto daqui? De {gosto}.", "Estou aprendendo {aprende}, e isso me ocupa mais que os livros.", "Li que não regredimos, só paramos às vezes. Isso me animou.", "{laco} é {relacao}; sem essa companhia eu teria desistido de estudar."));
 		p(APRENDIZ, FAZ, v("Sou {papel}: {faz}.", "Sirvo {onde}. Basicamente, {faz}.", "Meu serviço é este: {faz}.", "{^onde}, {faz}."),
 				v("{detalhe}", "{detalhe} Levei tempo para perceber isso.", "Quem me ensinou teve paciência. {detalhe}"),
-				v("À tarde estudo, quando a escala permite.", "Ainda pergunto muito a quem tem mais prática.", "O tempo em que fui {prof} até ajuda aqui.", "Registram as horas de serviço, mas o que me segura é gostar das pessoas.", "Não é um serviço vistoso, e aprendi a gostar disso."));
+				v("À tarde estudo, quando a escala permite.", "Ainda pergunto muito a quem tem mais prática.", "O tempo em que fui {prof} até ajuda aqui.", "Registram as horas de serviço, mas o que me segura é gostar das pessoas.", "Não é um serviço vistoso, e aprendi a gostar disso.", "Com os meus bônus reservei dois lugares no Campo da Música. Vou levar quem chegou ontem.", "O quadro do Ministério tem tarefa para todo gosto."));
 		p(APRENDIZ, ENSINA, v("Estou estudando isto agora.", "No meu grupo de estudo discutimos o seguinte.", "Copiei no caderno, com as minhas palavras.", "Isto me marcou.", "Posso dividir o que entendi até aqui.", "Vou tentar resumir a última aula."), v("{ensino}"),
 				v("Está em {ref}.", "Confira em {ref}; posso ter resumido demais.", "A referência é {ref}."),
 				v("O que ainda não entendi é como viver isso todo dia.", "Tenho uma dúvida sobre esse ponto e vou levar ao instrutor.", "Leia e depois me diga se entendeu igual.", "No serviço, vejo isso acontecer.", "Entender foi rápido. Praticar é que demora."));
@@ -167,7 +167,7 @@ public final class Falario {
 						"Tenho muito apoio de {laco}: é {relacao}."));
 		p(TRABALHADOR, FAZ, v("Sou {papel}: {faz}.", "Trabalho {onde}: {faz}.", "O meu serviço é simples de dizer: {faz}.", "{^onde}, {faz}."),
 				v("{detalhe}", "{detalhe} Isso ninguém me disse; aprendi errando.", "{detalhe} É o que digo a quem começa."),
-				v("O pior dia de serviço aqui ainda termina com um \"obrigado\" sincero.", "Se quiser ajudar um pouco, há sempre lugar para mais duas mãos.", "Trabalho com hora de começar e hora de parar; o descanso também é regra.", "O que aprendi quando fui {prof} me serve até hoje.",
+				v("O pior dia de serviço aqui ainda termina com um \"obrigado\" sincero.", "Se quiser ajudar um pouco, há sempre lugar para mais duas mãos.", "Trabalho com hora de começar e hora de parar; o descanso também é regra.", "Guardo as horas para pedir por alguém que ficou na Terra.", "Oito horas, e depois descanso. Quem insiste ouve um puxão de orelha carinhoso.", "O que aprendi quando fui {prof} me serve até hoje.",
 						"Não faço nada sozinh{o|a}: atrás de cada tarefa há uma equipe."));
 		p(TRABALHADOR, ENSINA, v("O que o serviço me ensinou combina com o livro.", "Digo o que vejo na prática.", "Há uma coisa que repito aos que chegam.", "Isto eu aprendi trabalhando e depois encontrei escrito.", "Se eu pudesse dizer uma coisa só, seria esta."), v("{ensino}"),
 				v("Está em {ref}.", "Quem quiser conferir: {ref}.", "Depois leia {ref}."),

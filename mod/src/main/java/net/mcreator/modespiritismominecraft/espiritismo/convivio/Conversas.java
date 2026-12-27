@@ -156,6 +156,8 @@ public final class Conversas {
 		ABERTAS.put(sp.getUUID(), s);
 		Dialogo.Quadro q = d.abrir();
 		String sonho = net.mcreator.modespiritismominecraft.espiritismo.colonia.MensagensTerra.sonho(sp, p.id());
+		if (sonho == null)
+			sonho = net.mcreator.modespiritismominecraft.espiritismo.bonus.Usos.lembranca(sp, p.id());
 		mostrar(sp, s, sonho == null ? q : new Dialogo.Quadro(sonho + " Mas me diga: como vão as coisas?", q.motivo(), q.confianca(), q.opcoes()));
 		return true;
 	}

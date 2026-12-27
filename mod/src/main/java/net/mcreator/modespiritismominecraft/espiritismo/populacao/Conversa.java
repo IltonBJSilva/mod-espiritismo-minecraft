@@ -72,6 +72,10 @@ public final class Conversa {
 		menu(p, c);
 	}
 
+	/** O que se diz a quem pede serviço, antes de mostrar o quadro. */
+	private static final String[] SERVICO = {"Sempre há. Veja o quadro e escolha o que combina com você.", "Que pergunta boa. Olhe a lista de hoje.", "Comece por uma coisa pequena. Todas valem a mesma hora.",
+			"Nas Câmaras pedem companhia, e o serviço ali é dos mais delicados.", "Escolha com calma, e depois descanse. As duas coisas fazem parte."};
+
 	private static String resposta(Cidadao c, Topico t, int vez, long relogio) {
 		return Falas.montar(c, t, vez, relogio, Map.of());
 	}
@@ -84,6 +88,8 @@ public final class Conversa {
 		opcao(s, "O que faz aqui?", c, "faz");
 		opcao(s, "Me ensina algo?", c, "ensina");
 		opcao(s, "Onde fica...?", c, "onde");
+		if (p.level().dimension() == Planos.NOSSO_LAR && c.grau != Grau.RECEM_CHEGADO && !Estados.get(p).precisaDeCuidado())
+			opcao(s, "Tem serviço para mim?", c, "servico");
 		p.sendSystemMessage(s);
 	}
 
@@ -115,6 +121,11 @@ public final class Conversa {
 		Cidadao c = m.cidadao();
 		Perfil perfil = m.perfil();
 		long relogio = Locais.relogio(l);
+		if (topico.equals("servico") && l.dimension() == Planos.NOSSO_LAR && p instanceof net.minecraft.server.level.ServerPlayer sp) {
+			Dialogos.falar(p, perfil, SERVICO[Math.floorMod(c.indice + MemoriaMoradores.falar(p, indice, relogio).falas(), SERVICO.length)]);
+			net.mcreator.modespiritismominecraft.espiritismo.bonus.Usos.abrir(sp, "");
+			return true;
+		}
 		Topico t = switch (topico) {
 			case "quem" -> Topico.QUEM;
 			case "faz" -> Topico.FAZ;
