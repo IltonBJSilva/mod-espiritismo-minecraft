@@ -33,6 +33,8 @@ import java.util.UUID;
 public final class Reencontros {
 	/** Distância do lugar combinado em que a pessoa aparece. */
 	private static final int PERTO = 26;
+	/** Para quem não dormiu: chega como pensamento próprio, sem anunciar ninguém. */
+	static final String SAUDADE = "Que saudade… e nem sei de quem.";
 	/** Quem acabou de acordar, e quando mostrar o sonho. */
 	private static final Map<UUID, Long> ACORDOU = new HashMap<>();
 
@@ -61,7 +63,7 @@ public final class Reencontros {
 			// Não dormiu: a sensação vem acordada.
 			a.etapa = Alma.CONHECER;
 			Vidas.guardar(p);
-			p.sendSystemMessage(Component.literal("✦ De repente, uma sensação: alguém importante está por perto."));
+			p.sendSystemMessage(Component.literal("✦ " + SAUDADE));
 			return true;
 		}
 		return encontrar(p, a, false);
@@ -162,7 +164,7 @@ public final class Reencontros {
 				if (a.presente() && (a.etapa > Alma.CONHECER)) {
 					boolean marcado = a.etapa == Alma.COMBINADO;
 					l.add(new PacotesVidas.Linha(-1, List.of(new Alma.Rosto(0, a.pessoa().nomeCompleto(), a.papel(), a.visual)), a.laco.sensacao,
-							marcado ? (a.quando > hoje ? "Vocês combinaram um encontro para amanhã." : "Vocês combinaram um encontro para hoje.") : a.paz ? "Vocês se dão bem." : "Vocês ainda estão se conhecendo.", a.paz, marcado, a.x, a.z));
+							marcado ? (a.quando > hoje ? "Encontro marcado para amanhã" : "Encontro marcado para hoje") : a.paz ? "Vocês se dão bem." : "Vocês ainda estão se conhecendo.", a.paz, marcado, a.x, a.z));
 				}
 			return new PacotesVidas.Tela(false, v.atual, vidas, l);
 		}

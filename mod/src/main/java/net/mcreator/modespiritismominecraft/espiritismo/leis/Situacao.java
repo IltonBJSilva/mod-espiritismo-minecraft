@@ -131,6 +131,13 @@ public final class Situacao {
 		this.campo = campo;
 	}
 
+	/** Tudo o que esta situação pode dizer a quem joga. */
+	public List<String> falas() {
+		List<String> l = new java.util.ArrayList<>(List.of(chamado, abertura, pergunta, detalhe, reflexao));
+		caminhos.forEach(c -> l.addAll(c.textos()));
+		return l;
+	}
+
 	Situacao cena(String chamado, String abertura, Peca... p) {
 		this.chamado = chamado;
 		this.abertura = abertura;

@@ -32,6 +32,9 @@ import net.mcreator.modespiritismominecraft.espiritismo.dimensao.Planos;
 import net.mcreator.modespiritismominecraft.espiritismo.estado.EstadoEspiritual;
 import net.mcreator.modespiritismominecraft.espiritismo.estado.Estados;
 import net.mcreator.modespiritismominecraft.espiritismo.leis.CadernoLeis;
+import net.mcreator.modespiritismominecraft.espiritismo.leis.Cenario;
+import net.mcreator.modespiritismominecraft.espiritismo.leis.Situacoes;
+import net.mcreator.modespiritismominecraft.espiritismo.mediunidade.Mediunidade;
 import net.mcreator.modespiritismominecraft.espiritismo.teste.AreaTeste;
 
 import java.util.HashSet;
@@ -52,6 +55,7 @@ public final class TestesVidas {
 		TESTES.put("leis_vidas_historias", TestesVidas::historias);
 		TESTES.put("leis_vidas_textos", TestesVidas::textos);
 		TESTES.put("leis_vidas_esquecimento", TestesVidas::esquecimento);
+		TESTES.put("leis_sem_mediunidade", TestesVidas::semMediunidade);
 	}
 
 	private TestesVidas() {
@@ -270,6 +274,60 @@ public final class TestesVidas {
 		} finally {
 			sair(p);
 		}
+	}
+
+	private static final java.util.regex.Pattern ANUNCIA = java.util.regex.Pattern.compile("(?iu)esp[ií]rito|influ[eê]nci|influenci|vulto|presença|obsess|m[eé]diun|m[eé]dium|sussurr|desencarnad");
+
+	private static void semAnuncio(GameTestHelper h, String s) {
+		h.assertTrue(!ANUNCIA.matcher(s).find(), "anuncia Espírito a quem não percebe: " + s);
+	}
+
+	/** Quem não tem mediunidade só lida com gente encarnada: nenhuma fala, reflexão ou sensação denuncia um Espírito. */
+	private static void semMediunidade(GameTestHelper h) {
+		BlockPos o = h.absolutePos(BlockPos.ZERO);
+		var area = AreaTeste.carregar(h.getLevel(), o.getX() - 16, o.getZ() - 16, o.getX() + 16, o.getZ() + 16);
+		ServerPlayer p = jogador(h);
+		p.snapTo(o.offset(9, 0, 9).getBottomCenter());
+		h.runAfterDelay(40, () -> {
+			try {
+				h.assertTrue(Estados.encarnado(p) && Mediunidade.faculdades(p).isEmpty(), "jogador comum: " + Mediunidade.faculdades(p));
+				for (var s : Situacoes.TODAS)
+					s.falas().forEach(t -> semAnuncio(h, t));
+				semAnuncio(h, Reencontros.SAUDADE);
+				for (Laco l : Laco.values()) {
+					Alma a = AcoesVidas.simular(p, l);
+					semAnuncio(h, l.sensacao);
+					semAnuncio(h, CaixinhaItem.sensacao(p));
+					for (int e = Alma.CONHECER; e <= Math.max(Alma.PAZ, Alma.COMBINADO); e++) {
+						if (e == Alma.COMBINADO && l != Laco.PROMESSA)
+							continue;
+						a.etapa = e;
+						semAnuncio(h, Historias.chamado(a));
+						Quadro q = passo(p, a);
+						semAnuncio(h, q.fala() + q.motivo());
+						for (int k = 0; k < q.opcoes().size(); k++) {
+							a.etapa = e;
+							Quadro x = passo(p, a).opcoes().get(k).fazer().get();
+							semAnuncio(h, q.opcoes().get(k).texto() + x.fala() + x.motivo());
+						}
+					}
+					a.etapa = Alma.APROXIMAR;
+					semAnuncio(h, Reencontros.montar(p, Reencontros.lembra(p)).toString());
+					boolean ok = false;
+					for (int t = 0; t < 60 && !ok; t++)
+						ok = Reencontros.encontrar(p, a, true);
+					h.assertTrue(ok, "não armou " + l);
+					Cenario c = Cenario.de(p);
+					h.assertTrue(!Mediunidade.ehEspirito(c.principal()) && !c.principal().espirito() && (c.outro() == null || !c.outro().espirito()), "são pessoas encarnadas");
+					Cenario.retirar(p);
+				}
+				h.succeed();
+			} finally {
+				Cenario.retirar(p);
+				sair(p);
+				AreaTeste.soltar(h.getLevel(), area);
+			}
+		});
 	}
 
 	/** Na Terra, nenhum nome, rosto ou fato antigo sai do servidor; em Espírito, tudo volta. */

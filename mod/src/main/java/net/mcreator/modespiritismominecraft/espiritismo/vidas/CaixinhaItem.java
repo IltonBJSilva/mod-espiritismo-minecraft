@@ -16,7 +16,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 
-import net.mcreator.modespiritismominecraft.espiritismo.estado.Estados;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -46,7 +45,7 @@ public final class CaixinhaItem extends Item {
 
 	static String sensacao(ServerPlayer p) {
 		Vidas v = Vidas.de(p);
-		if (Estados.noPlanoEspiritual(p) && !v.almas.isEmpty())
+		if (Reencontros.lembra(p) && !v.almas.isEmpty())
 			return "Aqui você se lembra: era de " + v.almas.getLast().rostos.getFirst().nome() + ".";
 		return v.presentes().isEmpty() ? "Uma melodia antiga. Bonita, e só." : "Por um instante, você quase se lembra de alguém.";
 	}

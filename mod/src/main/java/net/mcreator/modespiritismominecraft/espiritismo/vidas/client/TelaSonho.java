@@ -55,7 +55,7 @@ public class TelaSonho extends Screen {
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float a) {
-		int v = (int) (surge(0) * 238) << 24;
+		int v = (int) (surge(0) * 252) << 24;
 		g.fillGradient(0, 0, width, height, v | 0x0B1030, v | 0x2A1E48);
 	}
 
@@ -68,9 +68,12 @@ public class TelaSonho extends Screen {
 			g.fill(x, y, x + 1 + i % 2, y + 1 + i % 2, Math.max(0, b) << 24 | 0xE8E4FF);
 		}
 		int cx = width / 2, cy = height / 2 - 34;
-		int luz = (int) (surge(0.4F) * 34);
-		for (int k = 5; k > 0; k--) // clarão macio atrás da imagem
-			g.fill(cx - 13 * k, cy - 9 * k, cx + 13 * k, cy + 9 * k, luz / 2 + 4 << 24 | laco.cor);
+		int luz = Math.round(surge(0.4F) * 5) << 24 | laco.cor;
+		for (int r = 78; r > 6; r -= 4) // clarão redondo e macio atrás da imagem
+			for (int y = -r; y < r; y += 2) {
+				int w = (int) (Math.sqrt(r * r - y * y) * 1.25);
+				g.fill(cx - w, cy + y * 3 / 4, cx + w, cy + (y + 2) * 3 / 4, luz);
+			}
 		if (surge(0.4F) > 0.3F) {
 			g.pose().pushMatrix();
 			g.pose().translate(cx, cy + Mth.sin(t * 0.8F) * 3);

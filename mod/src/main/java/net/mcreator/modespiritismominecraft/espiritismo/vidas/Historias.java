@@ -191,7 +191,7 @@ final class Historias {
 					op(Atitude.PRATICA, "Vou. E levo mais uma cadeira.", () -> segue(Alma.ACEITAR, 2, "Eu sabia! Não sei como, mas sabia. Já são três cadeiras, então." + caixinha(), s)),
 					op(Atitude.CURIOSA, "O que vocês vão ler?", () -> segue(Alma.ACEITAR, 2, "Cada um traz uma página de que gosta. Traga a sua. Eu guardo o seu lugar." + caixinha(), s)),
 					op(Atitude.SINCERA, "Agora não consigo. Me chame depois?", () -> espera(3, "Chamo, sim. O lugar é seu.", s)));
-			case NAMORO -> q.crianca() ? quadro("Olhe! Esta é a minha casa, este é {outro}, e este aqui é você. O dragão é porque sobrou verde.", s,
+			case NAMORO -> q.crianca() ? quadro("Olhe! Aqui é a minha casa, aqui está {outro}, e aqui está você. O dragão é porque sobrou verde.", s,
 					op(Atitude.GENTIL, "Ficou lindo. Posso guardar na memória?", () -> segue(Alma.ACEITAR, 2, "Pode! O papel é meu, mas a memória pode." + caixinha(), s)),
 					op(Atitude.CURIOSA, "O que o dragão está fazendo?", () -> segue(Alma.ACEITAR, 2, "Tomando conta de todo mundo. Ele é bravo só de cara." + caixinha(), s)),
 					op(Atitude.SINCERA, "Agora não posso ver direito. Mostra outro dia?", () -> espera(2, "Mostro. Vou pôr mais um dragão até lá.", s)))
