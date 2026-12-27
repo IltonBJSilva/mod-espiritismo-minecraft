@@ -179,7 +179,7 @@ public final class Missoes {
 				"O Livro dos Espíritos, q. 780", "progresso", "met_chegar", visitou("met_biblioteca"));
 		m("met_rodoviaria", CIDADES, "Quem parte e quem chega", "met_rodoviaria", "Visite a rodoviária, perto do portão leste.", "Ninguém se basta sozinho: o contato com os outros faz crescer.", "O Livro dos Espíritos, q. 767 e 768", "progresso",
 				"met_chegar", visitou("met_rodoviaria"));
-		m("met_federacao", CIDADES, "Trabalho em conjunto", "met_federacao", "Encontre a sede da federação espírita, numa metrópole.", "Os centros são independentes e se unem para estudar e servir melhor.", "Obras Póstumas, Projeto 1868", "caridade",
+		m("met_federacao", CIDADES, "Trabalho em conjunto", "met_federacao", "Encontre a sede da federação espírita, numa metrópole.", "Os centros são independentes e se unem para estudar e servir melhor.", "O Livro dos Médiuns, cap. XXIX, itens 348 e 349", "caridade",
 				"met_centro", visitou("met_federacao"));
 		m("met_estrada", CIDADES, "Do outro lado da estrada", "", "Conheça duas cidades grandes. Siga as estradas asfaltadas e as placas.", "Viajar é conhecer outros jeitos de viver, sem se julgar melhor que ninguém.",
 				"O Livro dos Espíritos, q. 789", "progresso", "met_chegar", p -> DadosNarrativa.valor(p, "metro_cidades", 0) >= 2);

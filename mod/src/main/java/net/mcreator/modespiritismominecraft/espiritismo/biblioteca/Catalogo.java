@@ -294,7 +294,7 @@ public final class Catalogo {
 		obra("a_genese").t("A Gênese", "Allan Kardec", SERIE_BASICAS, "1868")
 				.assuntos("Ciência e Espiritismo", "Fluidos", "Milagres").item("a_genese")
 				.edicao("Paris, janeiro de 1868. Subtítulo: Os Milagres e as Predições segundo o Espiritismo.",
-						"Paráfrases do mod. Observação: há debate histórico sobre alterações na 5ª edição francesa (1872), publicada após a morte de Kardec.")
+						"Paráfrases do mod. Observação: há debate histórico sobre alterações na 5ª edição francesa: discutem-se a data em que saiu e se as mudanças são de Kardec.")
 				.direitos(Direitos.ORIGINAL_DOMINIO_PUBLICO, NOTA_KARDEC)
 				.contexto("Época de grandes avanços da geologia e da biologia. Kardec procura mostrar que o Espiritismo deve caminhar junto com a ciência.")
 				.refl("Por que, para o Espiritismo, não existem milagres no sentido de quebra das leis naturais?")
