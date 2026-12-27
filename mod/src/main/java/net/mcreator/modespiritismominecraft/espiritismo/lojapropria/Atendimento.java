@@ -214,7 +214,7 @@ final class Atendimento {
 					bem(p, "Devolveu o troco");
 					return q;
 				}),
-				op(Atitude.SILENCIO, "(Guardar a diferença e não dizer nada)", () -> abre(p, g, "Ué… acho que me atrapalhei nas contas. Eu dei quanto mesmo?",
+				op(Atitude.DURA, "(Guardar a diferença e não dizer nada)", () -> abre(p, g, "Ué… acho que me atrapalhei nas contas. Eu dei quanto mesmo?",
 						op(Atitude.SINCERA, "Deu a mais. Desculpe, aqui está o troco.", () -> {
 							o.confiar(1);
 							return fecha(p, g, g.valor, "Acontece. Que bom que você falou.", "Sempre há tempo de acertar.");
@@ -357,7 +357,7 @@ final class Atendimento {
 						o.recado("A outra loja recebeu a mercadoria de volta e mandou agradecer.");
 						return fim(p, g, "Nunca vi ninguém fazer isso. Me fez pensar.", "Voltar atrás também é coragem.");
 					}),
-					op(Atitude.SILENCIO, "(Ficar com a mercadoria)", () -> {
+					op(Atitude.DURA, "(Ficar com a mercadoria)", () -> {
 						Moralidade.alterar(p, -1, "Ficou com mercadoria alheia");
 						o.recado("Na rua se comenta que sumiu mercadoria de outra loja. Ainda dá para reparar com boas ações.");
 						return fim(p, g, "Então até.", "O barato pesou.");

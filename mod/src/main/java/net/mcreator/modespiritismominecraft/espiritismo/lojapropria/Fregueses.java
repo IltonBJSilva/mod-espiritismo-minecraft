@@ -60,6 +60,8 @@ final class Fregueses {
 		final Pessoa quem;
 		final FiguraEntity f;
 		Quer quer = Quer.COMPRAR;
+		/** Veio de propósito com esta vontade (Ferramenta do Desenvolvedor)? */
+		boolean decidida;
 		Fase fase = Fase.CHEGA;
 		int t, passo, olhadas;
 		List<BlockPos> caminho = List.of();
@@ -273,8 +275,10 @@ final class Fregueses {
 		if (f == null)
 			return null;
 		Freguesa g = new Freguesa(c, q, f);
-		if (quer != null)
+		if (quer != null) {
 			g.quer = quer;
+			g.decidida = true;
+		}
 		else if (c.dono() != null) { // pedidos que precisam de conversa só quando quem é dono está na loja
 			int s = r.nextInt(100);
 			if (c.o.ultimoDilema != c.o.dia && s < 22) {
@@ -453,7 +457,7 @@ final class Fregueses {
 		};
 		double chance = Conta.chance(p.preco, a.justo(), c.o.confianca, amizade, humor);
 		double caro = p.preco / (double) a.justo();
-		if (caro <= 1.02 && g.quer == Quer.PECHINCHA)
+		if (!g.decidida && caro <= 1.02 && g.quer == Quer.PECHINCHA)
 			g.quer = Quer.COMPRAR; // já está em conta
 		if (g.quer != Quer.COMPRAR ? caro <= 2.5 : r.nextDouble() < chance) {
 			g.produto = p.id;

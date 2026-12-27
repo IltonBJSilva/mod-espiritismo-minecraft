@@ -200,17 +200,20 @@ final class Arrumacao {
 		for (int volta = 0; fila.size() < vagas; volta++) {
 			int antes = fila.size();
 			for (LojaDona.Produto x : produtos)
-				if (x.quantos > volta * 4 && fila.size() < vagas)
+				if (x.quantos > volta * 2 && fila.size() < vagas)
 					fila.add(x.item);
 			if (fila.size() == antes)
 				break;
 		}
-		int k = 0;
-		for (BlockPos p : onde)
-			if (l.getBlockEntity(p) instanceof ExpositorEntity e) {
-				int n = Math.min(e.cabem(), fila.size() - k);
-				e.mostrar(fila.subList(k, k + n));
-				k += n;
-			}
+		// Uma peça para cada móvel por vez: com pouco estoque, nenhum fica vazio ao lado de outro cheio.
+		List<List<Identifier>> cada = new ArrayList<>();
+		onde.forEach(p -> cada.add(new ArrayList<>()));
+		for (int k = 0, volta = 0; k < fila.size() && volta < 8; volta++)
+			for (int m = 0; m < onde.size() && k < fila.size(); m++)
+				if (l.getBlockEntity(onde.get(m)) instanceof ExpositorEntity e && volta < e.cabem())
+					cada.get(m).add(fila.get(k++));
+		for (int m = 0; m < onde.size(); m++)
+			if (l.getBlockEntity(onde.get(m)) instanceof ExpositorEntity e)
+				e.mostrar(cada.get(m));
 	}
 }
