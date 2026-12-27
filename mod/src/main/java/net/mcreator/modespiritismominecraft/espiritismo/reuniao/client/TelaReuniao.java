@@ -173,7 +173,7 @@ public class TelaReuniao extends TelaCalma {
 			Vec3 d = (sentada ? e.position().add(0, 0.8, 0) : e.getEyePosition()).subtract(p.getEyePosition());
 			float y = (float) (Mth.atan2(-d.x, d.z) * Mth.RAD_TO_DEG), x = (float) (-Mth.atan2(d.y, d.horizontalDistance()) * Mth.RAD_TO_DEG);
 			p.setYRot(p.getYRot() + Mth.wrapDegrees(y - p.getYRot()) * 0.14F);
-			p.setXRot(Mth.lerp(0.14F, p.getXRot(), Mth.clamp(x + (textos(t, "opcoes").isEmpty() ? 10F : 19F), -25F, 38F)));
+			p.setXRot(Mth.lerp(0.14F, p.getXRot(), Mth.clamp(x + (textos(t, "opcoes").isEmpty() || !sentada ? 10F : 14F), -25F, 38F)));
 		}
 		if (tipo() == Reuniao.Tipo.PRECE && minhaVez() && Util.getMillis() - desde > RESPIRO * t.getIntOr("pulsos", 1) + 300)
 			responder(acertos);
